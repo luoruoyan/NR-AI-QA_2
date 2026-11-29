@@ -21,6 +21,7 @@ def main():
     target = ROOT / 'reports/ldpc_v1_1' / args.run_id
     target.mkdir(parents=True, exist_ok=False)
     argv = [sys.executable, '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '-m', 'not historical_evidence',
+            '--junitxml', str(target / 'host_final_junit.xml'),
             'tests/ai', 'tests/coverage', 'tests/investigation', 'tests/regression', 'tests/dashboard', 'tests/ldpc_ai_qa',
             'tests/ldpc/test_boundaries.py::test_clause_exact_boundaries',
             'tests/ldpc/test_boundaries.py::test_rejects_non_schedulable_tbs_and_untrusted_expectation',

@@ -9,6 +9,7 @@
 - [系统如何工作](#系统如何工作)
 - [主要能力](#主要能力)
 - [查看 Dashboard](#查看-dashboard)
+- [运行环境与版本](#运行环境与版本)
 - [代码结构](#代码结构)
 - [测试与命令](#测试与命令)
 - [已有结果与适用范围](#已有结果与适用范围)
@@ -111,6 +112,7 @@ src/nr_ai_qa/
 ├── adapters/       # 调用被测接口的适配层
 ├── schemas/        # LDPC / PUSCH 输入模型
 ├── qa/             # 执行、独立 Oracle 和基础质量逻辑
+├── ldpc/           # LDPC 候选、执行计划、故障验证与证据恢复
 ├── coverage/       # 目标、矩阵、候选、执行和证据资格
 ├── ai/             # 受控模型客户端、验证和规划辅助
 ├── investigation/ # 异常、假设、实验与证据反馈
@@ -124,6 +126,24 @@ data/replay/current/ # 脱敏历史快照、哈希及来源映射
 ```
 
 历史运行 ID、证据来源和部分兼容标识仍保留版本信息，以免破坏来源追溯；它们不是新的 GPU 运行。
+
+## 运行环境与版本
+
+离线 Dashboard、Host 测试和真实 GPU 测试的环境要求不同。下表的 GPU 版本来自服务器历史 LDPC 运行 `ldpc-final-20261129-r5` 的实际日志和环境记录，不代表本次新执行或当前机器环境已重新验证。
+
+| 项目 | 历史 GPU 验证环境 / 仓库配置 |
+| --- | --- |
+| GPU | NVIDIA H20，Compute Capability 9.0；日志记录显存 97,871 MiB |
+| NVIDIA 驱动 | 历史日志 `580.126.09`；部署时需核对实际驱动及镜像兼容性 |
+| SDK | NVIDIA Aerial CUDA-Accelerated RAN，SDK commit `4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c` |
+| 容器 | `nvcr.io/nvidia/aerial/aerial-cuda-accelerated-ran:26-2-cubb`；镜像 ID `sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24` |
+| 容器 Python / pyAerial | 历史运行 Python `3.12.3`、pyAerial `2026.2+build.1` |
+| CUDA | 历史记录 CUDA `13.3`，实际加载 `libcudart.so.13.3.29`；CuPy runtime 报告 `13020`，与设备驱动 API 是不同字段 |
+| Host / Dashboard | Python 3.10+；`requirements-dashboard.txt` 固定 Streamlit `1.51.0`、Altair `5.5.0`、pandas `2.3.3`；`environment/requirements-ai.txt` 固定 NumPy `2.2.6`、Pydantic `2.11.10`、pytest `8.4.2` |
+
+真实 LDPC 和 PUSCH GPU 测试还需要已安装并构建的对应官方 SDK、NVIDIA Container Runtime、固定镜像、项目 `/qa-deps` 依赖及相应 GPU 预算。`scripts/run_qa_container.sh` 在启动前检查镜像 ID 和 SDK commit，以只读方式挂载 SDK；不要通过修改脚本跳过检查来获得历史资格。公开仓库不分发 NVIDIA SDK、原始 IQ 或大型数组。获取 SDK 和镜像需遵守 NVIDIA 的访问与许可条件。
+
+查看实际机器版本时，可在受控服务器上只读运行 `nvidia-smi`、`docker image inspect nvcr.io/nvidia/aerial/aerial-cuda-accelerated-ran:26-2-cubb` 和 `git -C sdk/aerial-cuda-accelerated-ran rev-parse HEAD`；这些查询不会替代完整 GPU 验收。不同机器或不同源码的结果需要重新验证来源与可比性。
 
 ## 测试与命令
 
@@ -143,6 +163,7 @@ PYTHONPATH=src python -m pytest -q -p no:cacheprovider -m 'not historical_eviden
 PYTHONPATH=src python -m nr_ai_qa.coverage.adaptive_cli --help
 PYTHONPATH=src python -m nr_ai_qa.regression.cli --help
 PYTHONPATH=src python -m nr_ai_qa.investigation.cli --help
+PYTHONPATH=src python -m nr_ai_qa.ldpc.cli --help
 ```
 
 部分覆盖规划和调查命令读取受控服务器历史证据，公开 Replay 不能代替这些输入。真实 GPU 执行需要单独获得官方 NVIDIA SDK 和固定镜像、可用 GPU、对应运行依赖及适当权限；仓库不包含 SDK、原始 IQ 或私有报告。

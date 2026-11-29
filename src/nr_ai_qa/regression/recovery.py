@@ -1,6 +1,9 @@
 """Evidence journal recovery: caller must requalify raw GPU artifacts."""
 import hashlib
 import json
+import os
+import fcntl
+import tempfile
 from pathlib import Path
 
 
@@ -19,12 +22,28 @@ def reconcile(folder,identity,qualifier):
         if qualifier(folder,j) is not True:raise ValueError('Raw evidence requalification failed')
         checkpoint=folder/'recovered_checkpoint.json'
         digest=hashlib.sha256((folder/'journal.json').read_bytes()).hexdigest()
-        if checkpoint.exists():
-            prior=json.loads(checkpoint.read_text())
-            if prior.get('journal_sha256')!=digest or prior.get('identity')!=identity:raise ValueError('Checkpoint mismatch')
-            return {'status':'ALREADY_COUNTED_NO_REEXECUTION','case_id':identity['case_id']}
-        with checkpoint.open('x') as f:json.dump({'identity':identity,'journal_sha256':digest},f,sort_keys=True)
-        return {'status':'RECOVERED_VALIDATED','case_id':identity['case_id']}
+        lock_fd=os.open(folder/'.recovered_checkpoint.lock',os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600)
+        try:
+            fcntl.flock(lock_fd,fcntl.LOCK_EX)
+            if checkpoint.exists():
+                prior=json.loads(checkpoint.read_text())
+                if prior.get('journal_sha256')!=digest or prior.get('identity')!=identity:raise ValueError('Checkpoint mismatch')
+                return {'status':'ALREADY_COUNTED_NO_REEXECUTION','case_id':identity['case_id']}
+            temp_name=None
+            try:
+                with tempfile.NamedTemporaryFile(mode='w',dir=folder,prefix='.checkpoint-',delete=False) as f:
+                    temp_name=f.name
+                    json.dump({'identity':identity,'journal_sha256':digest},f,sort_keys=True)
+                    f.flush();os.fsync(f.fileno())
+                os.replace(temp_name,checkpoint)
+                directory_fd=os.open(folder,os.O_RDONLY|os.O_DIRECTORY)
+                try:os.fsync(directory_fd)
+                finally:os.close(directory_fd)
+            finally:
+                if temp_name and os.path.exists(temp_name):os.unlink(temp_name)
+            return {'status':'RECOVERED_VALIDATED','case_id':identity['case_id']}
+        finally:
+            fcntl.flock(lock_fd,fcntl.LOCK_UN);os.close(lock_fd)
     except (OSError,ValueError,KeyError,TypeError) as exc:
         return {'status':'NEEDS_MANUAL_REVIEW','reason':str(exc)[:250]}
 

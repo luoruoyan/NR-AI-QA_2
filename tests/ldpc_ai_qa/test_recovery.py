@@ -25,6 +25,34 @@ def test_complete_and_duplicate_reconciliation(bundle):
     assert reconcile_ldpc(root, identity)['status'] == 'ALREADY_COUNTED_NO_REEXECUTION'
 
 
+def test_concurrent_reconciliation_has_one_writer(bundle, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier, Lock
+    from pathlib import Path
+    import nr_ai_qa.ldpc.recovery as module
+    root, identity = bundle
+    barrier, guard = Barrier(2, timeout=2), Lock()
+    original_exists = Path.exists
+    calls = [0]
+    def synchronised_exists(path):
+        result = original_exists(path)
+        if path.name == 'recovered_checkpoint.json':
+            with guard:
+                calls[0] += 1
+                sync = calls[0] <= 2
+            if sync:
+                try:
+                    barrier.wait()
+                except Exception:
+                    pass
+        return result
+    monkeypatch.setattr(Path, 'exists', synchronised_exists)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        statuses = list(pool.map(lambda _: reconcile_ldpc(root, identity)['status'], range(2)))
+    assert statuses.count('RECOVERED_VALIDATED') == 1
+    assert statuses.count('ALREADY_COUNTED_NO_REEXECUTION') == 1
+
+
 @pytest.mark.parametrize('field', ['input_sha256', 'sdk_commit', 'oracle_sha256', 'plan_sha256', 'source_sha256', 'model_sha256'])
 def test_binding_mismatch_cannot_recover(bundle, field):
     root, identity = bundle
