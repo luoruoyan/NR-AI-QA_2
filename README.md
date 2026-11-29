@@ -1,61 +1,175 @@
 # NR-AI-QA
 
-NR-AI-QA 是面向 NVIDIA Aerial 5G NR PHY 的测试与质量分析项目。它将需求覆盖、测试生成、GPU 执行、独立 Oracle、证据审查、异常调查和回归选择连接起来，帮助工程师理解测过什么、结果是否可信，以及仍有哪些风险。
+**面向 5G NR 物理层的软件质量验证项目。** 本项目围绕 NVIDIA Aerial / pyAerial 的 LDPC 与 PUSCH，建立从需求、测试设计、GPU 执行，到结果判定、证据审查和回归分析的可追溯工作流。
 
-## 工作流程
+项目试图回答：**我们到底测了什么？结果为什么可信？出现异常时，下一步应该检查什么？**
+
+> 本仓库包含可离线运行的 Dashboard 和脱敏历史结果。历史 GPU 结果来自受控服务器；打开 Dashboard 不会重新运行 GPU，也不会调用大模型。本项目不是完整 5G NR 一致性认证。
+
+## 目录
+
+- [为什么做这个项目](#为什么做这个项目)
+- [系统如何工作](#系统如何工作)
+- [主要能力](#主要能力)
+- [查看 Dashboard](#查看-dashboard)
+- [代码结构](#代码结构)
+- [测试与命令](#测试与命令)
+- [已有结果与适用范围](#已有结果与适用范围)
+- [已知限制](#已知限制)
+
+## 为什么做这个项目
+
+仅凭“程序运行结束”或“测试显示 PASS”，不能判断接收机是否真的正确：可能没有比较实际比特，可能没有测到关键参数组合，也可能缺少可以证明使用了正确输入和环境的证据。
+
+本项目将这些问题分开处理：
+
+| 工程问题 | 项目中的做法 |
+| --- | --- |
+| 输出是否正确？ | 使用独立计算、Payload 逐比特比较、CRC、形状及数值契约等 Oracle 检查。 |
+| 关键情况是否测到？ | 把需求拆成具体覆盖目标，分别计算规则、参数和组合的目标与实际证据。 |
+| 出现异常意味着什么？ | 区分正常信道错误、受控注入、测试框架问题与有待调查的差异。 |
+| 代码改变后该重新测什么？ | 根据变更影响、必需目标和预算生成并校验回归计划。 |
+| 结果能否复核？ | 将输入、执行环境、Oracle、SDK Probe 和证据绑定到具体运行。 |
+
+## 系统如何工作
 
 ```text
-需求与覆盖目标 → 合法测试生成 → 计划与校验 → GPU 执行
-→ Oracle 和证据资格 → 覆盖报告 → 异常调查 / 变更回归
+需求 / 固定测试域
+       ↓
+覆盖目标与未满足条件
+       ↓
+确定性候选生成 ──→ 可选 AI 规划建议
+       ↓                    ↓
+       └────── 确定性参数、预算和计划校验
+                            ↓
+               固定环境中的 GPU 执行
+                            ↓
+                  Oracle + 证据资格检查
+                            ↓
+           覆盖结果 / 异常调查 / 变更回归
+                            ↓
+                报告与只读 Dashboard
 ```
 
-- **LDPC / PUSCH 测试**：使用固定 Aerial SDK、独立结果检查与受控故障实验。
-- **覆盖与规划**：计算规则、参数、Pairwise、指定 3-way 与故障检测覆盖；分母限定于声明的测试域。
-- **AI 辅助**：建议已登记候选的优先级；确定性校验器、Oracle 和证据决定结果。
-- **异常调查**：基于证据提出假设和诊断实验；受控注入不等于产品缺陷。
-- **回归**：分析变更影响，选择并冻结执行计划，检查证据及可比性。
-- **Dashboard**：只读展示脱敏历史 Replay；不会启动 GPU 或发送模型请求。
+例如，系统发现某个 MCS/PRB 参数对缺少合格证据时，会生成满足约束的完整 PUSCH 候选，独立计算 TBS，再由本地验证器检查。候选若实际进入 GPU，只有对应输入、输出、Oracle 和证据满足要求，才能更新验证覆盖率。**生成案例或 AI 推荐本身不增加已验证覆盖率。**
 
-## 快速启动 Dashboard
+AI 只参与受控候选的建议和排序；它不能修改测试域、Oracle、预算或最终结论。Mock、Replay 和历史 Live 调用应分别识别。
 
-Python 3.10+：
+## 主要能力
+
+### 1. LDPC / PUSCH 测试与 Oracle
+
+项目使用既有 NVIDIA GPU 接口执行 Golden 恢复、Fused/Separable 输出对比、MCS/PRB/DMRS 参数测试、AWGN 测量，以及非法输入契约检查。Oracle 根据案例检查恢复数据、CRC、独立 TBS 计算、输出形状或相应数值契约。
+
+DMRS 错配和噪声方差偏置是**有意注入的受控实验**，用于检查测试系统能否观察到差异，不应直接解释为 NVIDIA 产品缺陷。
+
+### 2. 覆盖目标与组合测试
+
+PUSCH 的需求拆分为可审计的覆盖义务：
+
+- **规则覆盖**：声明的 TBS 等决策条件是否触发并获得所需 Oracle 证据。
+- **参数覆盖**：受控 MCS、PRB、DMRS ID、RX 天线等分区是否被验证。
+- **Pairwise / 3-way**：声明的参数对或高风险三元组是否有合格证据；目标由合法配置域决定。
+- **故障检测覆盖**：实际注入、清洁对照和检测观测是否符合对应策略。
+
+生成的矩阵由独立检查逻辑重新枚举。报告区分计划、实际触达和验证通过；未执行、证据不足、失败、统计不足及阻塞都不自动变成 PASS。
+
+### 3. 基于证据的异常调查
+
+调查工作流将观察、假设和结论分开：针对异常提出可区分的实验，验证输入与预算，再根据 Oracle 和新证据更新假设。无法充分验证时保留 `INCONCLUSIVE`。
+
+例如，BG-R067 是历史上观察到的组件边界差异，完整调度路径影响尚未知；噪声方差受控偏置有 LLR 差异观察，但 BLER 影响仍不确定。这些不是已确认的产品缺陷或修复声明。
+
+### 4. 变更影响与回归
+
+回归工作流将代码或配置变更映射到受影响模块、目标和测试，选择预算内的案例，并冻结执行计划。必要目标缺失、结果状态未知或证据无效时不会自动放行。
+
+系统分别报告**当前运行结果**、**新旧结果是否可比较**和**变更资格**。同版本比较成功，只说明该基线比较在指定条件下成立，不代表产品修改已验证或问题已修复。待审核回归候选不会自动批准。
+
+## 查看 Dashboard
+
+只读 Dashboard 使用公开 Replay，不需要 GPU、Docker 或 API Key。
 
 ```bash
 python -m pip install -r requirements-dashboard.txt -r environment/requirements-ai.txt
 PYTHONPATH=src python -m streamlit run src/nr_ai_qa/dashboard/app.py
 ```
 
-公开快照位于 `data/replay/current/`，包含历史来源与摘要；原始服务器报告不随公开包分发。Replay 并非新的 GPU 测试。
+在运行 Dashboard 的同一台电脑上，用浏览器打开：**http://localhost:8501**。
 
-## 当前命令
+如果 Dashboard 运行在远程服务器，在自己的电脑终端建立隧道，并保持连接：
 
 ```bash
-# 查看覆盖规划与回归工作流的可用命令
+ssh -L 8501:127.0.0.1:8501 <服务器用户名>@<服务器地址>
+```
+
+然后在自己电脑的浏览器访问 http://localhost:8501。Dashboard 默认只绑定服务器本机，不应直接暴露到没有访问控制的公网。
+
+页面按项目总览、覆盖与测试规划、AI 辅助、异常调查、回归与质量门禁、测试证据和运行环境组织。缺失证据显示为 `DATA_MISSING` / `DATA_NOT_AVAILABLE`，不会填成 PASS。
+
+## 代码结构
+
+```text
+src/nr_ai_qa/
+├── adapters/       # 调用被测接口的适配层
+├── schemas/        # LDPC / PUSCH 输入模型
+├── qa/             # 执行、独立 Oracle 和基础质量逻辑
+├── coverage/       # 目标、矩阵、候选、执行和证据资格
+├── ai/             # 受控模型客户端、验证和规划辅助
+├── investigation/ # 异常、假设、实验与证据反馈
+├── regression/    # 变更影响、计划、基线和质量门禁
+└── dashboard/     # 只读 Replay 展示
+configs/            # 案例、运行和规划配置
+specs/              # 需求、追溯关系与覆盖模型
+tests/              # Host 测试及 GPU 测试
+scripts/            # 固定容器执行入口
+data/replay/current/ # 脱敏历史快照、哈希及来源映射
+```
+
+历史运行 ID、证据来源和部分兼容标识仍保留版本信息，以免破坏来源追溯；它们不是新的 GPU 运行。
+
+## 测试与命令
+
+安装上述 Host 依赖后，在仓库根目录运行便携测试：
+
+```bash
+PYTHONPATH=src python -m pytest -q -p no:cacheprovider -m 'not historical_evidence' \
+  tests/ai tests/coverage tests/investigation tests/regression \
+  tests/dashboard/test_current_workflow.py \
+  tests/dashboard/test_public_filters.py \
+  tests/dashboard/test_release_portable.py
+```
+
+`historical_evidence` 测试依赖公开包未包含的服务器历史报告；被排除不代表通过。查看当前 CLI 的实际参数：
+
+```bash
 PYTHONPATH=src python -m nr_ai_qa.coverage.adaptive_cli --help
 PYTHONPATH=src python -m nr_ai_qa.regression.cli --help
 PYTHONPATH=src python -m nr_ai_qa.investigation.cli --help
 ```
 
-覆盖引擎和调查流程使用真实历史证据作为部分输入；公开包不含私有报告，这些依赖不能由 Replay 自动替代。执行 GPU 工作流前需要配置受控运行环境。
+部分覆盖规划和调查命令读取受控服务器历史证据，公开 Replay 不能代替这些输入。真实 GPU 执行需要单独获得官方 NVIDIA SDK 和固定镜像、可用 GPU、对应运行依赖及适当权限；仓库不包含 SDK、原始 IQ 或私有报告。
 
-远程服务器默认只在服务器本机开放 Dashboard。可在自己的电脑终端运行 `ssh -L 8501:127.0.0.1:8501 <服务器用户名>@<服务器地址>`，保持连接后在自己电脑浏览器访问 <http://localhost:8501>。服务器上需要先运行上述 Streamlit 命令。
+## 已有结果与适用范围
 
-## 验证与复现范围
+公开 Replay 记录的声明 PUSCH 域结果如下。分母是当时模型中明确声明的目标，**不是全部 NR PUSCH 功能**。
 
-服务器曾在 NVIDIA H20 和固定 SDK commit `4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c` 上完成真实验收。已有 GPU pytest 为 66 passed；两轮各五个案例的服务器基线为 `COMPARABLE_EXACT / COMPARABLE_PASS`。这只验证同版本基线比较，不是产品修复前后对比。公开源码和服务器验收环境不同，不将公开包宣称为整体 GPU 重新认证。
+| 覆盖类型 | 已验证 / 声明目标 |
+| --- | ---: |
+| 规则 | 13 / 13 |
+| 参数分区 | 19 / 19 |
+| Pairwise | 60 / 60 |
+| 指定 3-way 子域 | 18 / 18 |
+| 故障检测 | 4 / 4 |
 
-公开 Host 测试：
+服务器历史验收使用 NVIDIA H20 和 SDK commit `4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c`；既有 LDPC/PUSCH GPU pytest 记录为 **66 passed**。两轮各五案例的服务器基线比较记录为 `COMPARABLE_EXACT / COMPARABLE_PASS`。这些数字属于不同测试批次，不能直接相加为独立覆盖量。
 
-```bash
-PYTHONPATH=src python -m pytest -q -p no:cacheprovider -m 'not historical_evidence' tests/ai tests/coverage tests/investigation tests/regression tests/dashboard/test_current_workflow.py tests/dashboard/test_public_filters.py tests/dashboard/test_release_portable.py
-```
+公开代码后来进行了整理和命名调整，不能将旧服务器源码的 GPU 资格自动转移到当前源码。公开 Host 测试与 Dashboard Replay 验证也不能代替真实 GPU 验收。
 
-`historical_evidence` 测试需额外的私有历史报告，排除不代表通过。真实 GPU 运行还需要官方 SDK、容器、H20、固定配置和相应证据；不要将 Replay 当成 GPU 执行。
+## 已知限制
 
-## 限制
-
-- 覆盖率只适用于声明的 PUSCH 测试域，不是完整 5G NR 一致性认证。
-- BG-R067 是已知组件差异，完整调度路径影响未知；公开包不含待版权核查的可选 BG 研究探针。
-- 受控噪声偏置的 BLER 影响仍不确定；受控故障不等于 NVIDIA 产品 Bug。
-- TDL/CDL 不在当前覆盖范围内；不包含产品修复验证。
-- 发布包不包含 NVIDIA SDK、密钥、私有报告、原始 IQ 或大型 NPZ。
+- 当前覆盖率只适用于声明的测试域，不代表完整 5G NR 一致性认证。
+- BG-R067 的完整调度路径影响未知。公开包不含待版权核查的可选 BG 研究探针；缺少时返回 `DIAGNOSTIC_UNAVAILABLE`。
+- 受控噪声偏置的 BLER 影响仍不确定；统计不显著不等于证明等效。
+- TDL/CDL 不在当前覆盖范围内；没有产品修复前后验证。
+- 原始服务器报告、NVIDIA SDK、密钥、IQ 和大型数组不随公开包分发。仓库目前未声明根级项目许可证。
