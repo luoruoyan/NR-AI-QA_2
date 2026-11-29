@@ -24,9 +24,29 @@ def test_offline_snapshot_source_is_explicit(tmp_path):
 def test_dashboard_ldpc_replay_page_renders_and_reports_source_difference():
     from streamlit.testing.v1 import AppTest
     app = AppTest.from_file('src/nr_ai_qa/dashboard/app.py', default_timeout=15).run()
-    app.sidebar.radio[0].set_value('LDPC QA').run()
+    app.sidebar.radio[0].set_value('覆盖与测试规划').run()
     assert not app.exception
     if load_ldpc().get('current_source_qualification', {}).get('status') == 'GPU_REQUALIFICATION_REQUIRED':
         assert any('待复验' in element.value for element in app.warning)
     else:
         assert not any('待复验' in element.value for element in app.warning)
+
+
+def test_dashboard_describes_one_ldpc_workflow_without_version_split():
+    from streamlit.testing.v1 import AppTest
+    app = AppTest.from_file('src/nr_ai_qa/dashboard/app.py', default_timeout=15).run()
+    app.sidebar.radio[0].set_value('覆盖与测试规划').run()
+    assert not app.exception
+    assert any('当前工程状态' in item.value for item in app.subheader)
+    assert any('历史 GPU 运行' in item.value for item in app.markdown)
+    assert not any('V1.1' in item.value for item in app.subheader)
+
+
+def test_overview_displays_both_test_domains_without_separate_ldpc_navigation():
+    from streamlit.testing.v1 import AppTest
+    app = AppTest.from_file('src/nr_ai_qa/dashboard/app.py', default_timeout=15).run()
+    assert not app.exception
+    assert 'LDPC QA' not in app.sidebar.radio[0].options
+    assert any('PUSCH' in item.value for item in app.subheader)
+    assert any('LDPC' in item.value for item in app.subheader)
+    assert len(app.dataframe) >= 2

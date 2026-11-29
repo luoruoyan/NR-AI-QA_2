@@ -55,18 +55,20 @@ AI 只参与受控候选的建议和排序；它不能修改测试域、Oracle�
 
 ## 主要能力
 
-### 1. LDPC / PUSCH 测试与 Oracle
+### 1. 两个测试域，共享一套质量工作流
 
-项目使用既有 NVIDIA GPU 接口执行 Golden 恢复、Fused/Separable 输出对比、MCS/PRB/DMRS 参数测试、AWGN 测量，以及非法输入契约检查。Oracle 根据案例检查恢复数据、CRC、独立 TBS 计算、输出形状或相应数值契约。
+**PUSCH（上行共享信道）**：覆盖 MCS、PRB、DMRS、接收天线等参数；执行 Golden 恢复、Fused/Separable 接收机对比、AWGN 测量和输入契约检查。Oracle 检查独立 TBS 计算、Payload、CRC、输出形状及相应用例的数值条件。
 
-DMRS 错配和噪声方差偏置是**有意注入的受控实验**，用于检查测试系统能否观察到差异，不应直接解释为 NVIDIA 产品缺陷。
+**LDPC（信道编码）**：覆盖编码／解码、Base Graph、码块分段、RV 及受控故障。检查包含独立 CRC、码块几何、速率匹配索引、Payload 和输出形状；历史执行包含 BG1、BG2 与单／多码块场景。完整 parity 矩阵尚未独立验证，不能将这些检查描述为完整 parity 验证。
+
+两个测试域共享候选校验、AI 辅助、证据资格、异常调查、回归和 Dashboard；它们各自有覆盖模型和分母。DMRS 错配、噪声方差偏置及 LDPC 故障注入是**有意安排的受控实验**，不代表发现 NVIDIA 产品缺陷。
 
 ### 2. 覆盖目标与组合测试
 
-PUSCH 的需求拆分为可审计的覆盖义务：
+PUSCH 与 LDPC 分别将需求拆分为可审计的覆盖义务：
 
-- **规则覆盖**：声明的 TBS 等决策条件是否触发并获得所需 Oracle 证据。
-- **参数覆盖**：受控 MCS、PRB、DMRS ID、RX 天线等分区是否被验证。
+- **规则覆盖**：例如 PUSCH TBS 和 LDPC 码块几何等声明规则是否有必需的 Oracle 证据。
+- **参数覆盖**：例如 MCS、PRB、DMRS、接收天线或 LDPC 的 RV、码块分区是否被验证。
 - **Pairwise / 3-way**：声明的参数对或高风险三元组是否有合格证据；目标由合法配置域决定。
 - **故障检测覆盖**：实际注入、清洁对照和检测观测是否符合对应策略。
 
@@ -103,7 +105,7 @@ ssh -L 8501:127.0.0.1:8501 <服务器用户名>@<服务器地址>
 
 然后在自己电脑的浏览器访问 http://localhost:8501。Dashboard 默认只绑定服务器本机，不应直接暴露到没有访问控制的公网。
 
-页面按项目总览、覆盖与测试规划、AI 辅助、异常调查、回归与质量门禁、测试证据和运行环境组织。缺失证据显示为 `DATA_MISSING` / `DATA_NOT_AVAILABLE`，不会填成 PASS。
+Dashboard 只有一个入口。**项目总览**同时显示 PUSCH 和 LDPC 的历史覆盖；进入**覆盖与测试规划**可以在同一页面查看两个测试域的详细证据、LDPC 历史 GPU 运行和当前工程状态。其他页面包括 AI 辅助、异常调查、回归与质量门禁、测试证据和运行环境。缺失证据显示为 `DATA_MISSING` / `DATA_NOT_AVAILABLE`，不会填成 PASS。
 
 ## 代码结构
 
@@ -151,7 +153,7 @@ data/replay/current/ # 脱敏历史快照、哈希及来源映射
 
 ```bash
 PYTHONPATH=src python -m pytest -q -p no:cacheprovider -m 'not historical_evidence' \
-  tests/ai tests/coverage tests/investigation tests/regression \
+  tests/ai tests/coverage tests/investigation tests/regression tests/ldpc_ai_qa \
   tests/dashboard/test_current_workflow.py \
   tests/dashboard/test_public_filters.py \
   tests/dashboard/test_release_portable.py
@@ -170,44 +172,29 @@ PYTHONPATH=src python -m nr_ai_qa.ldpc.cli --help
 
 ## 已有结果与适用范围
 
-公开 Replay 记录的声明 PUSCH 域结果如下。分母是当时模型中明确声明的目标，**不是全部 NR PUSCH 功能**。
+公开 Replay 记录了两类测试域的历史实测结果。每列的分母来自各自当时的受控模型，**不能相加，也不代表完整 5G NR 一致性认证**。
 
-| 覆盖类型 | 已验证 / 声明目标 |
-| --- | ---: |
-| 规则 | 13 / 13 |
-| 参数分区 | 19 / 19 |
-| Pairwise | 60 / 60 |
-| 指定 3-way 子域 | 18 / 18 |
-| 故障检测 | 4 / 4 |
+| 覆盖类型 | PUSCH 已验证 / 声明目标 | LDPC 已验证 / 声明目标 |
+| --- | ---: | ---: |
+| 规则 | 13 / 13 | 6 / 6 |
+| 参数分区 | 19 / 19 | 12 / 12 |
+| Pairwise | 60 / 60 | 27 / 27 |
+| 指定 3-way 子域 | 18 / 18 | 23 / 25 |
+| 故障检测 | 4 / 4 | 10 / 10 |
 
-服务器历史验收使用 NVIDIA H20 和 SDK commit `4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c`；既有 LDPC/PUSCH GPU pytest 记录为 **66 passed**。两轮各五案例的服务器基线比较记录为 `COMPARABLE_EXACT / COMPARABLE_PASS`。这些数字属于不同测试批次，不能直接相加为独立覆盖量。
+LDPC 历史 H20 运行包含 **33 个案例**：20 PASS、10 个受控故障符合预设检测条件、2 INCONCLUSIVE、1 个已知组件差异。每类受控故障至少有一次清洁对照，但这不足以估计误报率；扰码检查的范围也有限。历史 LDPC/PUSCH GPU pytest 曾有 **66 passed**，但这一完整批次早于后续 LDPC 适配器修改；之后在较新的历史源码上有 39 个选定节点通过。两轮各五案例的服务器基线比较记录为 `COMPARABLE_EXACT / COMPARABLE_PASS`。这些是不同批次，不能相加为独立覆盖量。
 
-公开代码后来进行了整理和命名调整，不能将旧服务器源码的 GPU 资格自动转移到当前源码。公开 Host 测试与 Dashboard Replay 验证也不能代替真实 GPU 验收。
+当前工程的 LDPC 自动批次续跑与完整回归资产接入仍未完成，状态为 `HOST_IMPLEMENTATION_PARTIAL`。当前源码没有新的 GPU 验收；不能将历史服务器源码的 GPU 资格自动转移到当前源码。公开 Host 测试与 Dashboard Replay 也不能代替真实 GPU 验收。完整 LDPC 观察见 [历史执行与结果](docs/ldpc_v1/11_results.md)，当前缺口见 [工程状态](docs/ldpc_v1_1/host_completion_final_report.md)。
 
 ## 已知限制
 
 - 当前覆盖率只适用于声明的测试域，不代表完整 5G NR 一致性认证。
 - BG-R067 的完整调度路径影响未知。公开包不含待版权核查的可选 BG 研究探针；缺少时返回 `DIAGNOSTIC_UNAVAILABLE`。
+- LDPC 的 BG2／单码块／RV1 和 RV2 两个指定三元目标仍缺少合格证据；RV1 历史观察到 138 个比特错误，其原因和完整调度路径影响仍为 `INCONCLUSIVE`，不是已确认 SDK 缺陷。
+- LDPC 当前批次的自动断点续跑、跨重启预算和完整回归资产接入尚未完成；真实 BG 回归候选仍为 `PENDING_REVIEW`。
+- LDPC 受控故障检测已展示，但清洁样本不足以估计误报率，不能宣称真实误报概率为零。
 - 受控噪声偏置的 BLER 影响仍不确定；统计不显著不等于证明等效。
 - TDL/CDL 不在当前覆盖范围内；没有产品修复前后验证。
 - 原始服务器报告、NVIDIA SDK、密钥、IQ 和大型数组不随公开包分发。仓库目前未声明根级项目许可证。
 
-## LDPC AI 驱动验证
-
-项目在现有 LDPC 编解码测试上增加了独立的需求、候选与覆盖模型。测试流程从合法配置生成 RV 和受控故障候选，冻结执行计划，通过 NVIDIA H20 上的 pyAerial 运行，再用独立 CRC、码块几何、速率匹配位和载荷检查评价结果。模型建议只影响候选规划，结果由本地检查和证据决定。
-
-本轮相同源码的两批 H20 运行共执行 33 个案例。20 个 PASS，10 个受控故障达到预先定义的检测条件，2 个 INCONCLUSIVE，1 个为已知 BG 组件差异。声明域内 Pairwise 为 27/27，选定三元组为 23/25。每个受控故障有一个清洁对照，扰码故障并未构成完整扰码序列一致性验证。这些结果不代表完整 5G NR 一致性认证。
-
-运行规划与执行需要按 [LDPC GPU 执行说明](docs/ldpc_v1/05_gpu_execution.md) 配置 SDK 和容器。离线查看时运行 `PYTHONPATH=src streamlit run src/nr_ai_qa/dashboard/app.py`，进入侧边栏的 **LDPC QA**。页面读取脱敏 Replay，不需要 GPU 或 API Key。
-
-![LDPC QA Dashboard](docs/ldpc_v1/dashboard.png)
-
-总体状态为 **PARTIAL**。完整 parity、Live AI、通用恢复、完整回归集成及更宽组合域仍有缺口。BG-R067 的完整调度链路影响尚未确定。详细证据和统计口径见 [LDPC 结果](docs/ldpc_v1/11_results.md) 和 [已知限制](docs/ldpc_v1/12_known_limitations.md)。
-
-## LDPC V1.1 预验收
-
-V1.1 对历史 RV1 结果进行了宿主侧独立索引重算，并生成了覆盖两个剩余三元组的合法候选。结果仍保留在原来的 25 项分母中。新的 Recovery 与回归审核路径已有宿主测试，完整自动续跑仍待完成。
-
-**当前状态为 HOST_IMPLEMENTATION_PARTIAL。** 宿主测试通过，但自动续跑与完整回归资产接入仍未完成；V1.1 新源码尚未执行 GPU 验收。12 个定向用例和单独的 66 项 GPU 回归仅为初步计划，见 [V1.1 结果与说明](docs/ldpc_v1_1/10_results.md)。Dashboard 的 LDPC QA 页面可离线查看 V1 历史结果与 V1.1 状态。
-
-![LDPC V1.1 预验收页面](docs/ldpc_v1_1/dashboard.png)
+LDPC GPU 环境和执行说明见 [执行文档](docs/ldpc_v1/05_gpu_execution.md)。历史报告和快照的路径保留版本标识，用于追溯证据来源，并不表示需要安装或切换另一套项目。

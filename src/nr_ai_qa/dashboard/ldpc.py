@@ -40,24 +40,25 @@ def load_v11(root=ROOT / 'data/replay/ldpc_v1_1'):
 
 
 def show_ldpc(st):
-    st.subheader('LDPC QA')
+    st.subheader('LDPC 测试域')
     st.caption('只读回放。结果来自所选运行记录，页面不会启动 GPU 或模型。')
     try:
         data = load_ldpc()
     except (OSError, ValueError, TypeError):
         st.warning('DATA_MISSING：LDPC 证据快照缺失或校验失败。')
         return
-    st.write('V1 历史运行', data['run_id'])
+    st.write('历史 GPU 运行', data['run_id'])
     try:
         v11 = load_v11()
     except (OSError, ValueError, TypeError):
         v11 = None
-        st.warning('V1.1 DATA_MISSING：预验收数据缺失或校验失败。')
+        st.warning('DATA_MISSING：当前工程状态快照缺失或校验失败。')
     if v11:
-        st.subheader('V1.1 宿主预验收')
+        st.subheader('当前工程状态')
         st.warning(f"{v11['status']}：当前源码尚未进行新 GPU 验收。")
         st.dataframe(v11['gaps'], hide_index=True)
         with st.expander('RV 调查、故障和来源'):
+            st.caption('来源哈希属于所载快照，当前代码变动后不能自动继承历史 GPU 资格。')
             st.json({'rv': v11.get('rv_investigation'), 'fault': v11.get('fault'),
                      'ai': v11.get('ai'), 'regression': v11.get('regression'),
                      'provenance': v11.get('provenance'), 'gates': v11.get('quality_gates')})
