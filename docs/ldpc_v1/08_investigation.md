@@ -1,0 +1,5 @@
+# Investigation
+
+R5 first ran the component-only A=3824/R=0.67 boundary. The native BG2 geometry and SDK Python helper BG1 disagreement caused the second batch to include `BG-R067-ABOVE`. At R=0.671 both observations chose BG1. The bounded threshold hypothesis is supported by these component observations. A BG regression candidate remains `PENDING_REVIEW`; scheduled TB impact remains unresolved.
+
+The mock-selected `GENERATED-GOLD-QPSK-RV1` ran alone at A=288, G=768 and produced 138 payload bit errors with a nonzero TB CRC. The independent rate-matching bit check, geometry, segmentation and shape checks passed. There is no registered guarantee that a single nonzero-RV transmission is independently decodable. The outcome is `INCONCLUSIVE` and classified for human review. Real feedback added `GENERATED-GOLD-QPSK-RV0` in the next batch; RV0 recovered the payload with CRC 0. This observation distinguishes the selected standalone paths, without proving a product fault or general RV behavior.

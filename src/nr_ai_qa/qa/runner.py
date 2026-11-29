@@ -115,7 +115,8 @@ def inspect_frame(case: LdpcCase, frame) -> tuple[dict, dict, dict]:
         expected.pop("tb_crc")
         expected.pop("bit_errors")
     if reference is not None:
-        diffs["rate_matching"] = first_difference(reference, frame.matched)
+        observed_matched = frame.plain_matched if case.fault == "scrambling_mismatch" else frame.matched
+        diffs["rate_matching"] = first_difference(reference, observed_matched)
         arrays["reference_matched"] = reference
     rx_bits = np.unpackbits(frame.received, bitorder="big")
     tx_bits = np.unpackbits(frame.payload, bitorder="big")
@@ -271,25 +272,61 @@ class QaRunner:
                 phase = "oracle"
                 _, baseline, _ = inspect_frame(case, clean)
                 actual["clean_control_checks"] = baseline["checks"]
+                arrays.update(clean_payload=clean.payload, clean_blocks=clean.blocks, clean_encoded=clean.encoded,
+                              clean_received=clean.received, clean_plain_matched=clean.plain_matched,
+                              clean_matched=clean.matched, clean_checker_input=clean.checker_input,
+                              injected_checker_input=frame.checker_input,
+                              clean_llr=clean.llr, injected_llr=frame.llr,
+                              clean_derated=clean.derated, injected_derated=frame.derated)
                 observed_failures = {key for key, passed in actual["checks"].items() if not passed}
-                if case.fault == "rm_bit_flip":
-                    difference = actual["differences"].get("rate_matching")
-                    detected = difference is not None and difference.get("count") == 1
-                    permitted = {"rate_matching_bits"}
-                    # The decoder may correct the flipped bit or expose downstream loss.
-                    permitted |= {"payload_recovered", "tb_crc_pass", "cb_crc_pass"}
+                if case.fault in {"rm_bit_flip", "pre_crc_bit_flip"}:
+                    if case.fault == "rm_bit_flip":
+                        difference = actual["differences"].get("rate_matching")
+                        detected = difference is not None and difference.get("count") == 1
+                        permitted = {"rate_matching_bits", "payload_recovered", "tb_crc_pass", "cb_crc_pass"}
+                    else:
+                        difference = actual["differences"]["payload"]
+                        detected = difference is not None and difference.get("count") == 1 and actual["tb_crc"] != 0
+                        permitted = {"payload_recovered", "tb_crc_pass"}
+                    actual["fault"] = {**frame.fault, "first_difference": difference,
+                                       "replay_case_id": case.case_id, "seed": case.seed}
+                    expected["fault_policy"] = "clean control passes and data-derived detector trips"
+                    if detected and all(baseline["checks"].values()) and not observed_failures - permitted:
+                        status = "EXPECTED_DETECTION"
+                    else:
+                        status, reason = "POTENTIAL_SDK_DEFECT", "Clean control or fault detection did not qualify"
                 else:
-                    difference = actual["differences"]["payload"]
-                    detected = (difference is not None and difference.get("count") == 1
-                                and actual["tb_crc"] != 0)
-                    permitted = {"payload_recovered", "tb_crc_pass"}
-                actual["fault"] = {**frame.fault, "first_difference": difference,
-                                   "replay_case_id": case.case_id, "seed": case.seed}
-                expected["fault_policy"] = "clean control passes and data-derived detector trips"
-                if detected and all(baseline["checks"].values()) and not observed_failures - permitted:
-                    status = "EXPECTED_DETECTION"
-                else:
-                    status, reason = "POTENTIAL_SDK_DEFECT", "Clean control or fault detection did not qualify"
+                    same_payload = bool(np.array_equal(frame.payload, clean.payload))
+                    same_signal = bool(np.array_equal(frame.matched_before_fault, clean.matched_before_fault))
+                    if case.fault == "filler_corruption":
+                        changed = int(np.count_nonzero(frame.blocks != clean.blocks))
+                        detected = changed == 1 and not actual["checks"]["sdk_filler_zero"]
+                    elif case.fault in {"llr_sign", "llr_zero"}:
+                        changed = int(np.count_nonzero(frame.llr != clean.llr))
+                        detected = changed > 0 and same_signal
+                    elif case.fault in {"rv_mismatch", "scrambling_mismatch"}:
+                        changed = int(np.count_nonzero(frame.derated != clean.derated))
+                        parameters_differ = (frame.fault["tx_rv"] != frame.fault["rx_rv"] if case.fault == "rv_mismatch"
+                                             else frame.fault["tx_cinit"] != frame.fault["rx_cinit"])
+                        detected = changed > 0 and same_signal and parameters_differ
+                    else:
+                        changed = int(np.count_nonzero(frame.checker_input != clean.checker_input))
+                        if case.fault == "tb_crc_bit_flip":
+                            detected = changed == 1 and frame.tb_crc != 0 and actual["bit_errors"] == 0
+                        elif case.fault == "cb_crc_bit_flip":
+                            detected = changed == 1 and any(frame.cb_crc)
+                        else:
+                            detected = changed > 0 and (frame.tb_crc != 0 or actual["bit_errors"] > 0 or any(frame.cb_crc))
+                        detected = detected and same_signal
+                    actual["fault"] = {**frame.fault, "first_difference": {"count": changed},
+                        "replay_case_id": case.case_id, "seed": case.seed,
+                        "same_payload": same_payload, "same_pre_injection_signal": same_signal,
+                        "clean_valid": all(baseline["checks"].values()), "detector_result": bool(detected)}
+                    expected["fault_policy"] = "paired clean control and observed injected difference"
+                    if detected and same_payload and all(baseline["checks"].values()):
+                        status, reason = "EXPECTED_DETECTION", None
+                    else:
+                        status, reason = "INCONCLUSIVE", "Injection or paired detector did not qualify"
             elif not all(actual["checks"].values()):
                 status = "POTENTIAL_SDK_DEFECT"
                 reason = ", ".join(name for name, value in actual["checks"].items() if not value)

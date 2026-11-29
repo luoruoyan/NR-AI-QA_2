@@ -14,12 +14,15 @@ def main():
     except (OSError, ValueError):
         st.error('DATA_MISSING：公开证据快照缺失或校验失败。')
         return
-    page = st.sidebar.radio('工作流', ['项目总览', '覆盖与测试规划', 'AI 辅助', '异常调查', '回归与质量门禁', '测试证据', '运行环境'])
+    page = st.sidebar.radio('工作流', ['项目总览', 'LDPC QA', '覆盖与测试规划', 'AI 辅助', '异常调查', '回归与质量门禁', '测试证据', '运行环境'])
     if page == '项目总览':
         st.subheader('已验证的测试范围')
         st.write('LDPC 与 PUSCH；NVIDIA H20；固定 Aerial SDK。覆盖率仅适用于声明的测试域。')
         st.json(data['historical_v242'])
         st.caption('历史回归测试、独立 GPU 用例与基线运行分别计数。')
+    elif page == 'LDPC QA':
+        from nr_ai_qa.dashboard.ldpc import show_ldpc
+        show_ldpc(st)
     elif page == '覆盖与测试规划':
         st.warning('这些数值不代表完整 5G NR 一致性认证。TDL/CDL 尚未覆盖。')
         st.dataframe([{'目标': k, '已验证': v.get('verified_pass_count'), '分母': v.get('target_count')} for k,v in data['coverage']['categories'].items()], hide_index=True)

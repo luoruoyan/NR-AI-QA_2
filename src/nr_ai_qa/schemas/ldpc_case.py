@@ -29,7 +29,8 @@ class LdpcCase(BaseModel):
     samples: int = Field(default=1, ge=1, le=128)
     expected_behavior: Literal["round_trip", "geometry", "measure", "detect"]
     risk_tags: list[str] = Field(default_factory=list, max_length=12)
-    fault: Literal["rm_bit_flip", "pre_crc_bit_flip"] | None = None
+    fault: Literal["rm_bit_flip", "pre_crc_bit_flip", "tb_crc_bit_flip", "cb_crc_bit_flip",
+                   "rv_mismatch", "llr_sign", "llr_zero", "filler_corruption", "cb_reorder", "scrambling_mismatch"] | None = None
 
     @property
     def mod_order(self) -> int:
@@ -79,6 +80,10 @@ def validate_profile_budget(case: LdpcCase) -> LdpcCase:
         raise UnsupportedConfiguration("Stage 1 requires byte-aligned code block information")
     if geo.count > 4 or case.g > 131072 or case.g * case.samples > 2_000_000:
         raise UnsupportedConfiguration("Exceeds the Stage 1 CB, G or aggregate sample budget")
-    if case.fault == "pre_crc_bit_flip" and geo.count != 1:
+    if case.fault in {"pre_crc_bit_flip", "tb_crc_bit_flip"} and geo.count != 1:
         raise UnsupportedConfiguration("Pre-CRC injection is qualified for one CB")
+    if case.fault in {"cb_crc_bit_flip", "cb_reorder"} and geo.count < 2:
+        raise UnsupportedConfiguration("Fault requires multiple code blocks")
+    if case.fault == "filler_corruption" and geo.filler < 1:
+        raise UnsupportedConfiguration("Fault requires a filler region")
     return case

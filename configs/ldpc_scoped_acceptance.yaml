@@ -1,0 +1,18 @@
+policy_id: LDPC-V1-SCOPED-ACCEPTANCE
+scope: Existing validated LDPC profile-derived domain and explicit closure candidates
+coverage_model: specs/coverage_models/ldpc.yaml
+historical_denominator: 25
+historical_verified: 23
+gpu_authorization: REQUIRED
+requirements:
+  - input_and_plan_hash
+  - sdk_and_core_provenance
+  - independent_oracle
+  - actual_gpu_execution
+  - per_obligation_qualification
+future_scope:
+  full_nr_ldpc_space: OUT_OF_SCOPE
+  full_independent_parity_matrix: NOT_VERIFIED
+  bler_performance_certification: NOT_VERIFIED
+  false_alarm_rate: NOT_ESTIMABLE
+  live_llm_without_credentials: NOT_VERIFIED

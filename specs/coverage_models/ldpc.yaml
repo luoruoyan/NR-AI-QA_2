@@ -1,0 +1,30 @@
+version: ldpc-v1
+source: specs/ldpc_requirements.yaml
+domain: Existing validated named LDPC profiles, excluding long AWGN statistical profiles. Single layer, full buffer, scrambling disabled.
+parameters: [bg, count, rv, qm]
+pairs:
+  - [bg, rv]
+  - [bg, count]
+  - [rv, qm]
+  - [count, qm]
+triples:
+  - [bg, rv, count]
+  - [bg, count, qm]
+rule_obligations:
+  - {obligation_id: RULE-BG, category: RULE, requirement_id: R-BG, required_checks: [native_geometry], predicate: {}}
+  - {obligation_id: RULE-CRC-SEG, category: RULE, requirement_id: R-CRC, required_checks: [crc_and_segmentation], predicate: {}}
+  - {obligation_id: RULE-ENCODE-SYSTEMATIC, category: RULE, requirement_id: R-LDPC, required_checks: [systematic_bits, encoded_binary], predicate: {}}
+  - {obligation_id: RULE-RATE-MATCH, category: RULE, requirement_id: R-RM, required_checks: [rate_matching_length, rate_matching_bits], predicate: {mode: LEGAL_SCHEDULED_TB}}
+  - {obligation_id: RULE-DECODE-TB, category: RULE, requirement_id: R-CRC, required_checks: [decoded_shape, payload_recovered, tb_crc_pass], predicate: {mode: LEGAL_SCHEDULED_TB}}
+  - {obligation_id: RULE-MULTI-CB, category: RULE, requirement_id: R-SEG, required_checks: [crc_and_segmentation, cb_crc_pass], predicate: {mode: LEGAL_SCHEDULED_TB, values: {count: 2}}}
+faults:
+  - {fault_id: F01-TB-CRC, hook: tb_crc_bit_flip, support: IMPLEMENTED}
+  - {fault_id: F02-CB-CRC, hook: cb_crc_bit_flip, support: IMPLEMENTED}
+  - {fault_id: F03-RV, hook: rv_mismatch, support: IMPLEMENTED}
+  - {fault_id: F04-LLR-SIGN, hook: llr_sign, support: IMPLEMENTED}
+  - {fault_id: F05-LLR-ZERO, hook: llr_zero, support: IMPLEMENTED}
+  - {fault_id: F06-FILLER, hook: filler_corruption, support: IMPLEMENTED}
+  - {fault_id: F07-CB-REORDER, hook: cb_reorder, support: IMPLEMENTED}
+  - {fault_id: F08-SCRAMBLING, hook: scrambling_mismatch, support: IMPLEMENTED}
+  - {fault_id: RM-BIT-FLIP, hook: rm_bit_flip, support: IMPLEMENTED}
+  - {fault_id: DECODED-PAYLOAD-FLIP, hook: pre_crc_bit_flip, support: IMPLEMENTED}

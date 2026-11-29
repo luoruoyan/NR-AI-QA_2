@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "execution_source": "HOST_AND_HISTORICAL_REPLAY",
+  "status": "READY_FOR_GPU_AUTHORIZATION",
+  "current_gpu": "NOT_EXECUTED",
+  "historical_run": "ldpc-final-20261129-verified-r2",
+  "historical_coverage": {
+    "verified": 23,
+    "target": 25,
+    "exercised": 24,
+    "categories": {
+      "FAULT": {
+        "target_count": 10,
+        "exercised_count": 10,
+        "verified_count": 10,
+        "gaps": []
+      },
+      "PAIRWISE": {
+        "target_count": 27,
+        "exercised_count": 27,
+        "verified_count": 27,
+        "gaps": []
+      },
+      "PARAMETER": {
+        "target_count": 12,
+        "exercised_count": 12,
+        "verified_count": 12,
+        "gaps": []
+      },
+      "RULE": {
+        "target_count": 6,
+        "exercised_count": 6,
+        "verified_count": 6,
+        "gaps": []
+      },
+      "SELECTED_THREEWAY": {
+        "target_count": 25,
+        "exercised_count": 24,
+        "verified_count": 23,
+        "gaps": [
+          "SELECTED_THREEWAY-bg-2__rv-1__count-1",
+          "SELECTED_THREEWAY-bg-2__rv-2__count-1"
+        ]
+      }
+    }
+  },
+  "gaps": [
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-1__count-1",
+      "rv": 1,
+      "historical_state": "EXERCISED_UNQUALIFIED",
+      "historical_status": "INCONCLUSIVE",
+      "classification": "FEASIBLE_UNVERIFIED",
+      "execution_state": "BLOCKED_BY_BUDGET",
+      "proposed_candidate": "LDPC-CLOSURE-MCS0-RV1",
+      "reason": "A complete input passes the existing schema and independent geometry checks; GPU outcome remains unmeasured."
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-2__count-1",
+      "rv": 2,
+      "historical_state": "NOT_EXERCISED",
+      "historical_status": null,
+      "classification": "FEASIBLE_UNVERIFIED",
+      "execution_state": "BLOCKED_BY_BUDGET",
+      "proposed_candidate": "LDPC-CLOSURE-MCS0-RV2",
+      "reason": "A complete input passes the existing schema and independent geometry checks; GPU outcome remains unmeasured."
+    }
+  ],
+  "rv_investigation": {
+    "classification": "INCONCLUSIVE",
+    "A_bits": 288,
+    "G_bits": 768,
+    "bg": 2,
+    "C": 1,
+    "Zc": 40,
+    "k0": 520,
+    "E_bits": 768,
+    "Qm": 2,
+    "unique_positions": 768,
+    "systematic_positions_selected": 0,
+    "payload_errors": 138,
+    "tb_crc": 17435,
+    "rate_matching_reference": "PASS",
+    "llr_hash": "NOT_RECORDED",
+    "soft_combining": "NOT_ESTABLISHED"
+  },
+  "fault": {
+    "detection_status": "DETECTION_DEMONSTRATED",
+    "targets": 10,
+    "clean_controls": 10,
+    "false_alarm_rate": "NOT_ESTIMABLE",
+    "scrambling": "LIMITED_SCRAMBLING_CHECK",
+    "cases": [
+      {
+        "case_id": "FAULT-RM-FLIP",
+        "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/FAULT-RM-FLIP.json",
+        "detected": true,
+        "injection_location": "after_rate_matching"
+      },
+      {
+        "case_id": "FAULT-CRC-FLIP",
+        "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/FAULT-CRC-FLIP.json",
+        "detected": true,
+        "injection_location": "after_ldpc_decode_before_crc"
+      },
+      {
+        "case_id": "F01-TB-CRC",
+        "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/F01-TB-CRC.json",
+        "detected": true,
+        "injection_location": "tb_crc_before_checker"
+      },
+      {
+        "case_id": "F02-CB-CRC",
+        "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/F02-CB-CRC.json",
+        "detected": true,
+        "injection_location": "cb_crc_before_checker"
+      },
+      {
+        "case_id": "F03-RV",
+        "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/F03-RV.json",
+        "detected": true,
+        "injection_location": "receiver_rate_recovery"
+      },
+      {
+        "case_id": "F04-LLR-SIGN",
+        "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/F04-LLR-SIGN.json",
+        "detected": true,
+        "injection_location": "demapper_output"
+      },
+      {
+        "case_id": "F05-LLR-ZERO",
+        "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_03/evidence/F05-LLR-ZERO.json",
+        "detected": true,
+        "injection_location": "demapper_output"
+      },
+      {
+        "case_id": "F06-FILLER",
+        "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_03/evidence/F06-FILLER.json",
+        "detected": true,
+        "injection_location": "encoder_input_filler"
+      },
+      {
+        "case_id": "F07-CB-REORDER",
+        "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_03/evidence/F07-CB-REORDER.json",
+        "detected": true,
+        "injection_location": "before_cb_desegmentation"
+      },
+      {
+        "case_id": "F08-SCRAMBLING",
+        "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_03/evidence/F08-SCRAMBLING.json",
+        "detected": true,
+        "injection_location": "receiver_descrambling"
+      }
+    ]
+  },
+  "ai": {
+    "historical_risk": "MOCK_SELECTION_EFFECT",
+    "mock_diagnostic": "REJECTED_NO_DISCRIMINATOR",
+    "replay_diagnostic": "ACCEPTED_PLAN_ONLY",
+    "live": "LIVE_NOT_VERIFIED",
+    "live_calls": 0
+  },
+  "regression": {
+    "candidate_id": "LDPC-BG-BOUNDARY",
+    "revision": 1,
+    "review_status": "PENDING_REVIEW",
+    "evidence_status": "EVIDENCE_QUALIFIED"
+  },
+  "provenance": {
+    "source_sha256": "a891bf59a614ed54546544a70e995a56053940eff6f7f94ba7c5d1bff936757d",
+    "historical_source_sha256": "d827f8f633de447e264f822cd57aa3e4d7603380845c52a34f28bfe0d00edf82",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "oracle_sha256": "75b99c38ca97406527f5d210d01090417daa468c05f4b00c9729b2eefb26a0ce",
+    "plan_sha256": "e1d0160f0f323f5834f5d184b11fe19db6b738b8bb437002352f9c9d6105fa0b"
+  },
+  "quality_gates": {
+    "current_run": "NOT_EXECUTED",
+    "differential": "NOT_ASSESSED",
+    "change_qualification": "NOT_ASSESSED"
+  },
+  "budget": {
+    "new_gpu_authorized": 0,
+    "requested_cases": 12,
+    "requested_regression_nodes": 66
+  }
+}

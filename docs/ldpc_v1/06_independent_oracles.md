@@ -1,0 +1,3 @@
+# Oracle basis
+
+`src/nr_ai_qa/qa/oracle.py` computes CRC polynomial division, BG decision, TB/CB geometry, segmentation bits, RV circular selection and interleaving, modulation mapping and payload comparison independently of SDK helper results. The rate-matching bit reference uses the actual encoded bits as input. Thus it checks rate matching, not the complete LDPC parity matrix. The GPU SDK probe invokes helper functions separately, records actual returned Qm/rate/BG/K, and binds each result to its case input. It is a cross-check, not the independent 3GPP oracle or a receiver-internal observation. Full parity/syndrome remains pending.

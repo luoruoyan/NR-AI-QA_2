@@ -2,13 +2,10 @@
 
 **面向 5G NR 物理层的软件质量验证项目。** 本项目围绕 NVIDIA Aerial / pyAerial 的 LDPC 与 PUSCH，建立从需求、测试设计、GPU 执行，到结果判定、证据审查和回归分析的可追溯工作流。
 
-项目试图回答：**我们到底测了什么？结果为什么可信？出现异常时，下一步应该检查什么？**
-
-> 本仓库包含可离线运行的 Dashboard 和脱敏历史结果。历史 GPU 结果来自受控服务器；打开 Dashboard 不会重新运行 GPU，也不会调用大模型。本项目不是完整 5G NR 一致性认证。
 
 ## 目录
 
-- [为什么做这个项目](#为什么做这个项目)
+- [这个项目可以做什么](#这个项目可以做什么)
 - [系统如何工作](#系统如何工作)
 - [主要能力](#主要能力)
 - [查看 Dashboard](#查看-dashboard)
@@ -17,7 +14,7 @@
 - [已有结果与适用范围](#已有结果与适用范围)
 - [已知限制](#已知限制)
 
-## 为什么做这个项目
+## 这个项目可以做什么
 
 仅凭“程序运行结束”或“测试显示 PASS”，不能判断接收机是否真的正确：可能没有比较实际比特，可能没有测到关键参数组合，也可能缺少可以证明使用了正确输入和环境的证据。
 
@@ -173,3 +170,23 @@ PYTHONPATH=src python -m nr_ai_qa.investigation.cli --help
 - 受控噪声偏置的 BLER 影响仍不确定；统计不显著不等于证明等效。
 - TDL/CDL 不在当前覆盖范围内；没有产品修复前后验证。
 - 原始服务器报告、NVIDIA SDK、密钥、IQ 和大型数组不随公开包分发。仓库目前未声明根级项目许可证。
+
+## LDPC AI 驱动验证
+
+项目在现有 LDPC 编解码测试上增加了独立的需求、候选与覆盖模型。测试流程从合法配置生成 RV 和受控故障候选，冻结执行计划，通过 NVIDIA H20 上的 pyAerial 运行，再用独立 CRC、码块几何、速率匹配位和载荷检查评价结果。模型建议只影响候选规划，结果由本地检查和证据决定。
+
+本轮相同源码的两批 H20 运行共执行 33 个案例。20 个 PASS，10 个受控故障达到预先定义的检测条件，2 个 INCONCLUSIVE，1 个为已知 BG 组件差异。声明域内 Pairwise 为 27/27，选定三元组为 23/25。每个受控故障有一个清洁对照，扰码故障并未构成完整扰码序列一致性验证。这些结果不代表完整 5G NR 一致性认证。
+
+运行规划与执行需要按 [LDPC GPU 执行说明](docs/ldpc_v1/05_gpu_execution.md) 配置 SDK 和容器。离线查看时运行 `PYTHONPATH=src streamlit run src/nr_ai_qa/dashboard/app.py`，进入侧边栏的 **LDPC QA**。页面读取脱敏 Replay，不需要 GPU 或 API Key。
+
+![LDPC QA Dashboard](docs/ldpc_v1/dashboard.png)
+
+总体状态为 **PARTIAL**。完整 parity、Live AI、通用恢复、完整回归集成及更宽组合域仍有缺口。BG-R067 的完整调度链路影响尚未确定。详细证据和统计口径见 [LDPC 结果](docs/ldpc_v1/11_results.md) 和 [已知限制](docs/ldpc_v1/12_known_limitations.md)。
+
+## LDPC V1.1 预验收
+
+V1.1 对历史 RV1 结果进行了宿主侧独立索引重算，并生成了覆盖两个剩余三元组的合法候选。结果仍保留在原来的 25 项分母中。新的 Recovery 与回归审核路径已有宿主测试，完整自动续跑仍待完成。
+
+**当前状态为 READY_FOR_GPU_AUTHORIZATION。** V1.1 新源码尚未执行 GPU 验收。12 个定向用例与单独的 66 项 GPU 回归申请见 [V1.1 结果与申请说明](docs/ldpc_v1_1/10_results.md)。Dashboard 的 LDPC QA 页面可离线查看 V1 历史结果与 V1.1 预验收状态。
+
+![LDPC V1.1 预验收页面](docs/ldpc_v1_1/dashboard.png)

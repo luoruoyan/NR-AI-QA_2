@@ -1,0 +1,613 @@
+{
+  "schema_version": 1,
+  "execution_source": "REPLAY",
+  "run_id": "ldpc-final-20261129-verified-r2",
+  "current_source_qualification": {
+    "source_sha256": "d827f8f633de447e264f822cd57aa3e4d7603380845c52a34f28bfe0d00edf82",
+    "status": "SOURCE_MATCH"
+  },
+  "source_sha256": "d827f8f633de447e264f822cd57aa3e4d7603380845c52a34f28bfe0d00edf82",
+  "coverage": {
+    "FAULT": {
+      "target_count": 10,
+      "exercised_count": 10,
+      "verified_count": 10
+    },
+    "PAIRWISE": {
+      "target_count": 27,
+      "exercised_count": 27,
+      "verified_count": 27
+    },
+    "PARAMETER": {
+      "target_count": 12,
+      "exercised_count": 12,
+      "verified_count": 12
+    },
+    "RULE": {
+      "target_count": 6,
+      "exercised_count": 6,
+      "verified_count": 6
+    },
+    "SELECTED_THREEWAY": {
+      "target_count": 25,
+      "exercised_count": 24,
+      "verified_count": 23
+    }
+  },
+  "gaps": [
+    {
+      "category": "SELECTED_THREEWAY",
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-1__count-1"
+    },
+    {
+      "category": "SELECTED_THREEWAY",
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-2__count-1"
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "R-CRC",
+      "standard_version": "ETSI TS 138 212 V17.13.0 (3GPP Release 17)",
+      "clause": "5.1; 6.2.1; 7.2.1",
+      "coverage": "implemented"
+    },
+    {
+      "requirement_id": "R-BG",
+      "standard_version": "ETSI TS 138 212 V17.13.0 (3GPP Release 17)",
+      "clause": "6.2.2; 7.2.2",
+      "coverage": "implemented"
+    },
+    {
+      "requirement_id": "R-SEG",
+      "standard_version": "ETSI TS 138 212 V17.13.0 (3GPP Release 17)",
+      "clause": "5.2.2; 6.2.3; 7.2.3",
+      "coverage": "implemented"
+    },
+    {
+      "requirement_id": "R-LDPC",
+      "standard_version": "ETSI TS 138 212 V17.13.0 (3GPP Release 17)",
+      "clause": "5.3.2; 6.2.4; 7.2.4",
+      "coverage": "implemented"
+    },
+    {
+      "requirement_id": "R-RM",
+      "standard_version": "ETSI TS 138 212 V17.13.0 (3GPP Release 17)",
+      "clause": "5.4.2.1–5.4.2.2",
+      "coverage": "implemented"
+    },
+    {
+      "requirement_id": "R-RV",
+      "standard_version": "ETSI TS 138 212 V17.13.0 (3GPP Release 17)",
+      "clause": "5.4.2.1 Table 5.4.2.1-2",
+      "coverage": "implemented"
+    },
+    {
+      "requirement_id": "R-CONCAT",
+      "standard_version": "ETSI TS 138 212 V17.13.0 (3GPP Release 17)",
+      "clause": "5.5; 6.2.6; 7.2.6",
+      "coverage": "implemented"
+    },
+    {
+      "requirement_id": "R-MCS-TBS",
+      "standard_version": "ETSI TS 138 214 V17.13.0 (3GPP Release 17)",
+      "clause": "5.1.3.1 Table 5.1.3.1-1; 5.1.3.2/Table 5.1.3.2-1",
+      "coverage": "implemented"
+    },
+    {
+      "requirement_id": "R-MOD",
+      "standard_version": "ETSI TS 138 211 V17.10.0 (3GPP Release 17)",
+      "clause": "5.1.3–5.1.5",
+      "coverage": "implemented"
+    },
+    {
+      "requirement_id": "SDK-CHAIN",
+      "standard_version": "Aerial 26-2 at 4f65f97c",
+      "clause": "pyaerial/README.md; ldpc/*; util/cuda.py",
+      "coverage": "implemented"
+    },
+    {
+      "requirement_id": "QA-AWGN",
+      "standard_version": "Stage 1",
+      "clause": "Stage 1 test model",
+      "coverage": "implemented"
+    },
+    {
+      "requirement_id": "QA-FAULT",
+      "standard_version": "Stage 1",
+      "clause": "Stage 1 test design",
+      "coverage": "implemented"
+    },
+    {
+      "requirement_id": "P-PARITY",
+      "standard_version": "ETSI TS 138 212 V17.13.0 (3GPP Release 17)",
+      "clause": "5.3.2 Tables 5.3.2-2/-3",
+      "coverage": "pending"
+    },
+    {
+      "requirement_id": "P-LBRM",
+      "standard_version": "ETSI TS 138 212 V17.13.0 (3GPP Release 17)",
+      "clause": "5.4.2.1; 7.2.5",
+      "coverage": "pending"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "BG-R067",
+      "source": "REAL_GPU",
+      "status": "KNOWN_COMPONENT_DISCREPANCY",
+      "tb_size": 3824,
+      "rv": 0,
+      "bg": 2,
+      "oracle_qualified_obligations": 0,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_01/evidence/BG-R067.json"
+    },
+    {
+      "case_id": "GOLD-QPSK",
+      "source": "REAL_GPU",
+      "status": "PASS",
+      "tb_size": 288,
+      "rv": 0,
+      "bg": 2,
+      "oracle_qualified_obligations": 15,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_01/evidence/GOLD-QPSK.json"
+    },
+    {
+      "case_id": "GOLD-BG1",
+      "source": "REAL_GPU",
+      "status": "PASS",
+      "tb_size": 3840,
+      "rv": 0,
+      "bg": 1,
+      "oracle_qualified_obligations": 15,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_01/evidence/GOLD-BG1.json"
+    },
+    {
+      "case_id": "GENERATED-GOLD-QPSK-RV1",
+      "source": "REAL_GPU",
+      "status": "INCONCLUSIVE",
+      "tb_size": 288,
+      "rv": 1,
+      "bg": 2,
+      "oracle_qualified_obligations": 0,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_01/evidence/GENERATED-GOLD-QPSK-RV1.json"
+    },
+    {
+      "case_id": "SEG-BG2-TWO",
+      "source": "REAL_GPU",
+      "status": "PASS",
+      "tb_size": 3848,
+      "rv": 0,
+      "bg": 2,
+      "oracle_qualified_obligations": 16,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_01/evidence/SEG-BG2-TWO.json"
+    },
+    {
+      "case_id": "SEG-BG1-TWO",
+      "source": "REAL_GPU",
+      "status": "PASS",
+      "tb_size": 8456,
+      "rv": 0,
+      "bg": 1,
+      "oracle_qualified_obligations": 16,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_01/evidence/SEG-BG1-TWO.json"
+    },
+    {
+      "case_id": "RV-BG1-1",
+      "source": "REAL_GPU",
+      "status": "PASS",
+      "tb_size": 8456,
+      "rv": 1,
+      "bg": 1,
+      "oracle_qualified_obligations": 16,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_01/evidence/RV-BG1-1.json"
+    },
+    {
+      "case_id": "RV-BG1-2",
+      "source": "REAL_GPU",
+      "status": "PASS",
+      "tb_size": 8456,
+      "rv": 2,
+      "bg": 1,
+      "oracle_qualified_obligations": 16,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_01/evidence/RV-BG1-2.json"
+    },
+    {
+      "case_id": "RV-BG1-3",
+      "source": "REAL_GPU",
+      "status": "PASS",
+      "tb_size": 8456,
+      "rv": 3,
+      "bg": 1,
+      "oracle_qualified_obligations": 16,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_01/evidence/RV-BG1-3.json"
+    },
+    {
+      "case_id": "RV-BG2-1",
+      "source": "REAL_GPU",
+      "status": "PASS",
+      "tb_size": 3848,
+      "rv": 1,
+      "bg": 2,
+      "oracle_qualified_obligations": 16,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_01/evidence/RV-BG2-1.json"
+    },
+    {
+      "case_id": "BG-R067-ABOVE",
+      "source": "REAL_GPU",
+      "status": "PASS",
+      "tb_size": 3824,
+      "rv": 0,
+      "bg": 1,
+      "oracle_qualified_obligations": 3,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/BG-R067-ABOVE.json"
+    },
+    {
+      "case_id": "GENERATED-GOLD-QPSK-RV0",
+      "source": "REAL_GPU",
+      "status": "PASS",
+      "tb_size": 288,
+      "rv": 0,
+      "bg": 2,
+      "oracle_qualified_obligations": 15,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/GENERATED-GOLD-QPSK-RV0.json"
+    },
+    {
+      "case_id": "RV-BG2-2",
+      "source": "REAL_GPU",
+      "status": "PASS",
+      "tb_size": 3848,
+      "rv": 2,
+      "bg": 2,
+      "oracle_qualified_obligations": 16,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/RV-BG2-2.json"
+    },
+    {
+      "case_id": "RV-BG2-3",
+      "source": "REAL_GPU",
+      "status": "PASS",
+      "tb_size": 3848,
+      "rv": 3,
+      "bg": 2,
+      "oracle_qualified_obligations": 16,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/RV-BG2-3.json"
+    },
+    {
+      "case_id": "FAULT-RM-FLIP",
+      "source": "REAL_GPU",
+      "status": "EXPECTED_DETECTION",
+      "tb_size": 288,
+      "rv": 0,
+      "bg": 2,
+      "oracle_qualified_obligations": 4,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/FAULT-RM-FLIP.json"
+    },
+    {
+      "case_id": "FAULT-CRC-FLIP",
+      "source": "REAL_GPU",
+      "status": "EXPECTED_DETECTION",
+      "tb_size": 288,
+      "rv": 0,
+      "bg": 2,
+      "oracle_qualified_obligations": 4,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/FAULT-CRC-FLIP.json"
+    },
+    {
+      "case_id": "F01-TB-CRC",
+      "source": "REAL_GPU",
+      "status": "EXPECTED_DETECTION",
+      "tb_size": 288,
+      "rv": 0,
+      "bg": 2,
+      "oracle_qualified_obligations": 4,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/F01-TB-CRC.json"
+    },
+    {
+      "case_id": "F02-CB-CRC",
+      "source": "REAL_GPU",
+      "status": "EXPECTED_DETECTION",
+      "tb_size": 3848,
+      "rv": 0,
+      "bg": 2,
+      "oracle_qualified_obligations": 4,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/F02-CB-CRC.json"
+    },
+    {
+      "case_id": "F03-RV",
+      "source": "REAL_GPU",
+      "status": "EXPECTED_DETECTION",
+      "tb_size": 288,
+      "rv": 0,
+      "bg": 2,
+      "oracle_qualified_obligations": 4,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/F03-RV.json"
+    },
+    {
+      "case_id": "F04-LLR-SIGN",
+      "source": "REAL_GPU",
+      "status": "EXPECTED_DETECTION",
+      "tb_size": 288,
+      "rv": 0,
+      "bg": 2,
+      "oracle_qualified_obligations": 4,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/F04-LLR-SIGN.json"
+    },
+    {
+      "case_id": "F05-LLR-ZERO",
+      "source": "REAL_GPU",
+      "status": "EXPECTED_DETECTION",
+      "tb_size": 288,
+      "rv": 0,
+      "bg": 2,
+      "oracle_qualified_obligations": 4,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_03/evidence/F05-LLR-ZERO.json"
+    },
+    {
+      "case_id": "F06-FILLER",
+      "source": "REAL_GPU",
+      "status": "EXPECTED_DETECTION",
+      "tb_size": 288,
+      "rv": 0,
+      "bg": 2,
+      "oracle_qualified_obligations": 4,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_03/evidence/F06-FILLER.json"
+    },
+    {
+      "case_id": "F07-CB-REORDER",
+      "source": "REAL_GPU",
+      "status": "EXPECTED_DETECTION",
+      "tb_size": 3848,
+      "rv": 0,
+      "bg": 2,
+      "oracle_qualified_obligations": 4,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_03/evidence/F07-CB-REORDER.json"
+    },
+    {
+      "case_id": "F08-SCRAMBLING",
+      "source": "REAL_GPU",
+      "status": "EXPECTED_DETECTION",
+      "tb_size": 288,
+      "rv": 0,
+      "bg": 2,
+      "oracle_qualified_obligations": 4,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_03/evidence/F08-SCRAMBLING.json"
+    },
+    {
+      "case_id": "GENERATED-GOLD-BG1-RV2",
+      "source": "REAL_GPU",
+      "status": "PASS",
+      "tb_size": 3840,
+      "rv": 2,
+      "bg": 1,
+      "oracle_qualified_obligations": 15,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_03/evidence/GENERATED-GOLD-BG1-RV2.json"
+    },
+    {
+      "case_id": "AWGN-SMOKE",
+      "source": "REAL_GPU",
+      "status": "INCONCLUSIVE",
+      "tb_size": 288,
+      "rv": 0,
+      "bg": 2,
+      "oracle_qualified_obligations": 0,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_03/evidence/AWGN-SMOKE.json"
+    },
+    {
+      "case_id": "SEG-BG2-FOUR",
+      "source": "REAL_GPU",
+      "status": "PASS",
+      "tb_size": 11528,
+      "rv": 0,
+      "bg": 2,
+      "oracle_qualified_obligations": 15,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_03/evidence/SEG-BG2-FOUR.json"
+    },
+    {
+      "case_id": "BG-A304",
+      "source": "REAL_GPU",
+      "status": "PASS",
+      "tb_size": 304,
+      "rv": 0,
+      "bg": 1,
+      "oracle_qualified_obligations": 15,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_03/evidence/BG-A304.json"
+    },
+    {
+      "case_id": "GENERATED-GOLD-BG1-RV3",
+      "source": "REAL_GPU",
+      "status": "PASS",
+      "tb_size": 3840,
+      "rv": 3,
+      "bg": 1,
+      "oracle_qualified_obligations": 15,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_03/evidence/GENERATED-GOLD-BG1-RV3.json"
+    },
+    {
+      "case_id": "GENERATED-GOLD-BG1-RV1",
+      "source": "REAL_GPU",
+      "status": "PASS",
+      "tb_size": 3840,
+      "rv": 1,
+      "bg": 1,
+      "oracle_qualified_obligations": 15,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r5/round_03/evidence/GENERATED-GOLD-BG1-RV1.json"
+    },
+    {
+      "case_id": "GENERATED-GOLD-QPSK-RV3",
+      "source": "REAL_GPU",
+      "status": "PASS",
+      "tb_size": 288,
+      "rv": 3,
+      "bg": 2,
+      "oracle_qualified_obligations": 15,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r6/round_01/evidence/GENERATED-GOLD-QPSK-RV3.json"
+    },
+    {
+      "case_id": "SEG-BG1-ONE",
+      "source": "REAL_GPU",
+      "status": "PASS",
+      "tb_size": 8192,
+      "rv": 0,
+      "bg": 1,
+      "oracle_qualified_obligations": 15,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r6/round_01/evidence/SEG-BG1-ONE.json"
+    },
+    {
+      "case_id": "BG-A288",
+      "source": "REAL_GPU",
+      "status": "PASS",
+      "tb_size": 288,
+      "rv": 0,
+      "bg": 2,
+      "oracle_qualified_obligations": 15,
+      "evidence_id": "reports/ldpc_v1/ldpc-final-20261129-r6/round_01/evidence/BG-A288.json"
+    }
+  ],
+  "faults": [
+    {
+      "case_id": "FAULT-RM-FLIP",
+      "detection": true,
+      "status": "EXPECTED_DETECTION"
+    },
+    {
+      "case_id": "FAULT-CRC-FLIP",
+      "detection": true,
+      "status": "EXPECTED_DETECTION"
+    },
+    {
+      "case_id": "F01-TB-CRC",
+      "detection": true,
+      "status": "EXPECTED_DETECTION"
+    },
+    {
+      "case_id": "F02-CB-CRC",
+      "detection": true,
+      "status": "EXPECTED_DETECTION"
+    },
+    {
+      "case_id": "F03-RV",
+      "detection": true,
+      "status": "EXPECTED_DETECTION"
+    },
+    {
+      "case_id": "F04-LLR-SIGN",
+      "detection": true,
+      "status": "EXPECTED_DETECTION"
+    },
+    {
+      "case_id": "F05-LLR-ZERO",
+      "detection": true,
+      "status": "EXPECTED_DETECTION"
+    },
+    {
+      "case_id": "F06-FILLER",
+      "detection": true,
+      "status": "EXPECTED_DETECTION"
+    },
+    {
+      "case_id": "F07-CB-REORDER",
+      "detection": true,
+      "status": "EXPECTED_DETECTION"
+    },
+    {
+      "case_id": "F08-SCRAMBLING",
+      "detection": true,
+      "status": "EXPECTED_DETECTION"
+    }
+  ],
+  "ai": {
+    "mode": "MOCK",
+    "status": "ACCEPTED",
+    "priority_ids": [
+      "GENERATED-GOLD-QPSK-RV1"
+    ],
+    "live_calls": 0
+  },
+  "investigation": {
+    "anomalies": [
+      {
+        "anomaly_id": "LDPC-STANDALONE-RV",
+        "classification": "NEEDS_HUMAN_REVIEW",
+        "product_defect_confirmed": false,
+        "evidence_ids": [
+          "reports/ldpc_v1/ldpc-final-20261129-r5/round_01/evidence/GENERATED-GOLD-QPSK-RV1.json"
+        ]
+      },
+      {
+        "anomaly_id": "BG-R067",
+        "classification": "KNOWN_COMPONENT_DISCREPANCY",
+        "evidence_ids": [
+          "reports/ldpc_v1/ldpc-final-20261129-r5/round_01/evidence/BG-R067.json",
+          "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/BG-R067-ABOVE.json"
+        ],
+        "product_defect_confirmed": false
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H-BG-THRESHOLD",
+        "status": "SUPPORTED",
+        "evidence_ids": [
+          "reports/ldpc_v1/ldpc-final-20261129-r5/round_01/evidence/BG-R067.json",
+          "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/BG-R067-ABOVE.json"
+        ],
+        "scope": "selected component boundary"
+      }
+    ],
+    "updates": [
+      {
+        "hypothesis_id": "H-BG-THRESHOLD",
+        "status": "SUPPORTED",
+        "evidence_ids": [
+          "reports/ldpc_v1/ldpc-final-20261129-r5/round_01/evidence/BG-R067.json",
+          "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/BG-R067-ABOVE.json"
+        ],
+        "scope": "selected component boundary"
+      }
+    ],
+    "priority_ids": [],
+    "decisions": [
+      "STOP_NO_NEW_INFORMATION"
+    ],
+    "regression_candidates": [
+      {
+        "regression_id": "LDPC-BG-BOUNDARY",
+        "revision": 1,
+        "origin_anomaly_id": "BG-R067",
+        "source_evidence": [
+          "reports/ldpc_v1/ldpc-final-20261129-r5/round_01/evidence/BG-R067.json",
+          "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/BG-R067-ABOVE.json"
+        ],
+        "classification": "KNOWN_COMPONENT_DISCREPANCY",
+        "review_status": "PENDING_REVIEW"
+      }
+    ],
+    "ai": {
+      "accepted": [],
+      "mode": "deterministic"
+    }
+  },
+  "regression_candidates": [
+    {
+      "regression_id": "LDPC-BG-BOUNDARY",
+      "revision": 1,
+      "origin_anomaly_id": "BG-R067",
+      "source_evidence": [
+        "reports/ldpc_v1/ldpc-final-20261129-r5/round_01/evidence/BG-R067.json",
+        "reports/ldpc_v1/ldpc-final-20261129-r5/round_02/evidence/BG-R067-ABOVE.json"
+      ],
+      "classification": "KNOWN_COMPONENT_DISCREPANCY",
+      "review_status": "PENDING_REVIEW"
+    }
+  ],
+  "quality_gates": {
+    "current": "PARTIAL_COVERAGE",
+    "core_provenance": "CORE_RUNTIME_QUALIFIED",
+    "differential": "NO_BASELINE",
+    "change": "NOT_ASSESSED"
+  },
+  "limitations": [
+    "Coverage applies to the declared profile domain.",
+    "Scheduled BG-R067 impact is unresolved.",
+    "Full parity and unsupported fault hooks are not qualified."
+  ]
+}

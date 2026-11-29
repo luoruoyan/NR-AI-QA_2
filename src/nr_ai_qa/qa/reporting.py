@@ -18,7 +18,7 @@ def save_evidence(root: Path, result, arrays: dict) -> None:
     path = root / "evidence" / f"{result.case_id}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     result.evidence_path = path.relative_to(root).as_posix()
-    if arrays and (result.status in {"EXPECTED_DETECTION", "POTENTIAL_SDK_DEFECT", "ERROR"} or
+    if arrays and (result.status in {"EXPECTED_DETECTION", "POTENTIAL_SDK_DEFECT", "ERROR", "INCONCLUSIVE"} or
                    result.status == "PASS" and os.environ.get("NRQA_CAPTURE_PASS_ARRAYS") == "1"):
         raw = path.with_suffix(".npz")
         np.savez_compressed(raw, **arrays)
