@@ -43,3 +43,41 @@ def check_plan(plan, identity):
             raise ValueError('Plan input binding mismatch')
         cases.append(case)
     return cases
+
+
+def validate_requested_plan(request, plan, identity, bundle, max_cases, max_seconds, max_llm_calls):
+    """Validate a prepared request against current inputs; this is not user authorization."""
+    if request.get('status') != 'READY_FOR_GPU_AUTHORIZATION':
+        raise ValueError('Request is not host-qualified')
+    requested_identity = plan.get('identity', {})
+    cases = check_plan(plan, requested_identity)
+    if request.get('run_id') != requested_identity.get('run_id'):
+        raise ValueError('Request run ID mismatch')
+    for key in ('source_sha256', 'oracle_sha256', 'model_sha256', 'candidate_pool_sha256',
+                'policy_sha256', 'sdk_commit'):
+        if not requested_identity.get(key) or requested_identity[key] != identity.get(key):
+            raise ValueError('Request identity mismatch: ' + key)
+        if key in request and request[key] != requested_identity[key]:
+            raise ValueError('Request claim mismatch: ' + key)
+    if (request.get('plan_sha256') != plan['plan_sha256'] or
+            request.get('case_inputs') != cases or
+            request.get('case_ids') != [case['case_id'] for case in cases]):
+        raise ValueError('Requested cases or plan mismatch')
+    if (type(request.get('requested_new_case_count')) is not int or
+            request['requested_new_case_count'] != len(cases) or
+            type(request.get('requested_gpu_seconds')) is not int or
+            type(request.get('max_llm_calls')) is not int or
+            max_cases > request['requested_new_case_count'] or
+            max_seconds > request['requested_gpu_seconds'] or
+            max_llm_calls > request['max_llm_calls']):
+        raise ValueError('Request budget mismatch')
+    if (digest(bundle['model']) != identity['model_sha256'] or
+            digest(bundle['candidates']) != identity['candidate_pool_sha256']):
+        raise ValueError('Current model or candidate pool mismatch')
+    from nr_ai_qa.ldpc.model import verify_selection
+    candidate_map = {row['candidate_id']: row for row in bundle['candidates']}
+    ids = request['case_ids']
+    verify_selection(bundle, ids)
+    if any(candidate_map[c['case_id']]['input_parameters'] != c for c in cases):
+        raise ValueError('Requested input differs from registered candidate')
+    return ids

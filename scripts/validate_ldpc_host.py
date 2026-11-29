@@ -1,5 +1,6 @@
 """Run the explicitly CPU-only LDPC/PUSCH supporting suites and bind the log to source."""
 import hashlib
+import argparse
 import json
 import os
 from pathlib import Path
@@ -12,7 +13,12 @@ from nr_ai_qa.qa.runner import ROOT
 
 
 def main():
-    target = ROOT / 'reports/ldpc_v1_1/host-validation-final'
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--run-id', default='host-validation-final')
+    args = parser.parse_args()
+    if not args.run_id or any(c not in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_' for c in args.run_id):
+        raise ValueError('Invalid host validation run ID')
+    target = ROOT / 'reports/ldpc_v1_1' / args.run_id
     target.mkdir(parents=True, exist_ok=False)
     argv = [sys.executable, '-m', 'pytest', '-q', '-p', 'no:cacheprovider', '-m', 'not historical_evidence',
             'tests/ai', 'tests/coverage', 'tests/investigation', 'tests/regression', 'tests/dashboard', 'tests/ldpc_ai_qa',

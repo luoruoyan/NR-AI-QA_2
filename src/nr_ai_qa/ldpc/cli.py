@@ -9,7 +9,7 @@ import re
 import subprocess
 import time
 
-from nr_ai_qa.ldpc.execution import freeze_plan, check_plan, validate_budget
+from nr_ai_qa.ldpc.execution import freeze_plan, check_plan, validate_budget, validate_requested_plan
 from nr_ai_qa.ldpc.closure import build_closure_candidates
 from nr_ai_qa.ldpc.feedback import advise, investigate
 from nr_ai_qa.ldpc.model import build_model, select_batch, verify_selection
@@ -82,7 +82,8 @@ def create(run_id, mode, replay=None, max_llm_calls=1):
     return root
 
 
-def execute(root, max_cases, max_seconds, max_rounds, max_tb, max_llm_calls, focus=None, approved_regression=False):
+def execute(root, max_cases, max_seconds, max_rounds, max_tb, max_llm_calls, focus=None, approved_regression=False,
+            request_path=None, request_sha256=None):
     validate_budget(max_cases, max_seconds, max_rounds, max_tb, max_llm_calls)
     root = Path(root).resolve()
     if not root.is_relative_to((ROOT / 'reports/ldpc_v1').resolve()):
@@ -98,6 +99,25 @@ def execute(root, max_cases, max_seconds, max_rounds, max_tb, max_llm_calls, foc
         raise ValueError('Model mismatch')
     ai = json.loads((root / 'ai_risk_requests.json').read_text())
     candidate_map = {c['candidate_id']: c for c in bundle['candidates']}
+    request_binding = None
+    if request_path is not None:
+        request_path = Path(request_path).resolve()
+        if not request_path.is_relative_to((ROOT / 'reports/ldpc_v1_1').resolve()):
+            raise ValueError('Request outside LDPC V1.1 reports')
+        if (not request_sha256 or not re.fullmatch(r'[a-f0-9]{64}', request_sha256)
+                or file_hash(request_path) != request_sha256):
+            raise ValueError('Approved request hash missing or mismatch')
+        if focus or approved_regression:
+            raise ValueError('Request cannot be combined with focus or regression selection')
+        request = json.loads(request_path.read_text())
+        requested_plan = json.loads((request_path.parent / 'frozen_plan.json').read_text())
+        focus = validate_requested_plan(request, requested_plan, identity, bundle,
+                                        max_cases, max_seconds, max_llm_calls)
+        if ai.get('live_calls', 0) > request['max_llm_calls']:
+            raise ValueError('LLM budget exceeded before request execution')
+        request_binding = {'request_sha256': request_sha256, 'requested_plan_sha256': requested_plan['plan_sha256']}
+    elif request_sha256 is not None:
+        raise ValueError('Request hash provided without request')
     approved_entries = []
     if approved_regression:
         from nr_ai_qa.ldpc.bank import load_bank, select_approved
@@ -160,6 +180,9 @@ def execute(root, max_cases, max_seconds, max_rounds, max_tb, max_llm_calls, foc
         if statistical_tb_used > max_tb:
             raise ValueError('Statistical TB budget exceeded')
         plan = freeze_plan(identity, number, cases)
+        if request_binding:
+            plan['request_binding'] = request_binding
+            plan['plan_sha256'] = digest({k: v for k, v in plan.items() if k != 'plan_sha256'})
         if approved_entries:
             plan['approved_regression'] = approved_entries
             plan['plan_sha256'] = digest({k: v for k, v in plan.items() if k != 'plan_sha256'})
@@ -291,6 +314,8 @@ def main():
     parser.add_argument('--replay')
     parser.add_argument('--recovery-case')
     parser.add_argument('--approved-regression', action='store_true')
+    parser.add_argument('--request', help='Prepared V1.1 request; requires separately approved SHA-256')
+    parser.add_argument('--request-sha256', help='SHA-256 of the exact request file approved by the user')
     parser.add_argument('--reviewer')
     parser.add_argument('--review-reason')
     parser.add_argument('--decision', choices=['APPROVED', 'REJECTED'])
@@ -330,7 +355,8 @@ def main():
         print(json.dumps(reconcile_ldpc(folder, selected['identity'])))
     else:
         print(execute(ROOT / 'reports/ldpc_v1' / args.run_id, args.max_cases, args.max_gpu_seconds,
-                      args.max_rounds, args.max_tb, args.max_llm_calls, args.focus, args.approved_regression))
+                      args.max_rounds, args.max_tb, args.max_llm_calls, args.focus, args.approved_regression,
+                      args.request, args.request_sha256))
 
 
 if __name__ == '__main__':
