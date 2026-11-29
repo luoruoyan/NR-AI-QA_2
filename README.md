@@ -187,6 +187,6 @@ PYTHONPATH=src python -m nr_ai_qa.investigation.cli --help
 
 V1.1 对历史 RV1 结果进行了宿主侧独立索引重算，并生成了覆盖两个剩余三元组的合法候选。结果仍保留在原来的 25 项分母中。新的 Recovery 与回归审核路径已有宿主测试，完整自动续跑仍待完成。
 
-**当前状态为 READY_FOR_GPU_AUTHORIZATION。** V1.1 新源码尚未执行 GPU 验收。12 个定向用例与单独的 66 项 GPU 回归申请见 [V1.1 结果与申请说明](docs/ldpc_v1_1/10_results.md)。Dashboard 的 LDPC QA 页面可离线查看 V1 历史结果与 V1.1 预验收状态。
+**当前状态为 HOST_IMPLEMENTATION_PARTIAL。** 宿主测试通过，但自动续跑与完整回归资产接入仍未完成；V1.1 新源码尚未执行 GPU 验收。12 个定向用例和单独的 66 项 GPU 回归仅为初步计划，见 [V1.1 结果与说明](docs/ldpc_v1_1/10_results.md)。Dashboard 的 LDPC QA 页面可离线查看 V1 历史结果与 V1.1 状态。
 
 ![LDPC V1.1 预验收页面](docs/ldpc_v1_1/dashboard.png)

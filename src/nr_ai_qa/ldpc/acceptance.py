@@ -1,11 +1,13 @@
 """Scoped acceptance distinguishes planning from actual GPU qualification."""
 
 
-def acceptance_status(*, host_pass, gpu_authorized, gpu_complete, gaps):
-    if any(type(value) is not bool for value in (host_pass, gpu_authorized, gpu_complete)) or type(gaps) is not int or gaps < 0:
+def acceptance_status(*, host_pass, gpu_authorized, gpu_complete, gaps, host_implementation_complete=False):
+    if any(type(value) is not bool for value in (host_pass, gpu_authorized, gpu_complete, host_implementation_complete)) or type(gaps) is not int or gaps < 0:
         raise ValueError('Invalid acceptance inputs')
     if not host_pass:
         overall = 'HOST_BLOCKED'
+    elif not host_implementation_complete:
+        overall = 'HOST_IMPLEMENTATION_PARTIAL'
     elif not gpu_authorized:
         overall = 'READY_FOR_GPU_AUTHORIZATION'
     else:

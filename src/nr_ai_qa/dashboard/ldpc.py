@@ -28,7 +28,8 @@ def load_v11(root=ROOT / 'data/replay/ldpc_v1_1'):
         raise ValueError('Snapshot hash mismatch')
     data = json.loads(raw)
     if (data.get('schema_version') != 1 or data.get('execution_source') != 'HOST_AND_HISTORICAL_REPLAY' or
-        data.get('status') != 'READY_FOR_GPU_AUTHORIZATION' or data.get('current_gpu') != 'NOT_EXECUTED'):
+        data.get('status') not in {'HOST_IMPLEMENTATION_PARTIAL', 'READY_FOR_GPU_AUTHORIZATION'} or
+        data.get('current_gpu') != 'NOT_EXECUTED'):
         raise ValueError('Invalid pre-acceptance snapshot')
     coverage = data.get('historical_coverage')
     if (not isinstance(coverage, dict) or type(coverage.get('verified')) is not int or
@@ -54,7 +55,7 @@ def show_ldpc(st):
         st.warning('V1.1 DATA_MISSING：预验收数据缺失或校验失败。')
     if v11:
         st.subheader('V1.1 宿主预验收')
-        st.warning('READY_FOR_GPU_AUTHORIZATION：当前源码尚未进行新 GPU 验收。')
+        st.warning(f"{v11['status']}：当前源码尚未进行新 GPU 验收。")
         st.dataframe(v11['gaps'], hide_index=True)
         with st.expander('RV 调查、故障和来源'):
             st.json({'rv': v11.get('rv_investigation'), 'fault': v11.get('fault'),

@@ -78,7 +78,9 @@ def prepare(run_id, host_test_evidence=None):
     write(fixture_path, replay_fixture)
     replay = advise_diagnostic(candidate['evidence_ids'][0], 'replay', fixture_path)
     new_targets = {x['obligation_id'] for x in gap['targets']}
-    request = {'status': 'READY_FOR_GPU_AUTHORIZATION' if host_pass else 'HOST_NOT_VERIFIED', 'run_id': run_id,
+    # Host tests passing do not establish that all required recovery and bank integration is implemented.
+    state = acceptance_status(host_pass=host_pass, gpu_authorized=False, gpu_complete=False, gaps=2)
+    request = {'status': state['overall'], 'run_id': run_id,
         'requested_new_case_count': len(ids), 'requested_gpu_seconds': 300,
         'regression_node_count': 66, 'regression_gpu_seconds': 300,
         'statistical_tb_budget': {'ldpc_awgn': 488, 'pusch_awgn': 70, 'basis': 'existing test profiles and repeated AWGN-MID'},
@@ -98,7 +100,7 @@ def prepare(run_id, host_test_evidence=None):
                         ('coverage_closure.json', gap), ('rv_host_diagnostic.json', rv),
                         ('regression_candidate.json', candidate), ('ai_investigation.json', {'mock': mock, 'replay': replay}),
                         ('frozen_plan.json', plan), ('ldpc_v1_1_gpu_execution_request.json', request),
-                        ('acceptance.json', acceptance_status(host_pass=host_pass, gpu_authorized=False, gpu_complete=False, gaps=2))]:
+                        ('acceptance.json', state)]:
         write(root / name, value)
     return root
 

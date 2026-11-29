@@ -1,8 +1,8 @@
 # LDPC V1.1 host preparation
 
-总体状态为 `READY_FOR_GPU_AUTHORIZATION`。本次没有启动新的 GPU 用例。历史 V1 的 33 个真实 GPU 用例、Rule 6/6、Parameter 12/12、Pairwise 27/27、three-way 23/25、Fault 10/10 保留在原模型及原证据中。V1.1 当前源码已经变化，旧 GPU 证据不能自动升级为新源码资格。
+总体状态为 `HOST_IMPLEMENTATION_PARTIAL`。本次没有启动新的 GPU 用例。历史 V1 的 33 个真实 GPU 用例、Rule 6/6、Parameter 12/12、Pairwise 27/27、three-way 23/25、Fault 10/10 保留在原模型及原证据中。V1.1 当前源码已经变化，旧 GPU 证据不能自动升级为新源码资格。
 
-- `HOST_IMPLEMENTATION_STATUS`：最终源码宿主测试 309 passed、43 historical-evidence deselected；另外此前对本任务依赖的两项历史证据运行 2 passed。新增申请计划绑定测试为纯宿主测试。Recovery 自动续跑和完整回归库仍有缺口。
+- `HOST_IMPLEMENTATION_STATUS`：当前源码宿主测试 310 passed、43 historical-evidence deselected；另外此前对本任务依赖的两项历史证据运行 2 passed。新增申请计划绑定测试为纯宿主测试。Recovery 自动续跑和完整回归库仍有缺口。
 - `GPU_COVERAGE_STATUS`：`NOT_EXECUTED`，两个三元目标保留为 FEASIBLE_UNVERIFIED。原 RV1 已触达但不合格，原 RV2 在最终 V1 来源下未执行。
 - `GPU_REGRESSION_STATUS`：`NOT_EXECUTED`。旧源码的 66 项与 V1 最终源码选定的 39 项为历史数据。
 - `RV_INVESTIGATION_STATUS`：`INCONCLUSIVE`。重算 768 个匹配位置均唯一，直接未穿孔系统位位置数为 0，匹配比特与独立参考一致。RV0/RV1 的 payload、encoded 哈希相同，RV1 观察到 138 bit errors，不能由此确认产品缺陷。
@@ -14,6 +14,6 @@
 
 新申请计划固定 12 个 LDPC 用例，另列完整旧 GPU 回归 66 个 pytest 节点。两部分分别申请 300 秒上限，完整回归含至少 488 个 LDPC AWGN TB 和 70 个 PUSCH AWGN TB，另有 paired fault 路径。pytest 节点、GPU 用例、传输块和 CUDA kernel 是不同计数。12 个用例的预计覆盖收益不等于实际覆盖。
 
-当前 release-candidate source manifest SHA-256 为 `0836a90522f896bd6c08ce7d6d5738463df72073668fd708e098af8ec4447d74`。固定计划和全部输入、目标及预算见 `reports/ldpc_v1_1/ldpc-v11-request-binding-20261129/ldpc_v1_1_gpu_execution_request.json`。Oracle 源码、SDK commit、coverage model、candidate pool 和 plan 均有独立哈希绑定。申请文件 SHA-256 为 `b10942dcb3b885fdf32ebdc7c5e0a9ddc7ef3a3be99809a1ade467ed0ba559a1`。
+当前源码 manifest SHA-256 为 `ea83272c43e2814fbb43a6e08cdca4c557cc99c0403ba1d8fe94398e2d3f6097`。初步计划和全部输入、目标及预算见 `reports/ldpc_v1_1/ldpc-v11-host-partial-20261129/ldpc_v1_1_gpu_execution_request.json`；状态为 `HOST_IMPLEMENTATION_PARTIAL`，尚不能作为可执行申请。Oracle 源码、SDK commit、coverage model、candidate pool 和 plan 均有独立哈希绑定。计划文件 SHA-256 为 `48ff6b2878a7a23166d2999855e4aa421ffd1cda0d0a970207d12b7d4980a135`。
 
 执行入口现支持 `--request` 和 `--request-sha256`：运行前重核申请文件、固定计划、模型、候选输入、SDK、来源策略和预算；每轮计划记录申请文件与原始计划的哈希。此检查不代表用户已经授权 GPU，只有另行批准后才能使用。既有 V1 执行入口仍可独立使用，不能将其他入口的运行冒充此申请计划的执行。
