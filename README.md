@@ -1,6 +1,8 @@
 # NR-AI-QA
 
-**面向 5G NR 物理层的软件质量验证项目。** 本项目围绕 NVIDIA Aerial / pyAerial 的 LDPC 与 PUSCH，建立从需求、测试设计、GPU 执行，到结果判定、证据审查和回归分析的可追溯工作流。
+NR-AI-QA 是一套用于测试 NVIDIA Aerial 5G 物理层软件的 Python 项目，目前包含两个测试对象：**PUSCH 上行接收机**和 **LDPC 编码／解码链路**。测试通过 pyAerial 调用 cuPHY，并检查接收后恢复的数据、CRC、传输块大小、码块结构和速率匹配结果。
+
+项目还负责生成和选择测试用例、统计已验证的覆盖目标、记录 GPU 环境和测试证据，并为异常调查与回归测试提供依据。历史测试曾在 NVIDIA H20 上执行；当前代码的 GPU 验收状态和仍未完成的工作见下文。Dashboard 可以在没有 GPU 的电脑上回放已发布的脱敏结果。
 
 
 ## 目录
@@ -17,17 +19,13 @@
 
 ## 这个项目可以做什么
 
-仅凭“程序运行结束”或“测试显示 PASS”，不能判断接收机是否真的正确：可能没有比较实际比特，可能没有测到关键参数组合，也可能缺少可以证明使用了正确输入和环境的证据。
+1. **测试 PUSCH 接收机。** 用不同的 MCS、PRB、DMRS 和接收天线配置执行接收测试，检查载荷和 CRC；也可以比较 Fused 与 Separable 两条接收路径，并进行 AWGN 测量。
+2. **测试 LDPC 编解码。** 检查 BG1／BG2、码块分段、RV 和速率匹配等场景，对比输入与恢复的数据，并使用独立计算检查 CRC、码块几何和速率匹配索引。
+3. **找出哪些场景还缺证据。** 将声明的规则、参数、参数组合和故障检测目标分别统计；用例只有实际执行并通过该目标要求的检查，才计入已验证覆盖。
+4. **调查异常和安排回归。** 对观察到的异常记录输入与结果，提出受控对照实验；针对已建模的代码变更选择相关测试。LDPC 批次自动续跑和完整回归资产接入仍在完善。
+5. **查看和复核运行结果。** 在统一 Dashboard 中同时查看 PUSCH 与 LDPC 的历史结果；有 SDK、镜像和 GPU 的受控服务器可按项目入口执行测试，公开 Replay 不需要这些环境。
 
-本项目将这些问题分开处理：
-
-| 工程问题 | 项目中的做法 |
-| --- | --- |
-| 输出是否正确？ | 使用独立计算、Payload 逐比特比较、CRC、形状及数值契约等 Oracle 检查。 |
-| 关键情况是否测到？ | 把需求拆成具体覆盖目标，分别计算规则、参数和组合的目标与实际证据。 |
-| 出现异常意味着什么？ | 区分正常信道错误、受控注入、测试框架问题与有待调查的差异。 |
-| 代码改变后该重新测什么？ | 根据变更影响、必需目标和预算生成并校验回归计划。 |
-| 结果能否复核？ | 将输入、执行环境、Oracle、SDK Probe 和证据绑定到具体运行。 |
+项目支持 AI 给出测试规划或调查建议，但候选合法性、Oracle 和最终结果由本地程序检查。受控故障是测试检测机制的手段，不能直接当作 NVIDIA 产品缺陷。
 
 ## 系统如何工作
 
@@ -107,7 +105,7 @@ ssh -L 8501:127.0.0.1:8501 <服务器用户名>@<服务器地址>
 
 Dashboard 只有一个入口。**项目总览**同时显示 PUSCH 和 LDPC 的历史覆盖；进入**覆盖与测试规划**可以在同一页面查看两个测试域的详细证据、LDPC 历史 GPU 运行和当前工程状态。其他页面包括 AI 辅助、异常调查、回归与质量门禁、测试证据和运行环境。缺失证据显示为 `DATA_MISSING` / `DATA_NOT_AVAILABLE`，不会填成 PASS。
 
-## 代码结构
+## 代码结构与文件说明
 
 ```text
 src/nr_ai_qa/
@@ -128,6 +126,33 @@ data/replay/current/ # 脱敏历史快照、哈希及来源映射
 ```
 
 历史运行 ID、证据来源和部分兼容标识仍保留版本信息，以免破坏来源追溯；它们不是新的 GPU 运行。
+
+### 从哪里开始读代码
+
+| 想了解什么 | 文件 | 作用 |
+| --- | --- | --- |
+| 用例输入有哪些字段 | [`schemas/pusch_case.py`](src/nr_ai_qa/schemas/pusch_case.py)、[`schemas/ldpc_case.py`](src/nr_ai_qa/schemas/ldpc_case.py) | 定义 PUSCH 与 LDPC 输入数据及参数约束。 |
+| 测试如何调用 SDK | [`adapters/pusch_adapter.py`](src/nr_ai_qa/adapters/pusch_adapter.py)、[`adapters/ldpc_adapter.py`](src/nr_ai_qa/adapters/ldpc_adapter.py) | 分别封装 PUSCH 接收机和 LDPC GPU 接口。它们是项目调用 SDK 的适配层，不是 NVIDIA SDK 源码。 |
+| 单个用例如何执行 | [`qa/runner.py`](src/nr_ai_qa/qa/runner.py) | 校验用例、调用适配器并组织测试结果。 |
+| 期望值和结果如何检查 | [`qa/oracle.py`](src/nr_ai_qa/qa/oracle.py)、[`qa/pusch_oracle.py`](src/nr_ai_qa/qa/pusch_oracle.py) | 前者包含声明测试域内的独立计算，例如 TBS、CRC、码块几何和速率匹配索引；后者包含 PUSCH 接收结果检查。 |
+| SDK 与容器怎样固定 | [`scripts/run_qa_container.sh`](scripts/run_qa_container.sh) | 校验镜像和 SDK commit，以只读方式挂载 SDK 后启动 GPU 测试。运行前需要已经配置好的服务器环境。 |
+
+### 覆盖、AI、调查与回归
+
+| 功能 | 主要文件 | 作用 |
+| --- | --- | --- |
+| PUSCH 覆盖模型 | [`specs/coverage_models/pusch.yaml`](specs/coverage_models/pusch.yaml)、[`coverage/gap_planner.py`](src/nr_ai_qa/coverage/gap_planner.py)、[`coverage/candidate_generator.py`](src/nr_ai_qa/coverage/candidate_generator.py) | 声明 PUSCH 覆盖目标、识别缺口并生成候选。 |
+| PUSCH 证据与 SDK Probe | [`coverage/qualification.py`](src/nr_ai_qa/coverage/qualification.py)、[`coverage/probe_pipeline.py`](src/nr_ai_qa/coverage/probe_pipeline.py) | 分别检查证据是否满足目标，以及管理独立的 SDK API Probe。Probe 不代替接收机 GPU 执行。 |
+| LDPC 覆盖与计划 | [`specs/coverage_models/ldpc.yaml`](specs/coverage_models/ldpc.yaml)、[`ldpc/model.py`](src/nr_ai_qa/ldpc/model.py)、[`ldpc/execution.py`](src/nr_ai_qa/ldpc/execution.py)、[`ldpc/cli.py`](src/nr_ai_qa/ldpc/cli.py) | 声明 LDPC 目标、检查候选、冻结计划并提供命令入口。 |
+| LDPC 资格、恢复与候选 | [`ldpc/qualification.py`](src/nr_ai_qa/ldpc/qualification.py)、[`ldpc/recovery.py`](src/nr_ai_qa/ldpc/recovery.py)、[`ldpc/bank.py`](src/nr_ai_qa/ldpc/bank.py) | 检查观测证据、复核符合条件的单案恢复包、管理当前已登记的回归候选；完整批次自动续跑仍未完成。 |
+| AI 调用与约束 | [`ai/llm_client.py`](src/nr_ai_qa/ai/llm_client.py)、[`ai/case_validator.py`](src/nr_ai_qa/ai/case_validator.py) | 管理 Live／Replay／Mock 调用，校验模型建议的用例；模型不能直接决定测试结论。 |
+| 异常调查 | [`investigation/registry.py`](src/nr_ai_qa/investigation/registry.py)、[`investigation/runner.py`](src/nr_ai_qa/investigation/runner.py) | 读取已登记的异常证据，并通过固定实验入口开展调查。 |
+| 变更影响与回归 | [`regression/impact.py`](src/nr_ai_qa/regression/impact.py)、[`regression/selector.py`](src/nr_ai_qa/regression/selector.py)、[`regression/cli.py`](src/nr_ai_qa/regression/cli.py) | 分析已映射的变更、选择和复核回归目标，并提供回归命令入口；未映射的变更仍需审核。 |
+| 统一 Dashboard | [`dashboard/app.py`](src/nr_ai_qa/dashboard/app.py)、[`dashboard/ldpc.py`](src/nr_ai_qa/dashboard/ldpc.py) | `app.py` 是统一入口，在总览显示两个测试域；`ldpc.py` 读取并展示 LDPC 脱敏快照。 |
+
+文件命名上，`adapter` 表示被测接口适配、`oracle` 表示期望值或结果检查、`model` 表示需求或覆盖模型、`qualification` 表示证据资格检查、`recovery` 表示恢复与复核、`cli` 表示命令行入口。部分历史兼容文件保留了版本名，例如 [`ldpc/v11.py`](src/nr_ai_qa/ldpc/v11.py) 用于生成特定历史阶段的宿主快照和 GPU 申请草稿；它不表示另一套独立项目。
+
+测试数据主要放在 [`configs/`](configs/)；需求和覆盖定义放在 [`specs/`](specs/)；测试代码放在 [`tests/`](tests/)。[`data/replay/`](data/replay/) 是脱敏的只读展示数据，服务器侧 `reports/` 保存原始报告，不随公开仓库完整分发。
 
 ## 运行环境与版本
 
