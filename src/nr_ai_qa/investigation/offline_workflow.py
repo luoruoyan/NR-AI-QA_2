@@ -1,7 +1,7 @@
 """Exercise mock/replay planning against previously qualified real GPU evidence."""
 import argparse
 import json
-from nr_ai_qa.coverage_v2.reporting import write_json
+from nr_ai_qa.coverage.reporting import write_json
 from nr_ai_qa.investigation.cli import load_run
 from nr_ai_qa.investigation.feedback import evaluate,next_experiments
 from nr_ai_qa.investigation.reconcile import verify_experiment

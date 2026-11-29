@@ -92,7 +92,7 @@ class GpuExecutor:
         ran["wall_seconds"] = round(time.monotonic() - started, 6)
         if "--runtime-inventory" in arguments:
             try:
-                from nr_ai_qa.regression_v2.runtime_inventory import parse_native_trace
+                from nr_ai_qa.regression.runtime_inventory import parse_native_trace
                 runtime = json.loads((directory / "runtime_loaded.json").read_text(encoding="utf-8"))
                 if runtime.get("native_trace_requested") is not True:raise ValueError("Native trace was not enabled")
                 trace = parse_native_trace(log.read_text(encoding="utf-8"), runtime.get("process_id"))
@@ -103,7 +103,7 @@ class GpuExecutor:
                         "records": [], "commands": [ran]}
         if journal_context is not None:
             try:
-                from nr_ai_qa.regression_v2.exit_journal import write_exit_journal
+                from nr_ai_qa.regression.exit_journal import write_exit_journal
                 write_exit_journal(directory, journal_context, ran, expected_cases)
             except (OSError, ValueError, TypeError) as exc:
                 return {"status": "ENVIRONMENT_ERROR", "reason": f"Exit journal failed ({type(exc).__name__})",

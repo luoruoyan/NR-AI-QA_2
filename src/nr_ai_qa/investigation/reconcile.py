@@ -3,7 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from nr_ai_qa.coverage_v2.probe_pipeline import verify_probe
+from nr_ai_qa.coverage.probe_pipeline import verify_probe
 from nr_ai_qa.investigation.experiments import validate_experiment
 from nr_ai_qa.investigation.statistics import paired_statistics
 
@@ -35,7 +35,7 @@ def verify_experiment(root, folder, identity):
     if launch.get('probe_case'):
         probes=verify_probe(folder.parent,identity['model_sha256'],[launch['probe_case']])
         probe=probes[launch['probe_case']['case_id']]
-        from nr_ai_qa.coverage_v2.hardening import tbs_trace
+        from nr_ai_qa.coverage.hardening import tbs_trace
         c=launch['probe_case'];trace=tbs_trace(c['mcs'],c['num_prbs'])
         if (probe['sdk_tbs']!=trace['expected_tbs'] or probe['sdk_qm']!=trace['Qm'] or
                 probe['sdk_rate_numerator']/1024!=trace['target_code_rate']):
@@ -67,7 +67,7 @@ def verify_experiment(root, folder, identity):
             import numpy as np
             from nr_ai_qa.qa.runner import hash_array
             from nr_ai_qa.qa.pusch_oracle import llr_difference
-            from nr_ai_qa.coverage_v2.detection_matrix import noise_llr_difference_detector
+            from nr_ai_qa.coverage.detection_matrix import noise_llr_difference_detector
             with np.load(f,allow_pickle=False) as arrays:
                 for row in rows:
                     i=row['index'];clean=arrays[f'clean_{i}'];repeat=arrays[f'repeat_{i}'];biased=arrays[f'biased_{i}']

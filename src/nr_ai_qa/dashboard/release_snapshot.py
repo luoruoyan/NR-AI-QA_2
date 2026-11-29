@@ -2,7 +2,7 @@
 import hashlib,json,re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
-OUTPUT=ROOT/'data/replay/release_v243'
+OUTPUT=ROOT/'data/replay/current'
 SOURCES={'coverage':'reports/coverage_v2/v22-20261127/coverage_snapshot_after.json',
  'v22':'reports/coverage_v2/v22-20261127/workflow_summary.json',
  'v23':'reports/investigation/v23-20261127/workflow_summary.json',

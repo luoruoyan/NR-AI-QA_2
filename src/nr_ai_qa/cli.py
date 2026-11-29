@@ -81,7 +81,7 @@ def main(argv=None) -> int:
         else:
             write_reports(out, records)
         if args.runtime_inventory:
-            from nr_ai_qa.regression_v2.runtime_inventory import collect_loaded_runtime
+            from nr_ai_qa.regression.runtime_inventory import collect_loaded_runtime
             out.mkdir(parents=True, exist_ok=True)
             (out / "runtime_loaded.json").write_text(
                 json.dumps(collect_loaded_runtime(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8"

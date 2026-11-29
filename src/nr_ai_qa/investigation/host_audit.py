@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from nr_ai_qa.coverage_v2.reporting import write_json
+from nr_ai_qa.coverage.reporting import write_json
 from nr_ai_qa.investigation.cli import ROOT,load_run
 from nr_ai_qa.investigation.experiments import catalog,validate_experiment
 from nr_ai_qa.investigation.reconcile import sha
@@ -31,7 +31,7 @@ def execute(run_id):
     root,identity=load_run(run_id);folder=root/'rounds/round_03/HARNESS-AUDIT'
     folder.mkdir(parents=True,exist_ok=False)
     exp=validate_experiment(catalog()['HARNESS-AUDIT'])
-    source=ROOT/'src/nr_ai_qa/coverage_v2/adaptive_runner.py'
+    source=ROOT/'src/nr_ai_qa/coverage/adaptive_runner.py'
     text=source.read_text();(folder/'host_source.txt').write_text(text)
     prior='reports/coverage_v2/v22-smoke-20261127/cases/V22-M4-P32-D41-R1/runner/results.json'
     later='reports/coverage_v2/v22-smoke2-20261127/workflow_summary.json'

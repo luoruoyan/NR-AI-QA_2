@@ -6,7 +6,7 @@ from typing import Literal
 from pydantic import Field
 from nr_ai_qa.ai.schemas import StrictModel
 from nr_ai_qa.ai.llm_client import LlmError
-from nr_ai_qa.coverage_v2.candidate_generator import matches, validate_model_candidate
+from nr_ai_qa.coverage.candidate_generator import matches, validate_model_candidate
 from nr_ai_qa.qa.pusch_oracle import validate_case
 
 

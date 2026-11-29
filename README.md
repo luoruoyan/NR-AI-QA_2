@@ -21,11 +21,24 @@ NR-AI-QA 是面向 NVIDIA Aerial 5G NR PHY 的测试与质量分析项目。它�
 Python 3.10+：
 
 ```bash
-python -m pip install -r requirements-dashboard.txt -r environment/requirements-stage3.txt
+python -m pip install -r requirements-dashboard.txt -r environment/requirements-ai.txt
 PYTHONPATH=src python -m streamlit run src/nr_ai_qa/dashboard/app.py
 ```
 
-公开快照位于 `data/replay/release_v243/`，包含历史来源与摘要；原始服务器报告不随公开包分发。Replay 并非新的 GPU 测试。
+公开快照位于 `data/replay/current/`，包含历史来源与摘要；原始服务器报告不随公开包分发。Replay 并非新的 GPU 测试。
+
+## 当前命令
+
+```bash
+# 查看覆盖规划与回归工作流的可用命令
+PYTHONPATH=src python -m nr_ai_qa.coverage.adaptive_cli --help
+PYTHONPATH=src python -m nr_ai_qa.regression.cli --help
+PYTHONPATH=src python -m nr_ai_qa.investigation.cli --help
+```
+
+覆盖引擎和调查流程使用真实历史证据作为部分输入；公开包不含私有报告，这些依赖不能由 Replay 自动替代。执行 GPU 工作流前需要配置受控运行环境。
+
+远程服务器默认只在服务器本机开放 Dashboard。可在自己的电脑终端运行 `ssh -L 8501:127.0.0.1:8501 <服务器用户名>@<服务器地址>`，保持连接后在自己电脑浏览器访问 <http://localhost:8501>。服务器上需要先运行上述 Streamlit 命令。
 
 ## 验证与复现范围
 
@@ -34,7 +47,7 @@ PYTHONPATH=src python -m streamlit run src/nr_ai_qa/dashboard/app.py
 公开 Host 测试：
 
 ```bash
-PYTHONPATH=src python -m pytest -q -p no:cacheprovider -m 'not historical_evidence' tests/ai tests/coverage_v2 tests/investigation tests/regression_v2 tests/dashboard/test_current_workflow.py tests/dashboard/test_public_filters.py tests/dashboard/test_release_portable.py
+PYTHONPATH=src python -m pytest -q -p no:cacheprovider -m 'not historical_evidence' tests/ai tests/coverage tests/investigation tests/regression tests/dashboard/test_current_workflow.py tests/dashboard/test_public_filters.py tests/dashboard/test_release_portable.py
 ```
 
 `historical_evidence` 测试需额外的私有历史报告，排除不代表通过。真实 GPU 运行还需要官方 SDK、容器、H20、固定配置和相应证据；不要将 Replay 当成 GPU 执行。

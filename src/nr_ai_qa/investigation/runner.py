@@ -8,9 +8,9 @@ import subprocess
 import time
 
 from nr_ai_qa.ai.gpu_execution import GpuExecutor
-from nr_ai_qa.coverage_v2.partitions import build_case
-from nr_ai_qa.coverage_v2.probe_pipeline import run_probe
-from nr_ai_qa.coverage_v2.reporting import write_json
+from nr_ai_qa.coverage.partitions import build_case
+from nr_ai_qa.coverage.probe_pipeline import run_probe
+from nr_ai_qa.coverage.reporting import write_json
 from nr_ai_qa.investigation.ai_investigator import validate_response
 from nr_ai_qa.investigation.cli import ROOT,load_run
 from nr_ai_qa.investigation.experiments import catalog,validate_experiment

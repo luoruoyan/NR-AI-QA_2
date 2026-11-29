@@ -3,12 +3,12 @@ import hashlib
 import json
 from pathlib import Path
 
-from nr_ai_qa.coverage_v2.gap_planner import load_baseline
+from nr_ai_qa.coverage.gap_planner import load_baseline
 from nr_ai_qa.investigation.models import AnomalyRecord, Hypothesis
 from nr_ai_qa.qa.runner import PINNED_COMMIT
 
 ROOT=Path(__file__).resolve().parents[3]
-MODEL=ROOT/'specs/coverage_models/pusch_v2_1.yaml'
+MODEL=ROOT/'specs/coverage_models/pusch.yaml'
 
 
 def file_hash(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()

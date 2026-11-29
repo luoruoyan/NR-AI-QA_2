@@ -20,12 +20,12 @@ HISTORICAL = {
     ('tests/ai/test_validation.py', 'test_semantic_duplicates_not_evaded_by_id_or_tags'),
     ('tests/ai/test_workflow.py', 'test_invalid_generation_stops_before_any_execution'),
     ('tests/ai/test_workflow.py', 'test_replay_workflow_is_repeatable_without_credentials'),
-    ('tests/coverage_v2/test_v22_planner.py', 'test_candidate_cannot_expand_domain_or_change_oracle'),
-    ('tests/coverage_v2/test_v22_planner.py', 'test_gaps_requalified_and_independent_predicate_coverage'),
-    ('tests/coverage_v2/test_v22_planner.py', 'test_mock_candidates_validate_and_duplicate_is_rejected'),
-    ('tests/coverage_v2/test_v22_planner.py', 'test_model_and_oracle_tampering_rejected'),
-    ('tests/coverage_v2/test_v22_planner.py', 'test_replay_uses_recorded_response_without_live_transport'),
-    ('tests/coverage_v2/test_v22_planner.py', 'test_unknown_candidate_and_requirement_are_rejected'),
+    ('tests/coverage/test_coverage_planner.py', 'test_candidate_cannot_expand_domain_or_change_oracle'),
+    ('tests/coverage/test_coverage_planner.py', 'test_gaps_requalified_and_independent_predicate_coverage'),
+    ('tests/coverage/test_coverage_planner.py', 'test_mock_candidates_validate_and_duplicate_is_rejected'),
+    ('tests/coverage/test_coverage_planner.py', 'test_model_and_oracle_tampering_rejected'),
+    ('tests/coverage/test_coverage_planner.py', 'test_replay_uses_recorded_response_without_live_transport'),
+    ('tests/coverage/test_coverage_planner.py', 'test_unknown_candidate_and_requirement_are_rejected'),
     ('tests/investigation/test_investigation.py', 'test_historical_classification_requires_observed_injection'),
 }
 

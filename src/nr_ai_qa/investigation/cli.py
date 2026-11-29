@@ -7,7 +7,7 @@ import re
 
 import yaml
 from nr_ai_qa.ai.llm_client import LlmClient, LlmError
-from nr_ai_qa.coverage_v2.reporting import write_json
+from nr_ai_qa.coverage.reporting import write_json
 from nr_ai_qa.investigation.ai_investigator import ask
 from nr_ai_qa.investigation.experiments import catalog
 from nr_ai_qa.investigation.registry import ROOT,MODEL,file_hash,hypotheses,load_anomalies
