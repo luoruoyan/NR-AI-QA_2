@@ -207,9 +207,9 @@ PYTHONPATH=src python -m nr_ai_qa.ldpc.cli --help
 | 指定 3-way 子域 | 18 / 18 | 23 / 25 |
 | 故障检测 | 4 / 4 | 10 / 10 |
 
-LDPC 历史 H20 运行包含 **33 个案例**：20 PASS、10 个受控故障符合预设检测条件、2 INCONCLUSIVE、1 个已知组件差异。每类受控故障至少有一次清洁对照，但这不足以估计误报率；扰码检查的范围也有限。历史 LDPC/PUSCH GPU pytest 曾有 **66 passed**，但这一完整批次早于后续 LDPC 适配器修改；之后在较新的历史源码上有 39 个选定节点通过。两轮各五案例的服务器基线比较记录为 `COMPARABLE_EXACT / COMPARABLE_PASS`。这些是不同批次，不能相加为独立覆盖量。
+LDPC 历史 H20 运行包含 **33 个案例**：20 PASS、10 个受控故障符合预设检测条件、2 INCONCLUSIVE、1 个已知组件差异。每类受控故障至少有一次清洁对照，但这不足以估计误报率；扰码检查的范围也有限。2026-11-30 在 H20 固定容器上重新运行的 LDPC/PUSCH 回归为 **66 pytest 节点 passed**；部分节点为宿主检查，不能理解为 66 个独立 GPU 案例或新增覆盖目标。本批未在启动前专门捕获 source manifest，也未完成逐项覆盖证据资格审计，详见 [本次回归与限制](docs/ldpc_v1_1/gpu_regression_20261130.md)。历史两轮各五案例的服务器基线比较记录为 `COMPARABLE_EXACT / COMPARABLE_PASS`。这些是不同批次，不能相加为独立覆盖量。
 
-当前工程的 LDPC 自动批次续跑与完整回归资产接入仍未完成，状态为 `HOST_IMPLEMENTATION_PARTIAL`。当前源码没有新的 GPU 验收；不能将历史服务器源码的 GPU 资格自动转移到当前源码。公开 Host 测试与 Dashboard Replay 也不能代替真实 GPU 验收。完整 LDPC 观察见 [历史执行与结果](docs/ldpc_v1/11_results.md)，当前缺口见 [工程状态](docs/ldpc_v1_1/host_completion_final_report.md)。
+当前工程的 LDPC 自动批次续跑与完整回归资产接入仍未完成，状态为 `HOST_IMPLEMENTATION_PARTIAL`。新执行的 66 节点回归不能替代 LDPC 覆盖闭环与完整 GPU 证据资格验收；历史服务器源码的 GPU 资格也不能自动转移到其他源码。公开 Host 测试与 Dashboard Replay 不能代替真实 GPU 执行。完整 LDPC 观察见 [历史执行与结果](docs/ldpc_v1/11_results.md)，当前缺口见 [工程状态](docs/ldpc_v1_1/host_completion_final_report.md)。
 
 ## 已知限制
 
