@@ -5,37 +5,37 @@
   "binary_files": [
     {
       "path": "docs/final_release/screenshots/ai.png",
-      "tracked": false,
+      "tracked": true,
       "reason": "BINARY_REVIEW_REQUIRED"
     },
     {
       "path": "docs/final_release/screenshots/coverage.png",
-      "tracked": false,
+      "tracked": true,
       "reason": "BINARY_REVIEW_REQUIRED"
     },
     {
       "path": "docs/final_release/screenshots/coverage_ldpc.png",
-      "tracked": false,
+      "tracked": true,
       "reason": "BINARY_REVIEW_REQUIRED"
     },
     {
       "path": "docs/final_release/screenshots/coverage_pusch.png",
-      "tracked": false,
+      "tracked": true,
       "reason": "BINARY_REVIEW_REQUIRED"
     },
     {
       "path": "docs/final_release/screenshots/investigation.png",
-      "tracked": false,
+      "tracked": true,
       "reason": "BINARY_REVIEW_REQUIRED"
     },
     {
       "path": "docs/final_release/screenshots/overview.png",
-      "tracked": false,
+      "tracked": true,
       "reason": "BINARY_REVIEW_REQUIRED"
     },
     {
       "path": "docs/final_release/screenshots/regression.png",
-      "tracked": false,
+      "tracked": true,
       "reason": "BINARY_REVIEW_REQUIRED"
     },
     {

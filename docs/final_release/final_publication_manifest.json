@@ -45,7 +45,7 @@
       "path": ".github/workflows/host.yml",
       "sha256": "062bbd4f1c64bac811a10e3e6236f84619d42da445777eea95aba60de69a55b4",
       "size": 745,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": ".gitignore",
@@ -153,13 +153,13 @@
       "path": "data/replay/final_release/snapshot.json",
       "sha256": "f4493d0cc1829322bafe142e2a176b4f7e6d0ddac8df491dc5f5c984d3c9efb2",
       "size": 287271,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "data/replay/final_release/snapshot.sha256",
       "sha256": "7ae496894786867ca37a838001d602e78bca4f928aeee8abc5d912ec1b8a9e1f",
       "size": 65,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "data/replay/ldpc/snapshot.json",
@@ -177,13 +177,13 @@
       "path": "data/replay/ldpc_e2e/snapshot.json",
       "sha256": "4cecb1c7f99c7ede623a243856c549c968f7f1f35806067eb82f6f809807b9a6",
       "size": 41109,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "data/replay/ldpc_e2e/snapshot.sha256",
       "sha256": "94249cc032746154629f786e04901f6cb92e04c782496361d3e24c1d250f5940",
       "size": 65,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "data/replay/ldpc_v1_1/snapshot.json",
@@ -201,247 +201,247 @@
       "path": "docs/final_release/ai_workflow.md",
       "sha256": "9b9e616963f50768bed08dd1290291b7e95a95736dafbe402de26ede5e138471",
       "size": 502,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/anomaly_investigations.md",
       "sha256": "c356b57360a5836e08a9445e3aceb21a5efbe5b341c3d23929ef62f180848af5",
       "size": 513,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/architecture.md",
       "sha256": "c913e20b08c5a9aa1a19c52fe8aaa6edda0106801e0bb1089134f01e7ea2b80f",
       "size": 474,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/artifact_inventory.md",
       "sha256": "d56dd0f90a4be31a507315de6868be9ba5d6dbb546c03d4f67d593f223a1ae3a",
       "size": 1123,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/cleanup_plan.json",
       "sha256": "36fbd7470ac7cca6dbbfba4d8281af555cab274a6405c6d30f7e893254bea738",
       "size": 49966,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/coverage_analysis.md",
       "sha256": "0f71fe001a3f05001f13c843d3496e192748e40d678cdc635331d441bc9c5928",
       "size": 356,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/dashboard_design.md",
       "sha256": "0a509d8eb409766798a7c9285fc00fdd0310f0de0cf9113d2fbe916147ef4522",
       "size": 1633,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/environment.md",
       "sha256": "86c7c456a2532a17737c24ecec19ff75d0fa406760a82055d85bac82084bcf66",
       "size": 568,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/final_artifact_map.json",
       "sha256": "8af2ed5b0f698df68582b8a8029745a4e8665542370853851953911445557967",
       "size": 628,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/final_dashboard_snapshot.json",
       "sha256": "77085d27b3380fc0741516736cc8731fcf6d63c71057024cf2dc02bef58b8771",
       "size": 219,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/final_evidence_registry.json",
       "sha256": "371e8ee0adcbc1afc279285027248818a9049e2378851601fe0630349dde270d",
       "size": 82574,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/final_github_publication.json",
-      "sha256": "046ade46861386c09a6c4799928d38d1b01ee77f9bc290c24c68a6115d55562c",
-      "size": 277,
-      "tracked": false
+      "sha256": "d94cbf169c19c56a6e3a8c695f14a031e9d557cef571855bef29c6eddbb84c93",
+      "size": 366,
+      "tracked": true
     },
     {
       "path": "docs/final_release/final_release_validation.json",
-      "sha256": "a657c1d58200d6da9bc53fce81b645b859d3226cb668398944d34a92a0a244c9",
-      "size": 3311,
-      "tracked": false
+      "sha256": "084b93cef67aa643d0f02c717a77835da21e5dbc649f92fd64408199de7da270",
+      "size": 3477,
+      "tracked": true
     },
     {
       "path": "docs/final_release/final_source_manifest.json",
       "sha256": "a589aeec157bf7d5f264d29b501ba54374bdf494273004f09d9223cf3519fab3",
       "size": 126537,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/github_publication.md",
-      "sha256": "2653697abd5c11d474c51ffc7d0b06053410b3628dba0340ec9876b89e5f4323",
-      "size": 313,
-      "tracked": false
+      "sha256": "09379b2728470f7276d72e199658d0398403851eaad7f06b1cddd6519e0631a0",
+      "size": 696,
+      "tracked": true
     },
     {
       "path": "docs/final_release/known_limitations.md",
       "sha256": "b9e3c2a99689e3808ec0a60c701a4ebeb293c2d7aec3aa29261d8623f992db18",
       "size": 971,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/ldpc_results.md",
       "sha256": "30258a9d30b075858baa6085665010c85572a964e7f0d2084198038a56e8dd7c",
       "size": 614,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/migration_audit.md",
       "sha256": "8adc9ab14540c98be8cdb9783eb9a0553d010d80e027e27bbf7d5040bc99fdf8",
       "size": 1097,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/pusch_results.md",
       "sha256": "8566c4cc3f9ff33c15875141819ab04cc9ae452e0fa1c7e92cb4f763b18ad111",
       "size": 702,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/regression_and_gates.md",
       "sha256": "2ec979c43a495dac4ba302d7fefcfeb0a0ec1364cde22573b3bbdb67bee369fd",
       "size": 489,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/release_notes.md",
       "sha256": "eeb70f5115250088d6c19c91570359336741de8219b47785aaf86af94cac4071",
       "size": 905,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/reproducibility.md",
       "sha256": "787e7a7e19960bd00867b23a728e224aa5e0edd61c656cf5b3444aca170b47d9",
       "size": 1066,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/rights_review.json",
       "sha256": "530afe90f27925a8192a6e11052ac82595e112476c8cd6891c34e81b68283051",
       "size": 2457,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/runtime_source_traceability.json",
       "sha256": "6b3b749241d1a43cb93dcff7563a4dd0d352b074e4ae40cfb49d5130f89a6dd4",
       "size": 575,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/scenario_code_map.json",
       "sha256": "c76320fbbd199e485580b0c7879f43a122055c8cdec3d7053158591c60c4343a",
       "size": 9355,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/scenario_scope.md",
       "sha256": "5886ba353d1a722bc2c5e147e0f4c39dfc2d73930b17ee17f95626077f652d4e",
       "size": 336,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/screenshots/ai.png",
       "sha256": "6553ef46c5282581d895d025040a800e307c16575716065506a0b688411ff116",
       "size": 117153,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/screenshots/coverage.png",
       "sha256": "07160c63d0739e9b07cd9404c09e542afdb2beca9d67a0c31614a18b4ed0eb6b",
       "size": 98315,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/screenshots/coverage_ldpc.png",
       "sha256": "453580abbb13b18e0655a7e5fb7d02521db8385f5f3fb02b78641e240da87741",
       "size": 98031,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/screenshots/coverage_pusch.png",
       "sha256": "f2e5974f9f8e34902a456d250f42b32adb2ad779dce39d33548d5a554dea6127",
       "size": 98674,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/screenshots/investigation.png",
       "sha256": "20b0b75c7a204d76e01a99a14a09b86f4f7a61bfdb7412e8ffac25c20d86b710",
       "size": 83571,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/screenshots/overview.png",
       "sha256": "042c587acfa5eb03fafc69ea93d59988cfdd28b763b9e70540c79f3499c995d3",
       "size": 122564,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/screenshots/regression.png",
       "sha256": "3f9f2d7282f54e07a7c2ca8577961a35ea12af15e7beea28873fdcc941a940fb",
       "size": 104859,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/source_inventory.md",
       "sha256": "eda855f2883307061645ae9b4fd96c137ac910f3bd6805c571dd17898de80405",
       "size": 1647,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/final_release/source_traceability.md",
       "sha256": "5da6bdd8bacf64c61fa5dfb6540616874f80db1a7569c8205041dab6d8fa7747",
       "size": 493,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/ldpc_e2e/01_source_audit.md",
       "sha256": "8d0098e6c9fc863c00a23b04daaab70ea1f3cb4a5a173430e75efbafe83534b4",
       "size": 1990,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/ldpc_e2e/03_ai_risk_analysis.md",
       "sha256": "ff8a541064b870f6103ffc58ec3eba505b02fb1b25c526e05dafdf2b1a5af890",
       "size": 1465,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/ldpc_e2e/09_adaptive_regression.md",
       "sha256": "10199645867d3c7a400d0e113595414886b2761d43eed1226d403c7ea0f70fc0",
       "size": 695,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/ldpc_e2e/10_recovery.md",
       "sha256": "a38ba0987a8b1e99aa3dd4d8d6535caad70f45551e7288f9e498ece49ce805f5",
       "size": 969,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/ldpc_e2e/12_final_results.md",
       "sha256": "6873847960d4f8dac75ae802f10ff7ef324f0725a204cc5a8469ddab123fb0ea",
       "size": 3082,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/ldpc_e2e/14_execution_unblocking.md",
       "sha256": "d73be6569dbe3b30ece2b6983770366d58d7a35c237d6c361302e19820d029b5",
       "size": 7738,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "docs/ldpc_v1/00_repository_audit.md",
@@ -657,19 +657,19 @@
       "path": "scripts/audit_final_publication.py",
       "sha256": "36797046359dddf096049f1eb1a33d8867ba536080a7f3fe49b05b49393336f3",
       "size": 3677,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "scripts/build_final_inventory.py",
       "sha256": "84d206b29859d125d177ae842431656d90342ab5111b28b33ba5fb94e0959c3c",
       "size": 9340,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "scripts/build_final_replay.py",
       "sha256": "fdcf1c5e878ef6c61ac4a1f9d6f2c1d4147fc99bfa81ad834b1f7681726a1a97",
       "size": 20630,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "scripts/combine_ldpc_evidence.py",
@@ -1011,7 +1011,7 @@
       "path": "src/nr_ai_qa/dashboard/final_registry.py",
       "sha256": "9dddcc01e4426c75c9faa19b3a0dff3555294e8282881ee9e07f465eb5db05ed",
       "size": 5578,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "src/nr_ai_qa/dashboard/ldpc.py",
@@ -1143,7 +1143,7 @@
       "path": "src/nr_ai_qa/ldpc/budget.py",
       "sha256": "d1cbc05617a99fe2bb681efdf953b33ae2e0a888e5bcf71253916bcba68a9cb0",
       "size": 5254,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "src/nr_ai_qa/ldpc/cli.py",
@@ -1605,7 +1605,7 @@
       "path": "tests/dashboard/browser_smoke.py",
       "sha256": "1a4e5094fa5bd310fb1a039e3f43ff7f8c6e006621450f4b1ed894aad59efd52",
       "size": 6158,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "tests/dashboard/test_current_workflow.py",
@@ -1617,13 +1617,13 @@
       "path": "tests/dashboard/test_final_inventory.py",
       "sha256": "a57f0e2419e4a41cd9f87af9b38d1cafccde7d3ecdd129ca9e86a626e98e5b6c",
       "size": 532,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "tests/dashboard/test_final_registry.py",
       "sha256": "874fccfdcc721ee20df019e4abe07bfef69438ddf13bf55d705cc41f7e699667",
       "size": 3862,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "tests/dashboard/test_public_filters.py",
@@ -1713,13 +1713,13 @@
       "path": "tests/ldpc_ai_qa/test_ai_priority_effect.py",
       "sha256": "d98c4620a3ca5b1e2d085712fbfb50f7a3164a369152cd15d35abbb556b8c3ae",
       "size": 3100,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "tests/ldpc_ai_qa/test_atomic_checkpoint.py",
       "sha256": "b76a7f07b820d2fbb12366246b9ab196fc2bf5d54641aa7f55fa7b4470924d9d",
       "size": 886,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "tests/ldpc_ai_qa/test_bank.py",
@@ -1731,19 +1731,19 @@
       "path": "tests/ldpc_ai_qa/test_batch_recovery_assessment.py",
       "sha256": "09c2c313f9e06011eed7fbbb41971ef55aa4cd035327697731ce4a35b6beded4",
       "size": 2926,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "tests/ldpc_ai_qa/test_budget_integration.py",
       "sha256": "9f79494ca5786ec156b473aea0ae761b5ff5010394af6dd31797d1a37af19237",
       "size": 3888,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "tests/ldpc_ai_qa/test_budget_ledger.py",
       "sha256": "6a4843f0a07c5342765da78e43f1b2f80efbfeb3042d4cf88b62066e82ef2071",
       "size": 3233,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "tests/ldpc_ai_qa/test_closure.py",
@@ -1761,13 +1761,13 @@
       "path": "tests/ldpc_ai_qa/test_e2e_dashboard.py",
       "sha256": "928e70563b3635b2a0afac903eb1d52c2569868eb9d225805ae9c1d3bb3eafc1",
       "size": 2145,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "tests/ldpc_ai_qa/test_existing_batch_guard.py",
       "sha256": "5953fbb1268974c2b3a1b8da20276a403f02031af06f8fb99e814cc07f89b80d",
       "size": 1467,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "tests/ldpc_ai_qa/test_feedback.py",
@@ -1779,13 +1779,13 @@
       "path": "tests/ldpc_ai_qa/test_formal_regression.py",
       "sha256": "e816be93f9833646eeceef9905d2b6c6bc4e3d9fe9d4cded7f9294e3598c2fc6",
       "size": 5709,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "tests/ldpc_ai_qa/test_live_risk_evidence.py",
       "sha256": "506a2c336a52e25a8b87dc935c9523771098a256b9c95e0e355947639ec5cca9",
       "size": 3384,
-      "tracked": false
+      "tracked": true
     },
     {
       "path": "tests/ldpc_ai_qa/test_model.py",

@@ -1,7 +1,7 @@
 {
   "PROJECT_CONSOLIDATED": "PARTIAL_STATIC_AND_EVIDENCE_INVENTORY_COMPLETE_RUNTIME_IMPORTS_NOT_RECORDED",
   "DASHBOARD_VALIDATED": "BROWSER_RENDERED_FIVE_PAGES",
-  "PUBLIC_REPLAY_VALIDATED": "ISOLATED_CLONE_WITH_WORKTREE_OVERLAY",
+  "PUBLIC_REPLAY_VALIDATED": "CLEAN_LOCAL_CLONE_OF_RELEASE_SOURCE",
   "GITHUB_PUBLISHED": "NOT_PUSHED_AT_VALIDATION",
   "GPU_EVIDENCE_QUALIFIED": "RECORDED_SOURCE_ONLY_CURRENT_REQUALIFICATION_REQUIRED",
   "KNOWN_LIMITATIONS_RETAINED": true,
@@ -13,7 +13,9 @@
   "isolated_host": {
     "passed": 357,
     "historical_deselected": 43,
-    "scope": "local clone with current overlay, GPU disabled, credentials unset"
+    "scope": "clean local clone; GPU disabled; credentials unset; private reports absent",
+    "tested_source_commit": "1fde807666273e5197f29226f75374636e70fa64",
+    "log_sha256": "bfc5c10e45db2e5a86148fa09a581666a6da21986c3371aace6c545b7b5dfda4"
   },
   "pusch_additional_host": {
     "portable_passed": 6,
