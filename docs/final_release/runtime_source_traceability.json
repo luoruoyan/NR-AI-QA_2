@@ -1,0 +1,12 @@
+{
+  "runtime_python_modules": "NOT_RECORDED",
+  "observed_entrypoint": "nr_ai_qa.ldpc.gpu_worker",
+  "source_manifests": [
+    "reports/ldpc_v1/e2e-final-coverage-20261130-r2/source_manifest.json",
+    "reports/ldpc_v1/e2e-final-faults-20261130-r2/source_manifest.json"
+  ],
+  "gpu_test_collection": "reports/ldpc_e2e/gpu-pytest-collect-20261130.log",
+  "host_test_log": "reports/ldpc_v1_1/host-e2e-final-20261130-r4/host_tests.log",
+  "native_runtime": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_01/runtime_loaded.json",
+  "sdk": "EXTERNAL_SDK_NOT_DISTRIBUTED"
+}

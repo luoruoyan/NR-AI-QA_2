@@ -1,0 +1,9 @@
+{
+  "path": "data/replay/final_release/snapshot.json",
+  "sha256": "f4493d0cc1829322bafe142e2a176b4f7e6d0ddac8df491dc5f5c984d3c9efb2",
+  "schema_version": 1,
+  "scenario_counts": {
+    "PUSCH": 27,
+    "LDPC": 34
+  }
+}

@@ -9,8 +9,24 @@ from nr_ai_qa.regression.core_provenance import qualify_core
 from nr_ai_qa.ldpc.execution import check_plan, freeze_plan
 
 
-def make_candidate(case, evidence_ids, evidence_digest, *, evidence_status):
+def make_candidate(case, evidence_ids, evidence_digest, *, evidence_status, kind='BG_BOUNDARY'):
     case = validate_case(case).model_dump(mode='json')
+    if kind == 'RV_RATE_MATCHING':
+        if case['test_type'] != 'rv' or case['rv'] not in (0, 1, 2, 3):
+            raise ValueError('RV candidate must use a registered legal RV case')
+        row = {'regression_id': 'LDPC-RV-' + case['case_id'], 'regression_revision': 1,
+               'origin_anomaly_id': 'LDPC-STANDALONE-RV', 'classification': 'RV_BEHAVIOR_MONITORING',
+               'test_case': case, 'input_sha256': digest(case), 'requirement_ids': ['R-RM'],
+               'coverage_obligation_ids': [], 'required_oracle_ids': ['native_geometry', 'rate_matching_bits'],
+               'evidence_ids': list(evidence_ids), 'evidence_digest': evidence_digest, 'evidence_status': evidence_status,
+               'review_status': 'PENDING_REVIEW', 'change_categories': ['PHY_COMPONENT_CHANGE', 'SDK_API_CHANGE'],
+               'affected_modules': ['rate_matching', 'ldpc_decoder'], 'execution_type': 'GPU_EXPERIMENT',
+               'applicability_scope': 'Registered input and RV only; no implicit standalone recovery guarantee',
+               'expected_verdict_policy': 'STANDALONE_RV_OBSERVATIONAL' if case['rv'] else 'REGISTERED_CASE_POLICY'}
+        row['candidate_sha256'] = candidate_digest(row)
+        return row
+    if kind != 'BG_BOUNDARY':
+        raise ValueError('Unsupported regression candidate type')
     if case['case_id'] != 'BG-R067' or case['test_type'] != 'bg_probe':
         raise ValueError('Only the registered component boundary is supported')
     row = {'regression_id': 'LDPC-BG-BOUNDARY', 'regression_revision': 1,

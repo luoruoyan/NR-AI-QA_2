@@ -1,0 +1,19 @@
+{
+  "PUSCH": {
+    "adapter": "src/nr_ai_qa/adapters/pusch_adapter.py",
+    "test": "tests/pusch",
+    "run": "v22-20261127",
+    "artifact": "SERVER_ARCHIVE:reports/coverage_v2/v22-20261127/coverage_snapshot_after.json",
+    "dashboard": "data/replay/final_release/snapshot.json"
+  },
+  "LDPC": {
+    "adapter": "src/nr_ai_qa/adapters/ldpc_adapter.py",
+    "test": "tests/ldpc",
+    "run": [
+      "e2e-final-coverage-20261130-r2",
+      "e2e-final-faults-20261130-r2"
+    ],
+    "artifact": "reports/ldpc_e2e/verified-current-20261130-r4/coverage_matrix.json",
+    "dashboard": "data/replay/final_release/snapshot.json"
+  }
+}

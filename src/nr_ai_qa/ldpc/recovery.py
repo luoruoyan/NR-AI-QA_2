@@ -155,6 +155,42 @@ def reconcile_ldpc(folder, identity):
         return {'status': 'NEEDS_MANUAL_REVIEW', 'reason': 'Qualification failed'}
 
 
+def assess_batch_recovery(root, plan, identity, ledger, bundle_refs):
+    """Requalify known case bundles; missing dispatch records are not proof of nonexecution."""
+    root = Path(root).resolve()
+    cases = check_plan(plan, identity)
+    snapshot = ledger.snapshot()
+    if not isinstance(bundle_refs, dict):
+        raise ValueError('Invalid recovery bundle index')
+    results = []
+    for case in cases:
+        cid = case['case_id']
+        attempts = [row for row in snapshot['attempts']
+                    if row['plan_sha256'] == plan['plan_sha256'] and row['case_id'] == cid]
+        state = 'NEEDS_MANUAL_REVIEW'
+        reason = 'No complete evidence and dispatch binding'
+        if len(attempts) == 1 and attempts[0]['input_sha256'] == digest(case) and attempts[0]['status'] == 'EXECUTED':
+            ref = bundle_refs.get(cid)
+            if isinstance(ref, dict):
+                folder = (root / str(ref.get('folder', ''))).resolve()
+                bound = ref.get('identity') or {}
+                valid = (folder.is_relative_to(root) and bound.get('run_id') == identity.get('run_id') and
+                         bound.get('case_id') == cid and bound.get('input_sha256') == digest(case) and
+                         bound.get('plan_sha256') == plan['plan_sha256'] and
+                         all(bound.get(k) == identity.get(k) for k in
+                             ('source_sha256', 'oracle_sha256', 'model_sha256', 'sdk_commit')))
+                if valid:
+                    verdict = reconcile_ldpc(folder, bound)
+                    if verdict['status'] in {'RECOVERED_VALIDATED', 'ALREADY_COUNTED_NO_REEXECUTION'}:
+                        state, reason = 'EVIDENCE_QUALIFIED', verdict['status']
+                    else:
+                        state, reason = verdict['status'], verdict.get('reason', 'Qualification failed')
+        results.append({'case_id':cid, 'state':state, 'reason':reason})
+    return {'run_id':identity.get('run_id'), 'plan_sha256':plan['plan_sha256'], 'cases':results,
+            'ready_case_ids':[], 'new_gpu_executions':0, 'remaining_budget':snapshot['remaining_slots'],
+            'status':'NEEDS_MANUAL_REVIEW' if any(x['state'] != 'EVIDENCE_QUALIFIED' for x in results) else 'RECOVERED_VALIDATED'}
+
+
 def prepare_case_bundle(folder, *, identity, plan, case, result, probe, raw_arrays,
                         container_log, source_before, source_after, runtime, image_before, image_after,
                         returncode):

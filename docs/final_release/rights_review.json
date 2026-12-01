@@ -1,0 +1,52 @@
+{
+  "screenshots": [
+    {
+      "path": "docs/final_release/screenshots/overview.png",
+      "sha256": "042c587acfa5eb03fafc69ea93d59988cfdd28b763b9e70540c79f3499c995d3",
+      "review": "GENERATED_FROM_SANITIZED_OFFLINE_DASHBOARD",
+      "raw_iq_or_credentials": "NOT_PRESENT_IN_SOURCE_REGISTRY"
+    },
+    {
+      "path": "docs/final_release/screenshots/coverage.png",
+      "sha256": "07160c63d0739e9b07cd9404c09e542afdb2beca9d67a0c31614a18b4ed0eb6b",
+      "review": "GENERATED_FROM_SANITIZED_OFFLINE_DASHBOARD",
+      "raw_iq_or_credentials": "NOT_PRESENT_IN_SOURCE_REGISTRY"
+    },
+    {
+      "path": "docs/final_release/screenshots/ai.png",
+      "sha256": "6553ef46c5282581d895d025040a800e307c16575716065506a0b688411ff116",
+      "review": "GENERATED_FROM_SANITIZED_OFFLINE_DASHBOARD",
+      "raw_iq_or_credentials": "NOT_PRESENT_IN_SOURCE_REGISTRY"
+    },
+    {
+      "path": "docs/final_release/screenshots/investigation.png",
+      "sha256": "20b0b75c7a204d76e01a99a14a09b86f4f7a61bfdb7412e8ffac25c20d86b710",
+      "review": "GENERATED_FROM_SANITIZED_OFFLINE_DASHBOARD",
+      "raw_iq_or_credentials": "NOT_PRESENT_IN_SOURCE_REGISTRY"
+    },
+    {
+      "path": "docs/final_release/screenshots/regression.png",
+      "sha256": "3f9f2d7282f54e07a7c2ca8577961a35ea12af15e7beea28873fdcc941a940fb",
+      "review": "GENERATED_FROM_SANITIZED_OFFLINE_DASHBOARD",
+      "raw_iq_or_credentials": "NOT_PRESENT_IN_SOURCE_REGISTRY"
+    },
+    {
+      "path": "docs/final_release/screenshots/coverage_pusch.png",
+      "sha256": "f2e5974f9f8e34902a456d250f42b32adb2ad779dce39d33548d5a554dea6127",
+      "review": "GENERATED_FROM_SANITIZED_OFFLINE_DASHBOARD",
+      "raw_iq_or_credentials": "NOT_PRESENT_IN_SOURCE_REGISTRY"
+    },
+    {
+      "path": "docs/final_release/screenshots/coverage_ldpc.png",
+      "sha256": "453580abbb13b18e0655a7e5fb7d02521db8385f5f3fb02b78641e240da87741",
+      "review": "GENERATED_FROM_SANITIZED_OFFLINE_DASHBOARD",
+      "raw_iq_or_credentials": "NOT_PRESENT_IN_SOURCE_REGISTRY"
+    }
+  ],
+  "screenshot_font": "WenQuanYi Zen Hei; GPL-2 with font embedding exception and M+ Fonts License; font file not distributed",
+  "sdk": "EXCLUDED_FROM_PUBLICATION",
+  "raw_reports_iq_npz": "EXCLUDED_FROM_PUBLICATION",
+  "3gpp_bg_shift_parity_tables": "NOT_INCLUDED_IN_NEW_RELEASE_FILES",
+  "project_root_license": "NOT_DECLARED",
+  "rights_scope": "Automated and source review; no legal certification or new license is asserted."
+}

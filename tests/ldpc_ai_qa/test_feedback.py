@@ -51,6 +51,10 @@ def test_risk_schema_and_replay(tmp_path):
 
 def test_live_unavailable_does_not_claim_call(monkeypatch):
     from nr_ai_qa.ldpc.feedback import advise
+    # This host unit test supplies a marked fixture rather than requiring private server reports.
+    monkeypatch.setattr('nr_ai_qa.dashboard.ldpc.load_ldpc', lambda: {
+        'run_id':'fixture-run', 'investigation':{'anomalies':[]}, 'coverage':{}, 'gaps':[], 'requirements':[]})
+    monkeypatch.setattr('nr_ai_qa.ldpc.feedback.verified_historical_evidence', lambda _: ['FIXTURE-EVIDENCE'])
     for k in ['LLM_API_KEY','OPENAI_API_KEY','DASHSCOPE_API_KEY','LLM_MODEL','OPENAI_MODEL']:
         monkeypatch.delenv(k,raising=False)
     a=advise(bundle(),'live')
@@ -98,6 +102,16 @@ def test_zero_live_budget_never_calls_provider(monkeypatch):
     from nr_ai_qa.ldpc.feedback import advise
     monkeypatch.setenv('LLM_API_KEY', 'placeholder-for-host-test')
     monkeypatch.setenv('LLM_MODEL', 'example-model')
+    result = advise(bundle(), 'live', max_llm_calls=0)
+    assert result['status'] == 'BUDGET_EXHAUSTED'
+    assert result['live_calls'] == 0 and result['calls'] == []
+
+
+def test_zero_live_budget_does_not_read_private_evidence(monkeypatch):
+    from nr_ai_qa.ldpc.feedback import advise
+    def forbidden():
+        raise AssertionError('zero budget must not inspect historical evidence')
+    monkeypatch.setattr('nr_ai_qa.dashboard.ldpc.load_ldpc', forbidden)
     result = advise(bundle(), 'live', max_llm_calls=0)
     assert result['status'] == 'BUDGET_EXHAUSTED'
     assert result['live_calls'] == 0 and result['calls'] == []

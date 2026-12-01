@@ -45,6 +45,22 @@ def check_plan(plan, identity):
     return cases
 
 
+def reserve_plan(ledger, plan, identity):
+    """Reserve conservative slots for a frozen batch before dispatch.
+
+    Faults use clean and injected paths; AWGN reserves every declared frame.
+    A reserved attempt is not refunded when execution status is unknown.
+    """
+    cases = check_plan(plan, identity)
+    entries = []
+    for case in cases:
+        slots = case['samples'] if case['test_type'] == 'awgn' else (2 if case['test_type'] == 'fault' else 1)
+        attempt_id = 'ATT-' + digest({'plan_sha256': plan['plan_sha256'], 'case_id': case['case_id']})[:32]
+        entries.append((attempt_id, case['case_id'], plan['plan_sha256'], slots, digest(case), 0))
+    ledger.reserve_batch(entries)
+    return [entry[0] for entry in entries]
+
+
 def validate_requested_plan(request, plan, identity, bundle, max_cases, max_seconds, max_llm_calls):
     """Validate a prepared request against current inputs; this is not user authorization."""
     if request.get('status') != 'READY_FOR_GPU_AUTHORIZATION':
