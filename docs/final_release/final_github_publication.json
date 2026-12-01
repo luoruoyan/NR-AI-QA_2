@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/luoruoyan/NR-AI-QA_2",
+  "status": "LOCAL_PREPARED",
+  "commit": "PENDING_METADATA_COMMIT",
+  "branch": "release/final-pusch-ldpc",
+  "pr": "NOT_CREATED",
+  "scope": "Packaging-time local snapshot; consult remote branch for current publication status.",
+  "validated_source_commit": "1fde807666273e5197f29226f75374636e70fa64"
+}

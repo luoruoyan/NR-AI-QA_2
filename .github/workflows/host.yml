@@ -1,0 +1,24 @@
+name: Portable host and replay
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install portable dependencies
+        run: python -m pip install -r requirements-dashboard.txt -r environment/requirements-ai.txt
+      - name: Host and offline replay tests
+        env:
+          PYTHONPATH: src
+          CUDA_VISIBLE_DEVICES: ''
+        run: >-
+          python -m pytest -q -p no:cacheprovider -m 'not historical_evidence'
+          tests/ai tests/coverage tests/investigation tests/regression tests/ldpc_ai_qa tests/dashboard

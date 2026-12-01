@@ -26,7 +26,8 @@ def test_dashboard_ldpc_replay_page_renders_and_reports_source_difference():
     app = AppTest.from_file('src/nr_ai_qa/dashboard/app.py', default_timeout=15).run()
     app.sidebar.radio[0].set_value('覆盖与测试规划').run()
     assert not app.exception
-    if load_ldpc().get('current_source_qualification', {}).get('status') == 'GPU_REQUALIFICATION_REQUIRED':
+    from nr_ai_qa.dashboard.final_registry import load_registry
+    if load_registry()['scenarios']['LDPC']['current_source_qualification'] == 'REQUALIFICATION_REQUIRED':
         assert any('待复验' in element.value for element in app.warning)
     else:
         assert not any('待复验' in element.value for element in app.warning)
@@ -37,8 +38,8 @@ def test_dashboard_describes_one_ldpc_workflow_without_version_split():
     app = AppTest.from_file('src/nr_ai_qa/dashboard/app.py', default_timeout=15).run()
     app.sidebar.radio[0].set_value('覆盖与测试规划').run()
     assert not app.exception
-    assert any('当前工程状态' in item.value for item in app.subheader)
-    assert any('历史 GPU 运行' in item.value for item in app.markdown)
+    assert any('PUSCH 测试域' in item.value for item in app.subheader)
+    assert any('LDPC 测试域' in item.value for item in app.subheader)
     assert not any('V1.1' in item.value for item in app.subheader)
 
 

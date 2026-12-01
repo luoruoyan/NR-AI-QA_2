@@ -1,0 +1,55 @@
+{
+  "status": "MANUAL_REVIEW_REQUIRED",
+  "secrets_findings": [],
+  "large_files": [],
+  "binary_files": [
+    {
+      "path": "docs/final_release/screenshots/ai.png",
+      "tracked": true,
+      "reason": "BINARY_REVIEW_REQUIRED"
+    },
+    {
+      "path": "docs/final_release/screenshots/coverage.png",
+      "tracked": true,
+      "reason": "BINARY_REVIEW_REQUIRED"
+    },
+    {
+      "path": "docs/final_release/screenshots/coverage_ldpc.png",
+      "tracked": true,
+      "reason": "BINARY_REVIEW_REQUIRED"
+    },
+    {
+      "path": "docs/final_release/screenshots/coverage_pusch.png",
+      "tracked": true,
+      "reason": "BINARY_REVIEW_REQUIRED"
+    },
+    {
+      "path": "docs/final_release/screenshots/investigation.png",
+      "tracked": true,
+      "reason": "BINARY_REVIEW_REQUIRED"
+    },
+    {
+      "path": "docs/final_release/screenshots/overview.png",
+      "tracked": true,
+      "reason": "BINARY_REVIEW_REQUIRED"
+    },
+    {
+      "path": "docs/final_release/screenshots/regression.png",
+      "tracked": true,
+      "reason": "BINARY_REVIEW_REQUIRED"
+    },
+    {
+      "path": "docs/ldpc_v1/dashboard.png",
+      "tracked": true,
+      "reason": "BINARY_REVIEW_REQUIRED"
+    },
+    {
+      "path": "docs/ldpc_v1_1/dashboard.png",
+      "tracked": true,
+      "reason": "BINARY_REVIEW_REQUIRED"
+    }
+  ],
+  "root_license": "NOT_DECLARED",
+  "third_party_rights": "MANUAL_RIGHTS_REVIEW_REQUIRED",
+  "note": "Pattern scanning cannot prove absence of secrets or establish redistribution rights."
+}

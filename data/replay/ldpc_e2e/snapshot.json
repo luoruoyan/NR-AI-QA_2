@@ -1,0 +1,1062 @@
+{
+  "schema_version": 1,
+  "execution_source": "LIVE_AND_HOST",
+  "run_id": "e2e-current-20261130-r2",
+  "overall_status": "PARTIAL",
+  "model": "qwen3.8-flash",
+  "live_status": "PARTIALLY_ACCEPTED",
+  "accepted_candidates": [
+    "GENERATED-GOLD-QPSK-RV1",
+    "BG-R067"
+  ],
+  "rejected_candidates": [
+    {
+      "candidate_id": "GENERATED-GOLD-QPSK-RV2",
+      "reason": "EVIDENCE_OR_DISCRIMINATOR_INVALID"
+    }
+  ],
+  "new_live_calls_this_turn": 2,
+  "historical_live_record_sha256": "e24449dacfed6bfec593de839f0a2815dfbb18792b96d31032dfd544be26faf2",
+  "gpu_status": "EXECUTED",
+  "gpu_execution_source": "REAL_GPU",
+  "gpu_cases": [
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "BG-R067",
+      "status": "KNOWN_COMPONENT_DISCREPANCY",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "helper_bg_agrees": false
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_01/evidence/BG-R067.json",
+      "evidence_sha256": "14a95e9a45dd3987920470b95013d5910a8fa68572e366c8ab18ead1e8cab650",
+      "plan_sha256": "b82afe650be3dbab13fc1bfd598debf8a7ffda9c87bb75fac6d5115b4fdf1045",
+      "input_sha256": "190f8ae849cb0579d35bd3b090fcee60d77819ba0ae7042b44fabc216639c2d1",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "GOLD-QPSK",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_01/evidence/GOLD-QPSK.json",
+      "evidence_sha256": "2ce60bc07459cf67f94c39affd7b52e44f323eef04c5fb600c07bf2bd16f6a12",
+      "plan_sha256": "b82afe650be3dbab13fc1bfd598debf8a7ffda9c87bb75fac6d5115b4fdf1045",
+      "input_sha256": "0c37416fc7bbb8913c361c1c6de5bebd532449e0f3764b20242c30373b98be47",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "GOLD-BG1",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_01/evidence/GOLD-BG1.json",
+      "evidence_sha256": "b1dbbe700eeb5fcd84032172c691b2019a131d039a1567ac35bd6b4309ef7c80",
+      "plan_sha256": "b82afe650be3dbab13fc1bfd598debf8a7ffda9c87bb75fac6d5115b4fdf1045",
+      "input_sha256": "399dee25c4c4e98914413615d84cd5d58d3b9e73ad6b70cc42fc5baa98277493",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "GENERATED-GOLD-QPSK-RV1",
+      "status": "INCONCLUSIVE",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": false,
+        "tb_crc_pass": false
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_01/evidence/GENERATED-GOLD-QPSK-RV1.json",
+      "evidence_sha256": "36a762bdf9d0c6af76b134e6eecaddc55f33835875742f79303bd0bac65e0e6f",
+      "plan_sha256": "b82afe650be3dbab13fc1bfd598debf8a7ffda9c87bb75fac6d5115b4fdf1045",
+      "input_sha256": "d039099f4ceacfe6c57300fee978e4c3553f05c3381323eae8f189aaeb933bb9",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "LDPC-CLOSURE-MCS0-RV1",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+      "evidence_sha256": "2c2e683cf48dfa53f38a4b6804f17b0bb0aea1a4405e9c90e22098bb9eb59f90",
+      "plan_sha256": "b82afe650be3dbab13fc1bfd598debf8a7ffda9c87bb75fac6d5115b4fdf1045",
+      "input_sha256": "b907d38d2132fc7a4ac411737ce53cfacc55233cf6e22ade572a08ae04dc176b",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "LDPC-CLOSURE-MCS0-RV2",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+      "evidence_sha256": "651ca7f87cec41457cac7e3540c9e8094395089cfe113980044a38fff9a46c7e",
+      "plan_sha256": "b82afe650be3dbab13fc1bfd598debf8a7ffda9c87bb75fac6d5115b4fdf1045",
+      "input_sha256": "36bae54f01c97b37b2cb01c913a16d215e0914fdad5b70d373f0996f490fbc4e",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "GENERATED-GOLD-QPSK-RV0",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_01/evidence/GENERATED-GOLD-QPSK-RV0.json",
+      "evidence_sha256": "456df40d3331958c8c44e2f6263fdb587010bc0b834d3ae50429a742a626b6e9",
+      "plan_sha256": "b82afe650be3dbab13fc1bfd598debf8a7ffda9c87bb75fac6d5115b4fdf1045",
+      "input_sha256": "f51eee356efc2c3f1bd2c2564e209ca0aaeeea949561370ad77ca224f74c6485",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "SEG-BG2-TWO",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true,
+        "cb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_01/evidence/SEG-BG2-TWO.json",
+      "evidence_sha256": "135958bd812414b48d09a4c117fae1a6e4ba3762e7bd393bc6cfb8f9c236d3dc",
+      "plan_sha256": "b82afe650be3dbab13fc1bfd598debf8a7ffda9c87bb75fac6d5115b4fdf1045",
+      "input_sha256": "3f348d97756f5afa38f88dc4aac39e49a092f5f7eea93a2b7b11edd2c3d56232",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "SEG-BG1-TWO",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true,
+        "cb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_01/evidence/SEG-BG1-TWO.json",
+      "evidence_sha256": "a44dd22d2d4c6a3daff99d4feb98b3e87d8ad16224fef71f6d01f4103b2664a3",
+      "plan_sha256": "b82afe650be3dbab13fc1bfd598debf8a7ffda9c87bb75fac6d5115b4fdf1045",
+      "input_sha256": "f5770e552513618c92777d00e6e5d697c0ed0e4981b58f0fedb48fd0f1d612d0",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "RV-BG1-3",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true,
+        "cb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_01/evidence/RV-BG1-3.json",
+      "evidence_sha256": "ac29d5a3fcf47ea47dabca1affe923119341080e31fd832f39826717f88a3796",
+      "plan_sha256": "b82afe650be3dbab13fc1bfd598debf8a7ffda9c87bb75fac6d5115b4fdf1045",
+      "input_sha256": "4489c09d8e27236942da4cefcf11390f1935403819758f07149d9aa29ee08a2a",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "BG-R067-ABOVE",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "helper_bg_agrees": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_02/evidence/BG-R067-ABOVE.json",
+      "evidence_sha256": "e7a5963e23054137b4c8b914597933b998050fb5d826b0b10f29164cdfd43efe",
+      "plan_sha256": "acd8de14f7e8fe0ea89167d197a222a02316df341b6d7bfb107e7c91be3a41a2",
+      "input_sha256": "e636237debfdfca95ecf8b55e9192fbe26474c4942e722a581e27cf8f97aa8a8",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "RV-BG2-3",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true,
+        "cb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_02/evidence/RV-BG2-3.json",
+      "evidence_sha256": "5cb518a5027784246691a15c929421620b30b8cb30672d405df7c4f035c2db1a",
+      "plan_sha256": "acd8de14f7e8fe0ea89167d197a222a02316df341b6d7bfb107e7c91be3a41a2",
+      "input_sha256": "a7c1f77f4db85d899c61be16ad33d68c1c7d99f388d310b966db14a841150ad5",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "SEG-BG2-FOUR",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true,
+        "cb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_02/evidence/SEG-BG2-FOUR.json",
+      "evidence_sha256": "0253bfa645d1764a212720ff76571e71ac326264650c6628a5975593f865bd77",
+      "plan_sha256": "acd8de14f7e8fe0ea89167d197a222a02316df341b6d7bfb107e7c91be3a41a2",
+      "input_sha256": "34f2ea772151940a173853b532945aedfecc16021ab754b58fe606afe0bc873e",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "BG-A288",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_02/evidence/BG-A288.json",
+      "evidence_sha256": "c3c7283394eaa4a37b24a87b2c5e16f31f812adeed93b84a495cc194c7713253",
+      "plan_sha256": "acd8de14f7e8fe0ea89167d197a222a02316df341b6d7bfb107e7c91be3a41a2",
+      "input_sha256": "2a1d1081b8610fa4708e510aebadff807f9c13ad4dc17a608cf9692c35493e14",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "BG-A304",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_02/evidence/BG-A304.json",
+      "evidence_sha256": "862cb5bd34468c157ea8d3e8e881f4047d1246c86ad6a40ec073b203fe589ad2",
+      "plan_sha256": "acd8de14f7e8fe0ea89167d197a222a02316df341b6d7bfb107e7c91be3a41a2",
+      "input_sha256": "632c66089f6e6c6a3b7fbb46cc15a0a4704043f9e63909735c794379c656f24b",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "BG-A3840",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_02/evidence/BG-A3840.json",
+      "evidence_sha256": "e5ec9b05710b542afaafdd3b27e740b6bef64ff2c8b052796a91a1e5d330aaa1",
+      "plan_sha256": "acd8de14f7e8fe0ea89167d197a222a02316df341b6d7bfb107e7c91be3a41a2",
+      "input_sha256": "fd341947cdf0e5dd7586eb9595ece5e3314a231afc88b29ae944aab1e8827429",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "GENERATED-GOLD-QPSK-RV3",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json",
+      "evidence_sha256": "cc563a7cc899de4ed035c8b526ba3b5fea7e2413b814f9bf2b9be1f2d1fb8ce5",
+      "plan_sha256": "acd8de14f7e8fe0ea89167d197a222a02316df341b6d7bfb107e7c91be3a41a2",
+      "input_sha256": "2efcb66febf369905f63e69ae50f5f03d8220d2bcf4baa67442003f1561f3927",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "GENERATED-GOLD-BG1-RV1",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_02/evidence/GENERATED-GOLD-BG1-RV1.json",
+      "evidence_sha256": "0d7440bc12c0544879aaafdd65f1c22cf1552ff48735d18c6919ffcd4ec2263c",
+      "plan_sha256": "acd8de14f7e8fe0ea89167d197a222a02316df341b6d7bfb107e7c91be3a41a2",
+      "input_sha256": "fcad116dce63ac35fb46104c0c0b1abf42666f436fc33729f3daf741d71b452b",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "GENERATED-GOLD-BG1-RV2",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_02/evidence/GENERATED-GOLD-BG1-RV2.json",
+      "evidence_sha256": "b9b15e62692e8cfd4fe317c8d8d0f69e5d140cf1f76bb09823b7e6dd37e5b2e2",
+      "plan_sha256": "acd8de14f7e8fe0ea89167d197a222a02316df341b6d7bfb107e7c91be3a41a2",
+      "input_sha256": "7eeafec8fa067b970db8c5060ffd2844924170a608ba9056e075c1d71bfaa384",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "GENERATED-GOLD-BG1-RV3",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_02/evidence/GENERATED-GOLD-BG1-RV3.json",
+      "evidence_sha256": "ef8ca13c4e7b52018aa3235b2e77bd5a39827596d3bbe7b3208962bdb7eed377",
+      "plan_sha256": "acd8de14f7e8fe0ea89167d197a222a02316df341b6d7bfb107e7c91be3a41a2",
+      "input_sha256": "d10d13d61d85015d1a0518505165cadc44dfcda708879737427d541989548616",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "RV-BG1-1",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true,
+        "cb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_03/evidence/RV-BG1-1.json",
+      "evidence_sha256": "43105b6e0fffb36845f7a224f608eb1beb2d3f76b00bd97606bf1cdda0262850",
+      "plan_sha256": "64764cbdeb75a0b501bf036739d023ec137fcf4c4dcc4c4b5f652a15645c42cb",
+      "input_sha256": "37fe831e5f804a9687753132cf499f4fb00f0807b591cba4aa1d1c623e179e93",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "RV-BG1-2",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true,
+        "cb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_03/evidence/RV-BG1-2.json",
+      "evidence_sha256": "69d21f587aaafbd1496069ff9d6e1bdf1fa2f9084f6d2fdf97f81987a77bad51",
+      "plan_sha256": "64764cbdeb75a0b501bf036739d023ec137fcf4c4dcc4c4b5f652a15645c42cb",
+      "input_sha256": "b3c87701c2bced3bc8e0b14cc199354dabba9d38dde805dc556edba18b5c6242",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "RV-BG2-1",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true,
+        "cb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_03/evidence/RV-BG2-1.json",
+      "evidence_sha256": "a049d31dc0fe317cbfe66e46169988d85f969ca0ff7ac84bdf1d0818f9331363",
+      "plan_sha256": "64764cbdeb75a0b501bf036739d023ec137fcf4c4dcc4c4b5f652a15645c42cb",
+      "input_sha256": "4b5a00f092cda66c269bedbbfd81c421f71d274d3ec289cd9c9a21b3f0162e1c",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-coverage-20261130-r2",
+      "case_id": "RV-BG2-2",
+      "status": "PASS",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true,
+        "cb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_03/evidence/RV-BG2-2.json",
+      "evidence_sha256": "1e6d9992ce167f5b98b345f8d40ec4e78aa65bac4fb9f8afe0ded7c694147502",
+      "plan_sha256": "64764cbdeb75a0b501bf036739d023ec137fcf4c4dcc4c4b5f652a15645c42cb",
+      "input_sha256": "182cefe33f18d2c37b23ff520580bff337b03feb9b4189dec44bea259eb5fad5",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-faults-20261130-r2",
+      "case_id": "F01-TB-CRC",
+      "status": "EXPECTED_DETECTION",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": false
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-faults-20261130-r2/round_01/evidence/F01-TB-CRC.json",
+      "evidence_sha256": "1e6d6a28c9b9f53f35773e6c226a822aabdcd5c45ecad865f3847d56c97230db",
+      "plan_sha256": "a64ab85d5ba03c78b1c1dfed434f7ba3362dc323d19e5cc346d3552b57a91776",
+      "input_sha256": "ac783a48fd7ba96f93675e43a29a3b447aa212bfc58aa594069c608f4eae633a",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-faults-20261130-r2",
+      "case_id": "F03-RV",
+      "status": "EXPECTED_DETECTION",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": false,
+        "tb_crc_pass": false
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-faults-20261130-r2/round_01/evidence/F03-RV.json",
+      "evidence_sha256": "61b6f75845103e64a01bcbd6dd887b098a0799e4428ce4e3af65f9e09482204a",
+      "plan_sha256": "a64ab85d5ba03c78b1c1dfed434f7ba3362dc323d19e5cc346d3552b57a91776",
+      "input_sha256": "fa2cf45398a58406b6ff627b61caaf5a623d7bca4c9d8e74ba112f75f31ff492",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-faults-20261130-r2",
+      "case_id": "F04-LLR-SIGN",
+      "status": "EXPECTED_DETECTION",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": false,
+        "tb_crc_pass": false
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-faults-20261130-r2/round_01/evidence/F04-LLR-SIGN.json",
+      "evidence_sha256": "42f144b2819470ac860988e4021ecc7dbddeb8e62bc444bb16ea514bfcaccce9",
+      "plan_sha256": "a64ab85d5ba03c78b1c1dfed434f7ba3362dc323d19e5cc346d3552b57a91776",
+      "input_sha256": "2137c125fa610fce9079fc9babd289779ecf2893db557b9e1d8a76a480592ff3",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-faults-20261130-r2",
+      "case_id": "F07-CB-REORDER",
+      "status": "EXPECTED_DETECTION",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": false,
+        "tb_crc_pass": false,
+        "cb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-faults-20261130-r2/round_01/evidence/F07-CB-REORDER.json",
+      "evidence_sha256": "de5200d352c56ebc789cddd02deb8c516ed2389ff432e1951f2dd4185d1fa785",
+      "plan_sha256": "a64ab85d5ba03c78b1c1dfed434f7ba3362dc323d19e5cc346d3552b57a91776",
+      "input_sha256": "9ef5798caabc4b39f5113f51c41fb163575a6f0d21931f98a79acfd7b8ea2392",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-faults-20261130-r2",
+      "case_id": "F02-CB-CRC",
+      "status": "EXPECTED_DETECTION",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true,
+        "cb_crc_pass": false
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-faults-20261130-r2/round_01/evidence/F02-CB-CRC.json",
+      "evidence_sha256": "cb0417d1a05b947786397aed5c533a17bbb0a885371bbdc76e965dc3fa4678a1",
+      "plan_sha256": "a64ab85d5ba03c78b1c1dfed434f7ba3362dc323d19e5cc346d3552b57a91776",
+      "input_sha256": "90bb8b9924389fc8f0b930569b6126011abe0053c07ad8c25e47fbd46ed95a79",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-faults-20261130-r2",
+      "case_id": "F05-LLR-ZERO",
+      "status": "EXPECTED_DETECTION",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": false,
+        "tb_crc_pass": false
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-faults-20261130-r2/round_01/evidence/F05-LLR-ZERO.json",
+      "evidence_sha256": "65b9d1c05bb67b8ef2e62b737679a68470b88185c045edf8ddddb65fd1fcd46f",
+      "plan_sha256": "a64ab85d5ba03c78b1c1dfed434f7ba3362dc323d19e5cc346d3552b57a91776",
+      "input_sha256": "e537c45e09eaad2282fbd4e2a101dca1e3a0eb6a76255a7309ab4bf965ecec3b",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-faults-20261130-r2",
+      "case_id": "F06-FILLER",
+      "status": "EXPECTED_DETECTION",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": false,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": false
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-faults-20261130-r2/round_01/evidence/F06-FILLER.json",
+      "evidence_sha256": "d3cf23ae294bb03eedf4cefa06941b801d2921387f68428b6e69f80ed42aa271",
+      "plan_sha256": "a64ab85d5ba03c78b1c1dfed434f7ba3362dc323d19e5cc346d3552b57a91776",
+      "input_sha256": "67a9dd589aaee13b37dcaeee948ad433e28ab48dcde1cec7239996b484f8ed3b",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-faults-20261130-r2",
+      "case_id": "F08-SCRAMBLING",
+      "status": "EXPECTED_DETECTION",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": false,
+        "tb_crc_pass": false
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-faults-20261130-r2/round_01/evidence/F08-SCRAMBLING.json",
+      "evidence_sha256": "13af1a3fdb3e716c93f1e7f241bf890f0ec5c398eda3fcd2000410731771d57a",
+      "plan_sha256": "a64ab85d5ba03c78b1c1dfed434f7ba3362dc323d19e5cc346d3552b57a91776",
+      "input_sha256": "14835c52f119ef0e53c0f57df3745cb2fc223b8d0dc516a997a083be9f604a99",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-faults-20261130-r2",
+      "case_id": "FAULT-RM-FLIP",
+      "status": "EXPECTED_DETECTION",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": false,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": true,
+        "tb_crc_pass": true
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-faults-20261130-r2/round_01/evidence/FAULT-RM-FLIP.json",
+      "evidence_sha256": "e404e42ee490dae597e68934aad14319b21bbb8f030c8d87b90eca92cf840c79",
+      "plan_sha256": "a64ab85d5ba03c78b1c1dfed434f7ba3362dc323d19e5cc346d3552b57a91776",
+      "input_sha256": "5dd6734f78cae9f1a1dbc95f100bd285dada2cc655aa541fdb0080872e02bad7",
+      "execution_source": "REAL_GPU"
+    },
+    {
+      "run_id": "e2e-final-faults-20261130-r2",
+      "case_id": "FAULT-CRC-FLIP",
+      "status": "EXPECTED_DETECTION",
+      "oracle_checks": {
+        "crc_and_segmentation": true,
+        "sdk_filler_zero": true,
+        "native_geometry": true,
+        "systematic_bits": true,
+        "encoded_binary": true,
+        "rate_matching_length": true,
+        "rate_matching_bits": true,
+        "modulation": true,
+        "finite_llrs": true,
+        "de_rate_matching_shape": true,
+        "decoded_shape": true,
+        "received_length": true,
+        "payload_recovered": false,
+        "tb_crc_pass": false
+      },
+      "evidence_id": "reports/ldpc_v1/e2e-final-faults-20261130-r2/round_01/evidence/FAULT-CRC-FLIP.json",
+      "evidence_sha256": "59f7a932ebe7fe8224f5aeae018ad8dc5fa0162d043fde1a0267e65d17e450be",
+      "plan_sha256": "a64ab85d5ba03c78b1c1dfed434f7ba3362dc323d19e5cc346d3552b57a91776",
+      "input_sha256": "286b81b6521e5797520594e9e93a97006daf9e2f249bed905c101b1de3040267",
+      "execution_source": "REAL_GPU"
+    }
+  ],
+  "coverage": {
+    "RULE": {
+      "qualified": 6,
+      "target": 6
+    },
+    "PARAMETER": {
+      "qualified": 12,
+      "target": 12
+    },
+    "PAIRWISE": {
+      "qualified": 27,
+      "target": 27
+    },
+    "SELECTED_THREEWAY": {
+      "qualified": 25,
+      "target": 25
+    },
+    "FAULT": {
+      "qualified": 10,
+      "target": 10
+    }
+  },
+  "gpu_status_counts": {
+    "KNOWN_COMPONENT_DISCREPANCY": 1,
+    "PASS": 22,
+    "INCONCLUSIVE": 1,
+    "EXPECTED_DETECTION": 10
+  },
+  "regression": {
+    "source": "SYNTHETIC_CHANGE_SCENARIO",
+    "selected": [
+      {
+        "case_id": "GOLD-QPSK",
+        "status": "PASS",
+        "evidence_id": "reports/ldpc_v1/e2e-regression-20261130-r2/round_01/evidence/GOLD-QPSK.json",
+        "evidence_sha256": "e344fd612961a621f8ed7c1945ba8e906eac5649fb369b85276050c77a7d7161"
+      },
+      {
+        "case_id": "GOLD-BG1",
+        "status": "PASS",
+        "evidence_id": "reports/ldpc_v1/e2e-regression-20261130-r2/round_01/evidence/GOLD-BG1.json",
+        "evidence_sha256": "b1815e47bbb452be988a0cae8ee8a5d144e4cf6511322b64395bdea53ba3ae3f"
+      }
+    ],
+    "pending": [
+      "LDPC-BG-BOUNDARY"
+    ]
+  },
+  "quality_gates": {
+    "current_run": "WARN",
+    "current_reason": "KNOWN_COMPONENT_DISCREPANCY and standalone RV1 INCONCLUSIVE; mandatory scoped outcomes separately recorded",
+    "differential": "NO_BASELINE",
+    "change_qualification": "NOT_ASSESSED",
+    "scope": "LDPC controlled scenarios; no real product change",
+    "decision_source": "nr_ai_qa.regression.comparison.quality_verdicts"
+  },
+  "recovery": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "repeat_no_gpu": true,
+    "scope": "assessment of completed evidence; not a crash-resume test"
+  },
+  "provenance": {
+    "source_sha256": "45b2f506ba04a096b7bdfe485a66425e1e477f083e14c94db972e34d02d1a5b6",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "source_policy": "NRQA-CORE-EXECUTION-V1"
+  },
+  "budget": {
+    "limit": 200,
+    "used": 116
+  },
+  "host_status": "PARTIAL",
+  "diagnostic_status": "BG_DECODER_UNAVAILABLE",
+  "limits": [
+    "Coverage applies only to the declared domain",
+    "Standalone RV1 A=288 G=768 remains INCONCLUSIVE",
+    "BG-R067 remains a known component discrepancy, not a confirmed product defect",
+    "Fault false-positive rate NOT_ESTIMABLE",
+    "BG-DECODER optional diagnostic unavailable",
+    "No verified process-interruption auto-resume",
+    "Full 66-node GPU pytest not executed within remaining budget",
+    "Synthetic change is not a real product fix",
+    "Two new Live diagnostic responses exceeded the response schema; their suggestions were not executed."
+  ],
+  "new_live_tokens": 15983,
+  "current_live_investigation": {
+    "status": "REJECTED",
+    "calls": [
+      {
+        "purpose": "current_evidence",
+        "model_id": "qwen3.8-flash",
+        "request_id": "aab84347-3381-9c11-8d7a-a8a57ecf2f29",
+        "request_sha256": "fac2411e25f6c71b0ad3c5d615aa11897ef8e489e29e020e767ee914a37baf66",
+        "response_sha256": "ab04951f10d6a64641a0202170d36c44647b1006b0324912dfbd2148360e9505",
+        "tokens": {
+          "input": 6896,
+          "output": 958,
+          "total": 7854
+        },
+        "validation": "REJECTED",
+        "rejection_reasons": [
+          {
+            "field": "recommendations.0.reason",
+            "reason": "string_too_long"
+          },
+          {
+            "field": "recommendations.1.reason",
+            "reason": "string_too_long"
+          }
+        ],
+        "record_sha256": "9993a92c0edcc409837c3d866b7dd61f1846995d46fcd0d8446af8454cc2c027",
+        "proposed_candidate_ids": [
+          "GENERATED-GOLD-QPSK-RV2",
+          "BG-R067"
+        ]
+      },
+      {
+        "purpose": "feedback",
+        "model_id": "qwen3.8-flash",
+        "request_id": "85b1c3b4-28d5-989f-8e68-ccd540b07e34",
+        "request_sha256": "211f6d32664f505354ce4939031f1563a847e9a0bf103ee601a4daf61695803a",
+        "response_sha256": "7fcbf590bea31aafea612519c89a9d2cf489e419b637e96de250b02e268d648a",
+        "tokens": {
+          "input": 6941,
+          "output": 1188,
+          "total": 8129
+        },
+        "validation": "REJECTED",
+        "rejection_reasons": [
+          {
+            "field": "recommendations.0.reason",
+            "reason": "string_too_long"
+          },
+          {
+            "field": "recommendations.1.reason",
+            "reason": "string_too_long"
+          },
+          {
+            "field": "recommendations.2.reason",
+            "reason": "string_too_long"
+          }
+        ],
+        "record_sha256": "e5bf07f747576d54eb5bdb70234e95d06f4b993ad4faec48f35096d4c2e7e7eb",
+        "proposed_candidate_ids": [
+          "GENERATED-GOLD-QPSK-RV2",
+          "LDPC-CLOSURE-MCS0-RV1",
+          "BG-R067"
+        ]
+      }
+    ],
+    "selection_effect": "NO_NEW_CANDIDATE_ACCEPTED",
+    "gpu_execution": "NOT_EXECUTED_FOR_REJECTED_PROPOSALS"
+  },
+  "actual_change_impact": {
+    "source": "VERIFIED_MANIFEST",
+    "qualification": "SNAPSHOT_VERIFIED",
+    "status": "IMPACT_REVIEW_REQUIRED",
+    "changed_path": "src/nr_ai_qa/ldpc/cli.py",
+    "change_scope": "uncommitted local QA workflow change; not NVIDIA product change"
+  }
+}

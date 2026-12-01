@@ -7,9 +7,10 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 import time
 
-from nr_ai_qa.ldpc.execution import freeze_plan, check_plan, validate_budget, validate_requested_plan
+from nr_ai_qa.ldpc.execution import freeze_plan, check_plan, validate_budget, validate_requested_plan, reserve_plan
 from nr_ai_qa.ldpc.closure import build_closure_candidates
 from nr_ai_qa.ldpc.feedback import advise, investigate
 from nr_ai_qa.ldpc.model import build_model, select_batch, verify_selection
@@ -24,6 +25,29 @@ from nr_ai_qa.regression.runtime_preflight import run_image_preflight
 def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + '\n')
+
+
+def atomic_checkpoint(path, value):
+    """Durably replace checkpoint JSON without exposing a partially written file."""
+    path = Path(path)
+    temp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent,
+                                         prefix='.checkpoint-', delete=False) as stream:
+            temp = stream.name
+            json.dump(value, stream, indent=2, ensure_ascii=False, allow_nan=False)
+            stream.write('\n')
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temp, path)
+        folder = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(folder)
+        finally:
+            os.close(folder)
+    finally:
+        if temp and os.path.exists(temp):
+            os.unlink(temp)
 
 
 def file_hash(path):
@@ -57,6 +81,102 @@ def execution_bundle():
     return bundle
 
 
+def prioritize_candidates(prior, suggested, registered):
+    """Honor validated suggestions without displacing the built-in mandatory prefix."""
+    protected = [c for c in ('BG-R067', 'GOLD-QPSK', 'GOLD-BG1') if c in prior]
+    options = list(dict.fromkeys(c for c in suggested if c in registered and c not in protected))
+    return protected + options + [c for c in prior if c not in protected and c not in options]
+
+
+def remaining_priorities(prior, completed, available):
+    """Preserve feedback order without placing a candidate twice in one batch."""
+    return list(dict.fromkeys(cid for cid in prior if cid not in completed and cid in available))
+
+
+def verified_ai_priorities(ai, bundle):
+    """Revalidate stored advice against the current local candidate registry."""
+    if ai.get('status') not in {'ACCEPTED', 'PARTIALLY_ACCEPTED'}:
+        return []
+    from nr_ai_qa.ldpc.feedback import qualify_risk_recommendations, validate_risk, verified_historical_evidence
+    context, response = ai.get('context'), ai.get('response')
+    if not isinstance(context, dict) or not isinstance(response, dict) or context.get('model_sha256') != digest(bundle['model']):
+        raise ValueError('AI context model mismatch')
+    registered = {c['candidate_id']: c for c in bundle['candidates']}
+    for item in context.get('candidates', []):
+        actual = registered.get(item.get('candidate_id'))
+        if actual is None or any(key not in actual or item[key] != actual[key] for key in
+                                 ('requirement_ids', 'coverage_obligations', 'expected_oracles', 'estimated_cost')):
+            raise ValueError('AI context candidate mismatch')
+        for key in ('input_parameters', 'derived_parameters', 'legality_status'):
+            if key in item and item[key] != actual.get(key):
+                raise ValueError('AI context candidate input mismatch')
+    if ai.get('mode') == 'LIVE':
+        from nr_ai_qa.dashboard.ldpc import load_ldpc
+        verified = verified_historical_evidence(load_ldpc(), ROOT)
+        if set(context.get('allowed_evidence_ids', [])) != set(verified):
+            raise ValueError('AI context evidence mismatch')
+        if context.get('require_evidence') is not True:
+            raise ValueError('Live advice must require evidence')
+        accepted, _ = qualify_risk_recommendations(response, context)
+    else:
+        valid, _ = validate_risk(response, context)
+        accepted = response.get('recommendations', []) if valid else []
+    priorities = [row['candidate_id'] for row in accepted]
+    if priorities != ai.get('priority_ids'):
+        raise ValueError('Stored AI priorities do not match validation')
+    return priorities
+
+
+def run_budgeted_worker(cmd, root, env, log_path, cidfile, deadline, ledger, plan, identity):
+    """Reserve a frozen batch before launching; unknown attempts retain their slots."""
+    attempts = reserve_plan(ledger, plan, identity) if ledger else []
+    from nr_ai_qa.ai.gpu_execution import GpuExecutor
+    with Path(log_path).open('x') as stream:
+        with subprocess.Popen(cmd, cwd=root, env=env, stdout=stream, stderr=subprocess.STDOUT,
+                              start_new_session=True) as process:
+            try:
+                returncode = process.wait(timeout=max(0.1, deadline - time.monotonic()))
+            except (subprocess.TimeoutExpired, KeyboardInterrupt):
+                GpuExecutor._cancel(process, cidfile, stream, env)
+                if ledger:
+                    for attempt in attempts:
+                        ledger.finish(attempt, 'UNKNOWN')
+                raise
+    if ledger:
+        for attempt in attempts:
+            ledger.finish(attempt, 'EXECUTED' if returncode == 0 else 'FAILED')
+    return returncode
+
+
+def assess_resume(root, plan_name, ledger):
+    """Read-only formal recovery assessment; never infer that absent evidence means unexecuted."""
+    from nr_ai_qa.ldpc.recovery import assess_batch_recovery
+    root = Path(root).resolve()
+    if not root.is_relative_to((ROOT / 'reports/ldpc_v1').resolve()):
+        raise ValueError('Run directory outside allowed root')
+    if not isinstance(plan_name, str) or not re.fullmatch(r'round_[0-9]{2}_plan\.json', plan_name):
+        raise ValueError('Invalid frozen plan name')
+    identity = json.loads((root / 'run_identity.json').read_text())
+    source = json.loads((root / 'source_manifest.json').read_text())
+    if (identity.get('run_id') != root.name or digest(source) != identity.get('source_sha256') or
+            source_manifest() != source or identity.get('policy_sha256') != POLICY_SHA256 or
+            identity.get('sdk_commit') != PINNED_COMMIT):
+        raise ValueError('Recovery source, policy or run mismatch')
+    sdk = subprocess.check_output(['git', '-C', str(ROOT / 'sdk/aerial-cuda-accelerated-ran'), 'rev-parse', 'HEAD'], text=True).strip()
+    if sdk != identity['sdk_commit']:
+        raise ValueError('Recovery SDK mismatch')
+    plan = json.loads((root / plan_name).read_text())
+    index = root / 'recovery_bundles.json'
+    refs = {}
+    if index.is_file():
+        for entry in json.loads(index.read_text()):
+            folder = (ROOT / entry['directory']).resolve()
+            if not folder.is_relative_to(root / 'recovery') or entry['case_id'] in refs:
+                raise ValueError('Invalid recovery bundle index')
+            refs[entry['case_id']] = {'folder':str(folder.relative_to(root)), 'identity':entry['identity']}
+    return assess_batch_recovery(root, plan, identity, ledger, refs)
+
+
 def create(run_id, mode, replay=None, max_llm_calls=1):
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}', run_id):
         raise ValueError('Invalid run ID')
@@ -83,11 +203,13 @@ def create(run_id, mode, replay=None, max_llm_calls=1):
 
 
 def execute(root, max_cases, max_seconds, max_rounds, max_tb, max_llm_calls, focus=None, approved_regression=False,
-            request_path=None, request_sha256=None):
+            request_path=None, request_sha256=None, budget_ledger=None, synthetic_change_paths=None):
     validate_budget(max_cases, max_seconds, max_rounds, max_tb, max_llm_calls)
     root = Path(root).resolve()
     if not root.is_relative_to((ROOT / 'reports/ldpc_v1').resolve()):
         raise ValueError('Run directory outside allowed root')
+    if (root / 'checkpoint.json').exists() or any(root.glob('round_[0-9][0-9]_plan.json')):
+        raise ValueError('Existing execution requires evidence recovery; blind restart is forbidden')
     identity = json.loads((root / 'run_identity.json').read_text())
     source_before = json.loads((root / 'source_manifest.json').read_text())
     if source_manifest() != source_before:
@@ -99,6 +221,7 @@ def execute(root, max_cases, max_seconds, max_rounds, max_tb, max_llm_calls, foc
         raise ValueError('Model mismatch')
     ai = json.loads((root / 'ai_risk_requests.json').read_text())
     candidate_map = {c['candidate_id']: c for c in bundle['candidates']}
+    ai_priority = verified_ai_priorities(ai, bundle)
     request_binding = None
     if request_path is not None:
         request_path = Path(request_path).resolve()
@@ -136,6 +259,23 @@ def execute(root, max_cases, max_seconds, max_rounds, max_tb, max_llm_calls, foc
         focus = [x['case_id'] for x in approved_entries]
     if focus and (len(focus) != len(set(focus)) or set(focus) - candidate_map.keys()):
         raise ValueError('Invalid focus cases')
+    regression_binding = None
+    if synthetic_change_paths is not None:
+        if focus or approved_regression or request_path:
+            raise ValueError('Synthetic regression cannot override another selection')
+        from nr_ai_qa.ldpc.bank import load_bank
+        from nr_ai_qa.ldpc.regression import plan_formal_regression
+        selection = plan_formal_regression(bundle, synthetic_change_paths, load_bank(), identity, max_cases)
+        if selection['status'] != 'READY':
+            raise ValueError(selection['status'])
+        focus = selection['selected_case_ids']
+        selection_path = root / 'regression_selection_plan.json'
+        with selection_path.open('x') as stream:
+            json.dump(selection, stream, indent=2, ensure_ascii=False)
+            stream.write('\n')
+        regression_binding = {'selection_sha256': file_hash(selection_path),
+                              'frozen_regression_plan_sha256': selection['frozen_plan']['plan_sha256'],
+                              'change_source': 'SYNTHETIC_CHANGE_SCENARIO'}
     deadline = time.monotonic() + max_seconds
     preflight = ROOT / 'reports/investigation' / ('ldpc-runtime-' + identity['run_id'])
     all_paths = json.loads((ROOT / 'configs/regression/runtime_paths.json').read_text())['paths']
@@ -150,11 +290,7 @@ def execute(root, max_cases, max_seconds, max_rounds, max_tb, max_llm_calls, foc
                           'FAULT-RM-FLIP', 'FAULT-CRC-FLIP', 'F01-TB-CRC', 'F02-CB-CRC', 'F03-RV',
                           'F04-LLR-SIGN', 'F05-LLR-ZERO', 'F06-FILLER', 'F07-CB-REORDER',
                           'F08-SCRAMBLING', 'GENERATED-GOLD-QPSK-RV1', 'GENERATED-GOLD-BG1-RV2', 'AWGN-SMOKE'] if x in {c['candidate_id'] for c in bundle['candidates']}]
-    ai_priority = ai.get('priority_ids', [])
-    for cid in reversed(ai_priority):
-        if cid in prior and cid not in {'BG-R067', 'GOLD-QPSK', 'GOLD-BG1'}:
-            prior.remove(cid)
-            prior.insert(3, cid)
+    prior = prioritize_candidates(prior, ai_priority, set(candidate_map))
     if focus:
         prior = focus
     for number in range(1, max_rounds + 1):
@@ -167,7 +303,7 @@ def execute(root, max_cases, max_seconds, max_rounds, max_tb, max_llm_calls, foc
                       c['input_parameters']['samples'] <= max_tb - statistical_tb_used) and
                      (c['candidate_id'] != 'BG-R067-ABOVE' or 'BG-R067' in completed) and
                      (not focus or c['candidate_id'] in focus)]
-        required = [cid for cid in prior if cid not in completed and cid in {c['candidate_id'] for c in available}]
+        required = remaining_priorities(prior, completed, {c['candidate_id'] for c in available})
         cap = min(remaining, 10)
         ids = required[:cap]
         extra = select_batch([c for c in available if c['candidate_id'] not in ids], uncovered, cap - len(ids), prior)
@@ -186,24 +322,19 @@ def execute(root, max_cases, max_seconds, max_rounds, max_tb, max_llm_calls, foc
         if approved_entries:
             plan['approved_regression'] = approved_entries
             plan['plan_sha256'] = digest({k: v for k, v in plan.items() if k != 'plan_sha256'})
+        if regression_binding:
+            plan['regression_binding'] = regression_binding
+            plan['plan_sha256'] = digest({k: v for k, v in plan.items() if k != 'plan_sha256'})
         plan_path = root / f'round_{number:02d}_plan.json'
         write(plan_path, plan)
         out = root / f'round_{number:02d}'
         cmd = ['scripts/run_qa_container.sh', '-m', 'nr_ai_qa.ldpc.gpu_worker', '--plan',
                plan_path.relative_to(ROOT).as_posix(), '--output', out.relative_to(ROOT).as_posix()]
         log = root / f'round_{number:02d}_container.log'
-        from nr_ai_qa.ai.gpu_execution import GpuExecutor
         cidfile = root / f'round_{number:02d}.cid'
         env = {key: os.environ[key] for key in ('PATH', 'HOME', 'LANG', 'LC_ALL') if key in os.environ}
         env['NRQA_CONTAINER_CIDFILE'] = str(cidfile)
-        with log.open('x') as stream:
-            with subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT,
-                                  start_new_session=True) as process:
-                try:
-                    returncode = process.wait(timeout=max(0.1, deadline - time.monotonic()))
-                except (subprocess.TimeoutExpired, KeyboardInterrupt):
-                    GpuExecutor._cancel(process, cidfile, stream, env)
-                    raise
+        returncode = run_budgeted_worker(cmd, ROOT, env, log, cidfile, deadline, budget_ledger, plan, identity)
         if returncode != 0:
             rounds.append({'round': number, 'status': 'ENVIRONMENT_ERROR', 'returncode': returncode})
             break
@@ -248,7 +379,8 @@ def execute(root, max_cases, max_seconds, max_rounds, max_tb, max_llm_calls, foc
         rounds.append({'round': number, 'selected': ids, 'plan_sha256': plan['plan_sha256'],
                        'actual_gpu_count': sum(r['result']['actual_result'].get('gpu_execution_started') is True for r in records),
                        'feedback': update['decisions'], 'next_priority': update['priority_ids']})
-        write(root / 'checkpoint.json', {'identity': identity, 'completed': sorted(completed), 'rounds': rounds})
+        atomic_checkpoint(root / 'checkpoint.json', {'identity': identity, 'completed': sorted(completed),
+                          'rounds': rounds, 'budget': budget_ledger.snapshot() if budget_ledger else None})
     image_after = run_image_preflight(ROOT, preflight, 'after', image_paths, deadline)
     source_after = source_manifest()
     write(root / 'source_manifest_after.json', source_after)
@@ -308,14 +440,18 @@ def execute(root, max_cases, max_seconds, max_rounds, max_tb, max_llm_calls, foc
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['plan', 'execute', 'reconcile', 'review-candidate'])
+    parser.add_argument('command', choices=['plan', 'execute', 'reconcile', 'resume-assess', 'review-candidate'])
     parser.add_argument('--run-id', required=True)
     parser.add_argument('--mode', choices=['mock', 'replay', 'live'], default='mock')
     parser.add_argument('--replay')
     parser.add_argument('--recovery-case')
+    parser.add_argument('--recovery-plan')
     parser.add_argument('--approved-regression', action='store_true')
     parser.add_argument('--request', help='Prepared V1.1 request; requires separately approved SHA-256')
     parser.add_argument('--request-sha256', help='SHA-256 of the exact request file approved by the user')
+    parser.add_argument('--budget-ledger', help='Persistent E2E GPU slot ledger under reports/ldpc_e2e')
+    parser.add_argument('--budget-run-id', help='Ledger-wide run ID shared by E2E batches')
+    parser.add_argument('--synthetic-change-path', action='append', help='Registered synthetic change path for regression planning')
     parser.add_argument('--reviewer')
     parser.add_argument('--review-reason')
     parser.add_argument('--decision', choices=['APPROVED', 'REJECTED'])
@@ -337,6 +473,15 @@ def main():
         candidate = historical_pending()
         decision = review(candidate, args.reviewer, args.decision, args.review_reason, candidate['regression_revision'])
         print(record_review(ROOT / 'reports/regression_v2/reviews', decision, candidate))
+    elif args.command == 'resume-assess':
+        if not args.budget_ledger or not args.budget_run_id or not args.recovery_plan:
+            raise ValueError('Recovery plan, existing budget ledger and budget run ID required')
+        path = Path(args.budget_ledger).resolve()
+        if not path.is_relative_to((ROOT / 'reports/ldpc_e2e').resolve()) or not path.is_file():
+            raise ValueError('Existing E2E budget ledger required')
+        from nr_ai_qa.ldpc.budget import BudgetLedger
+        print(json.dumps(assess_resume(ROOT / 'reports/ldpc_v1' / args.run_id, args.recovery_plan,
+                                      BudgetLedger(path, args.budget_run_id, 200))))
     elif args.command == 'reconcile':
         from nr_ai_qa.ldpc.recovery import reconcile_ldpc
         if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}', args.run_id):
@@ -354,9 +499,18 @@ def main():
             raise ValueError('Recovery identity mismatch')
         print(json.dumps(reconcile_ldpc(folder, selected['identity'])))
     else:
+        ledger = None
+        if args.budget_ledger or args.budget_run_id:
+            if not args.budget_ledger or not args.budget_run_id:
+                raise ValueError('Budget ledger path and run ID are both required')
+            path = Path(args.budget_ledger).resolve()
+            if not path.is_relative_to((ROOT / 'reports/ldpc_e2e').resolve()) or not path.parent.is_dir():
+                raise ValueError('Budget ledger outside prepared E2E report directory')
+            from nr_ai_qa.ldpc.budget import BudgetLedger
+            ledger = BudgetLedger(path, args.budget_run_id, 200)
         print(execute(ROOT / 'reports/ldpc_v1' / args.run_id, args.max_cases, args.max_gpu_seconds,
                       args.max_rounds, args.max_tb, args.max_llm_calls, args.focus, args.approved_regression,
-                      args.request, args.request_sha256))
+                      args.request, args.request_sha256, ledger, args.synthetic_change_path))
 
 
 if __name__ == '__main__':

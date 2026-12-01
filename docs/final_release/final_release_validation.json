@@ -1,0 +1,85 @@
+{
+  "PROJECT_CONSOLIDATED": "PARTIAL_STATIC_AND_EVIDENCE_INVENTORY_COMPLETE_RUNTIME_IMPORTS_NOT_RECORDED",
+  "DASHBOARD_VALIDATED": "BROWSER_RENDERED_FIVE_PAGES",
+  "PUBLIC_REPLAY_VALIDATED": "CLEAN_LOCAL_CLONE_OF_RELEASE_SOURCE",
+  "GITHUB_PUBLISHED": "NOT_PUSHED_AT_VALIDATION",
+  "GPU_EVIDENCE_QUALIFIED": "RECORDED_SOURCE_ONLY_CURRENT_REQUALIFICATION_REQUIRED",
+  "KNOWN_LIMITATIONS_RETAINED": true,
+  "host": {
+    "passed": 371,
+    "historical_deselected": 43,
+    "log_sha256": "f32979d31fbc48327800b7cca4caa0db69e9ef09786bf514e4d0930eec6af992"
+  },
+  "isolated_host": {
+    "passed": 357,
+    "historical_deselected": 43,
+    "scope": "clean local clone; GPU disabled; credentials unset; private reports absent",
+    "tested_source_commit": "1fde807666273e5197f29226f75374636e70fa64",
+    "log_sha256": "bfc5c10e45db2e5a86148fa09a581666a6da21986c3371aace6c545b7b5dfda4"
+  },
+  "pusch_additional_host": {
+    "portable_passed": 6,
+    "sdk_container_no_gpu_passed": 1,
+    "pure_host_missing_cupy": "P04-BAD-IQ"
+  },
+  "browser": {
+    "status": "BROWSER_RENDERED",
+    "pages": [
+      {
+        "page": "项目总览",
+        "screenshot": "docs/final_release/screenshots/overview.png",
+        "sha256": "042c587acfa5eb03fafc69ea93d59988cfdd28b763b9e70540c79f3499c995d3"
+      },
+      {
+        "page": "覆盖与测试规划",
+        "screenshot": "docs/final_release/screenshots/coverage.png",
+        "sha256": "07160c63d0739e9b07cd9404c09e542afdb2beca9d67a0c31614a18b4ed0eb6b"
+      },
+      {
+        "page": "AI 辅助",
+        "screenshot": "docs/final_release/screenshots/ai.png",
+        "sha256": "6553ef46c5282581d895d025040a800e307c16575716065506a0b688411ff116"
+      },
+      {
+        "page": "异常调查",
+        "screenshot": "docs/final_release/screenshots/investigation.png",
+        "sha256": "20b0b75c7a204d76e01a99a14a09b86f4f7a61bfdb7412e8ffac25c20d86b710"
+      },
+      {
+        "page": "回归与质量门禁",
+        "screenshot": "docs/final_release/screenshots/regression.png",
+        "sha256": "3f9f2d7282f54e07a7c2ca8577961a35ea12af15e7beea28873fdcc941a940fb"
+      },
+      {
+        "page": "覆盖与测试规划 · PUSCH",
+        "screenshot": "docs/final_release/screenshots/coverage_pusch.png",
+        "sha256": "f2e5974f9f8e34902a456d250f42b32adb2ad779dce39d33548d5a554dea6127"
+      },
+      {
+        "page": "覆盖与测试规划 · LDPC",
+        "screenshot": "docs/final_release/screenshots/coverage_ldpc.png",
+        "sha256": "453580abbb13b18e0655a7e5fb7d02521db8385f5f3fb02b78641e240da87741"
+      }
+    ],
+    "animation_controls": "PLAY_PAUSE_STEP_RESET_SPEED_VERIFIED",
+    "reduced_motion": "VERIFIED",
+    "scenario_filters": "PUSCH_LDPC_VERIFIED",
+    "ai_source_filter": "MOCK_DISTINGUISHED_FROM_LIVE",
+    "page_errors": []
+  },
+  "snapshot_sha256": "f4493d0cc1829322bafe142e2a176b4f7e6d0ddac8df491dc5f5c984d3c9efb2",
+  "current_source_sha256": "53baf3e392f2fe95d2f9ab0601d0c86ecbe7dd5c6a031b6a62c9abbe409be6c9",
+  "gpu_recorded_source_sha256": "45b2f506ba04a096b7bdfe485a66425e1e477f083e14c94db972e34d02d1a5b6",
+  "gpu_budget": {
+    "used": 116,
+    "limit": 200,
+    "new_slots_this_release": 0
+  },
+  "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+  "limitations": [
+    "Python runtime import trace not recorded for all modules",
+    "No complete current-source GPU regression",
+    "No automatic interrupted GPU resume qualification",
+    "Root project license not declared"
+  ]
+}
