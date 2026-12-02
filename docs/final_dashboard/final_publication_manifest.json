@@ -1,0 +1,15 @@
+{
+  "snapshot_sha256": "32e0fed827be1b9c35576a4096316f39219429db1fb44a18f702e5fb7af7262b",
+  "artifacts": {
+    "final_test_suite_manifest.json": "3987bb4f33524ae27bcf57464be898d33e8dd7d1351a09e608a4121004807260",
+    "final_requirement_mapping.json": "e3291409cfe8b1cc1238d72bc47db41417b848a9759cdcfff0f252d043c20592",
+    "final_coverage_matrix.json": "d605ae44d58b6b9a742c4fd6a8a49a12465a0a35c213e61a544b3a17c3bb204d",
+    "final_execution_results.json": "10e59cc331f7fc9bc07c9a27a8848b56c514494eb4fc906c4ca1b9d24cef10e2",
+    "final_ai_decisions.json": "a08c0d68dc046ee047b51184e6c0555491b455d5c19eba6d14de329b5b1d0844",
+    "final_investigations.json": "7745a80f63ac82f6cb42d5425b7c8950b42a8b30c31b910588cf8d6245ebc1b9",
+    "final_quality_gates.json": "8659ad0b9ad8a18439d6ac8608a7867e32062ec9a5a2b481b8e1d62232b75703",
+    "final_dashboard_snapshot.json": "32e0fed827be1b9c35576a4096316f39219429db1fb44a18f702e5fb7af7262b"
+  },
+  "raw_arrays_included": false,
+  "source_qualification": "LDPC_CORE_QUALIFIED_PUSCH_NOT_EVALUATED"
+}

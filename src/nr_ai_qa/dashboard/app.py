@@ -3,7 +3,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
-from nr_ai_qa.dashboard.final_registry import load_registry, unique_cases, workflow_html
+from nr_ai_qa.dashboard.final_registry import load_registry, unique_cases, workflow_html, combination_rows
 
 PAGES = ['项目总览', '覆盖与测试规划', 'AI 辅助', '异常调查', '回归与质量门禁']
 COLORS = {'PASS':'#38a889', 'EXPECTED_DETECTION':'#4389bd', 'INCONCLUSIVE':'#e6a23c',
@@ -24,6 +24,9 @@ def rows_for(record, run):
 
 
 def coverage_chart(record, name):
+    if not record['coverage']:
+        st.info('DATA_NOT_AVAILABLE：当前来源没有合格覆盖矩阵。')
+        return
     rows = [{'类别': k, '已验证': v['qualified'], '声明目标': v['target']} for k, v in record['coverage'].items()]
     frame = pd.DataFrame(rows)
     chart = alt.Chart(frame).mark_bar(cornerRadiusEnd=3).encode(
@@ -53,9 +56,12 @@ def overview(data, scenario, run):
         b.metric('案例记录数', len(selected))
         c.metric('来源合格 GPU 记录', str(record.get('qualified_gpu_cases','DATA_NOT_AVAILABLE')) if run == '全部' else '按案例查看')
         if name == 'LDPC':
-            st.warning('GPU 证据属于记录的执行源码；当前 Dashboard 源码需要重新资格验证。')
+            if record.get('current_source_qualification') == 'CURRENT_SOURCE_MATCH':
+                st.info('定向 GPU 证据与当前来源匹配；声明域仍有未覆盖目标。')
+            else:
+                st.warning('GPU 证据属于记录的执行源码；当前 Dashboard 源码需要重新资格验证。')
         else:
-            st.info('PUSCH 为历史受控域证据；重复案例记录不代表独立执行次数。')
+            st.info('PUSCH 当前 GPU 记录和历史受控域覆盖分别标识；未完成证据资格的结果不计为合格覆盖。')
         if run == '全部': coverage_chart(record,name)
         if selected:
             counts=pd.DataFrame([{'状态':k,'案例记录':sum(x['status']==k for x in selected)} for k in sorted({x['status'] for x in selected})])
@@ -78,10 +84,44 @@ def coverage_page(data, scenario, run):
             q=st.text_input(f'{name}：搜索需求、义务或条款',key=f'q_{name}')
             obligations=[o for o in record['obligations'] if q.lower() in str(o).lower()] if run == '全部' else []
             if run != '全部': st.info('DATA_NOT_AVAILABLE：没有发布该运行单独的需求覆盖快照。')
-            st.dataframe(obligations,hide_index=True,width='stretch')
+            reqs=sorted({o['requirement_id'] for o in obligations if o.get('requirement_id')})
+            if reqs:
+                rid=st.selectbox(f'{name}：需求 ID',reqs,key=f'req_{name}')
+                details=next((r for r in record.get('requirements',[]) if r.get('requirement_id')==rid),None)
+                if details: st.json(details)
+                else: st.caption('需求条款及说明：DATA_NOT_AVAILABLE；请参考原始义务记录。')
+                selected_obligations=[o for o in obligations if o.get('requirement_id')==rid]
+                st.dataframe(selected_obligations,hide_index=True,width='stretch')
+                linked=[c for c in rows_for(record,run) if rid in c.get('requirement_ids',[])]
+                st.caption('已执行案例；证据适用范围见每条记录。')
+                if linked: st.dataframe(linked,hide_index=True,width='stretch')
+                else: st.info('DATA_NOT_AVAILABLE：未发布此需求到执行案例的映射。')
+            else: st.info('DATA_NOT_AVAILABLE')
         with tabs[1]:
             opts=[o for o in record['obligations'] if o.get('category') in {'PAIRWISE','THREE_WAY','SELECTED_THREEWAY'}] if run == '全部' else []
-            if opts:
+            if name=='LDPC' and opts:
+                pairs={'BG × RV':('bg','rv'), 'BG × CB Count':('bg','count'),
+                       'RV × Qm':('rv','qm'), 'CB Count × Qm':('count','qm')}
+                pair=st.selectbox('LDPC：参数组合',list(pairs),key='ldpc_pair')
+                axes=pairs[pair]
+                matrix_rows=combination_rows(opts,'PAIRWISE',axes)
+                if matrix_rows:
+                    df=pd.DataFrame(matrix_rows)
+                    st.altair_chart(alt.Chart(df).mark_rect(stroke='white').encode(
+                        x=alt.X(axes[0]+':N'),y=alt.Y(axes[1]+':N'),
+                        color=alt.Color('status:N',title='证据状态'),
+                        tooltip=[axes[0]+':N',axes[1]+':N','status:N','obligation_id:N']).properties(height=220),width='stretch')
+                    st.caption(f'声明目标 {len(df)}；证据合格 {sum(df.status == "EVIDENCE_QUALIFIED")}。未声明的格子不是覆盖缺口。')
+                    st.dataframe(df,hide_index=True,width='stretch')
+                triples=combination_rows(opts,'SELECTED_THREEWAY',('bg','rv','count'))
+                if triples:
+                    bg=st.selectbox('LDPC：三元目标 BG 切片',sorted({r['bg'] for r in triples}),key='ldpc_bg_slice')
+                    tdf=pd.DataFrame([r for r in triples if r['bg']==bg])
+                    st.altair_chart(alt.Chart(tdf).mark_rect(stroke='white').encode(
+                        x=alt.X('rv:N',title='RV'),y=alt.Y('count:N',title='CB 数'),
+                        color=alt.Color('status:N',title='证据状态'),tooltip=['obligation_id:N','status:N']).properties(height=200),width='stretch')
+                    st.dataframe(tdf,hide_index=True,width='stretch')
+            elif opts:
                 matrix = pd.DataFrame([{'义务':o['obligation_id'], '类型':o['category'],
                     '状态':'EVIDENCE_QUALIFIED' if o.get('evidence_ids') or o.get('status')=='VERIFIED_PASS' else str(o.get('status','DATA_NOT_AVAILABLE'))} for o in opts])
                 st.altair_chart(alt.Chart(matrix).mark_rect().encode(
@@ -142,7 +182,13 @@ def ai_page(data,scenario,run):
         st.json(data['ai'].get('pusch_replay',{'status':'DATA_NOT_AVAILABLE'}))
     if scenario in ('BOTH','LDPC') and mode in ('ALL','LIVE'):
         st.subheader('LDPC · 风险建议与执行')
-        st.write('已接受并实际执行：', ', '.join(data['ai']['ldpc_accepted_candidates']))
+        st.caption('以下是历史执行批次复用此前真实 Live 响应的记录；当前定向批次未调用 Live 模型。建议、计划、GPU 和证据分别核验。')
+        for decision in data['ai'].get('ldpc_decisions',[]):
+            with st.expander(decision['candidate_id'] + ' · ' + decision['validation']):
+                st.write('需求：', ', '.join(decision['requirement_ids']))
+                st.write('对照案例：',decision['comparison_case'],'参数差异：',decision['parameter_diff'] or 'DATA_NOT_AVAILABLE')
+                st.write('GPU 结果：',decision['result'],'；证据：',decision['evidence_id'])
+                st.caption(decision['interpretation'])
         st.write('被拒绝：',data['ai']['ldpc_rejected_candidates'])
         st.json(data['ai'].get('current_diagnostic') or {'status':'DATA_NOT_AVAILABLE'})
         st.caption('最新两次 Live 响应因 Schema 校验失败被拒绝，没有据此新增执行。')
@@ -156,24 +202,21 @@ def ai_page(data,scenario,run):
 def investigations_page(data,scenario,run):
     st.header('异常调查'); inv=data['investigations']
     choices=[]
-    if scenario in ('BOTH','LDPC'): choices += ['RV 单次传输','BG 组件边界']
+    if scenario in ('BOTH','LDPC'): choices += ['BG 组件边界']
     if scenario in ('BOTH','PUSCH'): choices += ['噪声与 LLR']
     selected=st.selectbox('调查对象',choices)
-    if selected=='RV 单次传输':
-        st.warning('SINGLE_RV_RECOVERABILITY_INCONCLUSIVE：不同 G 的试验不能互相替代。')
-        relevant=[x for x in inv['rv']['cases'] if run == '全部' or x['run_id'] == run]
-        if not relevant: st.info('DATA_NOT_AVAILABLE：该运行没有此调查证据。')
-        st.dataframe(relevant,hide_index=True,width='stretch')
-        rows=[{'case':x['case_id'],'G':x.get('g'),'bit errors':x.get('bit_errors')} for x in relevant if x.get('bit_errors') is not None]
-        if rows: st.bar_chart(pd.DataFrame(rows).set_index('case')['bit errors'])
-    elif selected=='BG 组件边界':
+    if selected=='BG 组件边界':
         st.warning('KNOWN_COMPONENT_DISCREPANCY；完整调度路径影响未确定，候选待人工审核。')
+        st.caption('以下为原执行源码上的历史调查，不自动提升为当前源码的调查结果。')
+        st.write('调查问题：相同边界输入下，SDK Python helper 与原生组件的 BG 和码块几何是否一致？')
+        st.write('实验比较两者的 BG/K 输出，并使用相邻边界作为对照。组件差异本身不能证明调度链路失败；BG-DECODER 诊断未完成。')
         relevant=[x for x in inv['bg']['cases'] if run == '全部' or x['run_id'] == run]
         if not relevant: st.info('DATA_NOT_AVAILABLE：该运行没有此调查证据。')
         st.dataframe(relevant,hide_index=True,width='stretch')
     else:
         numeric=inv['noise']['numeric']; statistical=inv['noise']['statistical']
         st.warning('受控偏置并非产品缺陷；统计不显著不等于等效。')
+        st.write('调查问题：受控噪声方差偏置是否改变 LLR，以及当前成对样本能否支持 BLER 差异？同一 IQ 输入用于对照；统计结果受样本规模限制。')
         if run != '全部' and run != 'v23-20261127':
             st.info('DATA_NOT_AVAILABLE：该运行没有此调查证据。')
         elif numeric.get('frames'):
@@ -181,6 +224,16 @@ def investigations_page(data,scenario,run):
             st.altair_chart(alt.Chart(frame).mark_line(point=True).encode(x='index:Q',y='LLR 平均绝对值:Q',color='处理:N',tooltip=list(frame.columns)).properties(height=260),width='stretch')
         else: st.info('DATA_NOT_AVAILABLE')
         if run in ('全部','v23-20261127'): st.json(statistical)
+    if scenario in ('BOTH','LDPC'):
+        with st.expander('RV 测试契约复核'):
+            st.caption('此处原始调查证据与当前覆盖批次分别记录。')
+            st.write('A=288、G=768、RV1 的单次传输记录了 138 个比特错误和非零 CRC。速率匹配索引在声明范围内通过独立检查；没有独立的单次恢复成功保证，因此该观测不构成已确认解码器故障。')
+            st.info('HARQ_COMBINING_NOT_VERIFIED：SDK 存在 HARQ 相关入口，但本项目没有完成同一 TB 的软合并实验资格。')
+            st.json(inv['rv'].get('contract_review',{'status':'DATA_NOT_AVAILABLE'}))
+            relevant=[x for x in inv['rv']['cases'] if run == '全部' or x['run_id'] == run]
+            if relevant: st.dataframe(relevant,hide_index=True,width='stretch')
+            else: st.info('DATA_NOT_AVAILABLE：该运行没有此调查证据。')
+            st.caption('G=2400 的合格结果与 G=768 的单次传输属于不同配置，不能互相证明。')
     with st.expander('证据来源'):
         st.json(data['sources'])
 
@@ -190,10 +243,10 @@ def regression_page(data,scenario,run):
     st.caption('变更 → 影响分析 → 必需目标 → 冻结计划 → 执行 → Oracle → 证据 → 门禁')
     if scenario in ('BOTH','LDPC'):
         st.subheader('LDPC 回归与质量门禁')
-        if data['scenarios']['LDPC'].get('current_source_qualification') == 'REQUALIFICATION_REQUIRED':
-            st.warning('以下门禁属于记录的执行源码，不自动适用于当前 Dashboard 源码。')
-        if run == '全部': st.json(r['quality_gates']);st.json(r['ldpc'])
-        else: st.info('DATA_NOT_AVAILABLE：汇总质量门禁不自动套用于单次运行。')
+        st.info('当前运行尚未生成正式质量门禁：CURRENT_RUN、DIFFERENTIAL 和 CHANGE_QUALIFICATION 均为 NOT_ASSESSED。')
+        with st.expander('历史运行门禁与回归资产'):
+            st.caption('历史门禁属于原执行源码，不自动适用于当前定向批次。')
+            st.json(r['quality_gates']);st.json(r['ldpc'])
         st.warning('真实 BG 候选 PENDING_REVIEW；模拟变更不是产品修复验证。')
         with st.expander('恢复和变更影响'): st.json({'recovery':r['recovery'],'actual_change_impact':r['actual_change_impact']})
     if scenario in ('BOTH','PUSCH'):

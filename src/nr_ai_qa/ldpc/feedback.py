@@ -230,11 +230,11 @@ def investigate(bundle, rows, previously_executed_ids, **kwargs):
     standalone = [r for r in valid if r['qualification'].get('classification_reason') == 'NONZERO_RV_STANDALONE_RECOVERY_NOT_GUARANTEED']
     observed = next((r for r in valid if r['case_id'] == 'BG-R067'
                      and r['qualification']['status'] == 'KNOWN_COMPONENT_DISCREPANCY'), None)
-    out = {'anomalies': [], 'hypotheses': [], 'updates': [], 'priority_ids': [], 'decisions': [],
+    out = {'anomalies': [], 'contract_reviews': [], 'hypotheses': [], 'updates': [], 'priority_ids': [], 'decisions': [],
            'regression_candidates': [], 'ai': {'accepted': [], 'mode': kwargs.get('mode', 'deterministic')}}
     if standalone:
-        out['anomalies'].append({'anomaly_id': 'LDPC-STANDALONE-RV',
-            'classification': 'NEEDS_HUMAN_REVIEW', 'product_defect_confirmed': False,
+        out['contract_reviews'].append({'review_id': 'LDPC-STANDALONE-RV',
+            'classification': 'STANDALONE_RECOVERY_NOT_GUARANTEED', 'product_defect_confirmed': False,
             'evidence_ids': [r['evidence_id'] for r in standalone]})
         candidates = {c['candidate_id'] for c in bundle['candidates']}
         if 'GENERATED-GOLD-QPSK-RV0' in candidates and 'GENERATED-GOLD-QPSK-RV0' not in previously_executed_ids:

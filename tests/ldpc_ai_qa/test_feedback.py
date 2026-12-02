@@ -79,6 +79,17 @@ def test_bg_feedback_discriminates_using_new_observations():
     assert investigate(b,[base,other],set())['hypotheses'][0]['status']=='REFUTED'
 
 
+def test_nonzero_rv_without_recovery_contract_is_a_contract_review_not_an_anomaly():
+    from nr_ai_qa.ldpc.feedback import investigate
+    row = gpu_row('GOLD-QPSK', 2, 2)
+    row['qualification']['classification_reason'] = 'NONZERO_RV_STANDALONE_RECOVERY_NOT_GUARANTEED'
+    row['qualification']['status'] = 'INCONCLUSIVE'
+    result = investigate(bundle(), [row], set())
+    assert not result['anomalies']
+    assert result['contract_reviews'][0]['classification'] == 'STANDALONE_RECOVERY_NOT_GUARANTEED'
+    assert result['contract_reviews'][0]['evidence_ids'] == ['E-GOLD-QPSK']
+
+
 @pytest.mark.parametrize('field,value',[('record_valid',False),('evidence_id',''),('input_sha256','9'*64)])
 def test_invalid_record_cannot_create_anomaly_or_asset(field,value):
     from nr_ai_qa.ldpc.feedback import investigate

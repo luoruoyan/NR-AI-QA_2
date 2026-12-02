@@ -1,0 +1,89 @@
+{
+  "current_run": {
+    "current_run": "NOT_ASSESSED",
+    "differential": "NOT_ASSESSED",
+    "change_qualification": "NOT_ASSESSED",
+    "reason": "No formal quality gate was generated for these current coverage batches."
+  },
+  "historical": {
+    "ldpc": {
+      "source": "SYNTHETIC_CHANGE_SCENARIO",
+      "selected": [
+        {
+          "case_id": "GOLD-QPSK",
+          "status": "PASS",
+          "evidence_id": "reports/ldpc_v1/e2e-regression-20261130-r2/round_01/evidence/GOLD-QPSK.json",
+          "evidence_sha256": "e344fd612961a621f8ed7c1945ba8e906eac5649fb369b85276050c77a7d7161"
+        },
+        {
+          "case_id": "GOLD-BG1",
+          "status": "PASS",
+          "evidence_id": "reports/ldpc_v1/e2e-regression-20261130-r2/round_01/evidence/GOLD-BG1.json",
+          "evidence_sha256": "b1815e47bbb452be988a0cae8ee8a5d144e4cf6511322b64395bdea53ba3ae3f"
+        }
+      ],
+      "pending": [
+        "LDPC-BG-BOUNDARY"
+      ]
+    },
+    "quality_gates": {
+      "current_run": "WARN",
+      "current_reason": "KNOWN_COMPONENT_DISCREPANCY and standalone RV1 INCONCLUSIVE; mandatory scoped outcomes separately recorded",
+      "differential": "NO_BASELINE",
+      "change_qualification": "NOT_ASSESSED",
+      "scope": "LDPC controlled scenarios; no real product change",
+      "decision_source": "nr_ai_qa.regression.comparison.quality_verdicts"
+    },
+    "recovery": {
+      "status": "NEEDS_MANUAL_REVIEW",
+      "repeat_no_gpu": true,
+      "scope": "assessment of completed evidence; not a crash-resume test"
+    },
+    "actual_change_impact": {
+      "source": "VERIFIED_MANIFEST",
+      "qualification": "SNAPSHOT_VERIFIED",
+      "status": "IMPACT_REVIEW_REQUIRED",
+      "changed_path": "src/nr_ai_qa/ldpc/cli.py",
+      "change_scope": "uncommitted local QA workflow change; not NVIDIA product change"
+    },
+    "pusch_runs": [
+      {
+        "run_id": "v242-noise-20261128",
+        "scenario": "noise",
+        "status": "COMPLETED",
+        "verdicts": {
+          "change_qualification": "NOT_ASSESSED",
+          "current": "WARN",
+          "differential": "INCONCLUSIVE"
+        },
+        "actual_gpu_cases": 13,
+        "adaptive_stop": "STOP_NO_NEW_RISK",
+        "ai_mode": "replay",
+        "pending_candidates": [
+          "REG-NOISE-INJECTION"
+        ]
+      }
+    ],
+    "historical_pytest": {
+      "conclusion": "PARTIAL",
+      "host_pytest": {
+        "passed": 238,
+        "failed": 0,
+        "skipped": 0
+      },
+      "gpu_pytest": {
+        "passed": 66,
+        "failed": 0,
+        "skipped": 0
+      },
+      "gpu_cases": 20,
+      "case_counts": {
+        "PASS": 15,
+        "INCONCLUSIVE": 2,
+        "EXPECTED_DETECTION": 2,
+        "KNOWN_COMPONENT_DISCREPANCY": 1
+      }
+    },
+    "latest_pusch_pytest": "3 passed; evidence in server report"
+  }
+}

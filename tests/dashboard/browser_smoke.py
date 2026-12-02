@@ -66,6 +66,17 @@ def main():
             target=args.screenshots/('coverage_'+scenario.lower()+'.png');page.screenshot(path=str(target),full_page=False)
             results.append({'page':'覆盖与测试规划 · '+scenario,'screenshot':str(target.relative_to(ROOT)),
                             'sha256':hashlib.sha256(target.read_bytes()).hexdigest()})
+        page.get_by_role('tab',name='组合覆盖').click()
+        pair=page.locator('[data-testid="stSelectbox"]').filter(has_text='LDPC：参数组合')
+        pair.click();page.get_by_role('option',name='BG × CB Count',exact=True).click()
+        page.get_by_role('tab',name='组合覆盖').click()
+        page.locator('[data-testid="stCaptionContainer"]').filter(has_text='声明目标').first.wait_for(timeout=20000)
+        page.locator('[data-testid="stSidebar"]').get_by_text('异常调查',exact=True).click()
+        page.get_by_role('heading',name='异常调查',exact=True).wait_for(timeout=20000)
+        page.get_by_text('RV 测试契约复核',exact=False).first.click()
+        page.get_by_text('HARQ_COMBINING_NOT_VERIFIED',exact=False).first.wait_for(timeout=20000)
+        page.locator('[data-testid="stSidebar"]').get_by_text('回归与质量门禁',exact=True).click()
+        page.get_by_text('当前运行尚未生成正式质量门禁',exact=False).first.wait_for(timeout=20000)
         assert not errors,errors
         ctx.close()
         reduced=browser.new_context(viewport={'width':1440,'height':1000},reduced_motion='reduce')
@@ -84,6 +95,8 @@ def main():
     print(json.dumps({'status':'BROWSER_RENDERED','pages':results,
                       'animation_controls':'PLAY_PAUSE_STEP_RESET_SPEED_VERIFIED',
                       'reduced_motion':'VERIFIED','scenario_filters':'PUSCH_LDPC_VERIFIED',
-                      'ai_source_filter':'MOCK_DISTINGUISHED_FROM_LIVE','page_errors':errors},ensure_ascii=False))
+                      'ai_source_filter':'MOCK_DISTINGUISHED_FROM_LIVE',
+                      'pair_filter':'VERIFIED','rv_contract':'HARQ_NOT_VERIFIED_DISPLAYED',
+                      'current_gate':'NOT_ASSESSED_DISPLAYED','page_errors':errors},ensure_ascii=False))
 
 if __name__=='__main__':main()

@@ -1,0 +1,27 @@
+{
+  "source_sha256": "f0cc4474fa7b6d08be5ed03a56768a323c84ec5537a532be4581ff0cfe64f2da",
+  "host_tests": "381 passed, 43 historical-evidence deselected",
+  "host_log_sha256": "94111be7253fa2f505fe3d79905cae321242890f0788b722699d428e0fd151ac",
+  "ldpc_gpu_runs": [
+    "final-dashboard-gpu-20261202-r3",
+    "final-dashboard-gpu-20261202-r4"
+  ],
+  "ldpc_cases": 31,
+  "ldpc_outcomes": {
+    "PASS": 20,
+    "EXPECTED_DETECTION": 10,
+    "INCONCLUSIVE": 1
+  },
+  "pusch_gpu_pytest": {
+    "passed_nodes": 3,
+    "case_json_records": 2,
+    "core_qualification": "NOT_EVALUATED"
+  },
+  "gpu_budget": {
+    "authorized": 200,
+    "used": 196,
+    "remaining": 4
+  },
+  "dashboard_browser": "BROWSER_RENDERED",
+  "github": "LOCAL_CHANGES_ONLY"
+}

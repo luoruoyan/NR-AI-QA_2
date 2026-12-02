@@ -28,6 +28,8 @@ def validate_registry(data):
         for case in record['cases']:
             if not isinstance(case, dict) or not case.get('case_id') or not case.get('run_id') or case.get('status') not in STATUSES:
                 raise ValueError('Invalid case state')
+            if case.get('execution_source') != 'REAL_GPU' or not re.fullmatch(r'[0-9a-f]{64}', case.get('evidence_sha256', '')):
+                raise ValueError('Execution or original evidence binding missing')
     for key in ('environment', 'ai', 'investigations', 'regression', 'sources', 'limitations'):
         if key not in data:
             raise ValueError('Missing ' + key)
@@ -52,6 +54,56 @@ def load_registry(root=SNAPSHOT):
 
 def unique_cases(rows):
     return len({(r.get('scenario'), r['case_id']) for r in rows})
+
+
+def rv_selection_summary(parameters, expected, actual):
+    """Summarize recorded single-CB RV selection; never infer decoding success."""
+    import numpy as np
+    from nr_ai_qa.qa.oracle import geometry, matched_indices, RV_FACTORS
+
+    geo = geometry(parameters['tb_size'], parameters['code_rate'])
+    recorded = expected['geometry']
+    if geo.count != 1 or any(recorded.get(k) != getattr(geo, k) for k in ('bg', 'z', 'count', 'k', 'k_prime', 'n')):
+        raise ValueError('Recorded geometry mismatch or unsupported multi-CB')
+    rv, g, q = parameters['rv'], expected['G'], expected['Qm']
+    if rv not in range(4) or g <= 0 or q <= 0 or g % q or expected.get('k0') != RV_FACTORS[geo.bg][rv] * geo.z:
+        raise ValueError('Invalid recorded rate matching parameters')
+    if actual.get('checks', {}).get('rate_matching_bits') is not True:
+        raise ValueError('Rate matching was not independently verified')
+    positions = matched_indices(geo, g, q, rv)[0]
+    unique = np.unique(positions)
+    systematic_end = geo.k - 2 * geo.z
+    return {'bg': geo.bg, 'z': geo.z, 'ncb': geo.n, 'k0': expected['k0'], 'e': g,
+            'systematic_unique': int(np.count_nonzero(unique < systematic_end)),
+            'parity_unique': int(np.count_nonzero(unique >= systematic_end)),
+            'repeated_selections': int(len(positions) - len(unique)),
+            'filler_positions_skipped': geo.k - geo.k_prime,
+            'initial_punctured_positions': 2 * geo.z,
+            'unselected_valid_buffer_positions': int(geo.n - (geo.k - geo.k_prime) - len(unique)),
+            'scope': 'RECORDED_SINGLE_CB_RATE_MATCHING_INDICES',
+            'harq_status': 'HARQ_COMBINING_NOT_VERIFIED'}
+
+
+def combination_rows(obligations, category, axes):
+    """Project only declared LDPC combination obligations; do not invent cells."""
+    rows = []
+    for obligation in obligations:
+        if obligation.get('category') != category:
+            continue
+        prefix = category + '-'
+        oid = obligation.get('obligation_id', '')
+        if not oid.startswith(prefix):
+            continue
+        parts = [item.split('-', 1) for item in oid[len(prefix):].split('__')]
+        if any(len(item) != 2 for item in parts):
+            continue
+        values = dict(parts)
+        if set(values) != set(axes):
+            continue
+        evidence = obligation.get('evidence_ids') or []
+        rows.append({**values, 'obligation_id': oid, 'evidence_ids': evidence,
+                     'status': 'EVIDENCE_QUALIFIED' if evidence else 'NOT_QUALIFIED'})
+    return rows
 
 
 def workflow_html(nodes):

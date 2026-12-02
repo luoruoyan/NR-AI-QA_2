@@ -25,7 +25,7 @@ def test_scenarios_are_separate_and_replay_is_explicit():
 def test_single_run_cannot_show_other_run_investigation_or_aggregate_coverage():
     app = AppTest.from_file('src/nr_ai_qa/dashboard/app.py', default_timeout=15).run()
     app.sidebar.selectbox[0].set_value('LDPC').run()
-    run = 'e2e-final-faults-20261130-r2'
+    run = app.sidebar.selectbox[1].options[1]
     app.sidebar.selectbox[1].set_value(run).run()
     app.sidebar.radio[0].set_value('覆盖与测试规划').run()
     assert not app.exception
@@ -38,10 +38,11 @@ def test_single_run_cannot_show_other_run_investigation_or_aggregate_coverage():
 def test_scenario_switch_clears_incompatible_run():
     app = AppTest.from_file('src/nr_ai_qa/dashboard/app.py', default_timeout=15).run()
     app.sidebar.selectbox[0].set_value('LDPC').run()
-    app.sidebar.selectbox[1].set_value('e2e-final-faults-20261130-r2').run()
+    run = app.sidebar.selectbox[1].options[1]
+    app.sidebar.selectbox[1].set_value(run).run()
     app.sidebar.selectbox[0].set_value('PUSCH').run()
     assert not app.exception
-    assert app.sidebar.selectbox[1].value != 'e2e-final-faults-20261130-r2'
+    assert app.sidebar.selectbox[1].value != run
 
 
 def test_coverage_page_offers_evidence_drilldown_for_each_scenario():
@@ -68,3 +69,35 @@ def test_ai_page_offers_explicit_source_filter():
     assert source.options == ['ALL', 'LIVE', 'RECORDED_REPLAY', 'MOCK']
     source.set_value('MOCK').run()
     assert not app.exception
+
+
+def test_rv_is_contract_review_not_primary_investigation():
+    app = AppTest.from_file('src/nr_ai_qa/dashboard/app.py', default_timeout=15).run()
+    app.sidebar.selectbox[0].set_value('LDPC').run()
+    app.sidebar.radio[0].set_value('异常调查').run()
+    investigation = next(item for item in app.selectbox if item.label == '调查对象')
+    assert 'RV 单次传输' not in investigation.options
+    assert any('RV 测试契约复核' in item.label for item in app.expander)
+
+
+def test_ldpc_combinations_have_parameter_pair_selection():
+    app = AppTest.from_file('src/nr_ai_qa/dashboard/app.py', default_timeout=15).run()
+    app.sidebar.selectbox[0].set_value('LDPC').run()
+    app.sidebar.radio[0].set_value('覆盖与测试规划').run()
+    assert any(item.label == 'LDPC：参数组合' for item in app.selectbox)
+
+
+def test_current_gate_is_not_inherited_from_historical_run():
+    app = AppTest.from_file('src/nr_ai_qa/dashboard/app.py', default_timeout=15).run()
+    app.sidebar.selectbox[0].set_value('LDPC').run()
+    app.sidebar.radio[0].set_value('回归与质量门禁').run()
+    assert any('当前运行尚未生成正式质量门禁' in item.value for item in app.info)
+    assert any('历史运行门禁' in item.label for item in app.expander)
+
+
+def test_missing_current_coverage_is_not_drawn_as_zero_or_pass():
+    from unittest.mock import patch
+    from nr_ai_qa.dashboard.app import coverage_chart
+    with patch('nr_ai_qa.dashboard.app.st.info') as info:
+        coverage_chart({'coverage': {}}, 'PUSCH')
+        info.assert_called_once()

@@ -33,9 +33,9 @@ flowchart LR
 
 ## 覆盖和实际结果
 
-下表是从已核验记录生成的受控域结果；两个分母不同，不能相加，也不是完整 3GPP 一致性认证。
+下表列出不同来源范围的受控域结果；两个分母不同，不能相加，也不是完整 3GPP 一致性认证。PUSCH 一列是历史范围，不能用于声称当前源码已完成同等覆盖；LDPC 一列由当前源码的两个定向批次合并，逐条验证了来源、计划和证据。
 
-| 覆盖目标 | PUSCH 历史受控域 | LDPC 已记录源码受控域 |
+| 覆盖目标 | PUSCH 历史受控域 | LDPC 当前源码受控域 |
 | --- | ---: | ---: |
 | Rule | 13 / 13 | 6 / 6 |
 | Parameter | 19 / 19 | 12 / 12 |
@@ -43,15 +43,15 @@ flowchart LR
 | 指定 Three-way | 18 / 18 | 25 / 25 |
 | 故障与负向检查 | 4 / 4 | 10 / 10 |
 
-LDPC 覆盖批次有 34 个独立候选：22 PASS、10 EXPECTED_DETECTION、1 INCONCLUSIVE、1 KNOWN_COMPONENT_DISCREPANCY；这些状态分别表示不同结果，不应全部算成通过。PUSCH 历史故障类别还包括输入校验负向案例。PUSCH 的历史覆盖批次中有 15 个新 GPU 案例；历史记录和其他批次可能含重复案例，不能直接相加。此前记录的 66 pytest 节点是另一种统计口径，不能等同于 66 个独立 GPU 案例。
+当前源码的 LDPC 定向批次执行了 31 个不同案例：20 PASS、10 EXPECTED_DETECTION、1 INCONCLUSIVE；这三类状态不能全部算成通过。PUSCH 历史故障类别还包括输入校验负向案例，其历史覆盖批次有 15 个 GPU 案例。此前记录的 66 pytest 节点是另一种统计口径，不能等同于 66 个独立 GPU 案例。
 
-最近一次已记录源码上，两个内置 LDPC Golden 在模拟变更计划下通过；PUSCH Golden、接收机一致性和 DMRS 三个 GPU pytest 通过。自动中断续跑与该源码的完整 GPU pytest 尚未完成。**本次整理修改了来源策略覆盖的 Dashboard 和 AI 规划 Python 文件，以上 GPU 证据仍只属于原执行源码；当前整理后的源码需要重新资格验证。**
+当前源码的 PUSCH Golden、接收机一致性和 DMRS 三个 GPU pytest 通过；其中两项保留逐案例 JSON，DMRS 节点尚缺逐案例 JSON，且该 pytest 批次尚未完成 Core Runtime 资格检查，因此不计入当前源码的合格覆盖。LDPC 31 个案例的运行时资格为 `CORE_RUNTIME_QUALIFIED`。自动中断续跑和当前源码完整 GPU pytest 尚未完成。
 
 ## AI 辅助与异常调查
 
 已记录的 Live 风险分析接受过 LDPC RV1 与 BG 边界案例，两者后来实际进入 GPU 计划。针对新证据的两次 Qwen Live 调用得到响应，但说明字段超过严格 Schema 的长度上限，建议被拒绝，没有据此新增执行。历史 Live、Mock 与 Replay 在数据中分别标识。
 
-- **RV 单次传输**：`A=288、G=768` 的 RV1 实验观察到 138 个 payload bit errors，速率匹配检查通过；`G=2400` 下的 BG2 单码块 RV1/RV2 取得合格结果。不同 G 的结论不能混用，单次 RV1 可恢复性仍为 INCONCLUSIVE。
+- **RV 测试契约复核**：`A=288、G=768` 的 RV1 实验观察到 138 个 payload bit errors，速率匹配检查通过；该配置没有独立的单次恢复成功保证，因而不能认定为解码器故障。此配置选中 768 个校验位位置、没有选中系统位位置；这个结果不适用于所有 RV1 配置。`G=2400` 下的 BG2 单码块 RV1/RV2 取得合格结果，不能替代前一配置的结论。HARQ 软合并尚未验证。
 - **BG 组件边界**：在限定组件输入下，SDK Python helper 与 native 组件的 BG/几何存在差异。完整调度路径的影响未确定，回归候选仍待人工审核，不是已确认 NVIDIA 产品缺陷。
 - **PUSCH 噪声偏置**：受控实验观察到 LLR 数值差异；有限配对样本对 BLER 的影响仍为统计不确定，不能从不显著推断等效。
 
@@ -82,9 +82,9 @@ CUDA toolkit、实际加载的 runtime、CuPy runtime 与 driver API 是不同�
 
 五个页面分别是：项目总览、覆盖与测试规划、AI 辅助、异常调查、回归与质量门禁。侧边栏可选 PUSCH、LDPC 或 BOTH，并选择记录中的运行；没有可比证据的内容显示 DATA_NOT_AVAILABLE。AI 流程动画只演示已记录状态，播放操作不会请求模型或启动 GPU。
 
-![统一 Dashboard 项目总览](docs/final_release/screenshots/overview.png)
+![统一 Dashboard 项目总览](docs/final_dashboard/screenshots/overview.png)
 
-真实浏览器截图：[PUSCH 覆盖](docs/final_release/screenshots/coverage_pusch.png) · [LDPC 覆盖](docs/final_release/screenshots/coverage_ldpc.png) · [AI 工作流](docs/final_release/screenshots/ai.png) · [异常调查](docs/final_release/screenshots/investigation.png) · [回归与门禁](docs/final_release/screenshots/regression.png)。截图展示离线记录，不表示执行了新的测试。
+真实浏览器截图：[PUSCH 覆盖](docs/final_dashboard/screenshots/coverage_pusch.png) · [LDPC 覆盖](docs/final_dashboard/screenshots/coverage_ldpc.png) · [AI 工作流](docs/final_dashboard/screenshots/ai.png) · [异常调查](docs/final_dashboard/screenshots/investigation.png) · [回归与门禁](docs/final_dashboard/screenshots/regression.png)。截图展示离线记录，不表示执行了新的测试。
 
 ```bash
 python -m pip install -r requirements-dashboard.txt -r environment/requirements-ai.txt

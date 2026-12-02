@@ -7,10 +7,45 @@ def test_registry_is_single_integrity_checked_offline_source():
     data = load_registry()
     assert data['kind'] == 'SANITIZED_OFFLINE_EVIDENCE'
     assert set(data['scenarios']) == {'PUSCH', 'LDPC'}
-    assert data['scenarios']['PUSCH']['qualification_scope'] == 'HISTORICAL_SCOPED_RESULT'
-    assert data['scenarios']['LDPC']['qualification_scope'] == 'RECORDED_SOURCE_ONLY'
-    assert data['scenarios']['LDPC']['current_source_qualification'] == 'REQUALIFICATION_REQUIRED'
+    assert data['scenarios']['PUSCH']['qualification_scope'] == 'GPU_OBSERVED_CORE_POLICY_NOT_EVALUATED'
+    assert data['scenarios']['LDPC']['qualification_scope'] == 'CURRENT_SOURCE_SCOPED_RESULT'
+    assert data['scenarios']['LDPC']['current_source_qualification'] == 'CURRENT_SOURCE_MATCH'
     assert data['scenarios']['LDPC']['coverage']['SELECTED_THREEWAY']['qualified'] == 25
+
+
+def test_rv_selection_counts_and_filler_are_derived_from_the_recorded_geometry():
+    from nr_ai_qa.dashboard.final_registry import rv_selection_summary
+    result = rv_selection_summary({'tb_size':288, 'code_rate':0.3701171875, 'rv':1},
+        {'geometry':{'bg':2, 'z':40, 'count':1, 'k':400, 'k_prime':304, 'n':2000},
+         'G':768, 'Qm':2, 'k0':520}, {'checks':{'rate_matching_bits':True}})
+    assert result['systematic_unique'] == 0
+    assert result['parity_unique'] == 768
+    assert result['repeated_selections'] == 0
+    assert result['filler_positions_skipped'] == 96
+    assert result['initial_punctured_positions'] == 80
+    assert result['unselected_valid_buffer_positions'] == 1136
+    assert result['harq_status'] == 'HARQ_COMBINING_NOT_VERIFIED'
+
+
+def test_rv_selection_rejects_unverified_or_mismatched_geometry():
+    from nr_ai_qa.dashboard.final_registry import rv_selection_summary
+    with pytest.raises(ValueError):
+        rv_selection_summary({'tb_size':288, 'code_rate':0.3701171875, 'rv':1},
+            {'geometry':{'bg':1, 'z':40, 'count':1, 'k':400, 'k_prime':304, 'n':2000},
+             'G':768, 'Qm':2, 'k0':520}, {'checks':{'rate_matching_bits':True}})
+
+
+def test_ldpc_pair_matrix_only_uses_declared_obligations_and_evidence():
+    from nr_ai_qa.dashboard.final_registry import combination_rows
+    obligations = [
+        {'obligation_id':'PAIRWISE-bg-2__rv-1','category':'PAIRWISE','evidence_ids':['e1']},
+        {'obligation_id':'PAIRWISE-bg-2__rv-2','category':'PAIRWISE','evidence_ids':[]},
+        {'obligation_id':'PAIRWISE-rv-0__qm-2','category':'PAIRWISE','evidence_ids':['e2']},
+    ]
+    rows = combination_rows(obligations, 'PAIRWISE', ('bg','rv'))
+    assert [(r['bg'], r['rv'], r['status']) for r in rows] == [
+        ('2','1','EVIDENCE_QUALIFIED'), ('2','2','NOT_QUALIFIED')]
+    assert rows[0]['evidence_ids'] == ['e1']
 
 
 def test_registry_rejects_impossible_coverage_and_unknown_case_status():
@@ -55,7 +90,8 @@ def test_recorded_findings_and_ai_rejections_are_not_pass():
     cases = {x['case_id']: x for x in data['scenarios']['LDPC']['cases']}
     assert cases['GENERATED-GOLD-QPSK-RV1']['status'] == 'INCONCLUSIVE'
     assert cases['GENERATED-GOLD-QPSK-RV1']['bit_errors'] == 138
-    assert cases['BG-R067']['status'] == 'KNOWN_COMPONENT_DISCREPANCY'
+    bg_cases = {x['case_id']:x for x in data['investigations']['bg']['cases']}
+    assert bg_cases['BG-R067']['status'] == 'KNOWN_COMPONENT_DISCREPANCY'
     assert data['regression']['ldpc']['pending'] == ['LDPC-BG-BOUNDARY']
     assert data['ai']['current_diagnostic']['status'] == 'REJECTED'
     assert data['ai']['current_diagnostic']['gpu_execution'] == 'NOT_EXECUTED_FOR_REJECTED_PROPOSALS'
@@ -74,11 +110,28 @@ def test_scenario_run_filter_does_not_mix_cases():
 
 def test_pusch_history_and_ldpc_records_have_distinct_provenance():
     data = load_registry()
-    assert data['scenarios']['PUSCH']['qualified_gpu_cases'] == 15
-    assert data['scenarios']['LDPC']['qualified_gpu_cases'] == 34
-    assert data['scenarios']['PUSCH']['coverage']['PAIRWISE'] == {'qualified': 60, 'target': 60}
+    assert data['scenarios']['PUSCH']['qualified_gpu_cases'] == 0
+    assert data['scenarios']['PUSCH']['historical_qualified_gpu_cases'] == 15
+    assert data['scenarios']['LDPC']['qualified_gpu_cases'] == 31
+
+
+def test_default_cases_have_verifiable_evidence_hashes():
+    data = load_registry()
+    for scenario in data['scenarios'].values():
+        assert all(len(row.get('evidence_sha256', '')) == 64 for row in scenario['cases'])
+
+
+def test_current_ldpc_coverage_is_separate_from_historical_model_result():
+    data = load_registry()
+    ldpc = data['scenarios']['LDPC']
+    assert len(ldpc['run_ids']) == 2
+    assert ldpc['coverage']['SELECTED_THREEWAY'] == {'qualified': 25, 'target': 25}
+    assert ldpc['historical_coverage']['SELECTED_THREEWAY'] == {'qualified': 25, 'target': 25}
+    assert all(c['source_sha256'] == data['sources']['current_project_source_sha256'] for c in ldpc['cases'])
+    assert data['scenarios']['PUSCH']['coverage'] == {}
+    assert data['scenarios']['PUSCH']['historical_coverage']['PAIRWISE'] == {'qualified': 60, 'target': 60}
     assert data['scenarios']['LDPC']['coverage']['PAIRWISE'] == {'qualified': 27, 'target': 27}
-    assert all(x['qualification_scope'] == 'HISTORICAL_SCOPED_RESULT' for x in [data['scenarios']['PUSCH']])
+    assert all(x['evidence_status'] == 'NOT_EVALUATED_FOR_PYTEST' for x in data['scenarios']['PUSCH']['cases'])
     advice = data['ai']['pusch_advice']
     assert advice and advice[0]['validation'] == 'ACCEPTED'
     assert advice[0]['gpu_executed'] and advice[0]['evidence_qualified']
