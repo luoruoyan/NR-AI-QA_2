@@ -50,6 +50,6 @@ def test_overview_displays_both_test_domains_without_separate_ldpc_navigation():
     assert 'LDPC QA' not in app.sidebar.radio[0].options
     assert any('PUSCH' in item.value for item in app.subheader)
     assert any('LDPC' in item.value for item in app.subheader)
-    # PUSCH current-source coverage is unavailable until its evidence is qualified.
-    assert len(app.dataframe) >= 1
-    assert any('当前来源没有合格覆盖矩阵' in item.value for item in app.info)
+    # The overview uses charts rather than forcing coverage tables into the first screen.
+    assert len(app.dataframe) == 0
+    assert any('不计为合格覆盖' in item.value for item in app.caption)

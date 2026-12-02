@@ -19,13 +19,14 @@ def test_scenarios_are_separate_and_replay_is_explicit():
     for scenario in ('PUSCH', 'LDPC', 'BOTH'):
         app.sidebar.selectbox[0].set_value(scenario).run()
         assert not app.exception
-    assert any('Replay' in item.value for item in app.info)
+    assert any('只读离线证据' in item.value for item in app.caption)
 
 
 def test_single_run_cannot_show_other_run_investigation_or_aggregate_coverage():
     app = AppTest.from_file('src/nr_ai_qa/dashboard/app.py', default_timeout=15).run()
     app.sidebar.selectbox[0].set_value('LDPC').run()
-    run = app.sidebar.selectbox[1].options[1]
+    from nr_ai_qa.dashboard.final_registry import load_registry
+    run = load_registry()['scenarios']['LDPC']['run_ids'][-1]
     app.sidebar.selectbox[1].set_value(run).run()
     app.sidebar.radio[0].set_value('覆盖与测试规划').run()
     assert not app.exception
@@ -88,10 +89,15 @@ def test_ldpc_combinations_have_parameter_pair_selection():
 
 
 def test_current_gate_is_not_inherited_from_historical_run():
+    from nr_ai_qa.dashboard.final_registry import load_registry
     app = AppTest.from_file('src/nr_ai_qa/dashboard/app.py', default_timeout=15).run()
     app.sidebar.selectbox[0].set_value('LDPC').run()
     app.sidebar.radio[0].set_value('回归与质量门禁').run()
-    assert any('当前运行尚未生成正式质量门禁' in item.value for item in app.info)
+    gates=load_registry()['regression'].get('current_gates')
+    if gates:
+        assert any(gates['current'] in item.value for item in app.markdown)
+    else:
+        assert any('当前运行尚未生成正式质量门禁' in item.value for item in app.info)
     assert any('历史运行门禁' in item.label for item in app.expander)
 
 

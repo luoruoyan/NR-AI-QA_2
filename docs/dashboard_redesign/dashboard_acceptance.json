@@ -1,0 +1,69 @@
+{
+  "browser": {
+    "status": "BROWSER_RENDERED",
+    "screenshots": [
+      {
+        "page": "项目总览",
+        "path": "docs/dashboard_redesign/screenshots/overview_after.png",
+        "sha256": "d03ac6b57e40f523a94a16711d78f5108dfc55c383b0084177330f943941ef1f"
+      },
+      {
+        "page": "覆盖与测试规划",
+        "path": "docs/dashboard_redesign/screenshots/coverage_after.png",
+        "sha256": "76cbbc10ecdccc03bbc7c9232e153b25a8020bcab6bcdc623837acf8bafef4b8"
+      },
+      {
+        "page": "AI 辅助",
+        "path": "docs/dashboard_redesign/screenshots/ai_after.png",
+        "sha256": "c8a9b729867eb642bec28a6fb954476c60fb63b7c52bc8e536dff97b87ed1203"
+      },
+      {
+        "page": "异常调查",
+        "path": "docs/dashboard_redesign/screenshots/investigation_after.png",
+        "sha256": "02c3ae297f6277b0094c882db257f4f9365560598f34de7fe7a281659b7372bd"
+      },
+      {
+        "page": "回归与质量门禁",
+        "path": "docs/dashboard_redesign/screenshots/regression_after.png",
+        "sha256": "eb1530c2ed32813c403173feff17d58afe4c265a6216849d847e61af319f9971"
+      },
+      {
+        "page": "viewport_1280",
+        "path": "docs/dashboard_redesign/screenshots/viewport_1280_after.png",
+        "sha256": "ad1bbb9ad5126b64a1090bca4b931c48d6b4557762a7ba18fe2028dfab316b66"
+      },
+      {
+        "page": "viewport_390",
+        "path": "docs/dashboard_redesign/screenshots/viewport_390_after.png",
+        "sha256": "554724a290272e463f02247a682e5bd6fc5cd5957538fb18960fc442f26f94bb"
+      }
+    ],
+    "viewport_sizes": [
+      "1440x900",
+      "1280x800",
+      "390x844"
+    ],
+    "scenario_pair_filters": "VERIFIED",
+    "requirement_heatmap_click": "VERIFIED",
+    "pair_heatmap_click": "VERIFIED",
+    "ldpc_threeway_slice_and_click": "VERIFIED",
+    "animation": "PLAY_PAUSE_STEP_RESET_VERIFIED",
+    "page_errors": [],
+    "console_errors": []
+  },
+  "http_health": "ok",
+  "host_tests": {
+    "passed": 391,
+    "deselected_historical_evidence": 43,
+    "failed": 0
+  },
+  "isolated_checkout": {
+    "portable_dashboard_tests_passed": 30,
+    "reports_directory_present": false,
+    "api_key_supplied": false,
+    "http_browser": "BROWSER_RENDERED",
+    "external_browser_requests": "BLOCKED"
+  },
+  "current_source_sha256": "2dd0b46eda69d24bf8311b02c4b06d9dfa6781894db6ccdfcfc1f1401837bb1b",
+  "remaining_ui_acceptance": "Each matrix cell and every mobile interaction not individually exercised"
+}

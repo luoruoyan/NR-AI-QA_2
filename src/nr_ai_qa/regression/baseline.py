@@ -64,11 +64,20 @@ def policy_dependencies(policy):
 
 def capture_source(runtime_dir,stage,policy):
     if stage not in {'before','after'} or policy not in {'strict','core-runtime'}:raise ValueError('Invalid source capture')
-    if policy=='core-runtime':return source_manifest(ROOT,policy_dependencies(policy)),None,None
+    sources=policy_dependencies(policy) if policy=='core-runtime' else dependencies()
+    trusted={}
+    if any(name.startswith('sdk/aerial-cuda-accelerated-ran/') for name in sources):
+        sdk=ROOT/'sdk/aerial-cuda-accelerated-ran'
+        commit=subprocess.check_output(['git','-C',str(sdk),'rev-parse','HEAD'],text=True).strip()
+        if commit!=PINNED_COMMIT:raise ValueError('Unexpected SDK commit')
+        changed=subprocess.check_output(['git','-C',str(sdk),'status','--porcelain','--untracked-files=no'],text=True)
+        if changed.strip():raise ValueError('SDK tracked worktree changed')
+        trusted={'sdk/aerial-cuda-accelerated-ran':sdk.resolve()}
+    if policy=='core-runtime':return source_manifest(ROOT,sources,trusted_roots=trusted),None,None
     qa=tree_snapshot(ROOT/'environment/stage1-python')
     venv=tree_snapshot(ROOT/'sdk/aerial-cuda-accelerated-ran/pyaerial/.venv/lib/python3.12/site-packages')
     write_json(runtime_dir/f'qa_{stage}.json',qa);write_json(runtime_dir/f'venv_{stage}.json',venv)
-    return attach_mount_attestation(source_manifest(ROOT,dependencies()),qa,venv),qa,venv
+    return attach_mount_attestation(source_manifest(ROOT,sources,trusted_roots=trusted),qa,venv),qa,venv
 
 
 def verified_runtime_trace(folder,loaded):

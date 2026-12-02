@@ -12,6 +12,20 @@ def test_source_manifest_detects_changed_oracle(tmp_path):
     assert old['files'][0]['sha256'] != new['files'][0]['sha256']
 
 
+def test_source_manifest_explicit_sdk_root_allows_only_files_inside_it(tmp_path):
+    project=tmp_path/'project';project.mkdir()
+    sdk=tmp_path/'sdk';sdk.mkdir();(sdk/'library.so').write_bytes(b'sdk')
+    (project/'sdk').symlink_to(sdk, target_is_directory=True)
+    with pytest.raises(ValueError):
+        source_manifest(project,{'sdk/library.so':'sdk'})
+    result=source_manifest(project,{'sdk/library.so':'sdk'},trusted_roots={'sdk':sdk})
+    assert result['files'][0]['relative_path']=='sdk/library.so'
+    outside=tmp_path/'outside.so';outside.write_bytes(b'outside')
+    (sdk/'escape.so').symlink_to(outside)
+    with pytest.raises(ValueError):
+        source_manifest(project,{'sdk/escape.so':'sdk'},trusted_roots={'sdk':sdk})
+
+
 def test_comparison_rejects_missing_oracle_or_input():
     assert qualify_comparison({}, {})=='NO_BASELINE'
     assert qualify_comparison({'status':'PASS'}, {'source_sha256':'x'})=='LEGACY_PROVENANCE_INSUFFICIENT'

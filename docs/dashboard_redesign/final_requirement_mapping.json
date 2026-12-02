@@ -1,0 +1,4237 @@
+{
+  "PUSCH": [
+    {
+      "obligation_id": "RULE-TBS-SMALL",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "RULE",
+      "clause": "§6.1.4.1–2, Table 5.1.3.1-1, §5.1.3.2",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "branch": "SMALL_TBS"
+        }
+      },
+      "required_checks": [
+        "independent_tbs",
+        "sdk_mcs_rate_tbs_agreement",
+        "payload_crc"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "RULE-TBS-LARGE-LOW-RATE",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "RULE",
+      "clause": "§6.1.4.1–2, Table 5.1.3.1-1, §5.1.3.2",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "branch": "LARGE_LOW_RATE"
+        }
+      },
+      "required_checks": [
+        "independent_tbs",
+        "sdk_mcs_rate_tbs_agreement",
+        "payload_crc"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "RULE-TBS-LARGE-NORMAL",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "RULE",
+      "clause": "§6.1.4.1–2, Table 5.1.3.1-1, §5.1.3.2",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "branch": "LARGE_NORMAL_QUANTIZATION"
+        }
+      },
+      "required_checks": [
+        "independent_tbs",
+        "sdk_mcs_rate_tbs_agreement",
+        "payload_crc"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "RULE-TBS-LARGE-HIGH-INFO",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "RULE",
+      "clause": "§6.1.4.1–2, Table 5.1.3.1-1, §5.1.3.2",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "branch": "LARGE_HIGH_INFORMATION"
+        }
+      },
+      "required_checks": [
+        "independent_tbs",
+        "sdk_mcs_rate_tbs_agreement",
+        "payload_crc"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "RULE-TBS-QUANTIZATION",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "RULE",
+      "clause": "§6.1.4.1–2, Table 5.1.3.1-1, §5.1.3.2",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "rule": "quantized_large_info"
+        }
+      },
+      "required_checks": [
+        "independent_tbs",
+        "sdk_mcs_rate_tbs_agreement",
+        "payload_crc"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "RULE-NINFO-3824-BELOW",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "RULE",
+      "clause": "§6.1.4.1–2, Table 5.1.3.1-1, §5.1.3.2",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "boundary": "N_INFO_3824_BELOW"
+        }
+      },
+      "required_checks": [
+        "independent_tbs",
+        "sdk_mcs_rate_tbs_agreement",
+        "payload_crc"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "RULE-NINFO-3824-ABOVE",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "RULE",
+      "clause": "§6.1.4.1–2, Table 5.1.3.1-1, §5.1.3.2",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "boundary": "N_INFO_3824_ABOVE"
+        }
+      },
+      "required_checks": [
+        "independent_tbs",
+        "sdk_mcs_rate_tbs_agreement",
+        "payload_crc"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "MCS-VALUES-0",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PARAMETER",
+      "clause": "Table 5.1.3.1-1",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "parameter": "mcs",
+          "values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "value": 0
+        }
+      },
+      "required_checks": [
+        "sdk_mcs_rate_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "MCS-VALUES-1",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PARAMETER",
+      "clause": "Table 5.1.3.1-1",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "parameter": "mcs",
+          "values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "value": 1
+        }
+      },
+      "required_checks": [
+        "sdk_mcs_rate_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "MCS-VALUES-2",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PARAMETER",
+      "clause": "Table 5.1.3.1-1",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "parameter": "mcs",
+          "values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "value": 2
+        }
+      },
+      "required_checks": [
+        "sdk_mcs_rate_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "MCS-VALUES-3",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PARAMETER",
+      "clause": "Table 5.1.3.1-1",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "parameter": "mcs",
+          "values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "value": 3
+        }
+      },
+      "required_checks": [
+        "sdk_mcs_rate_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "MCS-VALUES-4",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PARAMETER",
+      "clause": "Table 5.1.3.1-1",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "parameter": "mcs",
+          "values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "value": 4
+        }
+      },
+      "required_checks": [
+        "sdk_mcs_rate_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "MCS-VALUES-5",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PARAMETER",
+      "clause": "Table 5.1.3.1-1",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "parameter": "mcs",
+          "values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "value": 5
+        }
+      },
+      "required_checks": [
+        "sdk_mcs_rate_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "MCS-VALUES-6",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PARAMETER",
+      "clause": "Table 5.1.3.1-1",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "parameter": "mcs",
+          "values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "value": 6
+        }
+      },
+      "required_checks": [
+        "sdk_mcs_rate_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "MCS-VALUES-7",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PARAMETER",
+      "clause": "Table 5.1.3.1-1",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "parameter": "mcs",
+          "values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "value": 7
+        }
+      },
+      "required_checks": [
+        "sdk_mcs_rate_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "MCS-VALUES-8",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PARAMETER",
+      "clause": "Table 5.1.3.1-1",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "parameter": "mcs",
+          "values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "value": 8
+        }
+      },
+      "required_checks": [
+        "sdk_mcs_rate_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "MCS-VALUES-9",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PARAMETER",
+      "clause": "Table 5.1.3.1-1",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "parameter": "mcs",
+          "values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "value": 9
+        }
+      },
+      "required_checks": [
+        "sdk_mcs_rate_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PRB-PARTITIONS-1",
+      "requirement_id": "NR-PUSCH-MAPPING",
+      "category": "PARAMETER",
+      "clause": "§6.3.1.1–6, §6.4.1.1.1–3",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "parameter": "num_prbs",
+          "values": [
+            1,
+            8,
+            32,
+            100,
+            273
+          ],
+          "value": 1
+        }
+      },
+      "required_checks": [
+        "resource_geometry",
+        "payload_crc"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PRB-PARTITIONS-8",
+      "requirement_id": "NR-PUSCH-MAPPING",
+      "category": "PARAMETER",
+      "clause": "§6.3.1.1–6, §6.4.1.1.1–3",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "parameter": "num_prbs",
+          "values": [
+            1,
+            8,
+            32,
+            100,
+            273
+          ],
+          "value": 8
+        }
+      },
+      "required_checks": [
+        "resource_geometry",
+        "payload_crc"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PRB-PARTITIONS-32",
+      "requirement_id": "NR-PUSCH-MAPPING",
+      "category": "PARAMETER",
+      "clause": "§6.3.1.1–6, §6.4.1.1.1–3",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "parameter": "num_prbs",
+          "values": [
+            1,
+            8,
+            32,
+            100,
+            273
+          ],
+          "value": 32
+        }
+      },
+      "required_checks": [
+        "resource_geometry",
+        "payload_crc"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PRB-PARTITIONS-100",
+      "requirement_id": "NR-PUSCH-MAPPING",
+      "category": "PARAMETER",
+      "clause": "§6.3.1.1–6, §6.4.1.1.1–3",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "parameter": "num_prbs",
+          "values": [
+            1,
+            8,
+            32,
+            100,
+            273
+          ],
+          "value": 100
+        }
+      },
+      "required_checks": [
+        "resource_geometry",
+        "payload_crc"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PRB-PARTITIONS-273",
+      "requirement_id": "NR-PUSCH-MAPPING",
+      "category": "PARAMETER",
+      "clause": "§6.3.1.1–6, §6.4.1.1.1–3",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "parameter": "num_prbs",
+          "values": [
+            1,
+            8,
+            32,
+            100,
+            273
+          ],
+          "value": 273
+        }
+      },
+      "required_checks": [
+        "resource_geometry",
+        "payload_crc"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "DMRS-SCRAMBLING-ID-41",
+      "requirement_id": "NR-PUSCH-MAPPING",
+      "category": "PARAMETER",
+      "clause": "§6.3.1.1–6, §6.4.1.1.1–3",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "parameter": "dmrs_config.scrambling_id",
+          "values": [
+            41,
+            42
+          ],
+          "value": 41
+        }
+      },
+      "required_checks": [
+        "resource_geometry",
+        "payload_crc"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "DMRS-SCRAMBLING-ID-42",
+      "requirement_id": "NR-PUSCH-MAPPING",
+      "category": "PARAMETER",
+      "clause": "§6.3.1.1–6, §6.4.1.1.1–3",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "parameter": "dmrs_config.scrambling_id",
+          "values": [
+            41,
+            42
+          ],
+          "value": 42
+        }
+      },
+      "required_checks": [
+        "resource_geometry",
+        "payload_crc"
+      ],
+      "evidence_ids": [
+        "reports/ai/v242-scientific-pusch-20261202-r4/pusch/evidence/P04-DMRS.json"
+      ]
+    },
+    {
+      "obligation_id": "RX-ANTENNAS-1",
+      "requirement_id": "NR-PUSCH-MAPPING",
+      "category": "PARAMETER",
+      "clause": "§6.3.1.1–6, §6.4.1.1.1–3",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "parameter": "num_rx_ant",
+          "values": [
+            1,
+            2
+          ],
+          "value": 1
+        }
+      },
+      "required_checks": [
+        "resource_geometry",
+        "payload_crc"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "RX-ANTENNAS-2",
+      "requirement_id": "NR-PUSCH-MAPPING",
+      "category": "PARAMETER",
+      "clause": "§6.3.1.1–6, §6.4.1.1.1–3",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "parameter": "num_rx_ant",
+          "values": [
+            1,
+            2
+          ],
+          "value": 2
+        }
+      },
+      "required_checks": [
+        "resource_geometry",
+        "payload_crc"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "ULSCH-TB-RECOVERY",
+      "requirement_id": "NR-PUSCH-ULSCH",
+      "category": "RULE",
+      "clause": "§6.2.1–7",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "check": "payload_crc",
+          "tbs_values": "varied"
+        }
+      },
+      "required_checks": [
+        "payload_bit_comparison",
+        "tb_crc",
+        "output_shape"
+      ],
+      "evidence_ids": [
+        "reports/ai/v242-scientific-pusch-20261202-r4/pusch/evidence/P01-GOLDEN.json"
+      ]
+    },
+    {
+      "obligation_id": "IO-INPUT-CONTRACT",
+      "requirement_id": "SDK-PUSCH-IO",
+      "category": "RULE",
+      "clause": "PuschRxPipelineFactory and SeparablePuschRxPipelineFactory",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "test_types": [
+            "golden",
+            "iq_contract",
+            "config_contract"
+          ]
+        }
+      },
+      "required_checks": [
+        "input_contract",
+        "output_shape",
+        "payload_crc"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "IO-FUSED-SEPARABLE",
+      "requirement_id": "SDK-PUSCH-IO",
+      "category": "RULE",
+      "clause": "PuschRxPipelineFactory and SeparablePuschRxPipelineFactory",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "test_type": "consistency"
+        }
+      },
+      "required_checks": [
+        "output_shape",
+        "payload_crc",
+        "receiver_consistency"
+      ],
+      "evidence_ids": [
+        "reports/ai/v242-scientific-pusch-20261202-r4/pusch/evidence/P02-CONSISTENCY.json"
+      ]
+    },
+    {
+      "obligation_id": "AWGN-LOW",
+      "requirement_id": "MODEL-PUSCH-AWGN",
+      "category": "RULE",
+      "clause": "seeded AWGN sampling and Wilson interval",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "region": "LOW"
+        }
+      },
+      "required_checks": [
+        "samples",
+        "bler",
+        "wilson_ci",
+        "seed",
+        "snr_definition"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "AWGN-TRANSITION",
+      "requirement_id": "MODEL-PUSCH-AWGN",
+      "category": "RULE",
+      "clause": "seeded AWGN sampling and Wilson interval",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "region": "TRANSITION"
+        }
+      },
+      "required_checks": [
+        "samples",
+        "bler",
+        "wilson_ci",
+        "seed",
+        "snr_definition"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "AWGN-HIGH",
+      "requirement_id": "MODEL-PUSCH-AWGN",
+      "category": "RULE",
+      "clause": "seeded AWGN sampling and Wilson interval",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "region": "HIGH"
+        }
+      },
+      "required_checks": [
+        "samples",
+        "bler",
+        "wilson_ci",
+        "seed",
+        "snr_definition"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "F01-DMRS-MISMATCH",
+      "requirement_id": "MODEL-PUSCH-FAULTS",
+      "category": "FAULT_DETECTION",
+      "clause": "paired clean/injected receiver observations",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "test_type": "dmrs_fault"
+        }
+      },
+      "required_checks": [
+        "injection_succeeded",
+        "clean_control",
+        "observed_difference",
+        "detector"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "F02-NOISE-VARIANCE-BIAS",
+      "requirement_id": "MODEL-PUSCH-FAULTS",
+      "category": "FAULT_DETECTION",
+      "clause": "paired clean/injected receiver observations",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "test_type": "noise_fault"
+        }
+      },
+      "required_checks": [
+        "injection_succeeded",
+        "clean_control",
+        "observed_difference",
+        "detector"
+      ],
+      "evidence_ids": [
+        "reports/ai/v242-scientific-pusch-20261202-r4/pusch/evidence/P05-NOISE-FAULT.json"
+      ]
+    },
+    {
+      "obligation_id": "F03-INVALID-TBS",
+      "requirement_id": "SDK-PUSCH-IO",
+      "category": "FAULT_DETECTION",
+      "clause": "pre-GPU PuschCase and IQ contract checks",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "test_type": "config_contract"
+        }
+      },
+      "required_checks": [
+        "rejected_before_gpu",
+        "configuration_error"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "F04-INVALID-IQ-SHAPE",
+      "requirement_id": "SDK-PUSCH-IO",
+      "category": "FAULT_DETECTION",
+      "clause": "pre-GPU PuschCase and IQ contract checks",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "test_type": "iq_contract"
+        }
+      },
+      "required_checks": [
+        "rejected_before_gpu",
+        "configuration_error"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-0__num_prbs-1",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 0,
+          "num_prbs": 1
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-0__num_prbs-8",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 0,
+          "num_prbs": 8
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-0__num_prbs-32",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 0,
+          "num_prbs": 32
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-0__num_prbs-100",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 0,
+          "num_prbs": 100
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-0__num_prbs-273",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 0,
+          "num_prbs": 273
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-2__num_prbs-1",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 2,
+          "num_prbs": 1
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-2__num_prbs-8",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 2,
+          "num_prbs": 8
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-2__num_prbs-32",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 2,
+          "num_prbs": 32
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-2__num_prbs-100",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 2,
+          "num_prbs": 100
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-2__num_prbs-273",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 2,
+          "num_prbs": 273
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-4__num_prbs-1",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 4,
+          "num_prbs": 1
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-4__num_prbs-8",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 4,
+          "num_prbs": 8
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-4__num_prbs-32",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 4,
+          "num_prbs": 32
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-4__num_prbs-100",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 4,
+          "num_prbs": 100
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-4__num_prbs-273",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 4,
+          "num_prbs": 273
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-9__num_prbs-1",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 9,
+          "num_prbs": 1
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-9__num_prbs-8",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 9,
+          "num_prbs": 8
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-9__num_prbs-32",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 9,
+          "num_prbs": 32
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-9__num_prbs-100",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 9,
+          "num_prbs": 100
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-9__num_prbs-273",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 9,
+          "num_prbs": 273
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-0__dmrs_id-41",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 0,
+          "dmrs_id": 41
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-0__dmrs_id-42",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 0,
+          "dmrs_id": 42
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-2__dmrs_id-41",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 2,
+          "dmrs_id": 41
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-2__dmrs_id-42",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 2,
+          "dmrs_id": 42
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-4__dmrs_id-41",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 4,
+          "dmrs_id": 41
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-4__dmrs_id-42",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 4,
+          "dmrs_id": 42
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-9__dmrs_id-41",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 9,
+          "dmrs_id": 41
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-9__dmrs_id-42",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 9,
+          "dmrs_id": 42
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-0__num_rx_ant-1",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 0,
+          "num_rx_ant": 1
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-0__num_rx_ant-2",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 0,
+          "num_rx_ant": 2
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-2__num_rx_ant-1",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 2,
+          "num_rx_ant": 1
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-2__num_rx_ant-2",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 2,
+          "num_rx_ant": 2
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-4__num_rx_ant-1",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 4,
+          "num_rx_ant": 1
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-4__num_rx_ant-2",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 4,
+          "num_rx_ant": 2
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-9__num_rx_ant-1",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 9,
+          "num_rx_ant": 1
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-mcs-9__num_rx_ant-2",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 9,
+          "num_rx_ant": 2
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-num_prbs-1__dmrs_id-41",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "num_prbs": 1,
+          "dmrs_id": 41
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-num_prbs-1__dmrs_id-42",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "num_prbs": 1,
+          "dmrs_id": 42
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-num_prbs-8__dmrs_id-41",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "num_prbs": 8,
+          "dmrs_id": 41
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-num_prbs-8__dmrs_id-42",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "num_prbs": 8,
+          "dmrs_id": 42
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-num_prbs-32__dmrs_id-41",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "num_prbs": 32,
+          "dmrs_id": 41
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-num_prbs-32__dmrs_id-42",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "num_prbs": 32,
+          "dmrs_id": 42
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-num_prbs-100__dmrs_id-41",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "num_prbs": 100,
+          "dmrs_id": 41
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-num_prbs-100__dmrs_id-42",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "num_prbs": 100,
+          "dmrs_id": 42
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-num_prbs-273__dmrs_id-41",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "num_prbs": 273,
+          "dmrs_id": 41
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-num_prbs-273__dmrs_id-42",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "num_prbs": 273,
+          "dmrs_id": 42
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-num_prbs-1__num_rx_ant-1",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "num_prbs": 1,
+          "num_rx_ant": 1
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-num_prbs-1__num_rx_ant-2",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "num_prbs": 1,
+          "num_rx_ant": 2
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-num_prbs-8__num_rx_ant-1",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "num_prbs": 8,
+          "num_rx_ant": 1
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-num_prbs-8__num_rx_ant-2",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "num_prbs": 8,
+          "num_rx_ant": 2
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-num_prbs-32__num_rx_ant-1",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "num_prbs": 32,
+          "num_rx_ant": 1
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-num_prbs-32__num_rx_ant-2",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "num_prbs": 32,
+          "num_rx_ant": 2
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-num_prbs-100__num_rx_ant-1",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "num_prbs": 100,
+          "num_rx_ant": 1
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-num_prbs-100__num_rx_ant-2",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "num_prbs": 100,
+          "num_rx_ant": 2
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-num_prbs-273__num_rx_ant-1",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "num_prbs": 273,
+          "num_rx_ant": 1
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-num_prbs-273__num_rx_ant-2",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "num_prbs": 273,
+          "num_rx_ant": 2
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-dmrs_id-41__num_rx_ant-1",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "dmrs_id": 41,
+          "num_rx_ant": 1
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-dmrs_id-41__num_rx_ant-2",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "dmrs_id": 41,
+          "num_rx_ant": 2
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-dmrs_id-42__num_rx_ant-1",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "dmrs_id": 42,
+          "num_rx_ant": 1
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "PAIR-dmrs_id-42__num_rx_ant-2",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "PAIRWISE",
+      "clause": "declared 4-factor 2-way test domain",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "dmrs_id": 42,
+          "num_rx_ant": 2
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "TRIPLE-0-8-41",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "THREE_WAY",
+      "clause": "declared MCS/PRB/DMRS 3-way subset",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 0,
+          "num_prbs": 8,
+          "dmrs_id": 41
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "TRIPLE-0-8-42",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "THREE_WAY",
+      "clause": "declared MCS/PRB/DMRS 3-way subset",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 0,
+          "num_prbs": 8,
+          "dmrs_id": 42
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "TRIPLE-0-32-41",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "THREE_WAY",
+      "clause": "declared MCS/PRB/DMRS 3-way subset",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 0,
+          "num_prbs": 32,
+          "dmrs_id": 41
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "TRIPLE-0-32-42",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "THREE_WAY",
+      "clause": "declared MCS/PRB/DMRS 3-way subset",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 0,
+          "num_prbs": 32,
+          "dmrs_id": 42
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "TRIPLE-0-273-41",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "THREE_WAY",
+      "clause": "declared MCS/PRB/DMRS 3-way subset",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 0,
+          "num_prbs": 273,
+          "dmrs_id": 41
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "TRIPLE-0-273-42",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "THREE_WAY",
+      "clause": "declared MCS/PRB/DMRS 3-way subset",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 0,
+          "num_prbs": 273,
+          "dmrs_id": 42
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "TRIPLE-4-8-41",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "THREE_WAY",
+      "clause": "declared MCS/PRB/DMRS 3-way subset",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 4,
+          "num_prbs": 8,
+          "dmrs_id": 41
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "TRIPLE-4-8-42",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "THREE_WAY",
+      "clause": "declared MCS/PRB/DMRS 3-way subset",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 4,
+          "num_prbs": 8,
+          "dmrs_id": 42
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "TRIPLE-4-32-41",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "THREE_WAY",
+      "clause": "declared MCS/PRB/DMRS 3-way subset",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 4,
+          "num_prbs": 32,
+          "dmrs_id": 41
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "TRIPLE-4-32-42",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "THREE_WAY",
+      "clause": "declared MCS/PRB/DMRS 3-way subset",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 4,
+          "num_prbs": 32,
+          "dmrs_id": 42
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "TRIPLE-4-273-41",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "THREE_WAY",
+      "clause": "declared MCS/PRB/DMRS 3-way subset",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 4,
+          "num_prbs": 273,
+          "dmrs_id": 41
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "TRIPLE-4-273-42",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "THREE_WAY",
+      "clause": "declared MCS/PRB/DMRS 3-way subset",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 4,
+          "num_prbs": 273,
+          "dmrs_id": 42
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "TRIPLE-9-8-41",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "THREE_WAY",
+      "clause": "declared MCS/PRB/DMRS 3-way subset",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 9,
+          "num_prbs": 8,
+          "dmrs_id": 41
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "TRIPLE-9-8-42",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "THREE_WAY",
+      "clause": "declared MCS/PRB/DMRS 3-way subset",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 9,
+          "num_prbs": 8,
+          "dmrs_id": 42
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "TRIPLE-9-32-41",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "THREE_WAY",
+      "clause": "declared MCS/PRB/DMRS 3-way subset",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 9,
+          "num_prbs": 32,
+          "dmrs_id": 41
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "TRIPLE-9-32-42",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "THREE_WAY",
+      "clause": "declared MCS/PRB/DMRS 3-way subset",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 9,
+          "num_prbs": 32,
+          "dmrs_id": 42
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "TRIPLE-9-273-41",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "THREE_WAY",
+      "clause": "declared MCS/PRB/DMRS 3-way subset",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 9,
+          "num_prbs": 273,
+          "dmrs_id": 41
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "TRIPLE-9-273-42",
+      "requirement_id": "NR-PUSCH-MCS-TBS",
+      "category": "THREE_WAY",
+      "clause": "declared MCS/PRB/DMRS 3-way subset",
+      "status": "NOT_EXERCISED",
+      "predicate": {
+        "values": {
+          "mcs": 9,
+          "num_prbs": 273,
+          "dmrs_id": 42
+        }
+      },
+      "required_checks": [
+        "static_case_valid",
+        "gpu_payload_crc",
+        "sdk_tbs_agreement"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "obligation_id": "TDL-PENDING",
+      "requirement_id": "MODEL-PUSCH-TDL",
+      "category": "RULE",
+      "clause": "§7.7.2–3",
+      "status": "PENDING_SPEC_REVIEW",
+      "predicate": {
+        "values": {
+          "channel": "tdl"
+        }
+      },
+      "required_checks": [],
+      "evidence_ids": []
+    }
+  ],
+  "LDPC": [
+    {
+      "obligation_id": "RULE-BG",
+      "requirement_id": "R-BG",
+      "category": "RULE",
+      "required_checks": [
+        "native_geometry"
+      ],
+      "predicate": {},
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/SEG-BG2-FOUR.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/F02-CB-CRC.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/F03-RV.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/F05-LLR-ZERO.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/F06-FILLER.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/FAULT-CRC-FLIP.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/FAULT-RM-FLIP.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_03/evidence/F07-CB-REORDER.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/F01-TB-CRC.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/F04-LLR-SIGN.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/F08-SCRAMBLING.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG2-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "RULE-CRC-SEG",
+      "requirement_id": "R-CRC",
+      "category": "RULE",
+      "required_checks": [
+        "crc_and_segmentation"
+      ],
+      "predicate": {},
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/SEG-BG2-FOUR.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/F02-CB-CRC.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/F03-RV.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/F05-LLR-ZERO.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/F06-FILLER.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/FAULT-CRC-FLIP.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/FAULT-RM-FLIP.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_03/evidence/F07-CB-REORDER.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/F01-TB-CRC.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/F04-LLR-SIGN.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/F08-SCRAMBLING.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG2-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "RULE-ENCODE-SYSTEMATIC",
+      "requirement_id": "R-LDPC",
+      "category": "RULE",
+      "required_checks": [
+        "systematic_bits",
+        "encoded_binary"
+      ],
+      "predicate": {},
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/SEG-BG2-FOUR.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/F02-CB-CRC.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/F03-RV.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/F05-LLR-ZERO.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/F06-FILLER.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/FAULT-CRC-FLIP.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/FAULT-RM-FLIP.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_03/evidence/F07-CB-REORDER.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/F01-TB-CRC.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/F04-LLR-SIGN.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/F08-SCRAMBLING.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG2-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "RULE-RATE-MATCH",
+      "requirement_id": "R-RM",
+      "category": "RULE",
+      "required_checks": [
+        "rate_matching_length",
+        "rate_matching_bits"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB"
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/SEG-BG2-FOUR.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG2-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "RULE-DECODE-TB",
+      "requirement_id": "R-CRC",
+      "category": "RULE",
+      "required_checks": [
+        "decoded_shape",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB"
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/SEG-BG2-FOUR.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG2-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "RULE-MULTI-CB",
+      "requirement_id": "R-SEG",
+      "category": "RULE",
+      "required_checks": [
+        "crc_and_segmentation",
+        "cb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "count": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG2-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-bg-1",
+      "requirement_id": "R-SEG",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 1
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG1-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-bg-2",
+      "requirement_id": "R-SEG",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/SEG-BG2-FOUR.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG2-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-count-1",
+      "requirement_id": "R-SEG",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "count": 1
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-count-2",
+      "requirement_id": "R-SEG",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "count": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG2-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-count-4",
+      "requirement_id": "R-SEG",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "count": 4
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/SEG-BG2-FOUR.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-rv-0",
+      "requirement_id": "R-RV",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "rv": 0
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/SEG-BG2-FOUR.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG2-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-rv-1",
+      "requirement_id": "R-RV",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "rv": 1
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-rv-2",
+      "requirement_id": "R-RV",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "rv": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-rv-3",
+      "requirement_id": "R-RV",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "rv": 3
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-qm-2",
+      "requirement_id": "R-SEG",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "qm": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/SEG-BG2-FOUR.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG2-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-qm-4",
+      "requirement_id": "R-SEG",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "qm": 4
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-BG1.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-qm-6",
+      "requirement_id": "R-SEG",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "qm": 6
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A304.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-1__rv-0",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 1,
+          "rv": 0
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG1-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-1__rv-1",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 1,
+          "rv": 1
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-1.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-1__rv-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 1,
+          "rv": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG1-2.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-1__rv-3",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 1,
+          "rv": 3
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-3.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-2__rv-0",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2,
+          "rv": 0
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/SEG-BG2-FOUR.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG2-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-2__rv-1",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2,
+          "rv": 1
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-2__rv-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2,
+          "rv": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-2__rv-3",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2,
+          "rv": 3
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-1__count-1",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 1,
+          "count": 1
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-BG1.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-1__count-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 1,
+          "count": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG1-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-2__count-1",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2,
+          "count": 1
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-2__count-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2,
+          "count": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG2-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-2__count-4",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2,
+          "count": 4
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/SEG-BG2-FOUR.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-rv-0__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "rv": 0,
+          "qm": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/SEG-BG2-FOUR.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG2-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-rv-0__qm-4",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "rv": 0,
+          "qm": 4
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-BG1.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-rv-0__qm-6",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "rv": 0,
+          "qm": 6
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A304.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-rv-1__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "rv": 1,
+          "qm": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-rv-1__qm-4",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "rv": 1,
+          "qm": 4
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV1.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-rv-2__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "rv": 2,
+          "qm": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-rv-2__qm-4",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "rv": 2,
+          "qm": 4
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV2.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-rv-3__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "rv": 3,
+          "qm": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-rv-3__qm-4",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "rv": 3,
+          "qm": 4
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV3.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-count-1__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "count": 1,
+          "qm": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-count-1__qm-4",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "count": 1,
+          "qm": 4
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-BG1.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-count-1__qm-6",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "count": 1,
+          "qm": 6
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A304.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-count-2__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "count": 2,
+          "qm": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG2-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-count-4__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "count": 4,
+          "qm": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/SEG-BG2-FOUR.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__rv-0__count-1",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 1,
+          "rv": 0,
+          "count": 1
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-BG1.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__rv-0__count-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 1,
+          "rv": 0,
+          "count": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG1-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__rv-1__count-1",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 1,
+          "rv": 1,
+          "count": 1
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV1.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__rv-1__count-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 1,
+          "rv": 1,
+          "count": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-1.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__rv-2__count-1",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 1,
+          "rv": 2,
+          "count": 1
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV2.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__rv-2__count-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 1,
+          "rv": 2,
+          "count": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG1-2.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__rv-3__count-1",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 1,
+          "rv": 3,
+          "count": 1
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV3.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__rv-3__count-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 1,
+          "rv": 3,
+          "count": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-3.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-0__count-1",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2,
+          "rv": 0,
+          "count": 1
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-QPSK.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-0__count-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2,
+          "rv": 0,
+          "count": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG2-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-0__count-4",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2,
+          "rv": 0,
+          "count": 4
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/SEG-BG2-FOUR.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-1__count-1",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2,
+          "rv": 1,
+          "count": 1
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-1__count-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2,
+          "rv": 1,
+          "count": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-1.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-2__count-1",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2,
+          "rv": 2,
+          "count": 1
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-2__count-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2,
+          "rv": 2,
+          "count": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-2.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-3__count-1",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2,
+          "rv": 3,
+          "count": 1
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-3__count-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2,
+          "rv": 3,
+          "count": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG2-3.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__count-1__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 1,
+          "count": 1,
+          "qm": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A3840.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__count-1__qm-4",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 1,
+          "count": 1,
+          "qm": 4
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-BG1.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__count-1__qm-6",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 1,
+          "count": 1,
+          "qm": 6
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A304.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__count-2__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 1,
+          "count": 2,
+          "qm": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG1-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__count-1__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2,
+          "count": 1,
+          "qm": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__count-1__qm-6",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2,
+          "count": 1,
+          "qm": 6
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/BG-A288.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__count-2__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2,
+          "count": 2,
+          "qm": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/RV-BG2-2.json",
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/SEG-BG2-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__count-4__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "predicate": {
+        "mode": "LEGAL_SCHEDULED_TB",
+        "values": {
+          "bg": 2,
+          "count": 4,
+          "qm": 2
+        }
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01/evidence/SEG-BG2-FOUR.json"
+      ]
+    },
+    {
+      "obligation_id": "FAULT-F01-TB-CRC",
+      "requirement_id": "QA-FAULT",
+      "category": "FAULT",
+      "required_checks": [
+        "paired_fault_detection"
+      ],
+      "predicate": {
+        "mode": "LEGAL_CONTROLLED_FAULT",
+        "fault": "tb_crc_bit_flip"
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/F01-TB-CRC.json"
+      ]
+    },
+    {
+      "obligation_id": "FAULT-F02-CB-CRC",
+      "requirement_id": "QA-FAULT",
+      "category": "FAULT",
+      "required_checks": [
+        "paired_fault_detection"
+      ],
+      "predicate": {
+        "mode": "LEGAL_CONTROLLED_FAULT",
+        "fault": "cb_crc_bit_flip"
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/F02-CB-CRC.json"
+      ]
+    },
+    {
+      "obligation_id": "FAULT-F03-RV",
+      "requirement_id": "QA-FAULT",
+      "category": "FAULT",
+      "required_checks": [
+        "paired_fault_detection"
+      ],
+      "predicate": {
+        "mode": "LEGAL_CONTROLLED_FAULT",
+        "fault": "rv_mismatch"
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/F03-RV.json"
+      ]
+    },
+    {
+      "obligation_id": "FAULT-F04-LLR-SIGN",
+      "requirement_id": "QA-FAULT",
+      "category": "FAULT",
+      "required_checks": [
+        "paired_fault_detection"
+      ],
+      "predicate": {
+        "mode": "LEGAL_CONTROLLED_FAULT",
+        "fault": "llr_sign"
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/F04-LLR-SIGN.json"
+      ]
+    },
+    {
+      "obligation_id": "FAULT-F05-LLR-ZERO",
+      "requirement_id": "QA-FAULT",
+      "category": "FAULT",
+      "required_checks": [
+        "paired_fault_detection"
+      ],
+      "predicate": {
+        "mode": "LEGAL_CONTROLLED_FAULT",
+        "fault": "llr_zero"
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/F05-LLR-ZERO.json"
+      ]
+    },
+    {
+      "obligation_id": "FAULT-F06-FILLER",
+      "requirement_id": "QA-FAULT",
+      "category": "FAULT",
+      "required_checks": [
+        "paired_fault_detection"
+      ],
+      "predicate": {
+        "mode": "LEGAL_CONTROLLED_FAULT",
+        "fault": "filler_corruption"
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/F06-FILLER.json"
+      ]
+    },
+    {
+      "obligation_id": "FAULT-F07-CB-REORDER",
+      "requirement_id": "QA-FAULT",
+      "category": "FAULT",
+      "required_checks": [
+        "paired_fault_detection"
+      ],
+      "predicate": {
+        "mode": "LEGAL_CONTROLLED_FAULT",
+        "fault": "cb_reorder"
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_03/evidence/F07-CB-REORDER.json"
+      ]
+    },
+    {
+      "obligation_id": "FAULT-F08-SCRAMBLING",
+      "requirement_id": "QA-FAULT",
+      "category": "FAULT",
+      "required_checks": [
+        "paired_fault_detection"
+      ],
+      "predicate": {
+        "mode": "LEGAL_CONTROLLED_FAULT",
+        "fault": "scrambling_mismatch"
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r9/round_01/evidence/F08-SCRAMBLING.json"
+      ]
+    },
+    {
+      "obligation_id": "FAULT-RM-BIT-FLIP",
+      "requirement_id": "QA-FAULT",
+      "category": "FAULT",
+      "required_checks": [
+        "paired_fault_detection"
+      ],
+      "predicate": {
+        "mode": "LEGAL_CONTROLLED_FAULT",
+        "fault": "rm_bit_flip"
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/FAULT-RM-FLIP.json"
+      ]
+    },
+    {
+      "obligation_id": "FAULT-DECODED-PAYLOAD-FLIP",
+      "requirement_id": "QA-FAULT",
+      "category": "FAULT",
+      "required_checks": [
+        "paired_fault_detection"
+      ],
+      "predicate": {
+        "mode": "LEGAL_CONTROLLED_FAULT",
+        "fault": "pre_crc_bit_flip"
+      },
+      "evidence_ids": [
+        "reports/ldpc_v1/scientific-ldpc-20261202-r10/round_02/evidence/FAULT-CRC-FLIP.json"
+      ]
+    }
+  ]
+}

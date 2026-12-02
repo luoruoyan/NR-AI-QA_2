@@ -33,19 +33,19 @@ flowchart LR
 
 ## 覆盖和实际结果
 
-下表列出不同来源范围的受控域结果；两个分母不同，不能相加，也不是完整 3GPP 一致性认证。PUSCH 一列是历史范围，不能用于声称当前源码已完成同等覆盖；LDPC 一列由当前源码的两个定向批次合并，逐条验证了来源、计划和证据。
+下表是同一冻结源码下的定向 GPU 结果。两场景的声明域和分母不同，不能相加，也不是完整 3GPP 一致性认证。历史 PUSCH 范围可在 Dashboard 中单独查看，不能自动归入当前源码。
 
-| 覆盖目标 | PUSCH 历史受控域 | LDPC 当前源码受控域 |
+| 覆盖目标 | PUSCH 当前源码受控域 | LDPC 当前源码受控域 |
 | --- | ---: | ---: |
-| Rule | 13 / 13 | 6 / 6 |
-| Parameter | 19 / 19 | 12 / 12 |
-| Pairwise | 60 / 60 | 27 / 27 |
-| 指定 Three-way | 18 / 18 | 25 / 25 |
-| 故障与负向检查 | 4 / 4 | 10 / 10 |
+| Rule | 2 / 13 | 6 / 6 |
+| Parameter | 1 / 19 | 12 / 12 |
+| Pairwise | 0 / 60 | 27 / 27 |
+| 指定 Three-way | 0 / 18 | 25 / 25 |
+| 故障与负向检查 | 1 / 4 | 10 / 10 |
 
 当前源码的 LDPC 定向批次执行了 31 个不同案例：20 PASS、10 EXPECTED_DETECTION、1 INCONCLUSIVE；这三类状态不能全部算成通过。PUSCH 历史故障类别还包括输入校验负向案例，其历史覆盖批次有 15 个 GPU 案例。此前记录的 66 pytest 节点是另一种统计口径，不能等同于 66 个独立 GPU 案例。
 
-当前源码的 PUSCH Golden、接收机一致性和 DMRS 三个 GPU pytest 通过；其中两项保留逐案例 JSON，DMRS 节点尚缺逐案例 JSON，且该 pytest 批次尚未完成 Core Runtime 资格检查，因此不计入当前源码的合格覆盖。LDPC 31 个案例的运行时资格为 `CORE_RUNTIME_QUALIFIED`。自动中断续跑和当前源码完整 GPU pytest 尚未完成。
+当前源码的 PUSCH 定向批次包含四个实际 GPU 案例：Golden、接收机一致性、DMRS 为 PASS，受控噪声故障为 EXPECTED_DETECTION；四项均有逐案例记录和 `CORE_RUNTIME_QUALIFIED`。它们覆盖四个独立登记义务，未执行的 PUSCH 组合仍是覆盖缺口。LDPC 两个批次的运行时资格也为 `CORE_RUNTIME_QUALIFIED`。这些是定向案例，并非当前源码全量 GPU pytest；自动中断续跑仍未完成验收。
 
 ## AI 辅助与异常调查
 
@@ -73,18 +73,18 @@ flowchart LR
 | 容器镜像 | `nvcr.io/nvidia/aerial/aerial-cuda-accelerated-ran:26-2-cubb` |
 | 镜像 ID | `sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24` |
 | 容器 CUDA / pyAerial | CUDA 13.3，pyAerial `2026.2+build.1` |
-| Python | GPU 容器的版本以运行记录为准；离线工具支持 Python 3.10+ |
+| Python | GPU 容器 Python 3.12.3；离线工具支持 Python 3.10+ |
 | 来源策略 | `NRQA-CORE-EXECUTION-V1` |
 
 CUDA toolkit、实际加载的 runtime、CuPy runtime 与 driver API 是不同字段，Dashboard 分开显示。SDK 和镜像需要按 NVIDIA 的授权和安装流程自行获取；项目不分发 SDK 源码或容器镜像。
 
 ## Dashboard 与离线运行
 
-五个页面分别是：项目总览、覆盖与测试规划、AI 辅助、异常调查、回归与质量门禁。侧边栏可选 PUSCH、LDPC 或 BOTH，并选择记录中的运行；没有可比证据的内容显示 DATA_NOT_AVAILABLE。AI 流程动画只演示已记录状态，播放操作不会请求模型或启动 GPU。
+五个页面分别是：项目总览、覆盖与测试规划、AI 辅助、异常调查、回归与质量门禁。侧边栏可选 PUSCH、LDPC 或 BOTH、运行批次和当前/历史证据范围；没有可比证据的内容显示 DATA_NOT_AVAILABLE。AI 流程动画只演示已记录状态，播放操作不会请求模型或启动 GPU。
 
-![统一 Dashboard 项目总览](docs/final_dashboard/screenshots/overview.png)
+![统一 Dashboard 项目总览](docs/dashboard_redesign/screenshots/overview_after.png)
 
-真实浏览器截图：[PUSCH 覆盖](docs/final_dashboard/screenshots/coverage_pusch.png) · [LDPC 覆盖](docs/final_dashboard/screenshots/coverage_ldpc.png) · [AI 工作流](docs/final_dashboard/screenshots/ai.png) · [异常调查](docs/final_dashboard/screenshots/investigation.png) · [回归与门禁](docs/final_dashboard/screenshots/regression.png)。截图展示离线记录，不表示执行了新的测试。
+真实浏览器截图：[覆盖与测试规划](docs/dashboard_redesign/screenshots/coverage_after.png) · [AI 工作流](docs/dashboard_redesign/screenshots/ai_after.png) · [异常调查](docs/dashboard_redesign/screenshots/investigation_after.png) · [回归与门禁](docs/dashboard_redesign/screenshots/regression_after.png)。截图展示离线记录，不表示执行了新的测试。
 
 ```bash
 python -m pip install -r requirements-dashboard.txt -r environment/requirements-ai.txt

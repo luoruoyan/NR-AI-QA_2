@@ -1,0 +1,39 @@
+{
+  "run_id": "scientific-pusch-20261202-r4",
+  "source_sha256": "2dd0b46eda69d24bf8311b02c4b06d9dfa6781894db6ccdfcfc1f1401837bb1b",
+  "source_unchanged": true,
+  "plan_sha256": "30c460bd247f2100315ef7eb44be7138feefef182c5502d983c249c4070dc5ae",
+  "core_runtime_status": "CORE_RUNTIME_QUALIFIED",
+  "core_artifact_sha256": "ac405dc6e074cf7aa159719db176d5ad23565e6466d116a1147b8f6f6f166958",
+  "failed_checks": [],
+  "cases": [
+    {
+      "case_id": "P01-GOLDEN",
+      "original_status": "PASS",
+      "qualified": true,
+      "evidence_path": "reports/ai/v242-scientific-pusch-20261202-r4/pusch/evidence/P01-GOLDEN.json",
+      "input_sha256": "da65818d802ad0bcff1cd2f0a0ab2d78f6ee24c41c1cfcb6161605d1d9dd9db5"
+    },
+    {
+      "case_id": "P02-CONSISTENCY",
+      "original_status": "PASS",
+      "qualified": true,
+      "evidence_path": "reports/ai/v242-scientific-pusch-20261202-r4/pusch/evidence/P02-CONSISTENCY.json",
+      "input_sha256": "22156a765e0bdc1ffc8830bb3e57757ce7147dc97c81e017bdca4b633c87bb05"
+    },
+    {
+      "case_id": "P04-DMRS",
+      "original_status": "PASS",
+      "qualified": true,
+      "evidence_path": "reports/ai/v242-scientific-pusch-20261202-r4/pusch/evidence/P04-DMRS.json",
+      "input_sha256": "f8361bd13c0e16892020d4aefa54831d8c6c2ae419c4e1e11a29d791548fdf84"
+    },
+    {
+      "case_id": "P05-NOISE-FAULT",
+      "original_status": "EXPECTED_DETECTION",
+      "qualified": true,
+      "evidence_path": "reports/ai/v242-scientific-pusch-20261202-r4/pusch/evidence/P05-NOISE-FAULT.json",
+      "input_sha256": "baecec1a3aef66289150545af1b8c8349bfd8d40273ad2962263315f2c976ab0"
+    }
+  ]
+}

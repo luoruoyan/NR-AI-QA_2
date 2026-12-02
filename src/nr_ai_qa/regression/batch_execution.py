@@ -8,9 +8,14 @@ from nr_ai_qa.coverage.reporting import write_json
 from nr_ai_qa.qa.runner import ROOT
 
 
-def execute_profiles(plan,entries,root,deadline,registry_rows=None):
+def executor_for_frozen_plan(project_root):
+    """The frozen registry/plan provides admission; historic reports are not inputs."""
+    from types import SimpleNamespace
     from nr_ai_qa.ai.gpu_execution import GpuExecutor
-    from nr_ai_qa.qa.coverage_registry import CoverageRegistry
+    return GpuExecutor(SimpleNamespace(root=project_root))
+
+
+def execute_profiles(plan,entries,root,deadline,registry_rows=None):
     from nr_ai_qa.regression.baseline import capture_source,verified_runtime_trace
     from nr_ai_qa.regression.runtime_preflight import run_image_preflight
     from nr_ai_qa.regression.core_provenance import qualify_core
@@ -38,7 +43,7 @@ def execute_profiles(plan,entries,root,deadline,registry_rows=None):
         args=['--suite',family]
         for cid in ids:args+=['--case',cid]
         args+=['--runtime-inventory','--capture-passing-arrays']
-        out=GpuExecutor(CoverageRegistry())._run(args,folder,ids,deadline,expected_cases={e['case_id']:e['input'] for e in batch})
+        out=executor_for_frozen_plan(ROOT)._run(args,folder,ids,deadline,expected_cases={e['case_id']:e['input'] for e in batch})
         write_json(root/(family+'_gpu_results.json'),out)
         if len(out.get('records',[]))!=len(batch):raise ValueError('GPU result set missing')
         inventories.append(json.loads((folder/'runtime_loaded.json').read_text()))
