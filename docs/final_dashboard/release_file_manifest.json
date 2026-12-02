@@ -126,11 +126,6 @@
       "size": 582
     },
     {
-      "path": "docs/final_dashboard/release_file_manifest.json",
-      "sha256": "c3d224518b6a0498f4f1a4d71a80a0c9ee0d8e3e3f56faaa78c611adbcff901b",
-      "size": 7836
-    },
-    {
       "path": "docs/final_dashboard/release_notes.md",
       "sha256": "e12669013c7f8eeaa66df70cb27ea197165b29dd1606b3f17bc21b7ebb4b631d",
       "size": 696
