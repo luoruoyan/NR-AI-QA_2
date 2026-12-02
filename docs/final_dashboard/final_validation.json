@@ -23,5 +23,14 @@
     "remaining": 4
   },
   "dashboard_browser": "BROWSER_RENDERED",
-  "github": "LOCAL_CHANGES_ONLY"
+  "github": "LOCAL_CHANGES_ONLY",
+  "clean_clone": {
+    "tested_commit": "4fb96fe2a1b8ac119479ba361947f10265ab8642",
+    "host_tests": "367 passed, 43 historical-evidence deselected",
+    "gpu_enabled": false,
+    "api_keys_set": false,
+    "health_http": 200,
+    "chromium": "BROWSER_RENDERED",
+    "test_log_sha256": "9c078b0de51884f0d2fdd7ec5aa31a4ca9836329e037fcf8911f0548ed642ad5"
+  }
 }

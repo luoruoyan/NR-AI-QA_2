@@ -41,6 +41,11 @@
       "size": 840
     },
     {
+      "path": "docs/final_dashboard/clean_clone_validation.md",
+      "sha256": "f2be08150c39eee7681f519fb5abb16ab92436b63ad1e78fdbf19c09db192c2a",
+      "size": 882
+    },
+    {
       "path": "docs/final_dashboard/current_source_manifest.json",
       "sha256": "ca100eaa7a4b3b60ec6ef650ad5a90b428dba2e9d0828c74498bbf6e2b614d53",
       "size": 26611
@@ -102,8 +107,8 @@
     },
     {
       "path": "docs/final_dashboard/final_validation.json",
-      "sha256": "067743046219a9992eb39787256391aeb8a92f0b2473ab59152c697af03e1f6e",
-      "size": 742
+      "sha256": "2b2a974235983d09dcb1ffecd295dc048a158540176bf6837fdc03911e46037e",
+      "size": 1101
     },
     {
       "path": "docs/final_dashboard/github_publication.md",
@@ -119,6 +124,11 @@
       "path": "docs/final_dashboard/regression_quality.md",
       "sha256": "fc30da091d227cf51e9c485368b1c98d5fa8598f367c262c8c4b8e2a7e522ec9",
       "size": 582
+    },
+    {
+      "path": "docs/final_dashboard/release_file_manifest.json",
+      "sha256": "c3d224518b6a0498f4f1a4d71a80a0c9ee0d8e3e3f56faaa78c611adbcff901b",
+      "size": 7836
     },
     {
       "path": "docs/final_dashboard/release_notes.md",
@@ -172,7 +182,7 @@
     },
     {
       "path": "docs/final_dashboard/security_audit.json",
-      "sha256": "62dd4932920a10ac28986bfe5868a1dd14928847a1e7e0ecf682890cba302f96",
+      "sha256": "3ef90d15162cc982167ba2f5f3abc30f2428a564c76a1fd8a536a27f03877907",
       "size": 283
     },
     {
