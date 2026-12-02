@@ -5,12 +5,27 @@ import re
 from pathlib import Path
 
 
-def source_manifest(root, sources):
+def source_manifest(root, sources, *, trusted_roots=None):
     root=Path(root).resolve();rows=[]
     if not sources:raise ValueError('PROVENANCE_INCOMPLETE')
+    trusted_roots=trusted_roots or {}
+    trusted={}
+    for prefix,target in trusted_roots.items():
+        logical=Path(prefix)
+        if logical.is_absolute() or '..' in logical.parts or not logical.parts:
+            raise ValueError('Invalid trusted source prefix')
+        resolved=Path(target).resolve()
+        if (root/logical).resolve()!=resolved or not resolved.is_dir():
+            raise ValueError('Trusted source root does not match mounted SDK')
+        trusted[logical]=resolved
     for name,role in sorted(sources.items()):
-        p=(root/name).resolve()
-        if not p.is_relative_to(root) or not p.is_file():raise ValueError('PROVENANCE_INCOMPLETE: '+name)
+        logical=Path(name)
+        if logical.is_absolute() or '..' in logical.parts:
+            raise ValueError('PROVENANCE_INCOMPLETE: '+name)
+        p=(root/logical).resolve()
+        allowed=p.is_relative_to(root) or any(logical.is_relative_to(prefix) and p.is_relative_to(target)
+                                              for prefix,target in trusted.items())
+        if not allowed or not p.is_file():raise ValueError('PROVENANCE_INCOMPLETE: '+name)
         rows.append({'relative_path':name,'role':role,'applicability':'declared execution dependency',
                      'version':'sha256','sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
     return {'schema':'nrqa-v241-sources-v1','files':rows}

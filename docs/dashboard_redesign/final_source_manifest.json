@@ -1,0 +1,1030 @@
+{
+  "schema": "ldpc-source-v1",
+  "files": [
+    {
+      "relative_path": "src/nr_ai_qa/__init__.py",
+      "sha256": "3ff524df5cc1da85dc03476298343579301b6f003e000a88866bac122922a055",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/adapters/__init__.py",
+      "sha256": "3ff524df5cc1da85dc03476298343579301b6f003e000a88866bac122922a055",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/adapters/ldpc_adapter.py",
+      "sha256": "53d43a9970161242bbfda7506a268e5f8d0cb2aa2e92288479fbf4838d791a20",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/adapters/pusch_adapter.py",
+      "sha256": "ad2be7ad8dd82489e9a42e2b5ebda17121d7ed138adbcc351f636ca24406f52e",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ai/__init__.py",
+      "sha256": "2420b715c8bffe918f7007b9dfc6131b09752370cdc35b6abc3f9bfeec1ea647",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ai/case_validator.py",
+      "sha256": "8cf495b0b091ab28f6f8aba74ab4b905d7bf98916daa12f0655d64b48d68ff68",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ai/coverage_analyzer.py",
+      "sha256": "4da39299898c904304fa0ac7b33ea905d1ee227eb8742356d771389caa929b64",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ai/coverage_planner.py",
+      "sha256": "578f91e51b3e055f3b96a3feed6e3d105fff16e55202ea2090b864c9e18e4882",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ai/defect_analyzer.py",
+      "sha256": "fdaf6a2d5c904445615c6d09973919b1c6c7d294cae8795914e64811b99ac173",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ai/gpu_execution.py",
+      "sha256": "f718217be34a45d3f5694182b132d80d43b36e8b9a97d54ef7fb95b218e74ee1",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ai/llm_client.py",
+      "sha256": "8a7ef063a4afd86621219a3380006f3405d8ecbfa3aababd6953859ca096a913",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ai/regression_advisor.py",
+      "sha256": "adc35f05a3856b00e39ba366ff517e5607d87c8207eb546b55564e3b5c1f7d55",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ai/regression_planner.py",
+      "sha256": "677431d3b32ca67b87a47df5931924506bcd5281230922bb47ad8c5c792409d1",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ai/risk_analyzer.py",
+      "sha256": "0c476a4ef4226f350e1c8bb087b54b1963f9ca355900abd879dede8138313fba",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ai/schemas.py",
+      "sha256": "60a48094f25642dbabd8eec14c3ba7439949173684ac74c4e9a3c47134073708",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ai/test_generator.py",
+      "sha256": "759bbc72bc351490e01e4f2d7f0bc328953c3ab7b9468fa078a5153d35fab342",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ai/workflow.py",
+      "sha256": "4e94360ae5de7bcb175465b85d0d9c5235600077cd064a146426a2804983ec97",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ai_cli.py",
+      "sha256": "ac7a65143fce50f6689dcd32f6af575d0fbd1c3f939eba44c0ef2a5932249ee7",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/cli.py",
+      "sha256": "f4b97dd3f0e5dae8c9fa111080efdd02855d483559a7d23d5547848d4ef68085",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/__init__.py",
+      "sha256": "7f8721d2036966069af8a4428266c34cb9b6fdcb55c7db90aa5c5712d1ce1f65",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/adaptive_cli.py",
+      "sha256": "0b881905c1c8f6abfdecbe820cb50930b87eec883bd63884521acf9ff0853ad6",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/adaptive_runner.py",
+      "sha256": "1ad100528eeb0d9248f4258548f44e8ec3c0369e42afbe301ed9da042876095d",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/candidate_generator.py",
+      "sha256": "48de0680e0a2727956f3f1c2efccadc6f47d97f9fa128ee3e988cd0aa30a2313",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/candidate_ranker.py",
+      "sha256": "de4c0279049b4ed777a092bc24c3a51429c4c2ced01dba74154c01812ccea457",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/clean_controls.py",
+      "sha256": "ee93bc76142364ee13cd672ea43fba10d636d44e82de0f60566abab497f7939a",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/clean_controls_gpu.py",
+      "sha256": "262dcb78274a953a9056cf20e66b8e923dd30a5fc197d4180c506fddb4349112",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/cli.py",
+      "sha256": "cd2f41883ebccd187363fb9789f8e2526baf8858f78763af7eba4da8cc27d910",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/combinatorial.py",
+      "sha256": "64755193d0fc037a8766bed7cbe7b04415b50f6f7c24c9577af5c8ed2db2c4a5",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/coverage_engine.py",
+      "sha256": "e941f6f62d1df1d195950a0194d3f9fd1f7380208b3392636bcddaecc05ac5ed",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/detection_matrix.py",
+      "sha256": "439abd8aa1285e485e40bf2f5cf1ec775fe5401c3038d22c7290bd0fe5bf7f97",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/domains.py",
+      "sha256": "1b2ceb832f5e11aa78696a36dbd1057f34c428cb3741fe141685151eb88305d0",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/evidence.py",
+      "sha256": "dfcef8c52af65de80f32a8693079b136f3e8c4858746b4b3e6363bbec557b87c",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/executor.py",
+      "sha256": "acea7381844d165dfeca99a2a614e67706c47980bc8d87493fae6dc721d257cb",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/fault_model.py",
+      "sha256": "2db91e3acc39a3046a507e162102e0bdf4e18eed2c01180b05534d2350782112",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/gap_planner.py",
+      "sha256": "1ff5d05cde98291d4ac96bedd951a5e2aa86a3131deef72e31e3d9a86df5551e",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/hardening.py",
+      "sha256": "45b5ac9656e2d4089b601a9873bb7677ca9425e567184f6a0dcb343d3463e253",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/models.py",
+      "sha256": "5cf99349174f53eefcc7cabc104c1e34da04fb6053d850a1a59370b08ea76f6c",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/obligations.py",
+      "sha256": "0e497fe378f1171e5f8b0bcc5281938192615e8f7c8b372fc38b31a1cac2e748",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/partitions.py",
+      "sha256": "0e6b5f4356848b266dc1298fda0119572b67fa39baa60b03ea58f6b01c6461af",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/planner.py",
+      "sha256": "ccea9425d61a7a2534aa67b15a1bbafbe4099205d4a5cca7c8432490c8a25bd7",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/probe_pipeline.py",
+      "sha256": "a5821c0c26791a64be3e01eaa7c0afdb5ceed4c9ee7d647e1ba8260a2a3a0e8e",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/qualification.py",
+      "sha256": "04e99dd3746088337c54d7a4df81561857554d5dbb025756f41562fcd23d0534",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/reporting.py",
+      "sha256": "5a4c1bddec2e9061863d11b3c18235e44adde4fe451f36ab75296a49a092728a",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/rule_generator.py",
+      "sha256": "6faa91451cc5ba9520594a5af84d13be550c6df2ff4064df974d478c64968e3a",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/coverage/sdk_probe.py",
+      "sha256": "d5b4f5693afd32dde8292a674e15020def7c1df23ea5268cb050254ef2604440",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/dashboard/__init__.py",
+      "sha256": "598802c9d30552b3a6067c5e23631a25bfe8cccdbd11c53af26fa33da1fa0e82",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/dashboard/app.py",
+      "sha256": "67bad2da533144ea641258b25ec8936db34c778def2d44432727723881566f22",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/dashboard/final_registry.py",
+      "sha256": "23b2a52c48a2b65b355a717e50aa056b72c9ad17472655a5b12a7a62ffaddb40",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/dashboard/ldpc.py",
+      "sha256": "9b7522766ff56606eebd7e8c555c6088f42dfaae75b0809902705748365e21f4",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/dashboard/public_filters.py",
+      "sha256": "f2f8526a0234d000ac686629f721bd76d608b6db0e77e07bf717f7d6e86405f6",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/dashboard/release_snapshot.py",
+      "sha256": "095bc8cf18a6673b27f6a424f544a368e5488e4d7f531cf3c92d1cd8e4c292a3",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/dashboard/scientific_models.py",
+      "sha256": "a946c436245bc9156cfc2eb7eebf28e72f9483980f6168cb2d1a19658bf4f1ef",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/investigation/__init__.py",
+      "sha256": "8e32cfccf03474fe0b7dffc9ffd361c0e7bde766b47bb9e68fd666ed18455c86",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/investigation/ai_investigator.py",
+      "sha256": "34bb59d35a1b9ab6bfcb715c2c8528bd2ea450c29a0a940368ef5bfd57fe4b58",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/investigation/cli.py",
+      "sha256": "35c4c54fe2bdff23a5297ad783e40e43693a7320c84fa316875302a4ea8d8db4",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/investigation/experiments.py",
+      "sha256": "4345da463b27f5ccf2477d4a3a18a5b136d964717d0ad851e8b43c09ccff5eb0",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/investigation/feedback.py",
+      "sha256": "c67310d4693c59bd848b0f993c91ee10eca7e7ff3bc50c5a31ea9e23f213fe91",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/investigation/host_audit.py",
+      "sha256": "2f64c307746dbdaf8e223384ce98f050c930e4c0471844a30b6e7bc229af6523",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/investigation/host_bg_audit.py",
+      "sha256": "9eeaa1871b8ce12611a05bb8c3e5cc64241f2c3df45d07bf870ff352d079596c",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/investigation/models.py",
+      "sha256": "ecc134c75886a356651e583e8fdd97f251db88273f4d641a406329b567aafeca",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/investigation/numerical_reference.py",
+      "sha256": "650b0e22516982ec9f6962c780489e8d3f47e0d2c94a635691ae6c87bae07bc8",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/investigation/offline_workflow.py",
+      "sha256": "0da1812de3845c206911a7badc8aae3cf5d85188d17c575ae97da2f3e809acbd",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/investigation/orphan_demo.py",
+      "sha256": "c3649a6778a433747143c75427eaf64ce5138202bb8a2057a9a2e04ae499649b",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/investigation/reconcile.py",
+      "sha256": "61044c859282c63c68b0745ed56e8898f424996b0b3f5f8042705ea15b4ecc50",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/investigation/registry.py",
+      "sha256": "d9b4a9f3e53be62dbef700ca01fe8842ec0340c8086e2c29529b4b3958057fce",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/investigation/runner.py",
+      "sha256": "5c1cf037372372bd19d57a6299b095a0e656a14a718ef44c7722da8ccf599381",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/investigation/statistics.py",
+      "sha256": "7a4d01c08a612ee92f6d315b8e1175edda621d14d94de262e519878056cba7a4",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ldpc/__init__.py",
+      "sha256": "6530c474275280ec34c6ea1f39df769b631b1f2961e7871919229a70a0158b97",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ldpc/acceptance.py",
+      "sha256": "412e979f2fa0916f493aece47c301f3cc57692203f3010fcf904a31d903fd192",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ldpc/bank.py",
+      "sha256": "8df9eb49ac70026cbf489477e672cd3b7b6ea72782c9b47b8fe87cae0139ee89",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ldpc/budget.py",
+      "sha256": "d1cbc05617a99fe2bb681efdf953b33ae2e0a888e5bcf71253916bcba68a9cb0",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ldpc/cli.py",
+      "sha256": "541b57027dbff4394653a1c1f42e5e5289ee795ee9183a5663c5e19deff35d13",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ldpc/closure.py",
+      "sha256": "e2d4bfb99eae64fe69262f9188d1ab7dd29f9eda8b652b96a51fdd02f90920cf",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ldpc/diagnostics.py",
+      "sha256": "253b06fc7eca4bd5f58f4caa6e012407a08af0a0d1c8b978cddd6457f1c9dc22",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ldpc/execution.py",
+      "sha256": "a18d6411097e9090954c8d69dc076fddf12774cafdb345c354706cbb79b5fcbd",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ldpc/feedback.py",
+      "sha256": "ead60e8bb3d59a1e2234e9e266dbfa62f4ce18b2b42537fa91e18797af25f82d",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ldpc/gpu_worker.py",
+      "sha256": "00ea627871013f3ff93c1af06ef586249f28082fdf2a0ac9e0ecced6392c704c",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ldpc/model.py",
+      "sha256": "81eeb3eabd1bd8a5503e47da4f33397fc412a4ee74d1122061cd8e54dd97b310",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ldpc/qualification.py",
+      "sha256": "da97af62f81af0278f48e7a9514f25095e640f6418778fe0f166668d8014c8ba",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ldpc/recovery.py",
+      "sha256": "726523250dbba0f56bc42fe4cb92445898c20c37b26c0aa18e8b1ea69b9307d9",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ldpc/regression.py",
+      "sha256": "420966760d9188f4342115eebd10b48e7f38b0b78ceb72fc8b53ef3516792067",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ldpc/replay.py",
+      "sha256": "04c16cf111b0bb09c8c1a2c6a257fcbf9ba2528303471abe3040ec1525cb982f",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/ldpc/v11.py",
+      "sha256": "c769833d5b2b5aed6365181fc1e78156fec976f1005ee69c8253271026bc8356",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/qa/__init__.py",
+      "sha256": "3ff524df5cc1da85dc03476298343579301b6f003e000a88866bac122922a055",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/qa/coverage_registry.py",
+      "sha256": "5a64b98047bbf6298bfaa73c2ce56cf5228ee7d475f23c4d12c01b9f62e1f656",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/qa/fault_injection.py",
+      "sha256": "a0e2c4f0c5e7005d9035f47e076f30278630d90f8f52ae4a1c651aa96e9217ee",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/qa/oracle.py",
+      "sha256": "75b99c38ca97406527f5d210d01090417daa468c05f4b00c9729b2eefb26a0ce",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/qa/pusch_oracle.py",
+      "sha256": "a77d27f2b11d4cff98311f0a61c28f534a84d9484fd12a1b0ad7fb4d447c4c89",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/qa/pusch_reporting.py",
+      "sha256": "ef97b387072541001200c1fc840cd12640caec96c2d4d8c1a99d7882b5af09c8",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/qa/regression_registry.py",
+      "sha256": "033aed401912f6ef45658b051fd1c565e5f749356bce3b68c47bffcb177396c2",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/qa/reporting.py",
+      "sha256": "925b055cc1b2035f2797a483893ca3c90e358b2a759f9a602033ec0d3d87875b",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/qa/runner.py",
+      "sha256": "1fe2b9efe072e3f98845024a34575816abbb490af55845293eb5ee8f694f8483",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/__init__.py",
+      "sha256": "4930ed2c0ed9c3086c6deb833c0820067b92053831db729e926376f50f11bb37",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/adaptive.py",
+      "sha256": "b0ee237fadaa9a27065be4422eae5133aeffd3e4103e566498b3eee7ac647f8d",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/adaptive_expansion.py",
+      "sha256": "8d43b5639909d66c53dcc51c145af44f4860f49d9d60627bda29e35cbc5405da",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/baseline.py",
+      "sha256": "c0924654fcb354d7af0d124758fafc7eaf96fda51476896ab72be1dcc0fa1af9",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/baseline_recovery.py",
+      "sha256": "bf36b364f1e8654403cf3d9a46cd5be4b87d5e10ab4166e0437553b460a7f162",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/batch_execution.py",
+      "sha256": "d9e06e8d773ca8e0b5162405c4a6df37cba91b617b5d6b848b02d7188bd071dc",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/case_qualification.py",
+      "sha256": "f048c0a70208327ccf63d528431e96228df65e590c9692a208734042e6bd8dae",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/case_registry.py",
+      "sha256": "ffc974f42ebe03f83bee506ec7efe3707f7076425702cc4f82eef06b7eaf513b",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/change_integration.py",
+      "sha256": "ab28006f830ec79c357d81cbcddef5c566731aee22c986c0277d0e2f5eb744ac",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/change_source.py",
+      "sha256": "82be8c3a5cf9b9b1681eb8c6ba3a337fc740b595b8fc427bc67a26c5c669f461",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/cli.py",
+      "sha256": "894d062a8026c6026d14eea035bca6a56c83a213f80f39b28e4ecf847b2adb1b",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/comparison.py",
+      "sha256": "aceae4fe8905556565e8d72d876cc0e600f7e045a84ae4ff190e04e4369425cb",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/core_provenance.py",
+      "sha256": "631b232c1a756f6f50d677790c5ebd70d78a3be17512c63a96703cf0fa7617e7",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/execution.py",
+      "sha256": "93cc4eb5d2c8753e6d77fcdf18b2d658402bde799b4ed57f398eac4edd116ff8",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/execution_plan.py",
+      "sha256": "53966839418da2d3d4716b213d9b52eb4ccfa0df8c6d92efb26709d1b24e369d",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/exit_journal.py",
+      "sha256": "b2c1334c24f80bf7a510265c63ff4b41495c494a066802c00135eae8b6d43e86",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/experiment_qualification.py",
+      "sha256": "cabe86aac08c60e662de3a348d23c567af4b2d2c1fb395941f3f00afa3acf137",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/feedback_loop.py",
+      "sha256": "04d29c67d864c912da9bf67c1b80b90a39141d82835aa98efcc95f2b8dc94735",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/host_invariants.py",
+      "sha256": "c2f814e9455de5cc58b1533158f9a8bb608312071dfbd1276aa6ca36a97401ed",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/impact.py",
+      "sha256": "3c3ee58b3432995556c0959b3ff83d9d7d94bec7380fc28aeb0aefe6e70eee43",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/outcomes.py",
+      "sha256": "706e9e31dfcf8c87d57e5988f47a9213b4b99ee645b4945a22ccd4cff517f7ae",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/policy.py",
+      "sha256": "4a4fcbc6f8cd376defaaa8f87997dd6224654bb6daae6ae6ba4d1e0399d3407e",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/provenance.py",
+      "sha256": "a092296ad47079bd3962408497cc5a98aa422379b166c459db72fcdae9b24559",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/recovery.py",
+      "sha256": "349d97ab6aedc2d055e54e7a99ad72f3fb5e9d0ebfba73558230fa2f03e0a97f",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/review_store.py",
+      "sha256": "a652545f82f7dbb9845ce5a3137cf357631bd6bba661196c5cb9c7b79e80151a",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/runtime_attestation.py",
+      "sha256": "1e2269bea0df2cec54ba314fb08d539507641adee990f0749374c9f380a875df",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/runtime_inventory.py",
+      "sha256": "b1192a64736cbe9647b72947843f47dbe0f23f468888ed2661f0c5da43a9c906",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/runtime_preflight.py",
+      "sha256": "53311d73ce2f8c3e5cefad17d013fd7172ed901ccddc2a620b926577b4d8af4c",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/scenarios.py",
+      "sha256": "3e78580d0ecc38887911a5d58404b5964ec7a2d5b6fbf6300332db626a6d89b6",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/selector.py",
+      "sha256": "7013a57ad69e0b5174c188f2a022e4587b84d23ff747df6255d17f1c1a33418b",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/regression/workflow.py",
+      "sha256": "6ea426e92f51b7309e0f6aa7239ce16b2bb7c80fece3279d1732b5a5b3a1bb96",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/schemas/__init__.py",
+      "sha256": "3ff524df5cc1da85dc03476298343579301b6f003e000a88866bac122922a055",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/schemas/ldpc_case.py",
+      "sha256": "4e774b1d8f1627ab6d855657ffc6bbd36d6dfe7061663623a2decd4e20dbbe40",
+      "role": "project"
+    },
+    {
+      "relative_path": "src/nr_ai_qa/schemas/pusch_case.py",
+      "sha256": "3378394eebb9eac564bcfdef98bc47937f00c83369e4722608624c8f9ef7ee96",
+      "role": "project"
+    },
+    {
+      "relative_path": "configs/ai_config.yaml",
+      "sha256": "7c5a9422b138314f664eaaeb273070ecfd579e565922b21d8b01a5802d32d3b9",
+      "role": "project"
+    },
+    {
+      "relative_path": "configs/coverage.yaml",
+      "sha256": "e06a6581918f0295171d5e5a7c17f65f4673464819c61f96b485a30b4e8a91ce",
+      "role": "project"
+    },
+    {
+      "relative_path": "configs/ldpc_case_example.json",
+      "sha256": "19fe8ee809a054f205096ddf2ff770af35362f56f254cbbc1347883f5047c64b",
+      "role": "project"
+    },
+    {
+      "relative_path": "configs/ldpc_profiles.yaml",
+      "sha256": "9895f4ed1dc67b2ef23b288493a4d44275cce3b0c030285129b41f835449f8dc",
+      "role": "project"
+    },
+    {
+      "relative_path": "configs/ldpc_scoped_acceptance.yaml",
+      "sha256": "b881a36a07a33709314c6c271c99af8b88aa9ed7312661b0c627a154d0877ee5",
+      "role": "project"
+    },
+    {
+      "relative_path": "configs/pusch_case_example.json",
+      "sha256": "1835e753e5427831d75357eb42502390f1cfed5d5098da26e0c26791a60f4f4f",
+      "role": "project"
+    },
+    {
+      "relative_path": "configs/pusch_profiles.yaml",
+      "sha256": "bc8b71d8e2e95a1a5f295c469db5287b0414fe0e302c7b58553a20b5bec59aed",
+      "role": "project"
+    },
+    {
+      "relative_path": "configs/regression/runtime_paths.json",
+      "sha256": "49f5e12cb75d1e275fa492d07cc9c2b6f9aff4f636aaa34c8db186dade25c10b",
+      "role": "project"
+    },
+    {
+      "relative_path": "configs/regression/scenario_bg.json",
+      "sha256": "7efcc01edbc89769e8ce219a2eb5b1f7c9a4a06bfcd9a9c173431663b034a792",
+      "role": "project"
+    },
+    {
+      "relative_path": "configs/regression/scenario_harness.json",
+      "sha256": "d2b78e83a9c7a2349137d84a6b9a113b8d8681237a8d3670a9679f0593223983",
+      "role": "project"
+    },
+    {
+      "relative_path": "configs/regression/scenario_noise.json",
+      "sha256": "e4f8f338ad0a66cf2cf5074b99454a773449ae28aa1eff325de36e189afd2ebf",
+      "role": "project"
+    },
+    {
+      "relative_path": "specs/coverage_models/ldpc.yaml",
+      "sha256": "bb5aa4de59793d27210690439ab008377c5e8ef6f78bc9ea347921ab198e0430",
+      "role": "project"
+    },
+    {
+      "relative_path": "specs/coverage_models/pusch.yaml",
+      "sha256": "0529c54e805ae5c0916b14641672dc1e663bf5da6adf4465f022583b58004b30",
+      "role": "project"
+    },
+    {
+      "relative_path": "specs/ldpc_requirements.yaml",
+      "sha256": "6570256dff8508967b525582aeed89d627e4e4d08251dff2bfe3e3ec6cae3ce9",
+      "role": "project"
+    },
+    {
+      "relative_path": "specs/ldpc_traceability.yaml",
+      "sha256": "654e0f99f3ea3f4d81308c8b1ab6bf225fcdb37367850890fd3d8ba32cf71fa9",
+      "role": "project"
+    },
+    {
+      "relative_path": "specs/pusch_requirements.yaml",
+      "sha256": "56a06afeb3a64b0a451dd89d0d685dea36328116e587feb5041573a46f2b0e33",
+      "role": "project"
+    },
+    {
+      "relative_path": "specs/pusch_traceability.yaml",
+      "sha256": "c54d30e1ced5e9d57c3989ebd44b594ebf7226a8d7d768d1f438b48cd567c86b",
+      "role": "project"
+    },
+    {
+      "relative_path": "scripts/run_qa_container.sh",
+      "sha256": "8efb1d9d1c58b48d581af967dbce1b8b41ffe090d8a5cc4cb4fef1acab8067f4",
+      "role": "launcher"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/build-pyaerial-x86/cuPHY/src/cuphy/libcuphy.so",
+      "sha256": "1da550855d317f1fcc8200f68f920214426bf4b7e98e395150aaca2579ce5fc1",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/build-pyaerial-x86/cuPHY/src/cuphy/libcuphy_ldpc.so",
+      "sha256": "bc56681beaa834a9d1a22d0a3066df38389ad4c8c3293a63a8a8c53092cea675",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/__init__.py",
+      "sha256": "80cf32fd73acd48e563523ba0d206863eeb7e278c5db67b05bedca2f62483d4e",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/model_to_engine/__init__.py",
+      "sha256": "825245bda69adae741e4bce29d05d6605ce5bffd312912852a8587a98badfccb",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/model_to_engine/algorithm_base/__init__.py",
+      "sha256": "efe4f990ead21b78661a398c3c0bafedb6120d768a21ae3bce29fabc1593a961",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/model_to_engine/algorithm_base/algorithm_base.py",
+      "sha256": "52f42d1f5d82324d28157347992ba0bebb2bbcb2f287655e112eb88b06885371",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/model_to_engine/algorithm_base/ml_algorithm.py",
+      "sha256": "57258b43217999311aaaa5d3fc1ef50d63f6871c215a863d307f06aa94c794c1",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/model_to_engine/exporters/onnx_exporter.py",
+      "sha256": "2495ad6acb4f2abfd1876cb0cb22630e88267d8a2fdb756ec9fdfb48ab3a96c1",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/model_to_engine/exporters/tensorrt_exporter.py",
+      "sha256": "6b30b99e51716c1f4190817b993edc215030fbe09919c02f6943946aed7e7f9a",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/model_to_engine/model/__init__.py",
+      "sha256": "f2a2af977adf771407bbc8b704d9809f10f436c322a0b5f8ed5947eea17a8099",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/model_to_engine/model/enhanced_channel_estimator.py",
+      "sha256": "307f797066ee5c3052c6e5874f93198234548031911f59c15206f998417723ba",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/__init__.py",
+      "sha256": "ffaabd8a022d243487afdd2d7f79fde81744927dafaa34562ffc0dfb6978e479",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/algorithms/__init__.py",
+      "sha256": "207e69272342737d96d7cb06c331436d21b225b982edef7df154db2379917f40",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/algorithms/cfo_ta_estimator.py",
+      "sha256": "1c4b605bd47973bc4c03984ebff104647281e5f10ec0bb7dc3c7f45d03156c98",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/algorithms/channel_equalizer.py",
+      "sha256": "5dc0d8941a42e6ca26fbe8d77a211f15c81dbbd60238ec75c5d3aa0ac439f7a1",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/algorithms/channel_estimator.py",
+      "sha256": "dc8fcf8b4b93a7d208510f00a159c980154463632081df74e02d615a99894ebf",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/algorithms/demapper.py",
+      "sha256": "c32653b684249eb9fd2bf38cc8bb3ba2569b23a5159bed6b7710bd53fceff180",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/algorithms/noise_intf_estimator.py",
+      "sha256": "2096ede65bdc2359ebb112201cf0755a2b04d28dfc05608a8265fc4163d53549",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/algorithms/rsrp_estimator.py",
+      "sha256": "ddcec433c26a4d809ba33d6367a43be2c5638377b055a0cd4fc2f38885dafd04",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/algorithms/srs_channel_estimator.py",
+      "sha256": "da24188a1d3febfe8923baa8c2b4ec6a75dd89cc4ca648114fa5a9e2ae02892d",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/algorithms/torch.py",
+      "sha256": "dd51094892ed06f4dc2d81b4d15cb4c437de21da3da39c820638320316f76666",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/algorithms/trt_engine.py",
+      "sha256": "98c1e0cea71f92d771bdb087c0e7b665597c5eb0000aedb84819bbfc0ff10d12",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/api.py",
+      "sha256": "c14fd446e4659d32041bf35fd5c495897aea9a01379648b0044576ccf92f9457",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/channel_models/__init__.py",
+      "sha256": "140f6ea99731b95e9bbce95ed26cabc2ad9b513a669faefca1b9080c9139150e",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/config.py",
+      "sha256": "9f27cf8b8ff577e9d250e2794213598413fc6201520211fe667aa5770b2ee737",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/csirs/__init__.py",
+      "sha256": "17a481f36a61b6ac9023d1dee5baab483fea4f822bf986e71f99d9def727b048",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/csirs/csirs_api.py",
+      "sha256": "0e51e8538bc73c35dd3bd98ae233bbfaa3e916f5738c829c1b02a2460d7470fe",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/csirs/csirs_rx.py",
+      "sha256": "b36a78a77cb70634bbedf70dcdecfcb57b2eeefeb7f1a3b5088cd6509816842f",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/csirs/csirs_tx.py",
+      "sha256": "bc193de956fe82f4319a5a43cb28ea3c72bc393bd215166f2e01cd6496eb5dd6",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/ldpc/__init__.py",
+      "sha256": "ab3b9c42a21bbaa9d598efff5366e6c52f6cb4520c69763be3e1d7f7bf2027d8",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/ldpc/crc_check.py",
+      "sha256": "972f3bbb0d144d9826431ed9f587e38ee5d345641d080d146348011c1f73865e",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/ldpc/crc_encode.py",
+      "sha256": "e55ff221c1f7fbfc71a84a0cf9180c7cf7dc32c4fe5a35fd395230e592a0d437",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/ldpc/decoder.py",
+      "sha256": "b85edb100463b88b5a2149d16059fcb487ab93b1bd262298b132783494d7add1",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/ldpc/derate_match.py",
+      "sha256": "39b2196d7070044626b710f49a5952bc3f26f32e2ba2aa67c763ad7888bc31fa",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/ldpc/encoder.py",
+      "sha256": "678a0f1469fde1666e59f5b343ba0c572e4ae1d2b6c365ffcd3046b218f80064",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/ldpc/rate_match.py",
+      "sha256": "65b82809505a3a6e2d4cb67a68a7f5d1be22daf26035abf7ec7b65d512ce27af",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/ldpc/util.py",
+      "sha256": "2f4b88f6438a2d022a446bf442477dd3f6c87bc5cc49afdc1d911a30e84992d1",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/pdsch/__init__.py",
+      "sha256": "5d4778cc84478ede17e8946d807303b26f9d63743c4239f97e7895b4c4d3f756",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/pdsch/dmrs_tx.py",
+      "sha256": "834ba3573483baa6556ea5f36bee3e6212ea31de0a0b0884aaa7ee21a9d180ef",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/pdsch/pdsch_tx.py",
+      "sha256": "1a89b0a5a664f19da08207f56ec8f9fba10adebb269fcc8300bb17e06ba7b0fd",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/pdsch/pdsch_tx_base.py",
+      "sha256": "04a5cb2a186dc26e25616ac377c4bb81f87d51392d2a9e5c828cd6046b83334c",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/pdsch/separable_pdsch_tx.py",
+      "sha256": "fcb80e26549cd7e0bc717a0566edafd75084a4f9e48ff56c1d8f2d0b82a6e67d",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/pusch/__init__.py",
+      "sha256": "cd188c370c5a7289ad46ecb2dbc05742f03c1e1022cd9772181345375bb4f585",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/pusch/pusch_rx.py",
+      "sha256": "c09d9c2c3a17ca40a745d7d0d03e07709f7ff5665c2052dd1e09036400fc8349",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/pusch/pusch_rx_base.py",
+      "sha256": "e78581f0dcf19169c12cd67ac4cfd7310b431f0b6a8eaf241f58ba5c9b00ae1f",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/pusch/separable_pusch_rx.py",
+      "sha256": "99f9794b777f12cdcaf44a54eb8e85ce082d8bd139541e3080742ae3402ecc89",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/srs/__init__.py",
+      "sha256": "310be1cad8dcdbada8cd133d57950643940ec8d2d44a73c6d11df1887a688ba5",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/srs/srs_api.py",
+      "sha256": "f6a9a08d3de7bbe497065c172c8c76189dcc95d2fa1349ae4dc12a9ee2ae05f5",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/srs/srs_rx.py",
+      "sha256": "1cecf1b3c0d8cc5410fb45aa31def7bf9a4872d008e7f8064fc8901de9b25a0e",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/phy5g/srs/srs_tx.py",
+      "sha256": "58b1809baedc86fd37e43194e0c12cf55f8458d62b077a762d0786bac1d51c52",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/pycuphy/__init__.py",
+      "sha256": "b5a4e8ed5bf5e52ebbabafec3efa35b56e88fdc1d78d1ad4fd573762bd977e3b",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/pycuphy/_pycuphy.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "6b0ea5f43ed8b155b855f9026b4daf96e9e06f03c41949e7714fefce1fda3e60",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/pycuphy/chest_filters.py",
+      "sha256": "8921f5deea885dd882696edd3d1351dfc04f3b409e847ef37683227bab54921a",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/pycuphy/types.py",
+      "sha256": "0a8eeab14b73366c256ebc7c9604bd209841f8e4a62c57dd67be03540d27b4af",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/pycuphy/util.py",
+      "sha256": "9ca2f5064b9b6fc37fcb46d9641e4c28f3d27fa3cb90e4516fb5d719c6b5de00",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/util/__init__.py",
+      "sha256": "05ccbfd11fe169cf963e7d4aa6ff08c17666c9f3c2002b54d7567b173ccf475b",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/util/cuda.py",
+      "sha256": "bf12f1a96e021dd37dd2e388781d9410bbfcc4995dce982e66dea009c9cef9e9",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/util/data.py",
+      "sha256": "dff81b5c5c03a65ef1426f864479dad17054112a0ff322e6819269341f45be85",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/util/fapi.py",
+      "sha256": "ee8caf89ffa15809c4b2eaa06026242ea74c2077cc03f13c3c7ef73a74c2f341",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/util/visualization.py",
+      "sha256": "250574df3935a20316e9b56e827550bf0c45905affdf6096c5eb1acff6d8ed52",
+      "role": "SDK"
+    },
+    {
+      "relative_path": "sdk/aerial-cuda-accelerated-ran/pyaerial/src/aerial/version_aerial.py",
+      "sha256": "5d3b8a6cef80b90b68a3d29a824211f760546a6e04bfd88ee1217f1c5b969ef2",
+      "role": "SDK"
+    }
+  ]
+}

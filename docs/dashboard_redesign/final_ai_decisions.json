@@ -1,0 +1,215 @@
+{
+  "pusch_history": [
+    {
+      "mode": "LIVE",
+      "calls": 2,
+      "tokens": 14887
+    }
+  ],
+  "pusch_live_calls": [
+    {
+      "mode": "live",
+      "model_id": "qwen3.8-flash",
+      "request_id": "301c11d5-0969-99bb-910f-4787c943a3bd",
+      "tokens": {
+        "input": 6580,
+        "output": 1000,
+        "total": 7580
+      },
+      "structure_validation": "REJECTED",
+      "request_sha256": "NOT_RECORDED",
+      "response_sha256": "NOT_RECORDED"
+    },
+    {
+      "mode": "live",
+      "model_id": "qwen3.8-flash",
+      "request_id": "cb20cea3-b1c2-97ce-9d67-4cffc5afe0d8",
+      "tokens": {
+        "input": 6580,
+        "output": 727,
+        "total": 7307
+      },
+      "structure_validation": "ACCEPTED",
+      "request_sha256": "NOT_RECORDED",
+      "response_sha256": "NOT_RECORDED"
+    }
+  ],
+  "pusch_advice": [
+    {
+      "candidate_id": "V22-M0-P273-D41-R1",
+      "requirement_ids": [
+        "NR-PUSCH-MCS-TBS"
+      ],
+      "target_obligation_ids": [
+        "TRIPLE-0-273-41"
+      ],
+      "validation": "ACCEPTED",
+      "gpu_executed": true,
+      "evidence_qualified": true
+    }
+  ],
+  "pusch_rejected": [
+    {
+      "candidate_id": "V22-M4-P32-D41-R1",
+      "reason": "INVALID_PURPOSE"
+    },
+    {
+      "candidate_id": "V22-M4-P32-D41-R2",
+      "reason": "INVALID_PURPOSE"
+    }
+  ],
+  "pusch_replay": {
+    "mode": "RECORDED_REPLAY",
+    "source_sha256": "2ec2b578053a1cb80658f7e3041a861cf5aecfb81c9bcc2fe30b693fc7a0b497",
+    "accepted_candidate_ids": [
+      "V22-M4-P32-D41-R1",
+      "V22-M4-P32-D41-R2",
+      "V22-M0-P273-D41-R1",
+      "V22-M0-P273-D41-R2",
+      "V22-M0-P32-D41-R1",
+      "V22-M0-P32-D41-R2"
+    ]
+  },
+  "ldpc_mock": {
+    "mode": "MOCK",
+    "status": "ACCEPTED",
+    "priority_ids": [
+      "GENERATED-GOLD-QPSK-RV1"
+    ],
+    "live_calls": 0
+  },
+  "ldpc_accepted_candidates": [
+    "GENERATED-GOLD-QPSK-RV1",
+    "BG-R067"
+  ],
+  "ldpc_rejected_candidates": [
+    {
+      "candidate_id": "GENERATED-GOLD-QPSK-RV2",
+      "reason": "EVIDENCE_OR_DISCRIMINATOR_INVALID"
+    }
+  ],
+  "ldpc_decisions": [
+    {
+      "candidate_id": "GENERATED-GOLD-QPSK-RV1",
+      "mode": "LIVE",
+      "live_call_in_this_run": false,
+      "source": "PRIOR_LIVE_RESPONSE_REUSED",
+      "source_sha256": "e24449dacfed6bfec593de839f0a2815dfbb18792b96d31032dfd544be26faf2",
+      "requirement_ids": [
+        "R-CRC",
+        "R-BG",
+        "R-SEG",
+        "R-LDPC",
+        "R-RM",
+        "R-MCS-TBS",
+        "R-MOD",
+        "SDK-CHAIN"
+      ],
+      "priority": "HIGH",
+      "validation": "ACCEPTED",
+      "plan_sha256": "b82afe650be3dbab13fc1bfd598debf8a7ffda9c87bb75fac6d5115b4fdf1045",
+      "gpu_executed": true,
+      "result": "INCONCLUSIVE",
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_01/evidence/GENERATED-GOLD-QPSK-RV1.json",
+      "comparison_case": "GENERATED-GOLD-QPSK-RV0",
+      "parameter_diff": {
+        "rv": {
+          "original": 0,
+          "proposed": 1
+        }
+      },
+      "interpretation": "RV-dependent coverage; no single-RV recovery guarantee"
+    },
+    {
+      "candidate_id": "BG-R067",
+      "mode": "LIVE",
+      "live_call_in_this_run": false,
+      "source": "PRIOR_LIVE_RESPONSE_REUSED",
+      "source_sha256": "e24449dacfed6bfec593de839f0a2815dfbb18792b96d31032dfd544be26faf2",
+      "requirement_ids": [
+        "R-CRC",
+        "R-BG",
+        "R-LDPC",
+        "SDK-CHAIN"
+      ],
+      "priority": "MEDIUM",
+      "validation": "ACCEPTED",
+      "plan_sha256": "b82afe650be3dbab13fc1bfd598debf8a7ffda9c87bb75fac6d5115b4fdf1045",
+      "gpu_executed": true,
+      "result": "KNOWN_COMPONENT_DISCREPANCY",
+      "evidence_id": "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_01/evidence/BG-R067.json",
+      "comparison_case": "DATA_NOT_AVAILABLE",
+      "parameter_diff": {},
+      "interpretation": "Component BG boundary only"
+    }
+  ],
+  "current_diagnostic": {
+    "status": "REJECTED",
+    "calls": [
+      {
+        "purpose": "current_evidence",
+        "model_id": "qwen3.8-flash",
+        "request_id": "aab84347-3381-9c11-8d7a-a8a57ecf2f29",
+        "request_sha256": "fac2411e25f6c71b0ad3c5d615aa11897ef8e489e29e020e767ee914a37baf66",
+        "response_sha256": "ab04951f10d6a64641a0202170d36c44647b1006b0324912dfbd2148360e9505",
+        "tokens": {
+          "input": 6896,
+          "output": 958,
+          "total": 7854
+        },
+        "validation": "REJECTED",
+        "rejection_reasons": [
+          {
+            "field": "recommendations.0.reason",
+            "reason": "string_too_long"
+          },
+          {
+            "field": "recommendations.1.reason",
+            "reason": "string_too_long"
+          }
+        ],
+        "record_sha256": "9993a92c0edcc409837c3d866b7dd61f1846995d46fcd0d8446af8454cc2c027",
+        "proposed_candidate_ids": [
+          "GENERATED-GOLD-QPSK-RV2",
+          "BG-R067"
+        ]
+      },
+      {
+        "purpose": "feedback",
+        "model_id": "qwen3.8-flash",
+        "request_id": "85b1c3b4-28d5-989f-8e68-ccd540b07e34",
+        "request_sha256": "211f6d32664f505354ce4939031f1563a847e9a0bf103ee601a4daf61695803a",
+        "response_sha256": "7fcbf590bea31aafea612519c89a9d2cf489e419b637e96de250b02e268d648a",
+        "tokens": {
+          "input": 6941,
+          "output": 1188,
+          "total": 8129
+        },
+        "validation": "REJECTED",
+        "rejection_reasons": [
+          {
+            "field": "recommendations.0.reason",
+            "reason": "string_too_long"
+          },
+          {
+            "field": "recommendations.1.reason",
+            "reason": "string_too_long"
+          },
+          {
+            "field": "recommendations.2.reason",
+            "reason": "string_too_long"
+          }
+        ],
+        "record_sha256": "e5bf07f747576d54eb5bdb70234e95d06f4b993ad4faec48f35096d4c2e7e7eb",
+        "proposed_candidate_ids": [
+          "GENERATED-GOLD-QPSK-RV2",
+          "LDPC-CLOSURE-MCS0-RV1",
+          "BG-R067"
+        ]
+      }
+    ],
+    "selection_effect": "NO_NEW_CANDIDATE_ACCEPTED",
+    "gpu_execution": "NOT_EXECUTED_FOR_REJECTED_PROPOSALS"
+  },
+  "execution": "RECORDED_REPLAY"
+}

@@ -1,0 +1,15 @@
+{
+  "snapshot_sha256": "1fd7663e5dd1469bd59a1b38605877206f62515d600d6dc6dd5f2ec285d253cf",
+  "artifacts": {
+    "final_test_suite_manifest.json": "b0d7fe00caa6bbce9429ff2efe535a9f8e492b380fc4c26a0ec28060ae707cb3",
+    "final_requirement_mapping.json": "a2d069ad3e6a92eee4d8bcf80aca03629bd0d32d335b269197555145d6a5ccc2",
+    "final_coverage_matrix.json": "1ed41fd6b87304a5c6aa9c321d52f9b0606fecacdc42e325e4ae80083a5172fe",
+    "final_execution_results.json": "ca6a2d63a849ed02937896d2073978a69cb983ce7f6548a8ed3738cef9e5e1eb",
+    "final_ai_decisions.json": "a08c0d68dc046ee047b51184e6c0555491b455d5c19eba6d14de329b5b1d0844",
+    "final_investigations.json": "7745a80f63ac82f6cb42d5425b7c8950b42a8b30c31b910588cf8d6245ebc1b9",
+    "final_quality_gates.json": "f4c7a503d6c33ce4915b92f245b8e203c973aecc042ebe445cb45eeec5df4908",
+    "final_dashboard_snapshot.json": "1fd7663e5dd1469bd59a1b38605877206f62515d600d6dc6dd5f2ec285d253cf"
+  },
+  "raw_arrays_included": false,
+  "source_qualification": "SCOPED_CORE_QUALIFIED"
+}

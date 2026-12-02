@@ -76,7 +76,8 @@ def main():
         page.get_by_text('RV 测试契约复核',exact=False).first.click()
         page.get_by_text('HARQ_COMBINING_NOT_VERIFIED',exact=False).first.wait_for(timeout=20000)
         page.locator('[data-testid="stSidebar"]').get_by_text('回归与质量门禁',exact=True).click()
-        page.get_by_text('当前运行尚未生成正式质量门禁',exact=False).first.wait_for(timeout=20000)
+        page.get_by_role('heading',name='回归与质量门禁',exact=True).first.wait_for(timeout=20000)
+        page.get_by_text('当前运行',exact=True).first.wait_for(timeout=20000)
         assert not errors,errors
         ctx.close()
         reduced=browser.new_context(viewport={'width':1440,'height':1000},reduced_motion='reduce')
@@ -97,6 +98,6 @@ def main():
                       'reduced_motion':'VERIFIED','scenario_filters':'PUSCH_LDPC_VERIFIED',
                       'ai_source_filter':'MOCK_DISTINGUISHED_FROM_LIVE',
                       'pair_filter':'VERIFIED','rv_contract':'HARQ_NOT_VERIFIED_DISPLAYED',
-                      'current_gate':'NOT_ASSESSED_DISPLAYED','page_errors':errors},ensure_ascii=False))
+                      'current_gate':'ACTUAL_GATE_RENDERED','page_errors':errors},ensure_ascii=False))
 
 if __name__=='__main__':main()

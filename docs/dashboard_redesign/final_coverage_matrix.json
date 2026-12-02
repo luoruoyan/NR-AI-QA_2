@@ -1,0 +1,52 @@
+{
+  "PUSCH": {
+    "scope": "CURRENT_SOURCE_SCOPED_RESULT",
+    "coverage": {
+      "RULE": {
+        "target": 13,
+        "qualified": 2
+      },
+      "PARAMETER": {
+        "target": 19,
+        "qualified": 1
+      },
+      "FAULT_DETECTION": {
+        "target": 4,
+        "qualified": 1
+      },
+      "PAIRWISE": {
+        "target": 60,
+        "qualified": 0
+      },
+      "THREE_WAY": {
+        "target": 18,
+        "qualified": 0
+      }
+    }
+  },
+  "LDPC": {
+    "scope": "CURRENT_SOURCE_SCOPED_RESULT",
+    "coverage": {
+      "RULE": {
+        "qualified": 6,
+        "target": 6
+      },
+      "PARAMETER": {
+        "qualified": 12,
+        "target": 12
+      },
+      "PAIRWISE": {
+        "qualified": 27,
+        "target": 27
+      },
+      "SELECTED_THREEWAY": {
+        "qualified": 25,
+        "target": 25
+      },
+      "FAULT": {
+        "qualified": 10,
+        "target": 10
+      }
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "scanned_files": 409,
+  "secret_findings": [],
+  "large_files_over_5mb": [],
+  "binary_files": [
+    {
+      "path": "docs/dashboard_redesign/screenshots/ai_after.png",
+      "bytes": 119876,
+      "sha256": "c8a9b729867eb642bec28a6fb954476c60fb63b7c52bc8e536dff97b87ed1203"
+    },
+    {
+      "path": "docs/dashboard_redesign/screenshots/ai_before.png",
+      "bytes": 102155,
+      "sha256": "218fc79023e8a0f2d4476cc77ffc05268dbeb8de88006b035d01f24a7b1f08e1"
+    },
+    {
+      "path": "docs/dashboard_redesign/screenshots/coverage_after.png",
+      "bytes": 92169,
+      "sha256": "76cbbc10ecdccc03bbc7c9232e153b25a8020bcab6bcdc623837acf8bafef4b8"
+    },
+    {
+      "path": "docs/dashboard_redesign/screenshots/coverage_before.png",
+      "bytes": 99554,
+      "sha256": "1553c853792db27201369c79319f89b6265e50e4ba46f78fb1e2a1959fa15ca7"
+    },
+    {
+      "path": "docs/dashboard_redesign/screenshots/investigation_after.png",
+      "bytes": 123044,
+      "sha256": "02c3ae297f6277b0094c882db257f4f9365560598f34de7fe7a281659b7372bd"
+    },
+    {
+      "path": "docs/dashboard_redesign/screenshots/investigation_before.png",
+      "bytes": 113280,
+      "sha256": "165f99849a340330efeac9fa90801cfeba45f7f8abe607958933f4a91f5c19f7"
+    },
+    {
+      "path": "docs/dashboard_redesign/screenshots/overview_after.png",
+      "bytes": 124976,
+      "sha256": "d03ac6b57e40f523a94a16711d78f5108dfc55c383b0084177330f943941ef1f"
+    },
+    {
+      "path": "docs/dashboard_redesign/screenshots/overview_before.png",
+      "bytes": 110565,
+      "sha256": "f7aebe1138102b3036c17cdcf4367b6717674c959ea6af208f2b478f89485378"
+    },
+    {
+      "path": "docs/dashboard_redesign/screenshots/regression_after.png",
+      "bytes": 100482,
+      "sha256": "eb1530c2ed32813c403173feff17d58afe4c265a6216849d847e61af319f9971"
+    },
+    {
+      "path": "docs/dashboard_redesign/screenshots/regression_before.png",
+      "bytes": 101912,
+      "sha256": "19ae6e624afba70772c5a18cb39d588717226756468f06e6cb04579bf463399d"
+    },
+    {
+      "path": "docs/dashboard_redesign/screenshots/viewport_1280_after.png",
+      "bytes": 60773,
+      "sha256": "ad1bbb9ad5126b64a1090bca4b931c48d6b4557762a7ba18fe2028dfab316b66"
+    },
+    {
+      "path": "docs/dashboard_redesign/screenshots/viewport_390_after.png",
+      "bytes": 37763,
+      "sha256": "554724a290272e463f02247a682e5bd6fc5cd5957538fb18960fc442f26f94bb"
+    },
+    {
+      "path": "docs/final_dashboard/screenshots/ai.png",
+      "bytes": 117150,
+      "sha256": "01ffae53429906f3654be5eef7e7c8c0882bd754cce48744b8ef1e6fe4490e92"
+    },
+    {
+      "path": "docs/final_dashboard/screenshots/coverage.png",
+      "bytes": 108697,
+      "sha256": "bc18251737dc742867ccfa6e980a98bbc6bebed168223c95d45de7e3b6b1c889"
+    },
+    {
+      "path": "docs/final_dashboard/screenshots/coverage_ldpc.png",
+      "bytes": 96898,
+      "sha256": "0e375dfb1d917016b6c56ef276dac94ecda58f734f039d0f4ada45b016a83814"
+    },
+    {
+      "path": "docs/final_dashboard/screenshots/coverage_pusch.png",
+      "bytes": 92104,
+      "sha256": "785e5b30e6f02f0e427eccf090860be7d53f191744d8f2388a0d36c0630a5125"
+    },
+    {
+      "path": "docs/final_dashboard/screenshots/investigation.png",
+      "bytes": 114216,
+      "sha256": "34912b5d2f59a80380b0803aae2991d6d5565872ab9b74d8727fd7e743000a2e"
+    },
+    {
+      "path": "docs/final_dashboard/screenshots/overview.png",
+      "bytes": 124377,
+      "sha256": "17a5b12e800de280ebb0bedf43e97f0fc2be9fb825873d904a9a828ce3d84a6c"
+    },
+    {
+      "path": "docs/final_dashboard/screenshots/regression.png",
+      "bytes": 106984,
+      "sha256": "4bfbc83e1e7e961e98945cfbc180154c8f4604cecd901855ded60a36823bdd00"
+    },
+    {
+      "path": "docs/final_release/screenshots/ai.png",
+      "bytes": 117153,
+      "sha256": "6553ef46c5282581d895d025040a800e307c16575716065506a0b688411ff116"
+    },
+    {
+      "path": "docs/final_release/screenshots/coverage.png",
+      "bytes": 98315,
+      "sha256": "07160c63d0739e9b07cd9404c09e542afdb2beca9d67a0c31614a18b4ed0eb6b"
+    },
+    {
+      "path": "docs/final_release/screenshots/coverage_ldpc.png",
+      "bytes": 98031,
+      "sha256": "453580abbb13b18e0655a7e5fb7d02521db8385f5f3fb02b78641e240da87741"
+    },
+    {
+      "path": "docs/final_release/screenshots/coverage_pusch.png",
+      "bytes": 98674,
+      "sha256": "f2e5974f9f8e34902a456d250f42b32adb2ad779dce39d33548d5a554dea6127"
+    },
+    {
+      "path": "docs/final_release/screenshots/investigation.png",
+      "bytes": 83571,
+      "sha256": "20b0b75c7a204d76e01a99a14a09b86f4f7a61bfdb7412e8ffac25c20d86b710"
+    },
+    {
+      "path": "docs/final_release/screenshots/overview.png",
+      "bytes": 122564,
+      "sha256": "042c587acfa5eb03fafc69ea93d59988cfdd28b763b9e70540c79f3499c995d3"
+    },
+    {
+      "path": "docs/final_release/screenshots/regression.png",
+      "bytes": 104859,
+      "sha256": "3f9f2d7282f54e07a7c2ca8577961a35ea12af15e7beea28873fdcc941a940fb"
+    },
+    {
+      "path": "docs/ldpc_v1/dashboard.png",
+      "bytes": 99023,
+      "sha256": "52c6a6c7878264eb3515e6b783cce0ec1a0ffee62347366490c34bf676e15ddc"
+    },
+    {
+      "path": "docs/ldpc_v1_1/dashboard.png",
+      "bytes": 99919,
+      "sha256": "016aa4e29ea08cc1940df74221fdf6109117ade14fbb0cbc9934443a405d542e"
+    }
+  ],
+  "restricted_paths": [],
+  "notes": "Pattern-based check, not proof that every secret or distribution right is absent; historical 3GPP/SDK rights require provenance review."
+}

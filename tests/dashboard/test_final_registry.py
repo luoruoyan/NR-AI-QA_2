@@ -7,7 +7,7 @@ def test_registry_is_single_integrity_checked_offline_source():
     data = load_registry()
     assert data['kind'] == 'SANITIZED_OFFLINE_EVIDENCE'
     assert set(data['scenarios']) == {'PUSCH', 'LDPC'}
-    assert data['scenarios']['PUSCH']['qualification_scope'] == 'GPU_OBSERVED_CORE_POLICY_NOT_EVALUATED'
+    assert data['scenarios']['PUSCH']['qualification_scope'] == 'CURRENT_SOURCE_SCOPED_RESULT'
     assert data['scenarios']['LDPC']['qualification_scope'] == 'CURRENT_SOURCE_SCOPED_RESULT'
     assert data['scenarios']['LDPC']['current_source_qualification'] == 'CURRENT_SOURCE_MATCH'
     assert data['scenarios']['LDPC']['coverage']['SELECTED_THREEWAY']['qualified'] == 25
@@ -110,7 +110,7 @@ def test_scenario_run_filter_does_not_mix_cases():
 
 def test_pusch_history_and_ldpc_records_have_distinct_provenance():
     data = load_registry()
-    assert data['scenarios']['PUSCH']['qualified_gpu_cases'] == 0
+    assert data['scenarios']['PUSCH']['qualified_gpu_cases'] == 4
     assert data['scenarios']['PUSCH']['historical_qualified_gpu_cases'] == 15
     assert data['scenarios']['LDPC']['qualified_gpu_cases'] == 31
 
@@ -128,10 +128,11 @@ def test_current_ldpc_coverage_is_separate_from_historical_model_result():
     assert ldpc['coverage']['SELECTED_THREEWAY'] == {'qualified': 25, 'target': 25}
     assert ldpc['historical_coverage']['SELECTED_THREEWAY'] == {'qualified': 25, 'target': 25}
     assert all(c['source_sha256'] == data['sources']['current_project_source_sha256'] for c in ldpc['cases'])
-    assert data['scenarios']['PUSCH']['coverage'] == {}
+    assert data['scenarios']['PUSCH']['coverage']['RULE'] == {'target':13,'qualified':2}
+    assert data['scenarios']['PUSCH']['coverage']['FAULT_DETECTION'] == {'target':4,'qualified':1}
     assert data['scenarios']['PUSCH']['historical_coverage']['PAIRWISE'] == {'qualified': 60, 'target': 60}
     assert data['scenarios']['LDPC']['coverage']['PAIRWISE'] == {'qualified': 27, 'target': 27}
-    assert all(x['evidence_status'] == 'NOT_EVALUATED_FOR_PYTEST' for x in data['scenarios']['PUSCH']['cases'])
+    assert all(x['evidence_status'] == 'QUALIFIED_RECORD' for x in data['scenarios']['PUSCH']['cases'])
     advice = data['ai']['pusch_advice']
     assert advice and advice[0]['validation'] == 'ACCEPTED'
     assert advice[0]['gpu_executed'] and advice[0]['evidence_qualified']
