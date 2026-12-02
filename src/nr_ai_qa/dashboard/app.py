@@ -8,6 +8,7 @@ from nr_ai_qa.dashboard.final_registry import load_registry, unique_cases, workf
 from nr_ai_qa.dashboard.scientific_models import scoped_cases, requirement_links, predicate_combination_rows, coverage_counts, gate_status
 
 PAGES = ['项目总览', '覆盖与测试规划', 'AI 辅助', '异常调查', '回归与质量门禁']
+COVERAGE_TABS = ['需求与义务', '参数组合', '受控故障']
 COLORS = {'PASS':'#38a889', 'EXPECTED_DETECTION':'#4389bd', 'INCONCLUSIVE':'#e6a23c',
           'KNOWN_COMPONENT_DISCREPANCY':'#c67a56', 'FAIL':'#d35b5b', 'WARN':'#e6a23c',
           'BLOCKED':'#9099a5', 'DATA_NOT_AVAILABLE':'#9099a5'}
@@ -15,7 +16,7 @@ COLORS = {'PASS':'#38a889', 'EXPECTED_DETECTION':'#4389bd', 'INCONCLUSIVE':'#e6a
 
 def project_scope(data, scope):
     """Keep source scopes distinct, and recompute coverage from linked evidence."""
-    view=deepcopy(data); view['_view_scope']=scope; current=data['sources']['current_project_source_sha256']
+    view=deepcopy(data); view['_view_scope']=scope; current=data['sources'].get('gpu_execution_source_sha256', data['sources']['current_project_source_sha256'])
     for name,record in view['scenarios'].items():
         source=data['scenarios'][name]
         record['cases']=scoped_cases(source,scope,current)
@@ -25,6 +26,8 @@ def project_scope(data, scope):
             record['run_ids']=sorted({r['run_id'] for r in record['cases']})
         else:
             evidence_ids={c.get('evidence_id') for c in record['cases'] if c.get('evidence_status')=='QUALIFIED_RECORD'}
+            evidence_ids.update(c.get('evidence_id') for c in source.get('host_validation_cases',[])
+                                if c.get('source_sha256') == current and c.get('evidence_status') == 'QUALIFIED_RECORD')
             for obligation in record.get('obligations',[]):
                 obligation['evidence_ids']=[x for x in obligation.get('evidence_ids',[]) if x in evidence_ids]
             if record.get('obligations'):
@@ -61,6 +64,8 @@ def coverage_chart(record, name):
 
 def overview(data, scenario, run):
     st.header('项目总览')
+    if data['sources'].get('gpu_execution_source_sha256', data['sources']['current_project_source_sha256']) != data['sources']['current_project_source_sha256']:
+        st.warning('GPU 结果绑定执行时冻结的源码；Dashboard 已更新，当前完整项目源码尚需重新资格确认。')
     st.markdown('**从 5G NR 需求到可复核的 GPU 测试结论。** 通过 NVIDIA Aerial / pyAerial 检查 PUSCH 接收与 LDPC 编解码，并保留测试计划、独立检查与来源证据。')
     st.markdown('<div class="nrqa-flow"><span>需求与约束</span><b>→</b><span>风险与选例</span><b>→</b><span>H20 执行</span><b>→</b><span>独立检查</span><b>→</b><span>调查与回归</span></div>',unsafe_allow_html=True)
     st.subheader('GPU 实验环境')
@@ -80,9 +85,12 @@ def overview(data, scenario, run):
                 scope_caption(name,run)
                 st.write('上行接收：资源映射、DMRS、信道估计、LLR 与译码接口。' if name=='PUSCH' else '编解码链：CRC、分段、BG/Zc 几何、速率匹配、RV 与载荷恢复。')
                 a,b=st.columns(2);a.metric('唯一案例',unique_cases(selected));b.metric('证据合格记录',str(record.get('qualified_gpu_cases','DATA_NOT_AVAILABLE')) if run == '全部' else '按案例查看')
+                host_validation=record.get('host_validation_cases',[])
+                if name=='PUSCH' and host_validation:
+                    st.caption(f"另有 {len(host_validation)} 条 GPU 前输入校验；不计入 GPU Case。")
                 if name=='PUSCH':
                     st.caption('未完成证据资格的结果不计为合格覆盖。')
-                elif record.get('current_source_qualification')!='CURRENT_SOURCE_MATCH':
+                if record.get('current_source_qualification')!='CURRENT_SOURCE_MATCH':
                     st.warning('该证据绑定原执行源码，当前源码需要重新资格验证。')
                 if selected:
                     counts=pd.DataFrame([{'状态':k,'案例记录':sum(x['status']==k for x in selected)} for k in sorted({x['status'] for x in selected})])
@@ -99,9 +107,10 @@ def coverage_page(data, scenario, run):
         record=data['scenarios'][name]; st.subheader(name + ' 测试域');scope_caption(name,run)
         if name == 'LDPC' and record.get('current_source_qualification') == 'REQUALIFICATION_REQUIRED':
             st.warning('历史 GPU 证据绑定原执行源码；本次 Dashboard 源码待复验。')
-        if run == '全部': coverage_chart(record,name)
-        else: st.info('DATA_NOT_AVAILABLE：该单次运行没有独立发布的完整分母。')
-        tabs=st.tabs(['需求与义务','组合覆盖','候选与案例','受控故障'])
+        if run == '全部' and record['coverage']:
+            st.caption('声明域资格覆盖：'+' · '.join(f"{key} {value['qualified']}/{value['target']}" for key,value in record['coverage'].items()))
+        elif run != '全部': st.info('DATA_NOT_AVAILABLE：该单次运行没有独立发布的完整分母。')
+        tabs=st.tabs(COVERAGE_TABS)
         with tabs[0]:
             q=st.text_input(f'{name}：搜索需求、义务或条款',key=f'q_{name}')
             obligations=[o for o in record['obligations'] if q.lower() in str(o).lower()] if run == '全部' else []
@@ -141,6 +150,9 @@ def coverage_page(data, scenario, run):
                     if selected_links: st.dataframe(selected_links,hide_index=True,width='stretch')
                     else: st.info('UNLINKED_EVIDENCE')
                     st.dataframe(selected_obligations,hide_index=True,width='stretch')
+                    linked_evidence={x['evidence_id'] for x in selected_links}
+                    linked_cases=[x for x in rows_for(record,run) if x.get('evidence_id') in linked_evidence]
+                    st.dataframe(linked_cases,hide_index=True,width='stretch')
             else: st.info('DATA_NOT_AVAILABLE')
         with tabs[1]:
             opts=[o for o in record['obligations'] if o.get('category') in {'PAIRWISE','THREE_WAY','SELECTED_THREEWAY'}] if run == '全部' else []
@@ -188,19 +200,6 @@ def coverage_page(data, scenario, run):
             else: st.info('DATA_NOT_AVAILABLE')
             if name=='LDPC': st.caption('BG2 / 单码块 / RV1 和 RV2 的 G=2400 证据与 G=768 的 RV1 单次可恢复性实验分别记录。')
         with tabs[2]:
-            cases=rows_for(record,run)
-            if run == '全部':
-                st.write('候选流转（各阶段口径独立）',record.get('candidate_stats',{'status':'DATA_NOT_AVAILABLE'}))
-            status=st.selectbox(f'{name}：案例状态',['ALL']+sorted({row['status'] for row in cases}),key=f'status_{name}')
-            if status != 'ALL': cases=[row for row in cases if row['status']==status]
-            st.dataframe(cases,hide_index=True,width='stretch')
-            if cases:
-                by_case={f"{row['run_id']} · {row['case_id']}":row for row in cases}
-                chosen=st.selectbox(f'{name}：查看案例证据',list(by_case),key=f'evidence_{name}')
-                st.json(by_case[chosen])
-                st.caption('证据 ID 是原始运行引用；公开快照不包含私有原始报告和数组。')
-            if name=='LDPC': st.caption('候选生成数和实际执行数采用不同口径；未执行案例不计入 GPU 覆盖。')
-        with tabs[3]:
             cases=[x for x in rows_for(record,run) if x.get('test_family')=='fault' or 'FAULT' in x['case_id']]
             if cases: st.dataframe(cases,hide_index=True,width='stretch')
             else: st.info('DATA_NOT_AVAILABLE')
@@ -250,12 +249,25 @@ def ai_page(data,scenario,run):
             st.dataframe(data['ai'].get('pusch_live_calls',[]),hide_index=True,width='stretch')
         with st.expander('未接受的建议及原因'):
             st.dataframe(data['ai'].get('pusch_rejected',[]),hide_index=True,width='stretch')
+            for attempt in data['ai'].get('new_pusch_diagnostics',[]):
+                st.write('本轮 Live 噪声调查建议未获采纳：',attempt.get('rejected',[]))
+                st.caption('未执行建议实验；历史噪声证据仅作为调查背景。')
     if scenario in ('BOTH','PUSCH') and mode in ('ALL','RECORDED_REPLAY'):
         st.subheader('PUSCH · 录制回放')
         st.json(data['ai'].get('pusch_replay',{'status':'DATA_NOT_AVAILABLE'}))
     if scenario in ('BOTH','LDPC') and mode in ('ALL','LIVE'):
         st.subheader('LDPC · 风险建议与执行')
         st.caption('以下是历史执行批次复用此前真实 Live 响应的记录；当前定向批次未调用 Live 模型。建议、计划、GPU 和证据分别核验。')
+        diagnostic=data['ai'].get('new_live_diagnostic')
+        if diagnostic:
+            with st.container(border=True):
+                st.markdown('**本轮 Live 调查建议 · BG-R067**')
+                st.write('模型：',diagnostic.get('model','DATA_NOT_AVAILABLE'))
+                for proposal in diagnostic.get('accepted',[]):
+                    st.write('建议对照：',proposal.get('expected_discriminator','DATA_NOT_AVAILABLE'))
+                    st.caption('实验：'+str(proposal.get('experiment_id'))+' · 建议已通过校验，尚未执行。')
+                    st.caption('依据：'+', '.join(proposal.get('evidence_ids',[])))
+                st.caption('诊断建议不等于 GPU 结果；未建立调度链路产品缺陷结论。')
         for decision in data['ai'].get('ldpc_decisions',[]):
             with st.container(border=True):
                 st.markdown('**'+decision['candidate_id']+'**  ·  '+decision['validation'])
@@ -392,6 +404,8 @@ def main():
     run=st.sidebar.selectbox('运行',run_options)
     scope=st.sidebar.selectbox('证据范围',['Current Observed','Current Qualified','Historical Research'],index=0)
     data=project_scope(data,scope)
+    if data['sources'].get('gpu_execution_source_sha256',data['sources']['current_project_source_sha256']) != data['sources']['current_project_source_sha256']:
+        st.caption('当前展示冻结执行源码的证据；Dashboard 更新后的完整项目尚未取得 GPU 再资格。')
     if page=='项目总览':overview(data,scenario,run)
     elif page=='覆盖与测试规划':coverage_page(data,scenario,run)
     elif page=='AI 辅助':ai_page(data,scenario,run)

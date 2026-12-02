@@ -1,0 +1,41 @@
+{
+  "mode": "live",
+  "accepted": [],
+  "rejected": [
+    {
+      "reason": "ValidationError"
+    }
+  ],
+  "response_sha256": null,
+  "calls": [
+    {
+      "purpose": "triage",
+      "suite": "pusch",
+      "mode": "live",
+      "model_id": "qwen3.8-flash",
+      "prompt_version": "nrqa-v23-v1",
+      "context_sha256": "3061187f41dd3b14bd68bba63268614b584898be45cdbc36b52f9cc8150b1efe",
+      "request_id": "70318b79-ec7f-9c79-ab9a-9c929f2482f1",
+      "tokens": {
+        "input": 1791,
+        "output": 709,
+        "total": 2500
+      },
+      "response_json": "PARSED",
+      "structure_validation": "REJECTED",
+      "request_sha256": "0b9bb316923e5be64b950b7aa3e8dfe68f15cc064751a576500064f3a5881551",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "RESPONSE"
+        }
+      ],
+      "response_sha256": "10fce8baebffdceaca9b7cd5114182d14c9ac25a1512b07bb00b9b3ee2b64928",
+      "duration_seconds": 6.884681
+    }
+  ],
+  "model": "qwen3.8-flash",
+  "purpose": "PUSCH_NOISE_DIAGNOSTIC",
+  "execution": "NOT_EXECUTED",
+  "credential_values_recorded": false
+}

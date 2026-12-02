@@ -1,0 +1,303 @@
+{
+  "run_id": "pusch-full-coverage-20261203-final",
+  "source_sha256": "2dd0b46eda69d24bf8311b02c4b06d9dfa6781894db6ccdfcfc1f1401837bb1b",
+  "plan_sha256": "d71ad81dcf6f5e5cbcfb6ecf7e91f9301c40a200dbffeba52f4f6bf64623da41",
+  "model_sha256": "0529c54e805ae5c0916b14641672dc1e663bf5da6adf4465f022583b58004b30",
+  "scope": "Declared V2.1 PUSCH test domain only; not complete 5G NR PUSCH conformance.",
+  "categories": {
+    "FAULT_DETECTION": {
+      "blocked_count": 0,
+      "denominator_definition": "Applicable FAULT_DETECTION obligation targets in pusch.yaml after explicit pending/out-of-scope exclusion",
+      "exercised_count": 4,
+      "exercised_coverage": 1.0,
+      "inconclusive_count": 0,
+      "not_exercised_count": 0,
+      "planned_count": 4,
+      "planned_coverage": 1.0,
+      "state_counts": {
+        "BLOCKED": 0,
+        "EXERCISED_UNQUALIFIED": 0,
+        "INCONCLUSIVE": 0,
+        "NOT_EXERCISED": 0,
+        "OUT_OF_SCOPE": 0,
+        "PENDING_SPEC_REVIEW": 0,
+        "VERIFIED_FAIL": 0,
+        "VERIFIED_PASS": 4
+      },
+      "target_count": 4,
+      "unqualified_count": 0,
+      "unsatisfied_obligation_ids": [],
+      "verified_coverage": 1.0,
+      "verified_fail_count": 0,
+      "verified_pass_count": 4
+    },
+    "PAIRWISE": {
+      "blocked_count": 0,
+      "denominator_definition": "Applicable PAIRWISE obligation targets in pusch.yaml after explicit pending/out-of-scope exclusion",
+      "exercised_count": 60,
+      "exercised_coverage": 1.0,
+      "inconclusive_count": 0,
+      "not_exercised_count": 0,
+      "planned_count": 60,
+      "planned_coverage": 1.0,
+      "state_counts": {
+        "BLOCKED": 0,
+        "EXERCISED_UNQUALIFIED": 0,
+        "INCONCLUSIVE": 0,
+        "NOT_EXERCISED": 0,
+        "OUT_OF_SCOPE": 0,
+        "PENDING_SPEC_REVIEW": 0,
+        "VERIFIED_FAIL": 0,
+        "VERIFIED_PASS": 60
+      },
+      "target_count": 60,
+      "unqualified_count": 0,
+      "unsatisfied_obligation_ids": [],
+      "verified_coverage": 1.0,
+      "verified_fail_count": 0,
+      "verified_pass_count": 60
+    },
+    "PARAMETER": {
+      "blocked_count": 0,
+      "denominator_definition": "Applicable PARAMETER obligation targets in pusch.yaml after explicit pending/out-of-scope exclusion",
+      "exercised_count": 19,
+      "exercised_coverage": 1.0,
+      "inconclusive_count": 0,
+      "not_exercised_count": 0,
+      "planned_count": 19,
+      "planned_coverage": 1.0,
+      "state_counts": {
+        "BLOCKED": 0,
+        "EXERCISED_UNQUALIFIED": 0,
+        "INCONCLUSIVE": 0,
+        "NOT_EXERCISED": 0,
+        "OUT_OF_SCOPE": 0,
+        "PENDING_SPEC_REVIEW": 0,
+        "VERIFIED_FAIL": 0,
+        "VERIFIED_PASS": 19
+      },
+      "target_count": 19,
+      "unqualified_count": 0,
+      "unsatisfied_obligation_ids": [],
+      "verified_coverage": 1.0,
+      "verified_fail_count": 0,
+      "verified_pass_count": 19
+    },
+    "RULE": {
+      "blocked_count": 0,
+      "denominator_definition": "Applicable RULE obligation targets in pusch.yaml after explicit pending/out-of-scope exclusion",
+      "exercised_count": 13,
+      "exercised_coverage": 1.0,
+      "inconclusive_count": 0,
+      "not_exercised_count": 0,
+      "planned_count": 13,
+      "planned_coverage": 1.0,
+      "state_counts": {
+        "BLOCKED": 0,
+        "EXERCISED_UNQUALIFIED": 0,
+        "INCONCLUSIVE": 0,
+        "NOT_EXERCISED": 0,
+        "OUT_OF_SCOPE": 0,
+        "PENDING_SPEC_REVIEW": 0,
+        "VERIFIED_FAIL": 0,
+        "VERIFIED_PASS": 13
+      },
+      "target_count": 13,
+      "unqualified_count": 0,
+      "unsatisfied_obligation_ids": [],
+      "verified_coverage": 1.0,
+      "verified_fail_count": 0,
+      "verified_pass_count": 13
+    },
+    "THREE_WAY": {
+      "blocked_count": 0,
+      "denominator_definition": "Applicable THREE_WAY obligation targets in pusch.yaml after explicit pending/out-of-scope exclusion",
+      "exercised_count": 18,
+      "exercised_coverage": 1.0,
+      "inconclusive_count": 0,
+      "not_exercised_count": 0,
+      "planned_count": 18,
+      "planned_coverage": 1.0,
+      "state_counts": {
+        "BLOCKED": 0,
+        "EXERCISED_UNQUALIFIED": 0,
+        "INCONCLUSIVE": 0,
+        "NOT_EXERCISED": 0,
+        "OUT_OF_SCOPE": 0,
+        "PENDING_SPEC_REVIEW": 0,
+        "VERIFIED_FAIL": 0,
+        "VERIFIED_PASS": 18
+      },
+      "target_count": 18,
+      "unqualified_count": 0,
+      "unsatisfied_obligation_ids": [],
+      "verified_coverage": 1.0,
+      "verified_fail_count": 0,
+      "verified_pass_count": 18
+    }
+  },
+  "pairwise": {
+    "covered_count": 60,
+    "excluded_pair_count": 0,
+    "scope": {
+      "dmrs_id": [
+        41,
+        42
+      ],
+      "mcs": [
+        0,
+        2,
+        4,
+        9
+      ],
+      "num_prbs": [
+        1,
+        8,
+        32,
+        100,
+        273
+      ],
+      "num_rx_ant": [
+        1,
+        2
+      ]
+    },
+    "strength": 2,
+    "target_count": 60,
+    "uncovered": []
+  },
+  "three_way": {
+    "covered_count": 18,
+    "excluded_pair_count": null,
+    "scope": {
+      "dmrs_id": [
+        41,
+        42
+      ],
+      "mcs": [
+        0,
+        4,
+        9
+      ],
+      "num_prbs": [
+        8,
+        32,
+        273
+      ]
+    },
+    "strength": 3,
+    "target_count": 18,
+    "uncovered": []
+  },
+  "faults": {
+    "fault_detection_rate": {
+      "definition": "Detected successfully injected faults with valid clean controls and observations / such injected faults",
+      "denominator": 2,
+      "numerator": 2,
+      "value": 1.0
+    },
+    "fault_model_coverage": {
+      "exercised_count": 4,
+      "target_count": 4
+    },
+    "matrix": [
+      {
+        "category": "INJECTED_DEFECT",
+        "clean_baseline_valid": true,
+        "clean_control": "same generated IQ and nominal RX DMRS id; clean payload/CRC must pass",
+        "detection_count": 8,
+        "evidence_ids": [
+          "V21-F01-DMRS-MISMATCH"
+        ],
+        "false_alarm_count": null,
+        "false_alarm_qualification": "INSUFFICIENT_EVIDENCE",
+        "false_alarm_rate": null,
+        "fault_model_id": "F01-DMRS-MISMATCH",
+        "injection_location": "receiver-side PuschConfig.dmrs_scrm_id",
+        "injection_succeeded": true,
+        "observed_signal": [
+          "payload_difference",
+          "crc_changed"
+        ],
+        "qualification_status": "QUALIFIED_DETECTION",
+        "required_detector": "paired payload/CRC difference on at least 3 samples and 75% of pairs",
+        "sample_count": 8,
+        "test_type": "dmrs_fault",
+        "valid_clean_control_count": 8
+      },
+      {
+        "category": "INJECTED_DEFECT",
+        "clean_baseline_valid": true,
+        "clean_control": "same generated IQ, clean receiver repeat as numerical-noise baseline",
+        "detection_count": 8,
+        "evidence_ids": [
+          "V21-F02-NOISE-VARIANCE-BIAS"
+        ],
+        "false_alarm_count": null,
+        "false_alarm_qualification": "INSUFFICIENT_EVIDENCE",
+        "false_alarm_rate": null,
+        "fault_model_id": "F02-NOISE-VARIANCE-BIAS",
+        "injection_location": "Separable receiver equalizer noise_var_pre_eq input",
+        "injection_succeeded": true,
+        "observed_signal": [
+          "llr_difference",
+          "clean_repeat_llr_difference",
+          "measured_noise_delta_db"
+        ],
+        "qualification_status": "QUALIFIED_DETECTION",
+        "required_detector": "measured injection plus LLR delta above repeated-clean tolerance",
+        "sample_count": 8,
+        "test_type": "noise_fault",
+        "valid_clean_control_count": 8
+      },
+      {
+        "category": "SDK_INTERFACE_CONTRACT",
+        "clean_baseline_valid": true,
+        "clean_control": "valid TBS for same MCS/PRB is accepted by independent profile validator",
+        "detection_count": 1,
+        "evidence_ids": [
+          "V21-F03-INVALID-TBS"
+        ],
+        "false_alarm_count": null,
+        "false_alarm_qualification": "INSUFFICIENT_EVIDENCE",
+        "false_alarm_rate": null,
+        "fault_model_id": "F03-INVALID-TBS",
+        "injection_location": "PuschCase TBS validator before GPU call",
+        "injection_succeeded": null,
+        "observed_signal": [
+          "invalid_input_status",
+          "gpu_execution_started"
+        ],
+        "qualification_status": "QUALIFIED_DETECTION",
+        "required_detector": "invalid allocation rejected with CONFIGURATION_ERROR before GPU",
+        "sample_count": 1,
+        "test_type": "config_contract",
+        "valid_clean_control_count": 0
+      },
+      {
+        "category": "SDK_INTERFACE_CONTRACT",
+        "clean_baseline_valid": true,
+        "clean_control": "valid complex64 shape accepted by adapter contract",
+        "detection_count": 1,
+        "evidence_ids": [
+          "V21-F04-INVALID-IQ-SHAPE"
+        ],
+        "false_alarm_count": null,
+        "false_alarm_qualification": "INSUFFICIENT_EVIDENCE",
+        "false_alarm_rate": null,
+        "fault_model_id": "F04-INVALID-IQ-SHAPE",
+        "injection_location": "QA adapter IQ shape contract before receiver call",
+        "injection_succeeded": null,
+        "observed_signal": [
+          "invalid_input_status",
+          "gpu_execution_started"
+        ],
+        "qualification_status": "QUALIFIED_DETECTION",
+        "required_detector": "invalid IQ shape rejected before GPU receiver computation",
+        "sample_count": 1,
+        "test_type": "iq_contract",
+        "valid_clean_control_count": 0
+      }
+    ]
+  }
+}

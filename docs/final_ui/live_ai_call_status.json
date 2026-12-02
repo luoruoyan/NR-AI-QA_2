@@ -1,0 +1,12 @@
+{
+  "authorized_calls": 20,
+  "calls_used_this_turn": 4,
+  "calls_remaining": 16,
+  "mode": "LIVE",
+  "status": "LIVE_CONNECTED",
+  "diagnostic_record": "docs/final_ui/live_ai_diagnostic_20261203.json",
+  "unrecorded_attempts": 1,
+  "unrecorded_attempt_reason": "PUSCH diagnostic result could not be persisted after client returned; counted conservatively",
+  "credential_values_recorded": false,
+  "new_gpu_run_live_ai_influence": "NO_SELECTION_EFFECT"
+}

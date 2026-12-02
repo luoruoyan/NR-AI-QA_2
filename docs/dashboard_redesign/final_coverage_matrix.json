@@ -1,26 +1,26 @@
 {
   "PUSCH": {
-    "scope": "CURRENT_SOURCE_SCOPED_RESULT",
+    "scope": "FROZEN_RUN_SOURCE_SCOPED_RESULT",
     "coverage": {
       "RULE": {
         "target": 13,
-        "qualified": 2
+        "qualified": 13
       },
       "PARAMETER": {
         "target": 19,
-        "qualified": 1
+        "qualified": 19
       },
       "FAULT_DETECTION": {
         "target": 4,
-        "qualified": 1
+        "qualified": 4
       },
       "PAIRWISE": {
         "target": 60,
-        "qualified": 0
+        "qualified": 60
       },
       "THREE_WAY": {
         "target": 18,
-        "qualified": 0
+        "qualified": 18
       }
     }
   },

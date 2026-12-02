@@ -1,0 +1,44 @@
+[
+  {
+    "scenario": "PUSCH",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "case_id": "V21-F03-INVALID-TBS",
+    "execution_source": "HOST_VALIDATION",
+    "status": "PASS",
+    "qualification_status": "QUALIFIED",
+    "oracle_qualified": true,
+    "obligation_ids": [
+      "F03-INVALID-TBS"
+    ],
+    "source_sha256": "2dd0b46eda69d24bf8311b02c4b06d9dfa6781894db6ccdfcfc1f1401837bb1b",
+    "plan_sha256": "d71ad81dcf6f5e5cbcfb6ecf7e91f9301c40a200dbffeba52f4f6bf64623da41",
+    "input_sha256": "70dbbd4775aeb039b57466a7e12562d466604dfc64ae7ed7f087767caed9f88e",
+    "evidence_id": "cases/V21-F03-INVALID-TBS/runner/evidence/V21-F03-INVALID-TBS.json",
+    "evidence_sha256": "bc9902f1cc93df4fbc52e6b755eb4529e12ed4ad9a7d2e17435d54f2e8e0e578",
+    "gpu": null,
+    "sdk_commit": "not-executed",
+    "cuda_version": null,
+    "duration_seconds": 0.01167
+  },
+  {
+    "scenario": "PUSCH",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "case_id": "V21-F04-INVALID-IQ-SHAPE",
+    "execution_source": "HOST_VALIDATION",
+    "status": "PASS",
+    "qualification_status": "QUALIFIED",
+    "oracle_qualified": true,
+    "obligation_ids": [
+      "F04-INVALID-IQ-SHAPE"
+    ],
+    "source_sha256": "2dd0b46eda69d24bf8311b02c4b06d9dfa6781894db6ccdfcfc1f1401837bb1b",
+    "plan_sha256": "d71ad81dcf6f5e5cbcfb6ecf7e91f9301c40a200dbffeba52f4f6bf64623da41",
+    "input_sha256": "665b4474381ca94a483314ddcada55f8fbb2492914fc6bbabe0241ca21430085",
+    "evidence_id": "cases/V21-F04-INVALID-IQ-SHAPE/runner/evidence/V21-F04-INVALID-IQ-SHAPE.json",
+    "evidence_sha256": "66d9cd014f8df4cd4db411c111681fd5d8413e552abda2fd424b31a936936c60",
+    "gpu": null,
+    "sdk_commit": "not-executed",
+    "cuda_version": null,
+    "duration_seconds": 0.2712
+  }
+]

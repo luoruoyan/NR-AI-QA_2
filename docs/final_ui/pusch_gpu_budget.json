@@ -1,0 +1,335 @@
+{
+  "authorization_run_id": "pusch-full-coverage-authorized-200",
+  "authorized_slots": 200,
+  "consumed_slots": 84,
+  "remaining_slots": 116,
+  "case_attempt_records": 53,
+  "actual_gpu_case_count": 51,
+  "host_validation_case_count": 2,
+  "status_counts_all_case_records": {
+    "EXPECTED_DETECTION": 2,
+    "PASS": 51
+  },
+  "attempt_ledger": [
+    {
+      "attempt_id": "ATT-002eb835b37099d58b6d955464046dbb",
+      "case_id": "V21-F03-INVALID-TBS",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-0df03f0ac03945aaecdb471dd67d3e87",
+      "case_id": "V21-SMALL_TBS",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-11effd378bc77a1df7aea421fd5f595a",
+      "case_id": "V21-PARAM-MCS_2",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-13bc427039241ffd0e145de43592cef2",
+      "case_id": "V21-N_INFO_3824_ABOVE",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-1beb351c85b406f15c58f59f67a88924",
+      "case_id": "V21-PARAM-PRB_100",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-1e8b0d2a12b4c0a146a9496314f9a322",
+      "case_id": "V21-2WAY-003",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-1eb0cd63569218bc17b059a4c1ceba63",
+      "case_id": "V21-PARAM-PRB_273",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-24a8b5a5156486879563e2b1aa1e281e",
+      "case_id": "V21-PARAM-MCS_3",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-2b287561dee7b6aac2bd934fbc060f2e",
+      "case_id": "V21-THREE-026",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-355d9a7dd2d3a7a2aceb25559dad8d9a",
+      "case_id": "V21-F04-INVALID-IQ-SHAPE",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-365182b2d16dd60518202ce53550cc60",
+      "case_id": "V21-2WAY-015",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-3728fd1127a01734db474f07adbab4d5",
+      "case_id": "V21-2WAY-009",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-3c58c7fecc046f5d5857d01d1f8d3c52",
+      "case_id": "V21-N_INFO_3824_BELOW",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-3cd6bead32c216883beef9db968e277a",
+      "case_id": "V21-PARAM-MCS_4",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-404c047a0870d8b96d9338bfdd5a4f0d",
+      "case_id": "V21-2WAY-001",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-40c54ff57d6beb0178087f9075e7d248",
+      "case_id": "V21-2WAY-012",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-495ac830b50a17f5ef520dbb2da9a101",
+      "case_id": "V21-LARGE_LOW_RATE",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-4a1a2091a2705d73d559141f267b97f9",
+      "case_id": "V21-AWGN-LOW",
+      "slots": 8,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-4b3c36202878c229a94c4460ca709778",
+      "case_id": "V21-2WAY-018",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-56239b48f7fc6bb85f18707059a38bed",
+      "case_id": "V21-LARGE_HIGH_INFORMATION",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-59008940460c4f48e875b42681d5a7f8",
+      "case_id": "V21-THREE-025",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-5a29b0a080ba8d405ce130b191a45982",
+      "case_id": "V21-IO-FUSED-SEPARABLE",
+      "slots": 9,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-6c6f0f713439d4cde48878e2357a25f8",
+      "case_id": "V21-THREE-027",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-6f21a9d7174a092fff179a35d1fe5072",
+      "case_id": "V21-2WAY-000",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-74367e74e2c7c7c7aac6b7529c76b43a",
+      "case_id": "V21-THREE-022",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-74f3d188ef473432c7afe28a868cfe3c",
+      "case_id": "V21-PARAM-MCS_6",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-75e08108a1944571879169fdd59b77bb",
+      "case_id": "V21-PARAM-MCS_0",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-7d435723c41762f2c9b041fecd9a960c",
+      "case_id": "V21-2WAY-013",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-9a0a1e86b6710005d6d5a0224a752c61",
+      "case_id": "V21-PARAM-PRB_8",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-9a94dcf34c47baac7bf2c3043724cf26",
+      "case_id": "V21-PARAM-MCS_1",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-a07d64435a4af08564631acf72b6868c",
+      "case_id": "V21-2WAY-010",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-a3ebc43648d6cdb09b1feb90dc064adf",
+      "case_id": "V21-PARAM-MCS_5",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-a5fde45bf24633da163573dd0ce20278",
+      "case_id": "V21-THREE-020",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-acc14969c684f0a3b1911ff4866dc319",
+      "case_id": "V21-PARAM-MCS_7",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-c1cfdc9df34e6892e42f1ea1cd19845e",
+      "case_id": "V21-2WAY-007",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-c56ac8f7301f74731f34053dd9d5e2b5",
+      "case_id": "V21-2WAY-011",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-c83ae2bfb23804a0b46dc34930782f0c",
+      "case_id": "V21-PARAM-MCS_8",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-caa50b713e72b3de6ad4a825a473d2c4",
+      "case_id": "V21-AWGN-HIGH",
+      "slots": 8,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-d2e4f89b973bb68611548416a98853f5",
+      "case_id": "V21-THREE-024",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-d49bdb2202d2116ea476859e50b4f550",
+      "case_id": "V21-PARAM-DMRS_42",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-d6095ed449a2cd97d9d3602a77ac45e3",
+      "case_id": "V21-F02-NOISE-VARIANCE-BIAS",
+      "slots": 2,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-d87157f8d0d57cc062da09acf739b39f",
+      "case_id": "V21-2WAY-014",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-d8dd2e1806c981fa7c05a394949bd7be",
+      "case_id": "V21-PARAM-MCS_9",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-d91a79edde51842451548612357749b1",
+      "case_id": "V21-2WAY-008",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-dbccba86eae103948effd0bc4fd5f285",
+      "case_id": "V21-F01-DMRS-MISMATCH",
+      "slots": 2,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-de57809f06dc61b4876cc5dc701709db",
+      "case_id": "V21-PARAM-RX_1",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-e28e94458a7346f761eb1c6a2c0ec289",
+      "case_id": "V21-PARAM-PRB_1",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-e5fa83bd817463d2ff8368905477d947",
+      "case_id": "V21-LARGE_NORMAL_QUANTIZATION",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-e86fec0860f9ca1f7f4264f0702daf4b",
+      "case_id": "V21-THREE-028",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-f035e58adbf5114db1b8caa0be86a303",
+      "case_id": "V21-2WAY-004",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-f97fb841c9e1ab6bf2e32dec3c59ee33",
+      "case_id": "V21-2WAY-002",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-fc7665c56d82062cb949e57d6a4590d2",
+      "case_id": "V21-2WAY-017",
+      "slots": 1,
+      "status": "EXECUTED"
+    },
+    {
+      "attempt_id": "ATT-fcf2abdf433ff44c44bd42ef698d469f",
+      "case_id": "V21-AWGN-TRANSITION",
+      "slots": 8,
+      "status": "EXECUTED"
+    }
+  ],
+  "source": "persistent SQLite ledger",
+  "gpu_executed": true
+}

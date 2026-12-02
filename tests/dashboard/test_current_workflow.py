@@ -12,6 +12,12 @@ def test_five_pages_load_with_one_unified_navigation():
         assert not app.exception, page
 
 
+def test_coverage_navigation_uses_requirement_combinations_and_faults_not_candidate_gallery():
+    from nr_ai_qa.dashboard.app import COVERAGE_TABS
+    assert COVERAGE_TABS == ['需求与义务', '参数组合', '受控故障']
+    assert '候选与案例' not in COVERAGE_TABS
+
+
 def test_scenarios_are_separate_and_replay_is_explicit():
     app = AppTest.from_file('src/nr_ai_qa/dashboard/app.py', default_timeout=15).run()
     assert not app.exception
@@ -50,17 +56,18 @@ def test_coverage_page_offers_evidence_drilldown_for_each_scenario():
     app = AppTest.from_file('src/nr_ai_qa/dashboard/app.py', default_timeout=15).run()
     app.sidebar.radio[0].set_value('覆盖与测试规划').run()
     assert not app.exception
-    labels = {item.label for item in app.selectbox}
-    assert 'PUSCH：查看案例证据' in labels
-    assert 'LDPC：查看案例证据' in labels
+    from nr_ai_qa.dashboard.app import COVERAGE_TABS
+    assert COVERAGE_TABS == ['需求与义务', '参数组合', '受控故障']
+    assert '候选与案例' not in COVERAGE_TABS
 
 
 def test_coverage_page_offers_status_filter():
     app = AppTest.from_file('src/nr_ai_qa/dashboard/app.py', default_timeout=15).run()
     app.sidebar.radio[0].set_value('覆盖与测试规划').run()
     labels = {item.label for item in app.selectbox}
-    assert 'PUSCH：案例状态' in labels
-    assert 'LDPC：案例状态' in labels
+    assert 'PUSCH：需求 ID' in labels
+    assert 'LDPC：需求 ID' in labels
+    assert not any('案例状态' in label for label in labels)
 
 
 def test_ai_page_offers_explicit_source_filter():
