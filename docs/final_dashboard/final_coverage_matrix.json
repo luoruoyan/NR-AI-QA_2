@@ -1,0 +1,31 @@
+{
+  "PUSCH": {
+    "scope": "GPU_OBSERVED_CORE_POLICY_NOT_EVALUATED",
+    "coverage": {}
+  },
+  "LDPC": {
+    "scope": "CURRENT_SOURCE_SCOPED_RESULT",
+    "coverage": {
+      "RULE": {
+        "qualified": 6,
+        "target": 6
+      },
+      "PARAMETER": {
+        "qualified": 12,
+        "target": 12
+      },
+      "PAIRWISE": {
+        "qualified": 27,
+        "target": 27
+      },
+      "SELECTED_THREEWAY": {
+        "qualified": 25,
+        "target": 25
+      },
+      "FAULT": {
+        "qualified": 10,
+        "target": 10
+      }
+    }
+  }
+}

@@ -5,7 +5,7 @@ import json
 import re
 from pathlib import Path
 
-from nr_ai_qa.dashboard.final_registry import validate_registry
+from nr_ai_qa.dashboard.final_registry import validate_registry, rv_selection_summary
 from nr_ai_qa.dashboard.ldpc import load_e2e, load_ldpc
 from nr_ai_qa.dashboard.release_snapshot import load as load_pusch
 from nr_ai_qa.ldpc.cli import source_manifest
@@ -41,7 +41,97 @@ def verified_noise(archive, kind):
     return {'status': 'CONTROLLED_INJECTION', 'config': result.get('config'), 'frames': frames, 'reference': ref}
 
 
-def build(project, archive):
+def current_ldpc_projection(project, run_id, source_sha256):
+    folder=project/'reports/ldpc_v1'/run_id
+    ident=read(folder/'run_identity.json')
+    if ident.get('source_sha256') != source_sha256 or digest(read(folder/'source_manifest.json')) != source_sha256:
+        raise ValueError('Current LDPC source binding mismatch')
+    if read(folder/'source_manifest.json') != read(folder/'source_manifest_after.json'):
+        raise ValueError('Current LDPC source changed during run')
+    if read(folder/'core_runtime_qualification.json').get('status') != 'CORE_RUNTIME_QUALIFIED':
+        raise ValueError('Current LDPC core runtime not qualified')
+    plans=[read(p) for p in sorted(folder.glob('round_[0-9][0-9]_plan.json'))]
+    if not plans or any(p.get('plan_sha256') != digest({k:v for k,v in p.items() if k!='plan_sha256'}) or p.get('identity') != ident for p in plans):
+        raise ValueError('Current LDPC frozen plan mismatch')
+    planned={c['case_id']:(c,p['plan_sha256']) for p in plans for c in p['cases']}
+    results=read(folder/'gpu_results.json'); rows=[]; evidence={}
+    if [r['case_id'] for r in results] != [c['case_id'] for p in plans for c in p['cases']] or len(planned)!=len(results):
+        raise ValueError('Current LDPC actual cases do not match plan')
+    for rec in results:
+        path=(project/rec['evidence_id']).resolve()
+        if (not path.is_relative_to(folder.resolve()) or not path.is_file() or sha(path)!=rec['evidence_sha256']
+                or read(path)!=rec['result'] or rec.get('record_valid') is not True
+                or rec['plan_sha256']!=planned[rec['case_id']][1] or rec['input_sha256']!=planned[rec['case_id']][0]['input_sha256']):
+            raise ValueError('Current LDPC case evidence binding invalid')
+        result=rec['result']; param=result['test_parameters']; expected=result.get('expected_result') or {}
+        actual=result.get('actual_result') or {}; geo=expected.get('geometry') or {}
+        if actual.get('gpu_execution_started') is not True or digest(param)!=rec['input_sha256']:
+            raise ValueError('Current LDPC execution/input mismatch')
+        for oid in rec['qualification'].get('qualified_obligations',[]): evidence.setdefault(oid,[]).append(rec['evidence_id'])
+        rows.append({'scenario':'LDPC','run_id':run_id,'case_id':rec['case_id'],
+            'test_family':param.get('test_type'),'status':rec['qualification']['status'],
+            'execution_source':'REAL_GPU','evidence_status':'QUALIFIED_RECORD',
+            'evidence_id':rec['evidence_id'],'evidence_sha256':rec['evidence_sha256'],
+            'plan_sha256':rec['plan_sha256'],'input_sha256':rec['input_sha256'],
+            'source_sha256':ident['source_sha256'],'oracle_sha256':ident['oracle_sha256'],
+            'sdk_commit':ident['sdk_commit'],'policy_sha256':ident['policy_sha256'],
+            'coverage_model_sha256':ident['model_sha256'],'requirement_ids':param.get('requirement_ids',[]),
+            'oracle_checks':actual.get('checks',{}),'parameters':{k:param.get(k) for k in ('code_rate','mcs','channel_type','seed','samples','num_prbs','data_re_per_prb')},
+            'tb_size':param.get('tb_size'),'rv':param.get('rv'),'bg':geo.get('bg'),
+            'cb_count':geo.get('count'),'z':geo.get('z'),'k':geo.get('k'),'g':expected.get('G'),
+            'bit_errors':actual.get('bit_errors'),'crc':actual.get('tb_crc'),
+            'qualified_obligations':rec['qualification'].get('qualified_obligations',[])})
+    obligations=read(folder/'coverage_obligations.json')
+    projected=[{'obligation_id':o['obligation_id'],'requirement_id':o.get('requirement_id'),
+        'category':o['category'],'required_checks':o.get('required_checks',[]),
+        'evidence_ids':evidence.get(o['obligation_id'],[])} for o in obligations]
+    summary=read(folder/'workflow_summary.json')['coverage']
+    coverage={k:{'qualified':v['verified_count'],'target':v['target_count']} for k,v in summary.items()}
+    for category, counts in coverage.items():
+        observed=[o for o in projected if o['category']==category]
+        if len(observed)!=counts['target'] or sum(bool(o['evidence_ids']) for o in observed)!=counts['qualified']:
+            raise ValueError('Current LDPC coverage denominator/evidence mismatch')
+    return rows,projected,coverage,ident
+
+
+def current_pusch_projection(project, run_id, source_sha256):
+    folder=project/'reports/ldpc_e2e'/run_id
+    summary=read(folder/'summary.json'); plan=read(folder/'frozen_plan.json')
+    if (summary.get('returncode') != 0 or summary.get('source_unchanged') is not True or
+            summary.get('source_sha256') != source_sha256 or
+            digest(read(folder/'source_manifest.json')) != source_sha256 or
+            read(folder/'source_manifest.json') != read(folder/'source_manifest_after.json') or
+            plan.get('plan_sha256') != digest({k:v for k,v in plan.items() if k!='plan_sha256'}) or
+            summary.get('plan_sha256') != plan['plan_sha256']):
+        raise ValueError('Current PUSCH plan/source binding invalid')
+    import xml.etree.ElementTree as ET
+    suite=ET.parse(folder/'junit.xml').getroot()
+    nodes=list(suite.iter('testcase'))
+    if len(nodes)!=len(plan['cases']) or any(list(n) for n in nodes):
+        raise ValueError('Current PUSCH pytest batch did not complete successfully')
+    rows=[]; unavailable=[]
+    for case in plan['cases']:
+        matches=list((folder/'pytest_tmp').rglob(case['profile_id']+'.json'))
+        if len(matches)!=1:
+            unavailable.append({'case_id':case['case_id'],'node':case['node'],
+                'pytest_result':'PASS','evidence_status':'DATA_NOT_AVAILABLE'})
+            continue
+        path=matches[0]; result=read(path); actual=result.get('actual_result') or {}
+        if (result.get('case_id')!=case['profile_id'] or result.get('status')!='PASS' or
+                actual.get('gpu_execution_started') is not True or
+                digest(result.get('test_parameters'))!=case['input_sha256']):
+            raise ValueError('Current PUSCH evidence/input mismatch')
+        rows.append({'scenario':'PUSCH','run_id':run_id,'case_id':case['profile_id'],
+            'status':'PASS','execution_source':'REAL_GPU','evidence_status':'NOT_EVALUATED_FOR_PYTEST',
+            'evidence_id':str(path.relative_to(project)),'evidence_sha256':sha(path),
+            'source_sha256':source_sha256,'sdk_commit':plan['identity']['sdk_commit'],
+            'oracle_sha256':plan['identity']['oracle_sha256'],'plan_sha256':plan['plan_sha256'],
+            'input_sha256':case['input_sha256'],'requirement_ids':result.get('requirement_ids',[]),
+            'qualification_scope':'GPU_OBSERVED_CORE_POLICY_NOT_EVALUATED'})
+    return rows,unavailable,summary
+
+
+def build(project, archive, current_runs=None, current_pusch_run=None):
     project, archive = Path(project).resolve(), Path(archive).resolve()
     pusch = load_pusch(project / 'data/replay/current')
     ldpc = load_e2e(project / 'data/replay/ldpc_e2e')
@@ -95,17 +185,17 @@ def build(project, archive):
                    'target_obligation_ids':r.get('target_obligation_ids',[]),
                    'validation':'ACCEPTED','gpu_executed':r.get('candidate_id') in pexecuted}
                   for r in pai.get('accepted',[])]
-    pcases = []
+    pcases, p_unverified = [], []
     for r in pusch['cases']:
         if not str(r.get('case_id', '')).startswith('P'):
             continue
         status = r.get('original_status') or r.get('status')
         if status not in {'PASS', 'FAIL', 'WARN', 'EXPECTED_DETECTION', 'INCONCLUSIVE', 'KNOWN_COMPONENT_DISCREPANCY', 'BLOCKED'}:
             status = 'DATA_NOT_AVAILABLE'
-        pcases.append({'scenario': 'PUSCH', 'run_id': r['source_run_id'], 'case_id': r['case_id'],
+        p_unverified.append({'scenario': 'PUSCH', 'run_id': r['source_run_id'], 'case_id': r['case_id'],
                        'status': status, 'execution_source': r.get('source', 'DATA_NOT_AVAILABLE'),
                        'evidence_id': 'DATA_NOT_AVAILABLE', 'evidence_sha256': 'DATA_NOT_AVAILABLE',
-                       'evidence_status': 'HISTORICAL_SCOPED_RESULT'})
+                       'evidence_status': 'DATA_NOT_AVAILABLE'})
     presult_path = archive / 'reports/coverage_v2/v22-20261127/execution_results.json'
     presults = read(presult_path)
     pqualified = {x['case_id'] for x in quals if x.get('record_valid') is True and x.get('status') == 'VERIFIED_PASS'}
@@ -127,6 +217,7 @@ def build(project, archive):
                        'requirement_ids':r.get('requirement_ids',[])})
     runs = ['e2e-final-coverage-20261130-r2', 'e2e-final-faults-20261130-r2']
     rows = []
+    rv_contract = None
     qualified_evidence = {}
     for run in runs:
         folder = project / 'reports/ldpc_v1' / run
@@ -140,6 +231,13 @@ def build(project, archive):
             if not record.get('record_valid') or read(evidence) != record['result']:
                 raise ValueError('LDPC evidence invalid')
             result = record['result']; param = result['test_parameters']; expected = result.get('expected_result') or {}; actual = result.get('actual_result') or {}; geo = expected.get('geometry') or {}
+            if actual.get('gpu_execution_started') is not True:
+                raise ValueError('LDPC result lacks real GPU execution flag')
+            if record['case_id'] == 'GENERATED-GOLD-QPSK-RV1':
+                rv_contract = rv_selection_summary(param, expected, actual)
+                rv_contract.update(classification='STANDALONE_RECOVERY_NOT_GUARANTEED',
+                    original_status=result.get('status'), original_evidence_sha256=record['evidence_sha256'],
+                    evidence_id=record['evidence_id'], raw_result_retained=True)
             for obligation_id in record['qualification'].get('qualified_obligations', []):
                 qualified_evidence.setdefault(obligation_id, []).append(record['evidence_id'])
             probe = record.get('probe') or {}
@@ -149,7 +247,10 @@ def build(project, archive):
                 'evidence_id': record['evidence_id'], 'evidence_sha256': record['evidence_sha256'],
                 'plan_sha256': record['plan_sha256'], 'input_sha256': record['input_sha256'],
                 'source_sha256':ident['source_sha256'], 'oracle_sha256':ident['oracle_sha256'], 'sdk_commit':ident['sdk_commit'],
+                'policy_sha256': ident.get('policy_sha256', 'DATA_NOT_AVAILABLE'),
+                'coverage_model_sha256': ident.get('model_sha256', 'DATA_NOT_AVAILABLE'),
                 'requirement_ids': param.get('requirement_ids', []), 'oracle_checks': actual.get('checks', {}),
+                'parameters': {k:param.get(k) for k in ('code_rate','mcs','channel_type','seed','samples','num_prbs','data_re_per_prb')},
                 'tb_size': param.get('tb_size'), 'rv': param.get('rv'), 'bg': geo.get('bg'),
                 'cb_count': geo.get('count'), 'z': geo.get('z'), 'k': geo.get('k'),
                 'g': expected.get('G'), 'bit_errors': actual.get('bit_errors'), 'crc': actual.get('tb_crc'),
@@ -159,6 +260,35 @@ def build(project, archive):
     indexed = {(x['run_id'], x['case_id']): x['evidence_sha256'] for x in ldpc['gpu_cases']}
     if len(rows) != 34 or any(indexed.get((x['run_id'], x['case_id'])) != x['evidence_sha256'] for x in rows):
         raise ValueError('Public LDPC case projection differs from original evidence')
+    if rv_contract is None:
+        raise ValueError('Recorded RV contract evidence missing')
+    risk_path = project / 'reports/ldpc_v1' / runs[0] / 'ai_risk_requests.json'
+    risk = read(risk_path)
+    live_ref = risk.get('reuse_provenance', {})
+    live_path = project / live_ref.get('source', '')
+    if (risk.get('mode') != 'LIVE' or risk.get('live_calls') != 0 or
+            not live_path.is_file() or sha(live_path) != live_ref.get('source_sha256')):
+        raise ValueError('Reused live recommendation provenance invalid')
+    plan1 = read(project / 'reports/ldpc_v1' / runs[0] / 'round_01_plan.json')
+    plan_inputs = {x['case_id']:x['input'] for x in plan1['cases']}
+    ai_decisions = []
+    for proposal in risk.get('accepted_recommendations', []):
+        cid=proposal.get('candidate_id')
+        executed=next((r for r in rows if r['case_id']==cid and r['run_id']==runs[0]),None)
+        if cid not in plan_inputs or executed is None:
+            continue
+        control_input = plan_inputs.get('GENERATED-GOLD-QPSK-RV0') if cid == 'GENERATED-GOLD-QPSK-RV1' else None
+        proposed = plan_inputs[cid]
+        keys = ('tb_size','mcs','code_rate','rv','num_prbs','data_re_per_prb','seed')
+        diff = {k:{'original':control_input.get(k),'proposed':proposed.get(k)} for k in keys
+                if control_input is not None and control_input.get(k) != proposed.get(k)}
+        ai_decisions.append({'candidate_id':cid, 'mode':'LIVE', 'live_call_in_this_run':False,
+            'source':'PRIOR_LIVE_RESPONSE_REUSED', 'source_sha256':live_ref['source_sha256'],
+            'requirement_ids':proposal.get('requirement_ids',[]), 'priority':proposal.get('priority'),
+            'validation':'ACCEPTED', 'plan_sha256':executed['plan_sha256'],
+            'gpu_executed':True, 'result':executed['status'], 'evidence_id':executed['evidence_id'],
+            'comparison_case':'GENERATED-GOLD-QPSK-RV0' if control_input else 'DATA_NOT_AVAILABLE',
+            'parameter_diff':diff, 'interpretation':'RV-dependent coverage; no single-RV recovery guarantee' if control_input else 'Component BG boundary only'})
     matrix = read(project / 'reports/ldpc_e2e/verified-current-20261130-r4/coverage_matrix.json')
     lcoverage = {k: {'qualified': v['qualified'], 'target': v['target']} for k, v in matrix.items()}
     for category in matrix.values():
@@ -193,6 +323,7 @@ def build(project, archive):
     data = {'schema_version': 1, 'kind': 'SANITIZED_OFFLINE_EVIDENCE',
         'scenarios': {'PUSCH': {'qualification_scope': 'HISTORICAL_SCOPED_RESULT',
             'coverage': pcoverage, 'obligations': p_obligations, 'cases': pcases,
+            'unverified_case_summaries': p_unverified,
             'candidate_stats': {'generated':len(pcandidates), 'legal':'DATA_NOT_AVAILABLE',
                                 'selected':len(pplanned), 'gpu_executed':len(pexecuted),
                                 'qualification_records':sum(x.get('record_valid') is True for x in quals)},
@@ -217,8 +348,9 @@ def build(project, archive):
                    'accepted_candidate_ids':[r.get('candidate_id') for r in p_replay.get('accepted',[])]},
                'ldpc_mock': ldpc_history.get('ai', {'status':'DATA_NOT_AVAILABLE'}),
                'ldpc_accepted_candidates': ldpc['accepted_candidates'], 'ldpc_rejected_candidates': ldpc['rejected_candidates'],
+               'ldpc_decisions': ai_decisions,
                'current_diagnostic': ldpc.get('current_live_investigation'), 'execution': 'RECORDED_REPLAY'},
-        'investigations': {'rv': {'cases': [x for x in rows if x['case_id'] in {'GENERATED-GOLD-QPSK-RV0','GENERATED-GOLD-QPSK-RV1','LDPC-CLOSURE-MCS0-RV1','LDPC-CLOSURE-MCS0-RV2'}], 'conclusion': 'SINGLE_RV_RECOVERABILITY_INCONCLUSIVE'},
+        'investigations': {'rv': {'cases': [x for x in rows if x['case_id'] in {'GENERATED-GOLD-QPSK-RV0','GENERATED-GOLD-QPSK-RV1','LDPC-CLOSURE-MCS0-RV1','LDPC-CLOSURE-MCS0-RV2'}], 'conclusion': 'STANDALONE_RECOVERY_NOT_GUARANTEED', 'contract_review': rv_contract},
             'bg': {'cases': [x for x in rows if x['case_id'] in {'BG-R067','BG-R067-ABOVE'}], 'classification': 'KNOWN_COMPONENT_DISCREPANCY', 'scheduled_path_impact': 'NOT_ESTABLISHED', 'review': 'PENDING_REVIEW'},
             'noise': {'numeric': verified_noise(archive, 'numeric'), 'statistical': verified_noise(archive, 'statistical')}},
         'regression': {'ldpc': ldpc['regression'], 'quality_gates': ldpc['quality_gates'], 'recovery': ldpc['recovery'],
@@ -240,14 +372,102 @@ def build(project, archive):
             'False-alarm rate is not estimable from a single clean control.', 'TDL/CDL are out of scope.',
             'Automatic interrupted GPU batch resume is not yet qualified.', 'Product change qualification is not assessed.',
             'Full current-source GPU pytest has not been run.']}
+    if current_runs:
+        current_rows=[];current_obligations=None;current_ident=None
+        for current_run in current_runs:
+            batch_rows,batch_obligations,_,batch_ident=current_ldpc_projection(project,current_run,source_now)
+            if current_ident and any(batch_ident[k]!=current_ident[k] for k in ('source_sha256','oracle_sha256','model_sha256','policy_sha256','sdk_commit')):
+                raise ValueError('Current LDPC runs use different qualification contracts')
+            if current_obligations is None:
+                current_obligations=batch_obligations;current_ident=batch_ident
+            else:
+                by_id={o['obligation_id']:o for o in current_obligations}
+                if set(by_id)!={o['obligation_id'] for o in batch_obligations}:
+                    raise ValueError('Current LDPC obligation registries differ')
+                for o in batch_obligations:
+                    existing=by_id[o['obligation_id']]
+                    if (existing['category'],existing['requirement_id'],existing['required_checks']) != (o['category'],o['requirement_id'],o['required_checks']):
+                        raise ValueError('Current LDPC obligation definitions differ')
+                    existing['evidence_ids']=sorted(set(existing['evidence_ids'])|set(o['evidence_ids']))
+            current_rows.extend(batch_rows)
+        if len({r['case_id'] for r in current_rows})!=len(current_rows):
+            raise ValueError('Current LDPC runs contain duplicate case IDs')
+        current_coverage={}
+        for o in current_obligations:
+            group=current_coverage.setdefault(o['category'],{'qualified':0,'target':0})
+            group['target']+=1;group['qualified']+=bool(o['evidence_ids'])
+        view=data['scenarios']['LDPC']
+        view.update(historical_coverage=view['coverage'], historical_run_ids=view['run_ids'],
+            historical_source_sha256=view['source_sha256'], coverage=current_coverage,
+            obligations=current_obligations,cases=current_rows,run_ids=current_runs,
+            source_sha256=current_ident['source_sha256'],qualification_scope='CURRENT_SOURCE_SCOPED_RESULT',
+            current_source_qualification='CURRENT_SOURCE_MATCH',qualified_gpu_cases=len(current_rows))
+        view['candidate_stats']={'gpu_executed':len(current_rows),
+            'coverage_contributing_cases':sum(bool(r['qualified_obligations']) for r in current_rows)}
+        data['sources']['current_ldpc_results']=[{'run_id':r,'sha256':sha(project/'reports/ldpc_v1'/r/'gpu_results.json')} for r in current_runs]
+        data['sources']['current_ldpc_requirements']={'sha256':sha(project/'reports/ldpc_v1'/current_runs[0]/'requirements.json')}
+    if current_pusch_run:
+        current_cases,unavailable,p_summary=current_pusch_projection(project,current_pusch_run,source_now)
+        view=data['scenarios']['PUSCH']
+        view.update(historical_coverage=view['coverage'],historical_obligations=view['obligations'],
+            historical_qualified_gpu_cases=view['qualified_gpu_cases'],historical_run_ids=view['run_ids'],
+            coverage={},obligations=[],cases=current_cases,run_ids=[current_pusch_run],
+            source_sha256=source_now,qualification_scope='GPU_OBSERVED_CORE_POLICY_NOT_EVALUATED',
+            qualified_gpu_cases=0,pytest_nodes_without_case_evidence=unavailable,
+            current_pytest={'run_id':current_pusch_run,'nodes':3,'passed':3,
+                            'core_runtime_qualification':p_summary['core_runtime_qualification']})
+        data['sources']['current_pusch_junit']={'run_id':current_pusch_run,
+            'sha256':sha(project/'reports/ldpc_e2e'/current_pusch_run/'junit.xml')}
+        data['sources']['current_pusch_requirements']={'sha256':sha(project/'specs/pusch_requirements.yaml')}
     return validate_registry(data)
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--project', type=Path, default=Path(__file__).resolve().parents[1]);parser.add_argument('--archive', type=Path, required=True);parser.add_argument('--output', type=Path)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--project', type=Path, default=Path(__file__).resolve().parents[1]);parser.add_argument('--archive', type=Path, required=True);parser.add_argument('--output', type=Path);parser.add_argument('--current-ldpc-run',action='append');parser.add_argument('--current-pusch-run')
     args=parser.parse_args(); output=args.output or args.project/'data/replay/final_release'; output.mkdir(parents=True, exist_ok=True)
-    data=build(args.project,args.archive); raw=(json.dumps(data,indent=2,ensure_ascii=False,allow_nan=False)+'\n').encode()
+    data=build(args.project,args.archive,args.current_ldpc_run,args.current_pusch_run); raw=(json.dumps(data,indent=2,ensure_ascii=False,allow_nan=False)+'\n').encode()
     (output/'snapshot.json').write_bytes(raw);(output/'snapshot.sha256').write_text(hashlib.sha256(raw).hexdigest()+'\n')
+    report_dir=args.project/'docs/final_dashboard'; report_dir.mkdir(parents=True, exist_ok=True)
+    scenario_records=data['scenarios']
+    records=[]
+    for scenario, info in scenario_records.items():
+        for case in info['cases']:
+            records.append({**case, 'actual_execution':True,
+                'case_revision':'NOT_RECORDED',
+                'qualification_scope':info['qualification_scope'],
+                'release_source_sha256':data['sources']['current_project_source_sha256'],
+                'source_sha256':case.get('source_sha256','DATA_NOT_AVAILABLE'),
+                'oracle_sha256':case.get('oracle_sha256','DATA_NOT_AVAILABLE'),
+                'policy_sha256':case.get('policy_sha256','DATA_NOT_AVAILABLE'),
+                'coverage_model_sha256':case.get('coverage_model_sha256','DATA_NOT_AVAILABLE'),
+                'requirement_registry_sha256':data['sources'].get('current_'+scenario.lower()+'_requirements',{}).get('sha256','DATA_NOT_AVAILABLE'),
+                'frozen_plan_sha256':case.get('plan_sha256','DATA_NOT_AVAILABLE'),
+                'oracle_status':'SEE_RECORDED_CHECKS' if case.get('oracle_checks') else 'DATA_NOT_AVAILABLE',
+                'coverage_obligations':case.get('qualified_obligations',case.get('coverage_obligation_ids',[]))})
+    manifests={
+        'final_test_suite_manifest.json':{'dataset':'FINAL_CURATED_TEST_DATASET',
+            'status':'PARTIAL_CURRENT_SOURCE_EVIDENCE',
+            'note':'Current cases share the source; PUSCH core qualification is not evaluated. Historical coverage stays separate.',
+            'release_source_sha256':data['sources']['current_project_source_sha256'], 'cases':records},
+        'final_requirement_mapping.json':{n:s['obligations'] for n,s in scenario_records.items()},
+        'final_coverage_matrix.json':{n:{'scope':s['qualification_scope'],'coverage':s['coverage']} for n,s in scenario_records.items()},
+        'final_execution_results.json':records,
+        'final_ai_decisions.json':data['ai'],
+        'final_investigations.json':data['investigations'],
+        'final_quality_gates.json':{'current_run':{'current_run':'NOT_ASSESSED',
+            'differential':'NOT_ASSESSED','change_qualification':'NOT_ASSESSED',
+            'reason':'No formal quality gate was generated for these current coverage batches.'},
+            'historical':data['regression']},
+        'final_dashboard_snapshot.json':data,
+    }
+    published={}
+    for name, obj in manifests.items():
+        path=report_dir/name
+        path.write_text(json.dumps(obj,indent=2,ensure_ascii=False,allow_nan=False)+'\n')
+        published[name]=sha(path)
+    (report_dir/'final_publication_manifest.json').write_text(json.dumps({
+        'snapshot_sha256':hashlib.sha256(raw).hexdigest(), 'artifacts':published,
+        'raw_arrays_included':False, 'source_qualification':'LDPC_CORE_QUALIFIED_PUSCH_NOT_EVALUATED'},indent=2)+'\n')
     print(json.dumps({'output':str(output),'sha256':hashlib.sha256(raw).hexdigest(),'pusch_cases':len(data['scenarios']['PUSCH']['cases']),'ldpc_cases':len(data['scenarios']['LDPC']['cases'])}))
 
 if __name__ == '__main__': main()

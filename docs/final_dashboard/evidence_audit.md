@@ -1,0 +1,5 @@
+# Evidence audit
+
+The final offline snapshot is generated from verified report JSON and digest checks, never from report prose. The current project source manifest digest is `f0cc4474fa7b6d08be5ed03a56768a323c84ec5537a532be4581ff0cfe64f2da`. The SDK commit is `4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c`. LDPC runs `final-dashboard-gpu-20261202-r3` and `final-dashboard-gpu-20261202-r4` have matching source, Oracle, SDK, model and policy identities, independently frozen plans, and `CORE_RUNTIME_QUALIFIED`. Each case result is hash checked against its original evidence. PUSCH run `pusch-final-dashboard-20261202-r2` has three passed GPU pytest nodes; two have hash-bound case JSON, one has no per-case JSON, and the batch has not passed separate Core Runtime qualification.
+
+The private source reports and NPZ arrays remain on the server. Historical PUSCH coverage and BG/Noise investigations are labelled by their original source and are not transferred to the current-source coverage denominator. Twelve historical PUSCH summaries lacking a case evidence hash are excluded from the default case list.

@@ -1,0 +1,1378 @@
+{
+  "PUSCH": [],
+  "LDPC": [
+    {
+      "obligation_id": "RULE-BG",
+      "requirement_id": "R-BG",
+      "category": "RULE",
+      "required_checks": [
+        "native_geometry"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/F01-TB-CRC.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/F04-LLR-SIGN.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/F08-SCRAMBLING.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG2-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/SEG-BG2-FOUR.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/F02-CB-CRC.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/F03-RV.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/F05-LLR-ZERO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/F06-FILLER.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/FAULT-CRC-FLIP.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/FAULT-RM-FLIP.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_03/evidence/F07-CB-REORDER.json"
+      ]
+    },
+    {
+      "obligation_id": "RULE-CRC-SEG",
+      "requirement_id": "R-CRC",
+      "category": "RULE",
+      "required_checks": [
+        "crc_and_segmentation"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/F01-TB-CRC.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/F04-LLR-SIGN.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/F08-SCRAMBLING.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG2-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/SEG-BG2-FOUR.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/F02-CB-CRC.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/F03-RV.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/F05-LLR-ZERO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/F06-FILLER.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/FAULT-CRC-FLIP.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/FAULT-RM-FLIP.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_03/evidence/F07-CB-REORDER.json"
+      ]
+    },
+    {
+      "obligation_id": "RULE-ENCODE-SYSTEMATIC",
+      "requirement_id": "R-LDPC",
+      "category": "RULE",
+      "required_checks": [
+        "systematic_bits",
+        "encoded_binary"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/F01-TB-CRC.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/F04-LLR-SIGN.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/F08-SCRAMBLING.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG2-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/SEG-BG2-FOUR.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/F02-CB-CRC.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/F03-RV.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/F05-LLR-ZERO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/F06-FILLER.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/FAULT-CRC-FLIP.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/FAULT-RM-FLIP.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_03/evidence/F07-CB-REORDER.json"
+      ]
+    },
+    {
+      "obligation_id": "RULE-RATE-MATCH",
+      "requirement_id": "R-RM",
+      "category": "RULE",
+      "required_checks": [
+        "rate_matching_length",
+        "rate_matching_bits"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG2-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/SEG-BG2-FOUR.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-2.json"
+      ]
+    },
+    {
+      "obligation_id": "RULE-DECODE-TB",
+      "requirement_id": "R-CRC",
+      "category": "RULE",
+      "required_checks": [
+        "decoded_shape",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG2-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/SEG-BG2-FOUR.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-2.json"
+      ]
+    },
+    {
+      "obligation_id": "RULE-MULTI-CB",
+      "requirement_id": "R-SEG",
+      "category": "RULE",
+      "required_checks": [
+        "crc_and_segmentation",
+        "cb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG2-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-2.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-bg-1",
+      "requirement_id": "R-SEG",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG1-2.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-bg-2",
+      "requirement_id": "R-SEG",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG2-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/SEG-BG2-FOUR.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-2.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-count-1",
+      "requirement_id": "R-SEG",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-count-2",
+      "requirement_id": "R-SEG",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG2-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-2.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-count-4",
+      "requirement_id": "R-SEG",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/SEG-BG2-FOUR.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-rv-0",
+      "requirement_id": "R-RV",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG2-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/SEG-BG2-FOUR.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-rv-1",
+      "requirement_id": "R-RV",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-1.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-rv-2",
+      "requirement_id": "R-RV",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-2.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-rv-3",
+      "requirement_id": "R-RV",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-qm-2",
+      "requirement_id": "R-SEG",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG2-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/SEG-BG2-FOUR.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-2.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-qm-4",
+      "requirement_id": "R-SEG",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV3.json"
+      ]
+    },
+    {
+      "obligation_id": "PARAM-qm-6",
+      "requirement_id": "R-SEG",
+      "category": "PARAMETER",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A304.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-1__rv-0",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A3840.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-1__rv-1",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-1.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-1__rv-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG1-2.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-1__rv-3",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-3.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-2__rv-0",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG2-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/SEG-BG2-FOUR.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-2__rv-1",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-1.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-2__rv-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-2.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-2__rv-3",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-1__count-1",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV3.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-1__count-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG1-2.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-2__count-1",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-2__count-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG2-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-2.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-bg-2__count-4",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/SEG-BG2-FOUR.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-rv-0__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG2-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/SEG-BG2-FOUR.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-rv-0__qm-4",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-BG1.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-rv-0__qm-6",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A304.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-rv-1__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-1.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-rv-1__qm-4",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV1.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-rv-2__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-2.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-rv-2__qm-4",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV2.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-rv-3__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-rv-3__qm-4",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV3.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-count-1__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A3840.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-count-1__qm-4",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV3.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-count-1__qm-6",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A288.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A304.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-count-2__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG2-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG1-2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-2.json"
+      ]
+    },
+    {
+      "obligation_id": "PAIRWISE-count-4__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "PAIRWISE",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/SEG-BG2-FOUR.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__rv-0__count-1",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A304.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A3840.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__rv-0__count-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG1-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__rv-1__count-1",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV1.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__rv-1__count-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-1.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__rv-2__count-1",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV2.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__rv-2__count-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG1-2.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__rv-3__count-1",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV3.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__rv-3__count-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-3.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-0__count-1",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A288.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-0__count-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG2-TWO.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-0__count-4",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/SEG-BG2-FOUR.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-1__count-1",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-1__count-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-1.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-2__count-1",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-2__count-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-2.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-3__count-1",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__rv-3__count-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG2-3.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__count-1__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A3840.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__count-1__qm-4",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-BG1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/GENERATED-GOLD-BG1-RV3.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__count-1__qm-6",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A304.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-1__count-2__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG1-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG1-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG1-2.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__count-1__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/GOLD-QPSK.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/LDPC-CLOSURE-MCS0-RV2.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/GENERATED-GOLD-QPSK-RV3.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__count-1__qm-6",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/BG-A288.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__count-2__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/SEG-BG2-TWO.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/RV-BG2-3.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-1.json",
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/RV-BG2-2.json"
+      ]
+    },
+    {
+      "obligation_id": "SELECTED_THREEWAY-bg-2__count-4__qm-2",
+      "requirement_id": "R-SEG",
+      "category": "SELECTED_THREEWAY",
+      "required_checks": [
+        "native_geometry",
+        "crc_and_segmentation",
+        "rate_matching_bits",
+        "payload_recovered",
+        "tb_crc_pass"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_01/evidence/SEG-BG2-FOUR.json"
+      ]
+    },
+    {
+      "obligation_id": "FAULT-F01-TB-CRC",
+      "requirement_id": "QA-FAULT",
+      "category": "FAULT",
+      "required_checks": [
+        "paired_fault_detection"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/F01-TB-CRC.json"
+      ]
+    },
+    {
+      "obligation_id": "FAULT-F02-CB-CRC",
+      "requirement_id": "QA-FAULT",
+      "category": "FAULT",
+      "required_checks": [
+        "paired_fault_detection"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/F02-CB-CRC.json"
+      ]
+    },
+    {
+      "obligation_id": "FAULT-F03-RV",
+      "requirement_id": "QA-FAULT",
+      "category": "FAULT",
+      "required_checks": [
+        "paired_fault_detection"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/F03-RV.json"
+      ]
+    },
+    {
+      "obligation_id": "FAULT-F04-LLR-SIGN",
+      "requirement_id": "QA-FAULT",
+      "category": "FAULT",
+      "required_checks": [
+        "paired_fault_detection"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/F04-LLR-SIGN.json"
+      ]
+    },
+    {
+      "obligation_id": "FAULT-F05-LLR-ZERO",
+      "requirement_id": "QA-FAULT",
+      "category": "FAULT",
+      "required_checks": [
+        "paired_fault_detection"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/F05-LLR-ZERO.json"
+      ]
+    },
+    {
+      "obligation_id": "FAULT-F06-FILLER",
+      "requirement_id": "QA-FAULT",
+      "category": "FAULT",
+      "required_checks": [
+        "paired_fault_detection"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/F06-FILLER.json"
+      ]
+    },
+    {
+      "obligation_id": "FAULT-F07-CB-REORDER",
+      "requirement_id": "QA-FAULT",
+      "category": "FAULT",
+      "required_checks": [
+        "paired_fault_detection"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_03/evidence/F07-CB-REORDER.json"
+      ]
+    },
+    {
+      "obligation_id": "FAULT-F08-SCRAMBLING",
+      "requirement_id": "QA-FAULT",
+      "category": "FAULT",
+      "required_checks": [
+        "paired_fault_detection"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r3/round_01/evidence/F08-SCRAMBLING.json"
+      ]
+    },
+    {
+      "obligation_id": "FAULT-RM-BIT-FLIP",
+      "requirement_id": "QA-FAULT",
+      "category": "FAULT",
+      "required_checks": [
+        "paired_fault_detection"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/FAULT-RM-FLIP.json"
+      ]
+    },
+    {
+      "obligation_id": "FAULT-DECODED-PAYLOAD-FLIP",
+      "requirement_id": "QA-FAULT",
+      "category": "FAULT",
+      "required_checks": [
+        "paired_fault_detection"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/final-dashboard-gpu-20261202-r4/round_02/evidence/FAULT-CRC-FLIP.json"
+      ]
+    }
+  ]
+}

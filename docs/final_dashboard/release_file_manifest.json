@@ -1,0 +1,230 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "2e097858984238c1fd8aacc5977ce140774d084e05e64c5dbd5b973e18b17957",
+      "size": 10215
+    },
+    {
+      "path": "data/replay/final_release/snapshot.json",
+      "sha256": "32e0fed827be1b9c35576a4096316f39219429db1fb44a18f702e5fb7af7262b",
+      "size": 288488
+    },
+    {
+      "path": "data/replay/final_release/snapshot.sha256",
+      "sha256": "930933f4700cc8202f396d7f1a81f39cbacbe08ad8193152e2e8abc3365a8a57",
+      "size": 65
+    },
+    {
+      "path": "docs/final_dashboard/01_evidence_audit.md",
+      "sha256": "435c1bbfc76f5d71acdce946a1304979b3b22ab6edb1a43c91f4833e3975f86a",
+      "size": 167
+    },
+    {
+      "path": "docs/final_dashboard/ai_decision_analysis.md",
+      "sha256": "ef942129fd2bc99263073f9c05e1710430758c53096f3f7932ffbadb52de739b",
+      "size": 667
+    },
+    {
+      "path": "docs/final_dashboard/browser_validation.json",
+      "sha256": "785b3387e9e2dfcc2ec2e45405b46aea66dc76bf5a27f9c46533b0d6628b1ae4",
+      "size": 1816
+    },
+    {
+      "path": "docs/final_dashboard/browser_validation.md",
+      "sha256": "733959338fec69d17a718550c34785b0fe75cc85e376882252fcaa8ffb543089",
+      "size": 478
+    },
+    {
+      "path": "docs/final_dashboard/canonical_dataset.md",
+      "sha256": "8e4e820e18519c9e73f1f56af149b7debf26fa35b82ca981777014b1f216db81",
+      "size": 840
+    },
+    {
+      "path": "docs/final_dashboard/clean_clone_validation.md",
+      "sha256": "f2be08150c39eee7681f519fb5abb16ab92436b63ad1e78fdbf19c09db192c2a",
+      "size": 882
+    },
+    {
+      "path": "docs/final_dashboard/current_source_manifest.json",
+      "sha256": "ca100eaa7a4b3b60ec6ef650ad5a90b428dba2e9d0828c74498bbf6e2b614d53",
+      "size": 26611
+    },
+    {
+      "path": "docs/final_dashboard/dashboard_design.md",
+      "sha256": "9e7c23b4fdedb8c32ca3c80e9c387685d6eaa1a0a8fca75bb7056f29c4742fe9",
+      "size": 656
+    },
+    {
+      "path": "docs/final_dashboard/evidence_audit.md",
+      "sha256": "ad52dba043a8869e6d869c638bea8cd3088e7a7f94b9ca7eacc60a9a2e2ce218",
+      "size": 1105
+    },
+    {
+      "path": "docs/final_dashboard/final_ai_decisions.json",
+      "sha256": "a08c0d68dc046ee047b51184e6c0555491b455d5c19eba6d14de329b5b1d0844",
+      "size": 6161
+    },
+    {
+      "path": "docs/final_dashboard/final_coverage_matrix.json",
+      "sha256": "d605ae44d58b6b9a742c4fd6a8a49a12465a0a35c213e61a544b3a17c3bb204d",
+      "size": 556
+    },
+    {
+      "path": "docs/final_dashboard/final_dashboard_snapshot.json",
+      "sha256": "32e0fed827be1b9c35576a4096316f39219429db1fb44a18f702e5fb7af7262b",
+      "size": 288488
+    },
+    {
+      "path": "docs/final_dashboard/final_execution_results.json",
+      "sha256": "10e59cc331f7fc9bc07c9a27a8848b56c514494eb4fc906c4ca1b9d24cef10e2",
+      "size": 101690
+    },
+    {
+      "path": "docs/final_dashboard/final_investigations.json",
+      "sha256": "7745a80f63ac82f6cb42d5425b7c8950b42a8b30c31b910588cf8d6245ebc1b9",
+      "size": 19681
+    },
+    {
+      "path": "docs/final_dashboard/final_publication_manifest.json",
+      "sha256": "d500c55dd35fff0ed81e42d1bdf466ebefce66065fd19ba7c2c98d5780043751",
+      "size": 1037
+    },
+    {
+      "path": "docs/final_dashboard/final_quality_gates.json",
+      "sha256": "8659ad0b9ad8a18439d6ac8608a7867e32062ec9a5a2b481b8e1d62232b75703",
+      "size": 2825
+    },
+    {
+      "path": "docs/final_dashboard/final_requirement_mapping.json",
+      "sha256": "e3291409cfe8b1cc1238d72bc47db41417b848a9759cdcfff0f252d043c20592",
+      "size": 57501
+    },
+    {
+      "path": "docs/final_dashboard/final_test_suite_manifest.json",
+      "sha256": "3987bb4f33524ae27bcf57464be898d33e8dd7d1351a09e608a4121004807260",
+      "size": 108050
+    },
+    {
+      "path": "docs/final_dashboard/final_validation.json",
+      "sha256": "2b2a974235983d09dcb1ffecd295dc048a158540176bf6837fdc03911e46037e",
+      "size": 1101
+    },
+    {
+      "path": "docs/final_dashboard/github_publication.md",
+      "sha256": "2263489df71eaaf71d036568b685f69b26984b1987dbc5c61cc70bc513548630",
+      "size": 659
+    },
+    {
+      "path": "docs/final_dashboard/investigation_narratives.md",
+      "sha256": "df8e7b6f39d52737234ae5a543cd2e935bcac5c3c61f74d9f6ee4fc5a6041d2e",
+      "size": 892
+    },
+    {
+      "path": "docs/final_dashboard/regression_quality.md",
+      "sha256": "fc30da091d227cf51e9c485368b1c98d5fa8598f367c262c8c4b8e2a7e522ec9",
+      "size": 582
+    },
+    {
+      "path": "docs/final_dashboard/release_notes.md",
+      "sha256": "e12669013c7f8eeaa66df70cb27ea197165b29dd1606b3f17bc21b7ebb4b631d",
+      "size": 696
+    },
+    {
+      "path": "docs/final_dashboard/requirements_visualization.md",
+      "sha256": "bc4e08c131e5548668e3c2b7d3fc42a26d8e10f12c15fdd69ede9cb1b4c9dcf5",
+      "size": 742
+    },
+    {
+      "path": "docs/final_dashboard/rv1_contract_review.md",
+      "sha256": "fca62014b1b5ad9a6d8b2c368c1f4345fb1c6eaa6fbfba9909904055140a5aa3",
+      "size": 1208
+    },
+    {
+      "path": "docs/final_dashboard/screenshots/ai.png",
+      "sha256": "01ffae53429906f3654be5eef7e7c8c0882bd754cce48744b8ef1e6fe4490e92",
+      "size": 117150
+    },
+    {
+      "path": "docs/final_dashboard/screenshots/coverage.png",
+      "sha256": "bc18251737dc742867ccfa6e980a98bbc6bebed168223c95d45de7e3b6b1c889",
+      "size": 108697
+    },
+    {
+      "path": "docs/final_dashboard/screenshots/coverage_ldpc.png",
+      "sha256": "0e375dfb1d917016b6c56ef276dac94ecda58f734f039d0f4ada45b016a83814",
+      "size": 96898
+    },
+    {
+      "path": "docs/final_dashboard/screenshots/coverage_pusch.png",
+      "sha256": "785e5b30e6f02f0e427eccf090860be7d53f191744d8f2388a0d36c0630a5125",
+      "size": 92104
+    },
+    {
+      "path": "docs/final_dashboard/screenshots/investigation.png",
+      "sha256": "34912b5d2f59a80380b0803aae2991d6d5565872ab9b74d8727fd7e743000a2e",
+      "size": 114216
+    },
+    {
+      "path": "docs/final_dashboard/screenshots/overview.png",
+      "sha256": "17a5b12e800de280ebb0bedf43e97f0fc2be9fb825873d904a9a828ce3d84a6c",
+      "size": 124377
+    },
+    {
+      "path": "docs/final_dashboard/screenshots/regression.png",
+      "sha256": "4bfbc83e1e7e961e98945cfbc180154c8f4604cecd901855ded60a36823bdd00",
+      "size": 106984
+    },
+    {
+      "path": "docs/final_dashboard/security_audit.json",
+      "sha256": "3ef90d15162cc982167ba2f5f3abc30f2428a564c76a1fd8a536a27f03877907",
+      "size": 283
+    },
+    {
+      "path": "scripts/build_final_replay.py",
+      "sha256": "2afd88580646fc23852fc6d5114a16abe7b917f03e32d156d5ec6d0bfb1c558b",
+      "size": 37487
+    },
+    {
+      "path": "src/nr_ai_qa/dashboard/app.py",
+      "sha256": "00ddfc31ac3253fa46ab8dcfda50fc4320a3d596bd1836be20105c2e0995a414",
+      "size": 20066
+    },
+    {
+      "path": "src/nr_ai_qa/dashboard/final_registry.py",
+      "sha256": "23b2a52c48a2b65b355a717e50aa056b72c9ad17472655a5b12a7a62ffaddb40",
+      "size": 8361
+    },
+    {
+      "path": "src/nr_ai_qa/ldpc/feedback.py",
+      "sha256": "ead60e8bb3d59a1e2234e9e266dbfa62f4ce18b2b42537fa91e18797af25f82d",
+      "size": 15667
+    },
+    {
+      "path": "tests/dashboard/browser_smoke.py",
+      "sha256": "225471691662e05fc12563b9f3b04daa1bc8cffe6146bac6202f591a07f4f6ba",
+      "size": 7320
+    },
+    {
+      "path": "tests/dashboard/test_current_workflow.py",
+      "sha256": "f90b0a2ad1432b4c6ad5a69ef91c911412ca40c3e515503aa69b0711c58e86a7",
+      "size": 4723
+    },
+    {
+      "path": "tests/dashboard/test_final_registry.py",
+      "sha256": "32309780a819381d32c8a10e4189033553baf8846105970fcc6f742cbae92c90",
+      "size": 6679
+    },
+    {
+      "path": "tests/ldpc_ai_qa/test_dashboard.py",
+      "sha256": "8f1f5824532c754de0dd538aaca88ad355d3edfbcba93d0f73420390b9f962e7",
+      "size": 2558
+    },
+    {
+      "path": "tests/ldpc_ai_qa/test_feedback.py",
+      "sha256": "0041b880e6d5406ac0ceea0ffb4b1a4c057f223909e188cb5f73d20f30c2cd46",
+      "size": 6960
+    }
+  ],
+  "excluded_self": "docs/final_dashboard/release_file_manifest.json"
+}

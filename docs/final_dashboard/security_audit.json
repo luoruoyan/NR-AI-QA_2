@@ -1,0 +1,12 @@
+{
+  "files_reviewed": 46,
+  "errors": {
+    "allowlist": [],
+    "secret_patterns": [],
+    "binary": [],
+    "large": [],
+    "readme_links": []
+  },
+  "automated_status": "PASS",
+  "rights": "No SDK or standards tables in release paths; repository license remains undetermined."
+}
