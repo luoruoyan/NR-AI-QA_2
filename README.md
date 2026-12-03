@@ -33,19 +33,19 @@ flowchart LR
 
 ## 覆盖和实际结果
 
-下表是同一冻结源码下的定向 GPU 结果。两场景的声明域和分母不同，不能相加，也不是完整 3GPP 一致性认证。历史 PUSCH 范围可在 Dashboard 中单独查看，不能自动归入当前源码。
+下表是各自冻结来源下的合格受控域结果。PUSCH 与 LDPC 的需求模型、参数约束和分母独立，不能相加，也不代表完整 3GPP 一致性认证。PUSCH 结果来自 `pusch-full-coverage-20261203-final`，LDPC 结果来自下列冻结来源。
 
-| 覆盖目标 | PUSCH 当前源码受控域 | LDPC 当前源码受控域 |
+| 覆盖目标 | PUSCH 冻结执行源码受控域 | LDPC 冻结执行源码受控域 |
 | --- | ---: | ---: |
-| Rule | 2 / 13 | 6 / 6 |
-| Parameter | 1 / 19 | 12 / 12 |
-| Pairwise | 0 / 60 | 27 / 27 |
-| 指定 Three-way | 0 / 18 | 25 / 25 |
-| 故障与负向检查 | 1 / 4 | 10 / 10 |
+| Rule | 13 / 13 | 6 / 6 |
+| Parameter | 19 / 19 | 12 / 12 |
+| Pairwise | 60 / 60 | 27 / 27 |
+| 指定 Three-way | 18 / 18 | 25 / 25 |
+| Fault / 输入负向目标 | 4 / 4 | 10 / 10 |
 
-当前源码的 LDPC 定向批次执行了 31 个不同案例：20 PASS、10 EXPECTED_DETECTION、1 INCONCLUSIVE；这三类状态不能全部算成通过。PUSCH 历史故障类别还包括输入校验负向案例，其历史覆盖批次有 15 个 GPU 案例。此前记录的 66 pytest 节点是另一种统计口径，不能等同于 66 个独立 GPU 案例。
+PUSCH 最终批次包含 53 条资格结果：51 条真实 H20 GPU Case（49 PASS、2 EXPECTED_DETECTION），另有 2 条 Host 输入校验 PASS（非法 TBS 与 IQ Shape；没有启动 GPU）。所有 53 条结果均有逐案例资格记录；覆盖分母来自冻结的 PUSCH 模型。GPU 统计不把 Host 验证误算作 GPU。LDPC 定向批次有 31 个不同 GPU 案例：20 PASS、10 EXPECTED_DETECTION、1 INCONCLUSIVE；这三类状态不能全部算成通过。此前记录的 66 pytest 节点是另一种统计口径，不能等同于独立 GPU 案例。
 
-当前源码的 PUSCH 定向批次包含四个实际 GPU 案例：Golden、接收机一致性、DMRS 为 PASS，受控噪声故障为 EXPECTED_DETECTION；四项均有逐案例记录和 `CORE_RUNTIME_QUALIFIED`。它们覆盖四个独立登记义务，未执行的 PUSCH 组合仍是覆盖缺口。LDPC 两个批次的运行时资格也为 `CORE_RUNTIME_QUALIFIED`。这些是定向案例，并非当前源码全量 GPU pytest；自动中断续跑仍未完成验收。
+PUSCH 51 个 GPU Case 中包括 Golden、接收机路径一致性、DMRS、MCS/PRB/天线配置、AWGN 和边界组合；两个受控故障对照分别得到 EXPECTED_DETECTION。另两个非法输入在进入 GPU 前由确定性输入校验器拒绝。GPU 批次绑定源码 SHA `2dd0b46e…1837bb1b`、SDK Commit `4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c`、计划 SHA `d71ad81d…4623da41`。LDPC 的 31 案例结果保留自己的执行证据来源。PUSCH 声明域覆盖在该冻结执行源码下已资格化，其中 2 个负向目标通过 Host 输入检查；Dashboard 更新后完整项目源码发生变化，当前项目的 GPU 再资格尚未完成。该结果不等于完整 NR PUSCH 一致性认证，也不能替代完整 PUSCH/LDPC GPU pytest Regression。
 
 ## AI 辅助与异常调查
 
@@ -84,7 +84,7 @@ CUDA toolkit、实际加载的 runtime、CuPy runtime 与 driver API 是不同�
 
 ![统一 Dashboard 项目总览](docs/dashboard_redesign/screenshots/overview_after.png)
 
-真实浏览器截图：[覆盖与测试规划](docs/dashboard_redesign/screenshots/coverage_after.png) · [AI 工作流](docs/dashboard_redesign/screenshots/ai_after.png) · [异常调查](docs/dashboard_redesign/screenshots/investigation_after.png) · [回归与门禁](docs/dashboard_redesign/screenshots/regression_after.png)。截图展示离线记录，不表示执行了新的测试。
+真实浏览器截图：[项目总览](docs/final_ui/screenshots/overview_after.png) · [覆盖与测试规划](docs/final_ui/screenshots/coverage_after.png) · [AI 工作流](docs/final_ui/screenshots/ai_after.png) · [异常调查](docs/final_ui/screenshots/investigation_after.png) · [回归与门禁](docs/final_ui/screenshots/regression_after.png)。截图展示离线记录，不表示执行了新的测试。
 
 ```bash
 python -m pip install -r requirements-dashboard.txt -r environment/requirements-ai.txt

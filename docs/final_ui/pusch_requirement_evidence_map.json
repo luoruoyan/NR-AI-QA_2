@@ -1,0 +1,3352 @@
+[
+  {
+    "requirement_id": "NR-PUSCH-MAPPING",
+    "description": "Data uses the scheduled RE excluding reserved DMRS RE in this profile",
+    "specification": "TS 38.211",
+    "version": "V17.10.0",
+    "clause": "§6.3.1.1–6 and §6.4.1.1.1–3",
+    "test_objective": null,
+    "obligations": [
+      {
+        "obligation_id": "PRB-PARTITIONS-1",
+        "category": "PARAMETER",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-001",
+          "V21-2WAY-008",
+          "V21-2WAY-014",
+          "V21-PARAM-PRB_1",
+          "V21-SMALL_TBS"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-SMALL_TBS/runner/evidence/V21-SMALL_TBS.json",
+          "cases/V21-2WAY-001/runner/evidence/V21-2WAY-001.json",
+          "cases/V21-2WAY-008/runner/evidence/V21-2WAY-008.json",
+          "cases/V21-2WAY-014/runner/evidence/V21-2WAY-014.json",
+          "cases/V21-PARAM-PRB_1/runner/evidence/V21-PARAM-PRB_1.json"
+        ],
+        "oracle_checks": [
+          "resource_geometry",
+          "payload_crc"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PRB-PARTITIONS-8",
+        "category": "PARAMETER",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-007",
+          "V21-2WAY-013",
+          "V21-2WAY-018",
+          "V21-PARAM-PRB_8",
+          "V21-THREE-020",
+          "V21-THREE-026",
+          "V21-THREE-027"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-020/runner/evidence/V21-THREE-020.json",
+          "cases/V21-THREE-026/runner/evidence/V21-THREE-026.json",
+          "cases/V21-THREE-027/runner/evidence/V21-THREE-027.json",
+          "cases/V21-2WAY-007/runner/evidence/V21-2WAY-007.json",
+          "cases/V21-2WAY-013/runner/evidence/V21-2WAY-013.json",
+          "cases/V21-2WAY-018/runner/evidence/V21-2WAY-018.json",
+          "cases/V21-PARAM-PRB_8/runner/evidence/V21-PARAM-PRB_8.json"
+        ],
+        "oracle_checks": [
+          "resource_geometry",
+          "payload_crc"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PRB-PARTITIONS-32",
+        "category": "PARAMETER",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-002",
+          "V21-2WAY-015",
+          "V21-2WAY-017",
+          "V21-AWGN-HIGH",
+          "V21-AWGN-LOW",
+          "V21-AWGN-TRANSITION",
+          "V21-PARAM-DMRS_42",
+          "V21-PARAM-MCS_0",
+          "V21-PARAM-MCS_1",
+          "V21-PARAM-MCS_2",
+          "V21-PARAM-MCS_3",
+          "V21-PARAM-MCS_4",
+          "V21-PARAM-MCS_5",
+          "V21-PARAM-MCS_6",
+          "V21-PARAM-MCS_7",
+          "V21-PARAM-MCS_8",
+          "V21-PARAM-MCS_9",
+          "V21-PARAM-RX_1",
+          "V21-THREE-028"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-AWGN-HIGH/runner/evidence/V21-AWGN-HIGH.json",
+          "cases/V21-AWGN-LOW/runner/evidence/V21-AWGN-LOW.json",
+          "cases/V21-AWGN-TRANSITION/runner/evidence/V21-AWGN-TRANSITION.json",
+          "cases/V21-THREE-028/runner/evidence/V21-THREE-028.json",
+          "cases/V21-2WAY-002/runner/evidence/V21-2WAY-002.json",
+          "cases/V21-2WAY-015/runner/evidence/V21-2WAY-015.json",
+          "cases/V21-2WAY-017/runner/evidence/V21-2WAY-017.json",
+          "cases/V21-PARAM-DMRS_42/runner/evidence/V21-PARAM-DMRS_42.json",
+          "cases/V21-PARAM-MCS_0/runner/evidence/V21-PARAM-MCS_0.json",
+          "cases/V21-PARAM-MCS_1/runner/evidence/V21-PARAM-MCS_1.json",
+          "cases/V21-PARAM-MCS_2/runner/evidence/V21-PARAM-MCS_2.json",
+          "cases/V21-PARAM-MCS_3/runner/evidence/V21-PARAM-MCS_3.json",
+          "cases/V21-PARAM-MCS_4/runner/evidence/V21-PARAM-MCS_4.json",
+          "cases/V21-PARAM-MCS_5/runner/evidence/V21-PARAM-MCS_5.json",
+          "cases/V21-PARAM-MCS_6/runner/evidence/V21-PARAM-MCS_6.json",
+          "cases/V21-PARAM-MCS_7/runner/evidence/V21-PARAM-MCS_7.json",
+          "cases/V21-PARAM-MCS_8/runner/evidence/V21-PARAM-MCS_8.json",
+          "cases/V21-PARAM-MCS_9/runner/evidence/V21-PARAM-MCS_9.json",
+          "cases/V21-PARAM-RX_1/runner/evidence/V21-PARAM-RX_1.json"
+        ],
+        "oracle_checks": [
+          "resource_geometry",
+          "payload_crc"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PRB-PARTITIONS-100",
+        "category": "PARAMETER",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-003",
+          "V21-2WAY-009",
+          "V21-2WAY-011",
+          "V21-PARAM-PRB_100"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-003/runner/evidence/V21-2WAY-003.json",
+          "cases/V21-2WAY-009/runner/evidence/V21-2WAY-009.json",
+          "cases/V21-2WAY-011/runner/evidence/V21-2WAY-011.json",
+          "cases/V21-PARAM-PRB_100/runner/evidence/V21-PARAM-PRB_100.json"
+        ],
+        "oracle_checks": [
+          "resource_geometry",
+          "payload_crc"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PRB-PARTITIONS-273",
+        "category": "PARAMETER",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-000",
+          "V21-2WAY-004",
+          "V21-2WAY-010",
+          "V21-2WAY-012",
+          "V21-PARAM-PRB_273",
+          "V21-THREE-022",
+          "V21-THREE-024",
+          "V21-THREE-025"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-022/runner/evidence/V21-THREE-022.json",
+          "cases/V21-THREE-024/runner/evidence/V21-THREE-024.json",
+          "cases/V21-THREE-025/runner/evidence/V21-THREE-025.json",
+          "cases/V21-2WAY-000/runner/evidence/V21-2WAY-000.json",
+          "cases/V21-2WAY-004/runner/evidence/V21-2WAY-004.json",
+          "cases/V21-2WAY-010/runner/evidence/V21-2WAY-010.json",
+          "cases/V21-2WAY-012/runner/evidence/V21-2WAY-012.json",
+          "cases/V21-PARAM-PRB_273/runner/evidence/V21-PARAM-PRB_273.json"
+        ],
+        "oracle_checks": [
+          "resource_geometry",
+          "payload_crc"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "DMRS-SCRAMBLING-ID-41",
+        "category": "PARAMETER",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-000",
+          "V21-2WAY-003",
+          "V21-2WAY-008",
+          "V21-2WAY-010",
+          "V21-2WAY-011",
+          "V21-2WAY-013",
+          "V21-2WAY-015",
+          "V21-AWGN-HIGH",
+          "V21-AWGN-LOW",
+          "V21-AWGN-TRANSITION",
+          "V21-LARGE_HIGH_INFORMATION",
+          "V21-LARGE_LOW_RATE",
+          "V21-LARGE_NORMAL_QUANTIZATION",
+          "V21-N_INFO_3824_ABOVE",
+          "V21-N_INFO_3824_BELOW",
+          "V21-PARAM-MCS_0",
+          "V21-PARAM-MCS_1",
+          "V21-PARAM-MCS_2",
+          "V21-PARAM-MCS_3",
+          "V21-PARAM-MCS_4",
+          "V21-PARAM-MCS_5",
+          "V21-PARAM-MCS_6",
+          "V21-PARAM-MCS_7",
+          "V21-PARAM-MCS_8",
+          "V21-PARAM-MCS_9",
+          "V21-PARAM-PRB_1",
+          "V21-PARAM-PRB_100",
+          "V21-PARAM-PRB_273",
+          "V21-PARAM-PRB_8",
+          "V21-PARAM-RX_1",
+          "V21-SMALL_TBS",
+          "V21-THREE-022",
+          "V21-THREE-025",
+          "V21-THREE-026"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-LARGE_HIGH_INFORMATION/runner/evidence/V21-LARGE_HIGH_INFORMATION.json",
+          "cases/V21-LARGE_LOW_RATE/runner/evidence/V21-LARGE_LOW_RATE.json",
+          "cases/V21-LARGE_NORMAL_QUANTIZATION/runner/evidence/V21-LARGE_NORMAL_QUANTIZATION.json",
+          "cases/V21-N_INFO_3824_ABOVE/runner/evidence/V21-N_INFO_3824_ABOVE.json",
+          "cases/V21-N_INFO_3824_BELOW/runner/evidence/V21-N_INFO_3824_BELOW.json",
+          "cases/V21-SMALL_TBS/runner/evidence/V21-SMALL_TBS.json",
+          "cases/V21-AWGN-HIGH/runner/evidence/V21-AWGN-HIGH.json",
+          "cases/V21-AWGN-LOW/runner/evidence/V21-AWGN-LOW.json",
+          "cases/V21-AWGN-TRANSITION/runner/evidence/V21-AWGN-TRANSITION.json",
+          "cases/V21-THREE-022/runner/evidence/V21-THREE-022.json",
+          "cases/V21-THREE-025/runner/evidence/V21-THREE-025.json",
+          "cases/V21-THREE-026/runner/evidence/V21-THREE-026.json",
+          "cases/V21-2WAY-000/runner/evidence/V21-2WAY-000.json",
+          "cases/V21-2WAY-003/runner/evidence/V21-2WAY-003.json",
+          "cases/V21-2WAY-008/runner/evidence/V21-2WAY-008.json",
+          "cases/V21-2WAY-010/runner/evidence/V21-2WAY-010.json",
+          "cases/V21-2WAY-011/runner/evidence/V21-2WAY-011.json",
+          "cases/V21-2WAY-013/runner/evidence/V21-2WAY-013.json",
+          "cases/V21-2WAY-015/runner/evidence/V21-2WAY-015.json",
+          "cases/V21-PARAM-MCS_0/runner/evidence/V21-PARAM-MCS_0.json",
+          "cases/V21-PARAM-MCS_1/runner/evidence/V21-PARAM-MCS_1.json",
+          "cases/V21-PARAM-MCS_2/runner/evidence/V21-PARAM-MCS_2.json",
+          "cases/V21-PARAM-MCS_3/runner/evidence/V21-PARAM-MCS_3.json",
+          "cases/V21-PARAM-MCS_4/runner/evidence/V21-PARAM-MCS_4.json",
+          "cases/V21-PARAM-MCS_5/runner/evidence/V21-PARAM-MCS_5.json",
+          "cases/V21-PARAM-MCS_6/runner/evidence/V21-PARAM-MCS_6.json",
+          "cases/V21-PARAM-MCS_7/runner/evidence/V21-PARAM-MCS_7.json",
+          "cases/V21-PARAM-MCS_8/runner/evidence/V21-PARAM-MCS_8.json",
+          "cases/V21-PARAM-MCS_9/runner/evidence/V21-PARAM-MCS_9.json",
+          "cases/V21-PARAM-PRB_1/runner/evidence/V21-PARAM-PRB_1.json",
+          "cases/V21-PARAM-PRB_100/runner/evidence/V21-PARAM-PRB_100.json",
+          "cases/V21-PARAM-PRB_273/runner/evidence/V21-PARAM-PRB_273.json",
+          "cases/V21-PARAM-PRB_8/runner/evidence/V21-PARAM-PRB_8.json",
+          "cases/V21-PARAM-RX_1/runner/evidence/V21-PARAM-RX_1.json"
+        ],
+        "oracle_checks": [
+          "resource_geometry",
+          "payload_crc"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "DMRS-SCRAMBLING-ID-42",
+        "category": "PARAMETER",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-001",
+          "V21-2WAY-002",
+          "V21-2WAY-004",
+          "V21-2WAY-007",
+          "V21-2WAY-009",
+          "V21-2WAY-012",
+          "V21-2WAY-014",
+          "V21-2WAY-017",
+          "V21-2WAY-018",
+          "V21-PARAM-DMRS_42",
+          "V21-THREE-020",
+          "V21-THREE-024",
+          "V21-THREE-027",
+          "V21-THREE-028"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-020/runner/evidence/V21-THREE-020.json",
+          "cases/V21-THREE-024/runner/evidence/V21-THREE-024.json",
+          "cases/V21-THREE-027/runner/evidence/V21-THREE-027.json",
+          "cases/V21-THREE-028/runner/evidence/V21-THREE-028.json",
+          "cases/V21-2WAY-001/runner/evidence/V21-2WAY-001.json",
+          "cases/V21-2WAY-002/runner/evidence/V21-2WAY-002.json",
+          "cases/V21-2WAY-004/runner/evidence/V21-2WAY-004.json",
+          "cases/V21-2WAY-007/runner/evidence/V21-2WAY-007.json",
+          "cases/V21-2WAY-009/runner/evidence/V21-2WAY-009.json",
+          "cases/V21-2WAY-012/runner/evidence/V21-2WAY-012.json",
+          "cases/V21-2WAY-014/runner/evidence/V21-2WAY-014.json",
+          "cases/V21-2WAY-017/runner/evidence/V21-2WAY-017.json",
+          "cases/V21-2WAY-018/runner/evidence/V21-2WAY-018.json",
+          "cases/V21-PARAM-DMRS_42/runner/evidence/V21-PARAM-DMRS_42.json"
+        ],
+        "oracle_checks": [
+          "resource_geometry",
+          "payload_crc"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "RX-ANTENNAS-1",
+        "category": "PARAMETER",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-002",
+          "V21-2WAY-003",
+          "V21-2WAY-004",
+          "V21-2WAY-007",
+          "V21-2WAY-008",
+          "V21-2WAY-010",
+          "V21-2WAY-012",
+          "V21-2WAY-013",
+          "V21-2WAY-014",
+          "V21-2WAY-015",
+          "V21-2WAY-018",
+          "V21-PARAM-RX_1",
+          "V21-THREE-024",
+          "V21-THREE-026",
+          "V21-THREE-027",
+          "V21-THREE-028"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-024/runner/evidence/V21-THREE-024.json",
+          "cases/V21-THREE-026/runner/evidence/V21-THREE-026.json",
+          "cases/V21-THREE-027/runner/evidence/V21-THREE-027.json",
+          "cases/V21-THREE-028/runner/evidence/V21-THREE-028.json",
+          "cases/V21-2WAY-002/runner/evidence/V21-2WAY-002.json",
+          "cases/V21-2WAY-003/runner/evidence/V21-2WAY-003.json",
+          "cases/V21-2WAY-004/runner/evidence/V21-2WAY-004.json",
+          "cases/V21-2WAY-007/runner/evidence/V21-2WAY-007.json",
+          "cases/V21-2WAY-008/runner/evidence/V21-2WAY-008.json",
+          "cases/V21-2WAY-010/runner/evidence/V21-2WAY-010.json",
+          "cases/V21-2WAY-012/runner/evidence/V21-2WAY-012.json",
+          "cases/V21-2WAY-013/runner/evidence/V21-2WAY-013.json",
+          "cases/V21-2WAY-014/runner/evidence/V21-2WAY-014.json",
+          "cases/V21-2WAY-015/runner/evidence/V21-2WAY-015.json",
+          "cases/V21-2WAY-018/runner/evidence/V21-2WAY-018.json",
+          "cases/V21-PARAM-RX_1/runner/evidence/V21-PARAM-RX_1.json"
+        ],
+        "oracle_checks": [
+          "resource_geometry",
+          "payload_crc"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "RX-ANTENNAS-2",
+        "category": "PARAMETER",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-000",
+          "V21-2WAY-001",
+          "V21-2WAY-009",
+          "V21-2WAY-011",
+          "V21-2WAY-017",
+          "V21-AWGN-HIGH",
+          "V21-AWGN-LOW",
+          "V21-AWGN-TRANSITION",
+          "V21-LARGE_HIGH_INFORMATION",
+          "V21-LARGE_LOW_RATE",
+          "V21-LARGE_NORMAL_QUANTIZATION",
+          "V21-N_INFO_3824_ABOVE",
+          "V21-N_INFO_3824_BELOW",
+          "V21-PARAM-DMRS_42",
+          "V21-PARAM-MCS_0",
+          "V21-PARAM-MCS_1",
+          "V21-PARAM-MCS_2",
+          "V21-PARAM-MCS_3",
+          "V21-PARAM-MCS_4",
+          "V21-PARAM-MCS_5",
+          "V21-PARAM-MCS_6",
+          "V21-PARAM-MCS_7",
+          "V21-PARAM-MCS_8",
+          "V21-PARAM-MCS_9",
+          "V21-PARAM-PRB_1",
+          "V21-PARAM-PRB_100",
+          "V21-PARAM-PRB_273",
+          "V21-PARAM-PRB_8",
+          "V21-SMALL_TBS",
+          "V21-THREE-020",
+          "V21-THREE-022",
+          "V21-THREE-025"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-LARGE_HIGH_INFORMATION/runner/evidence/V21-LARGE_HIGH_INFORMATION.json",
+          "cases/V21-LARGE_LOW_RATE/runner/evidence/V21-LARGE_LOW_RATE.json",
+          "cases/V21-LARGE_NORMAL_QUANTIZATION/runner/evidence/V21-LARGE_NORMAL_QUANTIZATION.json",
+          "cases/V21-N_INFO_3824_ABOVE/runner/evidence/V21-N_INFO_3824_ABOVE.json",
+          "cases/V21-N_INFO_3824_BELOW/runner/evidence/V21-N_INFO_3824_BELOW.json",
+          "cases/V21-SMALL_TBS/runner/evidence/V21-SMALL_TBS.json",
+          "cases/V21-AWGN-HIGH/runner/evidence/V21-AWGN-HIGH.json",
+          "cases/V21-AWGN-LOW/runner/evidence/V21-AWGN-LOW.json",
+          "cases/V21-AWGN-TRANSITION/runner/evidence/V21-AWGN-TRANSITION.json",
+          "cases/V21-THREE-020/runner/evidence/V21-THREE-020.json",
+          "cases/V21-THREE-022/runner/evidence/V21-THREE-022.json",
+          "cases/V21-THREE-025/runner/evidence/V21-THREE-025.json",
+          "cases/V21-2WAY-000/runner/evidence/V21-2WAY-000.json",
+          "cases/V21-2WAY-001/runner/evidence/V21-2WAY-001.json",
+          "cases/V21-2WAY-009/runner/evidence/V21-2WAY-009.json",
+          "cases/V21-2WAY-011/runner/evidence/V21-2WAY-011.json",
+          "cases/V21-2WAY-017/runner/evidence/V21-2WAY-017.json",
+          "cases/V21-PARAM-DMRS_42/runner/evidence/V21-PARAM-DMRS_42.json",
+          "cases/V21-PARAM-MCS_0/runner/evidence/V21-PARAM-MCS_0.json",
+          "cases/V21-PARAM-MCS_1/runner/evidence/V21-PARAM-MCS_1.json",
+          "cases/V21-PARAM-MCS_2/runner/evidence/V21-PARAM-MCS_2.json",
+          "cases/V21-PARAM-MCS_3/runner/evidence/V21-PARAM-MCS_3.json",
+          "cases/V21-PARAM-MCS_4/runner/evidence/V21-PARAM-MCS_4.json",
+          "cases/V21-PARAM-MCS_5/runner/evidence/V21-PARAM-MCS_5.json",
+          "cases/V21-PARAM-MCS_6/runner/evidence/V21-PARAM-MCS_6.json",
+          "cases/V21-PARAM-MCS_7/runner/evidence/V21-PARAM-MCS_7.json",
+          "cases/V21-PARAM-MCS_8/runner/evidence/V21-PARAM-MCS_8.json",
+          "cases/V21-PARAM-MCS_9/runner/evidence/V21-PARAM-MCS_9.json",
+          "cases/V21-PARAM-PRB_1/runner/evidence/V21-PARAM-PRB_1.json",
+          "cases/V21-PARAM-PRB_100/runner/evidence/V21-PARAM-PRB_100.json",
+          "cases/V21-PARAM-PRB_273/runner/evidence/V21-PARAM-PRB_273.json",
+          "cases/V21-PARAM-PRB_8/runner/evidence/V21-PARAM-PRB_8.json"
+        ],
+        "oracle_checks": [
+          "resource_geometry",
+          "payload_crc"
+        ],
+        "pending_reason": null
+      }
+    ]
+  },
+  {
+    "requirement_id": "NR-PUSCH-ULSCH",
+    "description": "UL-SCH CRC, segmentation, LDPC coding and rate matching support recovery of the original TB",
+    "specification": "TS 38.212",
+    "version": "V17.13.0",
+    "clause": "§6.2.1–7",
+    "test_objective": null,
+    "obligations": [
+      {
+        "obligation_id": "ULSCH-TB-RECOVERY",
+        "category": "RULE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-000",
+          "V21-2WAY-001",
+          "V21-2WAY-002",
+          "V21-2WAY-003",
+          "V21-2WAY-004",
+          "V21-2WAY-007",
+          "V21-2WAY-008",
+          "V21-2WAY-009",
+          "V21-2WAY-010",
+          "V21-2WAY-011",
+          "V21-2WAY-012",
+          "V21-2WAY-013",
+          "V21-2WAY-014",
+          "V21-2WAY-015",
+          "V21-2WAY-017",
+          "V21-2WAY-018",
+          "V21-LARGE_HIGH_INFORMATION",
+          "V21-LARGE_LOW_RATE",
+          "V21-LARGE_NORMAL_QUANTIZATION",
+          "V21-N_INFO_3824_ABOVE",
+          "V21-N_INFO_3824_BELOW",
+          "V21-PARAM-DMRS_42",
+          "V21-PARAM-MCS_0",
+          "V21-PARAM-MCS_1",
+          "V21-PARAM-MCS_2",
+          "V21-PARAM-MCS_3",
+          "V21-PARAM-MCS_4",
+          "V21-PARAM-MCS_5",
+          "V21-PARAM-MCS_6",
+          "V21-PARAM-MCS_7",
+          "V21-PARAM-MCS_8",
+          "V21-PARAM-MCS_9",
+          "V21-PARAM-PRB_1",
+          "V21-PARAM-PRB_100",
+          "V21-PARAM-PRB_273",
+          "V21-PARAM-PRB_8",
+          "V21-PARAM-RX_1",
+          "V21-SMALL_TBS",
+          "V21-THREE-020",
+          "V21-THREE-022",
+          "V21-THREE-024",
+          "V21-THREE-025",
+          "V21-THREE-026",
+          "V21-THREE-027",
+          "V21-THREE-028"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-LARGE_HIGH_INFORMATION/runner/evidence/V21-LARGE_HIGH_INFORMATION.json",
+          "cases/V21-LARGE_LOW_RATE/runner/evidence/V21-LARGE_LOW_RATE.json",
+          "cases/V21-LARGE_NORMAL_QUANTIZATION/runner/evidence/V21-LARGE_NORMAL_QUANTIZATION.json",
+          "cases/V21-N_INFO_3824_ABOVE/runner/evidence/V21-N_INFO_3824_ABOVE.json",
+          "cases/V21-N_INFO_3824_BELOW/runner/evidence/V21-N_INFO_3824_BELOW.json",
+          "cases/V21-SMALL_TBS/runner/evidence/V21-SMALL_TBS.json",
+          "cases/V21-THREE-020/runner/evidence/V21-THREE-020.json",
+          "cases/V21-THREE-022/runner/evidence/V21-THREE-022.json",
+          "cases/V21-THREE-024/runner/evidence/V21-THREE-024.json",
+          "cases/V21-THREE-025/runner/evidence/V21-THREE-025.json",
+          "cases/V21-THREE-026/runner/evidence/V21-THREE-026.json",
+          "cases/V21-THREE-027/runner/evidence/V21-THREE-027.json",
+          "cases/V21-THREE-028/runner/evidence/V21-THREE-028.json",
+          "cases/V21-2WAY-000/runner/evidence/V21-2WAY-000.json",
+          "cases/V21-2WAY-001/runner/evidence/V21-2WAY-001.json",
+          "cases/V21-2WAY-002/runner/evidence/V21-2WAY-002.json",
+          "cases/V21-2WAY-003/runner/evidence/V21-2WAY-003.json",
+          "cases/V21-2WAY-004/runner/evidence/V21-2WAY-004.json",
+          "cases/V21-2WAY-007/runner/evidence/V21-2WAY-007.json",
+          "cases/V21-2WAY-008/runner/evidence/V21-2WAY-008.json",
+          "cases/V21-2WAY-009/runner/evidence/V21-2WAY-009.json",
+          "cases/V21-2WAY-010/runner/evidence/V21-2WAY-010.json",
+          "cases/V21-2WAY-011/runner/evidence/V21-2WAY-011.json",
+          "cases/V21-2WAY-012/runner/evidence/V21-2WAY-012.json",
+          "cases/V21-2WAY-013/runner/evidence/V21-2WAY-013.json",
+          "cases/V21-2WAY-014/runner/evidence/V21-2WAY-014.json",
+          "cases/V21-2WAY-015/runner/evidence/V21-2WAY-015.json",
+          "cases/V21-2WAY-017/runner/evidence/V21-2WAY-017.json",
+          "cases/V21-2WAY-018/runner/evidence/V21-2WAY-018.json",
+          "cases/V21-PARAM-DMRS_42/runner/evidence/V21-PARAM-DMRS_42.json",
+          "cases/V21-PARAM-MCS_0/runner/evidence/V21-PARAM-MCS_0.json",
+          "cases/V21-PARAM-MCS_1/runner/evidence/V21-PARAM-MCS_1.json",
+          "cases/V21-PARAM-MCS_2/runner/evidence/V21-PARAM-MCS_2.json",
+          "cases/V21-PARAM-MCS_3/runner/evidence/V21-PARAM-MCS_3.json",
+          "cases/V21-PARAM-MCS_4/runner/evidence/V21-PARAM-MCS_4.json",
+          "cases/V21-PARAM-MCS_5/runner/evidence/V21-PARAM-MCS_5.json",
+          "cases/V21-PARAM-MCS_6/runner/evidence/V21-PARAM-MCS_6.json",
+          "cases/V21-PARAM-MCS_7/runner/evidence/V21-PARAM-MCS_7.json",
+          "cases/V21-PARAM-MCS_8/runner/evidence/V21-PARAM-MCS_8.json",
+          "cases/V21-PARAM-MCS_9/runner/evidence/V21-PARAM-MCS_9.json",
+          "cases/V21-PARAM-PRB_1/runner/evidence/V21-PARAM-PRB_1.json",
+          "cases/V21-PARAM-PRB_100/runner/evidence/V21-PARAM-PRB_100.json",
+          "cases/V21-PARAM-PRB_273/runner/evidence/V21-PARAM-PRB_273.json",
+          "cases/V21-PARAM-PRB_8/runner/evidence/V21-PARAM-PRB_8.json",
+          "cases/V21-PARAM-RX_1/runner/evidence/V21-PARAM-RX_1.json"
+        ],
+        "oracle_checks": [
+          "payload_bit_comparison",
+          "tb_crc",
+          "output_shape"
+        ],
+        "pending_reason": null
+      }
+    ]
+  },
+  {
+    "requirement_id": "NR-PUSCH-MCS-TBS",
+    "description": "Qm, R and TBS agree with independently evaluated table and quantization",
+    "specification": "TS 38.214",
+    "version": "V17.13.0",
+    "clause": "§6.1.4.1–2, Table 5.1.3.1-1 and §5.1.3.2 as referenced from §6.1.4",
+    "test_objective": null,
+    "obligations": [
+      {
+        "obligation_id": "RULE-TBS-SMALL",
+        "category": "RULE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-001",
+          "V21-2WAY-002",
+          "V21-2WAY-007",
+          "V21-2WAY-008",
+          "V21-2WAY-011",
+          "V21-2WAY-013",
+          "V21-2WAY-014",
+          "V21-2WAY-015",
+          "V21-2WAY-018",
+          "V21-AWGN-HIGH",
+          "V21-AWGN-LOW",
+          "V21-AWGN-TRANSITION",
+          "V21-N_INFO_3824_BELOW",
+          "V21-PARAM-DMRS_42",
+          "V21-PARAM-MCS_0",
+          "V21-PARAM-MCS_1",
+          "V21-PARAM-MCS_2",
+          "V21-PARAM-MCS_3",
+          "V21-PARAM-MCS_4",
+          "V21-PARAM-MCS_5",
+          "V21-PARAM-MCS_6",
+          "V21-PARAM-PRB_1",
+          "V21-PARAM-PRB_8",
+          "V21-PARAM-RX_1",
+          "V21-SMALL_TBS",
+          "V21-THREE-020",
+          "V21-THREE-026",
+          "V21-THREE-027",
+          "V21-THREE-028"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-N_INFO_3824_BELOW/runner/evidence/V21-N_INFO_3824_BELOW.json",
+          "cases/V21-SMALL_TBS/runner/evidence/V21-SMALL_TBS.json",
+          "cases/V21-AWGN-HIGH/runner/evidence/V21-AWGN-HIGH.json",
+          "cases/V21-AWGN-LOW/runner/evidence/V21-AWGN-LOW.json",
+          "cases/V21-AWGN-TRANSITION/runner/evidence/V21-AWGN-TRANSITION.json",
+          "cases/V21-THREE-020/runner/evidence/V21-THREE-020.json",
+          "cases/V21-THREE-026/runner/evidence/V21-THREE-026.json",
+          "cases/V21-THREE-027/runner/evidence/V21-THREE-027.json",
+          "cases/V21-THREE-028/runner/evidence/V21-THREE-028.json",
+          "cases/V21-2WAY-001/runner/evidence/V21-2WAY-001.json",
+          "cases/V21-2WAY-002/runner/evidence/V21-2WAY-002.json",
+          "cases/V21-2WAY-007/runner/evidence/V21-2WAY-007.json",
+          "cases/V21-2WAY-008/runner/evidence/V21-2WAY-008.json",
+          "cases/V21-2WAY-011/runner/evidence/V21-2WAY-011.json",
+          "cases/V21-2WAY-013/runner/evidence/V21-2WAY-013.json",
+          "cases/V21-2WAY-014/runner/evidence/V21-2WAY-014.json",
+          "cases/V21-2WAY-015/runner/evidence/V21-2WAY-015.json",
+          "cases/V21-2WAY-018/runner/evidence/V21-2WAY-018.json",
+          "cases/V21-PARAM-DMRS_42/runner/evidence/V21-PARAM-DMRS_42.json",
+          "cases/V21-PARAM-MCS_0/runner/evidence/V21-PARAM-MCS_0.json",
+          "cases/V21-PARAM-MCS_1/runner/evidence/V21-PARAM-MCS_1.json",
+          "cases/V21-PARAM-MCS_2/runner/evidence/V21-PARAM-MCS_2.json",
+          "cases/V21-PARAM-MCS_3/runner/evidence/V21-PARAM-MCS_3.json",
+          "cases/V21-PARAM-MCS_4/runner/evidence/V21-PARAM-MCS_4.json",
+          "cases/V21-PARAM-MCS_5/runner/evidence/V21-PARAM-MCS_5.json",
+          "cases/V21-PARAM-MCS_6/runner/evidence/V21-PARAM-MCS_6.json",
+          "cases/V21-PARAM-PRB_1/runner/evidence/V21-PARAM-PRB_1.json",
+          "cases/V21-PARAM-PRB_8/runner/evidence/V21-PARAM-PRB_8.json",
+          "cases/V21-PARAM-RX_1/runner/evidence/V21-PARAM-RX_1.json"
+        ],
+        "oracle_checks": [
+          "independent_tbs",
+          "sdk_mcs_rate_tbs_agreement",
+          "payload_crc"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "RULE-TBS-LARGE-LOW-RATE",
+        "category": "RULE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-000",
+          "V21-2WAY-004",
+          "V21-2WAY-009",
+          "V21-LARGE_LOW_RATE",
+          "V21-N_INFO_3824_ABOVE",
+          "V21-THREE-025"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-LARGE_LOW_RATE/runner/evidence/V21-LARGE_LOW_RATE.json",
+          "cases/V21-N_INFO_3824_ABOVE/runner/evidence/V21-N_INFO_3824_ABOVE.json",
+          "cases/V21-THREE-025/runner/evidence/V21-THREE-025.json",
+          "cases/V21-2WAY-000/runner/evidence/V21-2WAY-000.json",
+          "cases/V21-2WAY-004/runner/evidence/V21-2WAY-004.json",
+          "cases/V21-2WAY-009/runner/evidence/V21-2WAY-009.json"
+        ],
+        "oracle_checks": [
+          "independent_tbs",
+          "sdk_mcs_rate_tbs_agreement",
+          "payload_crc"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "RULE-TBS-LARGE-NORMAL",
+        "category": "RULE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-017",
+          "V21-LARGE_NORMAL_QUANTIZATION",
+          "V21-PARAM-MCS_7",
+          "V21-PARAM-MCS_8",
+          "V21-PARAM-MCS_9",
+          "V21-PARAM-PRB_100"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-LARGE_NORMAL_QUANTIZATION/runner/evidence/V21-LARGE_NORMAL_QUANTIZATION.json",
+          "cases/V21-2WAY-017/runner/evidence/V21-2WAY-017.json",
+          "cases/V21-PARAM-MCS_7/runner/evidence/V21-PARAM-MCS_7.json",
+          "cases/V21-PARAM-MCS_8/runner/evidence/V21-PARAM-MCS_8.json",
+          "cases/V21-PARAM-MCS_9/runner/evidence/V21-PARAM-MCS_9.json",
+          "cases/V21-PARAM-PRB_100/runner/evidence/V21-PARAM-PRB_100.json"
+        ],
+        "oracle_checks": [
+          "independent_tbs",
+          "sdk_mcs_rate_tbs_agreement",
+          "payload_crc"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "RULE-TBS-LARGE-HIGH-INFO",
+        "category": "RULE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-003",
+          "V21-2WAY-010",
+          "V21-2WAY-012",
+          "V21-LARGE_HIGH_INFORMATION",
+          "V21-PARAM-PRB_273",
+          "V21-THREE-022",
+          "V21-THREE-024"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-LARGE_HIGH_INFORMATION/runner/evidence/V21-LARGE_HIGH_INFORMATION.json",
+          "cases/V21-THREE-022/runner/evidence/V21-THREE-022.json",
+          "cases/V21-THREE-024/runner/evidence/V21-THREE-024.json",
+          "cases/V21-2WAY-003/runner/evidence/V21-2WAY-003.json",
+          "cases/V21-2WAY-010/runner/evidence/V21-2WAY-010.json",
+          "cases/V21-2WAY-012/runner/evidence/V21-2WAY-012.json",
+          "cases/V21-PARAM-PRB_273/runner/evidence/V21-PARAM-PRB_273.json"
+        ],
+        "oracle_checks": [
+          "independent_tbs",
+          "sdk_mcs_rate_tbs_agreement",
+          "payload_crc"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "RULE-TBS-QUANTIZATION",
+        "category": "RULE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-000",
+          "V21-2WAY-003",
+          "V21-2WAY-004",
+          "V21-2WAY-009",
+          "V21-2WAY-010",
+          "V21-2WAY-012",
+          "V21-2WAY-017",
+          "V21-LARGE_HIGH_INFORMATION",
+          "V21-LARGE_LOW_RATE",
+          "V21-LARGE_NORMAL_QUANTIZATION",
+          "V21-N_INFO_3824_ABOVE",
+          "V21-PARAM-MCS_7",
+          "V21-PARAM-MCS_8",
+          "V21-PARAM-MCS_9",
+          "V21-PARAM-PRB_100",
+          "V21-PARAM-PRB_273",
+          "V21-THREE-022",
+          "V21-THREE-024",
+          "V21-THREE-025"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-LARGE_HIGH_INFORMATION/runner/evidence/V21-LARGE_HIGH_INFORMATION.json",
+          "cases/V21-LARGE_LOW_RATE/runner/evidence/V21-LARGE_LOW_RATE.json",
+          "cases/V21-LARGE_NORMAL_QUANTIZATION/runner/evidence/V21-LARGE_NORMAL_QUANTIZATION.json",
+          "cases/V21-N_INFO_3824_ABOVE/runner/evidence/V21-N_INFO_3824_ABOVE.json",
+          "cases/V21-THREE-022/runner/evidence/V21-THREE-022.json",
+          "cases/V21-THREE-024/runner/evidence/V21-THREE-024.json",
+          "cases/V21-THREE-025/runner/evidence/V21-THREE-025.json",
+          "cases/V21-2WAY-000/runner/evidence/V21-2WAY-000.json",
+          "cases/V21-2WAY-003/runner/evidence/V21-2WAY-003.json",
+          "cases/V21-2WAY-004/runner/evidence/V21-2WAY-004.json",
+          "cases/V21-2WAY-009/runner/evidence/V21-2WAY-009.json",
+          "cases/V21-2WAY-010/runner/evidence/V21-2WAY-010.json",
+          "cases/V21-2WAY-012/runner/evidence/V21-2WAY-012.json",
+          "cases/V21-2WAY-017/runner/evidence/V21-2WAY-017.json",
+          "cases/V21-PARAM-MCS_7/runner/evidence/V21-PARAM-MCS_7.json",
+          "cases/V21-PARAM-MCS_8/runner/evidence/V21-PARAM-MCS_8.json",
+          "cases/V21-PARAM-MCS_9/runner/evidence/V21-PARAM-MCS_9.json",
+          "cases/V21-PARAM-PRB_100/runner/evidence/V21-PARAM-PRB_100.json",
+          "cases/V21-PARAM-PRB_273/runner/evidence/V21-PARAM-PRB_273.json"
+        ],
+        "oracle_checks": [
+          "independent_tbs",
+          "sdk_mcs_rate_tbs_agreement",
+          "payload_crc"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "RULE-NINFO-3824-BELOW",
+        "category": "RULE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-001",
+          "V21-2WAY-002",
+          "V21-2WAY-007",
+          "V21-2WAY-008",
+          "V21-2WAY-011",
+          "V21-2WAY-013",
+          "V21-2WAY-014",
+          "V21-2WAY-015",
+          "V21-2WAY-018",
+          "V21-AWGN-HIGH",
+          "V21-AWGN-LOW",
+          "V21-AWGN-TRANSITION",
+          "V21-N_INFO_3824_BELOW",
+          "V21-PARAM-DMRS_42",
+          "V21-PARAM-MCS_0",
+          "V21-PARAM-MCS_1",
+          "V21-PARAM-MCS_2",
+          "V21-PARAM-MCS_3",
+          "V21-PARAM-MCS_4",
+          "V21-PARAM-MCS_5",
+          "V21-PARAM-MCS_6",
+          "V21-PARAM-PRB_1",
+          "V21-PARAM-PRB_8",
+          "V21-PARAM-RX_1",
+          "V21-SMALL_TBS",
+          "V21-THREE-020",
+          "V21-THREE-026",
+          "V21-THREE-027",
+          "V21-THREE-028"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-N_INFO_3824_BELOW/runner/evidence/V21-N_INFO_3824_BELOW.json",
+          "cases/V21-SMALL_TBS/runner/evidence/V21-SMALL_TBS.json",
+          "cases/V21-AWGN-HIGH/runner/evidence/V21-AWGN-HIGH.json",
+          "cases/V21-AWGN-LOW/runner/evidence/V21-AWGN-LOW.json",
+          "cases/V21-AWGN-TRANSITION/runner/evidence/V21-AWGN-TRANSITION.json",
+          "cases/V21-THREE-020/runner/evidence/V21-THREE-020.json",
+          "cases/V21-THREE-026/runner/evidence/V21-THREE-026.json",
+          "cases/V21-THREE-027/runner/evidence/V21-THREE-027.json",
+          "cases/V21-THREE-028/runner/evidence/V21-THREE-028.json",
+          "cases/V21-2WAY-001/runner/evidence/V21-2WAY-001.json",
+          "cases/V21-2WAY-002/runner/evidence/V21-2WAY-002.json",
+          "cases/V21-2WAY-007/runner/evidence/V21-2WAY-007.json",
+          "cases/V21-2WAY-008/runner/evidence/V21-2WAY-008.json",
+          "cases/V21-2WAY-011/runner/evidence/V21-2WAY-011.json",
+          "cases/V21-2WAY-013/runner/evidence/V21-2WAY-013.json",
+          "cases/V21-2WAY-014/runner/evidence/V21-2WAY-014.json",
+          "cases/V21-2WAY-015/runner/evidence/V21-2WAY-015.json",
+          "cases/V21-2WAY-018/runner/evidence/V21-2WAY-018.json",
+          "cases/V21-PARAM-DMRS_42/runner/evidence/V21-PARAM-DMRS_42.json",
+          "cases/V21-PARAM-MCS_0/runner/evidence/V21-PARAM-MCS_0.json",
+          "cases/V21-PARAM-MCS_1/runner/evidence/V21-PARAM-MCS_1.json",
+          "cases/V21-PARAM-MCS_2/runner/evidence/V21-PARAM-MCS_2.json",
+          "cases/V21-PARAM-MCS_3/runner/evidence/V21-PARAM-MCS_3.json",
+          "cases/V21-PARAM-MCS_4/runner/evidence/V21-PARAM-MCS_4.json",
+          "cases/V21-PARAM-MCS_5/runner/evidence/V21-PARAM-MCS_5.json",
+          "cases/V21-PARAM-MCS_6/runner/evidence/V21-PARAM-MCS_6.json",
+          "cases/V21-PARAM-PRB_1/runner/evidence/V21-PARAM-PRB_1.json",
+          "cases/V21-PARAM-PRB_8/runner/evidence/V21-PARAM-PRB_8.json",
+          "cases/V21-PARAM-RX_1/runner/evidence/V21-PARAM-RX_1.json"
+        ],
+        "oracle_checks": [
+          "independent_tbs",
+          "sdk_mcs_rate_tbs_agreement",
+          "payload_crc"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "RULE-NINFO-3824-ABOVE",
+        "category": "RULE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-000",
+          "V21-2WAY-003",
+          "V21-2WAY-004",
+          "V21-2WAY-009",
+          "V21-2WAY-010",
+          "V21-2WAY-012",
+          "V21-2WAY-017",
+          "V21-LARGE_HIGH_INFORMATION",
+          "V21-LARGE_LOW_RATE",
+          "V21-LARGE_NORMAL_QUANTIZATION",
+          "V21-N_INFO_3824_ABOVE",
+          "V21-PARAM-MCS_7",
+          "V21-PARAM-MCS_8",
+          "V21-PARAM-MCS_9",
+          "V21-PARAM-PRB_100",
+          "V21-PARAM-PRB_273",
+          "V21-THREE-022",
+          "V21-THREE-024",
+          "V21-THREE-025"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-LARGE_HIGH_INFORMATION/runner/evidence/V21-LARGE_HIGH_INFORMATION.json",
+          "cases/V21-LARGE_LOW_RATE/runner/evidence/V21-LARGE_LOW_RATE.json",
+          "cases/V21-LARGE_NORMAL_QUANTIZATION/runner/evidence/V21-LARGE_NORMAL_QUANTIZATION.json",
+          "cases/V21-N_INFO_3824_ABOVE/runner/evidence/V21-N_INFO_3824_ABOVE.json",
+          "cases/V21-THREE-022/runner/evidence/V21-THREE-022.json",
+          "cases/V21-THREE-024/runner/evidence/V21-THREE-024.json",
+          "cases/V21-THREE-025/runner/evidence/V21-THREE-025.json",
+          "cases/V21-2WAY-000/runner/evidence/V21-2WAY-000.json",
+          "cases/V21-2WAY-003/runner/evidence/V21-2WAY-003.json",
+          "cases/V21-2WAY-004/runner/evidence/V21-2WAY-004.json",
+          "cases/V21-2WAY-009/runner/evidence/V21-2WAY-009.json",
+          "cases/V21-2WAY-010/runner/evidence/V21-2WAY-010.json",
+          "cases/V21-2WAY-012/runner/evidence/V21-2WAY-012.json",
+          "cases/V21-2WAY-017/runner/evidence/V21-2WAY-017.json",
+          "cases/V21-PARAM-MCS_7/runner/evidence/V21-PARAM-MCS_7.json",
+          "cases/V21-PARAM-MCS_8/runner/evidence/V21-PARAM-MCS_8.json",
+          "cases/V21-PARAM-MCS_9/runner/evidence/V21-PARAM-MCS_9.json",
+          "cases/V21-PARAM-PRB_100/runner/evidence/V21-PARAM-PRB_100.json",
+          "cases/V21-PARAM-PRB_273/runner/evidence/V21-PARAM-PRB_273.json"
+        ],
+        "oracle_checks": [
+          "independent_tbs",
+          "sdk_mcs_rate_tbs_agreement",
+          "payload_crc"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "MCS-VALUES-0",
+        "category": "PARAMETER",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-004",
+          "V21-2WAY-011",
+          "V21-2WAY-013",
+          "V21-LARGE_LOW_RATE",
+          "V21-PARAM-MCS_0",
+          "V21-SMALL_TBS",
+          "V21-THREE-025",
+          "V21-THREE-027",
+          "V21-THREE-028"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-LARGE_LOW_RATE/runner/evidence/V21-LARGE_LOW_RATE.json",
+          "cases/V21-SMALL_TBS/runner/evidence/V21-SMALL_TBS.json",
+          "cases/V21-THREE-025/runner/evidence/V21-THREE-025.json",
+          "cases/V21-THREE-027/runner/evidence/V21-THREE-027.json",
+          "cases/V21-THREE-028/runner/evidence/V21-THREE-028.json",
+          "cases/V21-2WAY-004/runner/evidence/V21-2WAY-004.json",
+          "cases/V21-2WAY-011/runner/evidence/V21-2WAY-011.json",
+          "cases/V21-2WAY-013/runner/evidence/V21-2WAY-013.json",
+          "cases/V21-PARAM-MCS_0/runner/evidence/V21-PARAM-MCS_0.json"
+        ],
+        "oracle_checks": [
+          "sdk_mcs_rate_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "MCS-VALUES-1",
+        "category": "PARAMETER",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-PARAM-MCS_1"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-PARAM-MCS_1/runner/evidence/V21-PARAM-MCS_1.json"
+        ],
+        "oracle_checks": [
+          "sdk_mcs_rate_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "MCS-VALUES-2",
+        "category": "PARAMETER",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-000",
+          "V21-2WAY-007",
+          "V21-2WAY-009",
+          "V21-2WAY-014",
+          "V21-2WAY-015",
+          "V21-N_INFO_3824_ABOVE",
+          "V21-PARAM-MCS_2"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-N_INFO_3824_ABOVE/runner/evidence/V21-N_INFO_3824_ABOVE.json",
+          "cases/V21-2WAY-000/runner/evidence/V21-2WAY-000.json",
+          "cases/V21-2WAY-007/runner/evidence/V21-2WAY-007.json",
+          "cases/V21-2WAY-009/runner/evidence/V21-2WAY-009.json",
+          "cases/V21-2WAY-014/runner/evidence/V21-2WAY-014.json",
+          "cases/V21-2WAY-015/runner/evidence/V21-2WAY-015.json",
+          "cases/V21-PARAM-MCS_2/runner/evidence/V21-PARAM-MCS_2.json"
+        ],
+        "oracle_checks": [
+          "sdk_mcs_rate_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "MCS-VALUES-3",
+        "category": "PARAMETER",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-PARAM-MCS_3"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-PARAM-MCS_3/runner/evidence/V21-PARAM-MCS_3.json"
+        ],
+        "oracle_checks": [
+          "sdk_mcs_rate_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "MCS-VALUES-4",
+        "category": "PARAMETER",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-002",
+          "V21-2WAY-008",
+          "V21-2WAY-010",
+          "V21-AWGN-HIGH",
+          "V21-AWGN-LOW",
+          "V21-AWGN-TRANSITION",
+          "V21-LARGE_HIGH_INFORMATION",
+          "V21-LARGE_NORMAL_QUANTIZATION",
+          "V21-PARAM-DMRS_42",
+          "V21-PARAM-MCS_4",
+          "V21-PARAM-PRB_1",
+          "V21-PARAM-PRB_100",
+          "V21-PARAM-PRB_273",
+          "V21-PARAM-PRB_8",
+          "V21-PARAM-RX_1",
+          "V21-THREE-020",
+          "V21-THREE-024"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-LARGE_HIGH_INFORMATION/runner/evidence/V21-LARGE_HIGH_INFORMATION.json",
+          "cases/V21-LARGE_NORMAL_QUANTIZATION/runner/evidence/V21-LARGE_NORMAL_QUANTIZATION.json",
+          "cases/V21-AWGN-HIGH/runner/evidence/V21-AWGN-HIGH.json",
+          "cases/V21-AWGN-LOW/runner/evidence/V21-AWGN-LOW.json",
+          "cases/V21-AWGN-TRANSITION/runner/evidence/V21-AWGN-TRANSITION.json",
+          "cases/V21-THREE-020/runner/evidence/V21-THREE-020.json",
+          "cases/V21-THREE-024/runner/evidence/V21-THREE-024.json",
+          "cases/V21-2WAY-002/runner/evidence/V21-2WAY-002.json",
+          "cases/V21-2WAY-008/runner/evidence/V21-2WAY-008.json",
+          "cases/V21-2WAY-010/runner/evidence/V21-2WAY-010.json",
+          "cases/V21-PARAM-DMRS_42/runner/evidence/V21-PARAM-DMRS_42.json",
+          "cases/V21-PARAM-MCS_4/runner/evidence/V21-PARAM-MCS_4.json",
+          "cases/V21-PARAM-PRB_1/runner/evidence/V21-PARAM-PRB_1.json",
+          "cases/V21-PARAM-PRB_100/runner/evidence/V21-PARAM-PRB_100.json",
+          "cases/V21-PARAM-PRB_273/runner/evidence/V21-PARAM-PRB_273.json",
+          "cases/V21-PARAM-PRB_8/runner/evidence/V21-PARAM-PRB_8.json",
+          "cases/V21-PARAM-RX_1/runner/evidence/V21-PARAM-RX_1.json"
+        ],
+        "oracle_checks": [
+          "sdk_mcs_rate_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "MCS-VALUES-5",
+        "category": "PARAMETER",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-PARAM-MCS_5"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-PARAM-MCS_5/runner/evidence/V21-PARAM-MCS_5.json"
+        ],
+        "oracle_checks": [
+          "sdk_mcs_rate_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "MCS-VALUES-6",
+        "category": "PARAMETER",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-N_INFO_3824_BELOW",
+          "V21-PARAM-MCS_6"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-N_INFO_3824_BELOW/runner/evidence/V21-N_INFO_3824_BELOW.json",
+          "cases/V21-PARAM-MCS_6/runner/evidence/V21-PARAM-MCS_6.json"
+        ],
+        "oracle_checks": [
+          "sdk_mcs_rate_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "MCS-VALUES-7",
+        "category": "PARAMETER",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-PARAM-MCS_7"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-PARAM-MCS_7/runner/evidence/V21-PARAM-MCS_7.json"
+        ],
+        "oracle_checks": [
+          "sdk_mcs_rate_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "MCS-VALUES-8",
+        "category": "PARAMETER",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-PARAM-MCS_8"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-PARAM-MCS_8/runner/evidence/V21-PARAM-MCS_8.json"
+        ],
+        "oracle_checks": [
+          "sdk_mcs_rate_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "MCS-VALUES-9",
+        "category": "PARAMETER",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-001",
+          "V21-2WAY-003",
+          "V21-2WAY-012",
+          "V21-2WAY-017",
+          "V21-2WAY-018",
+          "V21-PARAM-MCS_9",
+          "V21-THREE-022",
+          "V21-THREE-026"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-022/runner/evidence/V21-THREE-022.json",
+          "cases/V21-THREE-026/runner/evidence/V21-THREE-026.json",
+          "cases/V21-2WAY-001/runner/evidence/V21-2WAY-001.json",
+          "cases/V21-2WAY-003/runner/evidence/V21-2WAY-003.json",
+          "cases/V21-2WAY-012/runner/evidence/V21-2WAY-012.json",
+          "cases/V21-2WAY-017/runner/evidence/V21-2WAY-017.json",
+          "cases/V21-2WAY-018/runner/evidence/V21-2WAY-018.json",
+          "cases/V21-PARAM-MCS_9/runner/evidence/V21-PARAM-MCS_9.json"
+        ],
+        "oracle_checks": [
+          "sdk_mcs_rate_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-0__num_prbs-1",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-SMALL_TBS"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-SMALL_TBS/runner/evidence/V21-SMALL_TBS.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-0__num_prbs-8",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-013",
+          "V21-THREE-027"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-027/runner/evidence/V21-THREE-027.json",
+          "cases/V21-2WAY-013/runner/evidence/V21-2WAY-013.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-0__num_prbs-32",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-PARAM-MCS_0",
+          "V21-THREE-028"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-028/runner/evidence/V21-THREE-028.json",
+          "cases/V21-PARAM-MCS_0/runner/evidence/V21-PARAM-MCS_0.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-0__num_prbs-100",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-011"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-011/runner/evidence/V21-2WAY-011.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-0__num_prbs-273",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-004",
+          "V21-THREE-025"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-025/runner/evidence/V21-THREE-025.json",
+          "cases/V21-2WAY-004/runner/evidence/V21-2WAY-004.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-2__num_prbs-1",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-014"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-014/runner/evidence/V21-2WAY-014.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-2__num_prbs-8",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-007"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-007/runner/evidence/V21-2WAY-007.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-2__num_prbs-32",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-015",
+          "V21-PARAM-MCS_2"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-015/runner/evidence/V21-2WAY-015.json",
+          "cases/V21-PARAM-MCS_2/runner/evidence/V21-PARAM-MCS_2.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-2__num_prbs-100",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-009"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-009/runner/evidence/V21-2WAY-009.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-2__num_prbs-273",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-000"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-000/runner/evidence/V21-2WAY-000.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-4__num_prbs-1",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-008",
+          "V21-PARAM-PRB_1"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-008/runner/evidence/V21-2WAY-008.json",
+          "cases/V21-PARAM-PRB_1/runner/evidence/V21-PARAM-PRB_1.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-4__num_prbs-8",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-PARAM-PRB_8",
+          "V21-THREE-020"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-020/runner/evidence/V21-THREE-020.json",
+          "cases/V21-PARAM-PRB_8/runner/evidence/V21-PARAM-PRB_8.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-4__num_prbs-32",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-002",
+          "V21-AWGN-HIGH",
+          "V21-AWGN-LOW",
+          "V21-AWGN-TRANSITION",
+          "V21-PARAM-DMRS_42",
+          "V21-PARAM-MCS_4",
+          "V21-PARAM-RX_1"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-AWGN-HIGH/runner/evidence/V21-AWGN-HIGH.json",
+          "cases/V21-AWGN-LOW/runner/evidence/V21-AWGN-LOW.json",
+          "cases/V21-AWGN-TRANSITION/runner/evidence/V21-AWGN-TRANSITION.json",
+          "cases/V21-2WAY-002/runner/evidence/V21-2WAY-002.json",
+          "cases/V21-PARAM-DMRS_42/runner/evidence/V21-PARAM-DMRS_42.json",
+          "cases/V21-PARAM-MCS_4/runner/evidence/V21-PARAM-MCS_4.json",
+          "cases/V21-PARAM-RX_1/runner/evidence/V21-PARAM-RX_1.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-4__num_prbs-100",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-PARAM-PRB_100"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-PARAM-PRB_100/runner/evidence/V21-PARAM-PRB_100.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-4__num_prbs-273",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-010",
+          "V21-PARAM-PRB_273",
+          "V21-THREE-024"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-024/runner/evidence/V21-THREE-024.json",
+          "cases/V21-2WAY-010/runner/evidence/V21-2WAY-010.json",
+          "cases/V21-PARAM-PRB_273/runner/evidence/V21-PARAM-PRB_273.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-9__num_prbs-1",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-001"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-001/runner/evidence/V21-2WAY-001.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-9__num_prbs-8",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-018",
+          "V21-THREE-026"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-026/runner/evidence/V21-THREE-026.json",
+          "cases/V21-2WAY-018/runner/evidence/V21-2WAY-018.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-9__num_prbs-32",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-017",
+          "V21-PARAM-MCS_9"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-017/runner/evidence/V21-2WAY-017.json",
+          "cases/V21-PARAM-MCS_9/runner/evidence/V21-PARAM-MCS_9.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-9__num_prbs-100",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-003"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-003/runner/evidence/V21-2WAY-003.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-9__num_prbs-273",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-012",
+          "V21-THREE-022"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-022/runner/evidence/V21-THREE-022.json",
+          "cases/V21-2WAY-012/runner/evidence/V21-2WAY-012.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-0__dmrs_id-41",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-011",
+          "V21-2WAY-013",
+          "V21-LARGE_LOW_RATE",
+          "V21-PARAM-MCS_0",
+          "V21-SMALL_TBS",
+          "V21-THREE-025"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-LARGE_LOW_RATE/runner/evidence/V21-LARGE_LOW_RATE.json",
+          "cases/V21-SMALL_TBS/runner/evidence/V21-SMALL_TBS.json",
+          "cases/V21-THREE-025/runner/evidence/V21-THREE-025.json",
+          "cases/V21-2WAY-011/runner/evidence/V21-2WAY-011.json",
+          "cases/V21-2WAY-013/runner/evidence/V21-2WAY-013.json",
+          "cases/V21-PARAM-MCS_0/runner/evidence/V21-PARAM-MCS_0.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-0__dmrs_id-42",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-004",
+          "V21-THREE-027",
+          "V21-THREE-028"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-027/runner/evidence/V21-THREE-027.json",
+          "cases/V21-THREE-028/runner/evidence/V21-THREE-028.json",
+          "cases/V21-2WAY-004/runner/evidence/V21-2WAY-004.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-2__dmrs_id-41",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-000",
+          "V21-2WAY-015",
+          "V21-N_INFO_3824_ABOVE",
+          "V21-PARAM-MCS_2"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-N_INFO_3824_ABOVE/runner/evidence/V21-N_INFO_3824_ABOVE.json",
+          "cases/V21-2WAY-000/runner/evidence/V21-2WAY-000.json",
+          "cases/V21-2WAY-015/runner/evidence/V21-2WAY-015.json",
+          "cases/V21-PARAM-MCS_2/runner/evidence/V21-PARAM-MCS_2.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-2__dmrs_id-42",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-007",
+          "V21-2WAY-009",
+          "V21-2WAY-014"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-007/runner/evidence/V21-2WAY-007.json",
+          "cases/V21-2WAY-009/runner/evidence/V21-2WAY-009.json",
+          "cases/V21-2WAY-014/runner/evidence/V21-2WAY-014.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-4__dmrs_id-41",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-008",
+          "V21-2WAY-010",
+          "V21-AWGN-HIGH",
+          "V21-AWGN-LOW",
+          "V21-AWGN-TRANSITION",
+          "V21-LARGE_HIGH_INFORMATION",
+          "V21-LARGE_NORMAL_QUANTIZATION",
+          "V21-PARAM-MCS_4",
+          "V21-PARAM-PRB_1",
+          "V21-PARAM-PRB_100",
+          "V21-PARAM-PRB_273",
+          "V21-PARAM-PRB_8",
+          "V21-PARAM-RX_1"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-LARGE_HIGH_INFORMATION/runner/evidence/V21-LARGE_HIGH_INFORMATION.json",
+          "cases/V21-LARGE_NORMAL_QUANTIZATION/runner/evidence/V21-LARGE_NORMAL_QUANTIZATION.json",
+          "cases/V21-AWGN-HIGH/runner/evidence/V21-AWGN-HIGH.json",
+          "cases/V21-AWGN-LOW/runner/evidence/V21-AWGN-LOW.json",
+          "cases/V21-AWGN-TRANSITION/runner/evidence/V21-AWGN-TRANSITION.json",
+          "cases/V21-2WAY-008/runner/evidence/V21-2WAY-008.json",
+          "cases/V21-2WAY-010/runner/evidence/V21-2WAY-010.json",
+          "cases/V21-PARAM-MCS_4/runner/evidence/V21-PARAM-MCS_4.json",
+          "cases/V21-PARAM-PRB_1/runner/evidence/V21-PARAM-PRB_1.json",
+          "cases/V21-PARAM-PRB_100/runner/evidence/V21-PARAM-PRB_100.json",
+          "cases/V21-PARAM-PRB_273/runner/evidence/V21-PARAM-PRB_273.json",
+          "cases/V21-PARAM-PRB_8/runner/evidence/V21-PARAM-PRB_8.json",
+          "cases/V21-PARAM-RX_1/runner/evidence/V21-PARAM-RX_1.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-4__dmrs_id-42",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-002",
+          "V21-PARAM-DMRS_42",
+          "V21-THREE-020",
+          "V21-THREE-024"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-020/runner/evidence/V21-THREE-020.json",
+          "cases/V21-THREE-024/runner/evidence/V21-THREE-024.json",
+          "cases/V21-2WAY-002/runner/evidence/V21-2WAY-002.json",
+          "cases/V21-PARAM-DMRS_42/runner/evidence/V21-PARAM-DMRS_42.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-9__dmrs_id-41",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-003",
+          "V21-PARAM-MCS_9",
+          "V21-THREE-022",
+          "V21-THREE-026"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-022/runner/evidence/V21-THREE-022.json",
+          "cases/V21-THREE-026/runner/evidence/V21-THREE-026.json",
+          "cases/V21-2WAY-003/runner/evidence/V21-2WAY-003.json",
+          "cases/V21-PARAM-MCS_9/runner/evidence/V21-PARAM-MCS_9.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-9__dmrs_id-42",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-001",
+          "V21-2WAY-012",
+          "V21-2WAY-017",
+          "V21-2WAY-018"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-001/runner/evidence/V21-2WAY-001.json",
+          "cases/V21-2WAY-012/runner/evidence/V21-2WAY-012.json",
+          "cases/V21-2WAY-017/runner/evidence/V21-2WAY-017.json",
+          "cases/V21-2WAY-018/runner/evidence/V21-2WAY-018.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-0__num_rx_ant-1",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-004",
+          "V21-2WAY-013",
+          "V21-THREE-027",
+          "V21-THREE-028"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-027/runner/evidence/V21-THREE-027.json",
+          "cases/V21-THREE-028/runner/evidence/V21-THREE-028.json",
+          "cases/V21-2WAY-004/runner/evidence/V21-2WAY-004.json",
+          "cases/V21-2WAY-013/runner/evidence/V21-2WAY-013.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-0__num_rx_ant-2",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-011",
+          "V21-LARGE_LOW_RATE",
+          "V21-PARAM-MCS_0",
+          "V21-SMALL_TBS",
+          "V21-THREE-025"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-LARGE_LOW_RATE/runner/evidence/V21-LARGE_LOW_RATE.json",
+          "cases/V21-SMALL_TBS/runner/evidence/V21-SMALL_TBS.json",
+          "cases/V21-THREE-025/runner/evidence/V21-THREE-025.json",
+          "cases/V21-2WAY-011/runner/evidence/V21-2WAY-011.json",
+          "cases/V21-PARAM-MCS_0/runner/evidence/V21-PARAM-MCS_0.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-2__num_rx_ant-1",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-007",
+          "V21-2WAY-014",
+          "V21-2WAY-015"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-007/runner/evidence/V21-2WAY-007.json",
+          "cases/V21-2WAY-014/runner/evidence/V21-2WAY-014.json",
+          "cases/V21-2WAY-015/runner/evidence/V21-2WAY-015.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-2__num_rx_ant-2",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-000",
+          "V21-2WAY-009",
+          "V21-N_INFO_3824_ABOVE",
+          "V21-PARAM-MCS_2"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-N_INFO_3824_ABOVE/runner/evidence/V21-N_INFO_3824_ABOVE.json",
+          "cases/V21-2WAY-000/runner/evidence/V21-2WAY-000.json",
+          "cases/V21-2WAY-009/runner/evidence/V21-2WAY-009.json",
+          "cases/V21-PARAM-MCS_2/runner/evidence/V21-PARAM-MCS_2.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-4__num_rx_ant-1",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-002",
+          "V21-2WAY-008",
+          "V21-2WAY-010",
+          "V21-PARAM-RX_1",
+          "V21-THREE-024"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-024/runner/evidence/V21-THREE-024.json",
+          "cases/V21-2WAY-002/runner/evidence/V21-2WAY-002.json",
+          "cases/V21-2WAY-008/runner/evidence/V21-2WAY-008.json",
+          "cases/V21-2WAY-010/runner/evidence/V21-2WAY-010.json",
+          "cases/V21-PARAM-RX_1/runner/evidence/V21-PARAM-RX_1.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-4__num_rx_ant-2",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-AWGN-HIGH",
+          "V21-AWGN-LOW",
+          "V21-AWGN-TRANSITION",
+          "V21-LARGE_HIGH_INFORMATION",
+          "V21-LARGE_NORMAL_QUANTIZATION",
+          "V21-PARAM-DMRS_42",
+          "V21-PARAM-MCS_4",
+          "V21-PARAM-PRB_1",
+          "V21-PARAM-PRB_100",
+          "V21-PARAM-PRB_273",
+          "V21-PARAM-PRB_8",
+          "V21-THREE-020"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-LARGE_HIGH_INFORMATION/runner/evidence/V21-LARGE_HIGH_INFORMATION.json",
+          "cases/V21-LARGE_NORMAL_QUANTIZATION/runner/evidence/V21-LARGE_NORMAL_QUANTIZATION.json",
+          "cases/V21-AWGN-HIGH/runner/evidence/V21-AWGN-HIGH.json",
+          "cases/V21-AWGN-LOW/runner/evidence/V21-AWGN-LOW.json",
+          "cases/V21-AWGN-TRANSITION/runner/evidence/V21-AWGN-TRANSITION.json",
+          "cases/V21-THREE-020/runner/evidence/V21-THREE-020.json",
+          "cases/V21-PARAM-DMRS_42/runner/evidence/V21-PARAM-DMRS_42.json",
+          "cases/V21-PARAM-MCS_4/runner/evidence/V21-PARAM-MCS_4.json",
+          "cases/V21-PARAM-PRB_1/runner/evidence/V21-PARAM-PRB_1.json",
+          "cases/V21-PARAM-PRB_100/runner/evidence/V21-PARAM-PRB_100.json",
+          "cases/V21-PARAM-PRB_273/runner/evidence/V21-PARAM-PRB_273.json",
+          "cases/V21-PARAM-PRB_8/runner/evidence/V21-PARAM-PRB_8.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-9__num_rx_ant-1",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-003",
+          "V21-2WAY-012",
+          "V21-2WAY-018",
+          "V21-THREE-026"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-026/runner/evidence/V21-THREE-026.json",
+          "cases/V21-2WAY-003/runner/evidence/V21-2WAY-003.json",
+          "cases/V21-2WAY-012/runner/evidence/V21-2WAY-012.json",
+          "cases/V21-2WAY-018/runner/evidence/V21-2WAY-018.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-mcs-9__num_rx_ant-2",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-001",
+          "V21-2WAY-017",
+          "V21-PARAM-MCS_9",
+          "V21-THREE-022"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-022/runner/evidence/V21-THREE-022.json",
+          "cases/V21-2WAY-001/runner/evidence/V21-2WAY-001.json",
+          "cases/V21-2WAY-017/runner/evidence/V21-2WAY-017.json",
+          "cases/V21-PARAM-MCS_9/runner/evidence/V21-PARAM-MCS_9.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-num_prbs-1__dmrs_id-41",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-008",
+          "V21-PARAM-PRB_1",
+          "V21-SMALL_TBS"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-SMALL_TBS/runner/evidence/V21-SMALL_TBS.json",
+          "cases/V21-2WAY-008/runner/evidence/V21-2WAY-008.json",
+          "cases/V21-PARAM-PRB_1/runner/evidence/V21-PARAM-PRB_1.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-num_prbs-1__dmrs_id-42",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-001",
+          "V21-2WAY-014"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-001/runner/evidence/V21-2WAY-001.json",
+          "cases/V21-2WAY-014/runner/evidence/V21-2WAY-014.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-num_prbs-8__dmrs_id-41",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-013",
+          "V21-PARAM-PRB_8",
+          "V21-THREE-026"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-026/runner/evidence/V21-THREE-026.json",
+          "cases/V21-2WAY-013/runner/evidence/V21-2WAY-013.json",
+          "cases/V21-PARAM-PRB_8/runner/evidence/V21-PARAM-PRB_8.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-num_prbs-8__dmrs_id-42",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-007",
+          "V21-2WAY-018",
+          "V21-THREE-020",
+          "V21-THREE-027"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-020/runner/evidence/V21-THREE-020.json",
+          "cases/V21-THREE-027/runner/evidence/V21-THREE-027.json",
+          "cases/V21-2WAY-007/runner/evidence/V21-2WAY-007.json",
+          "cases/V21-2WAY-018/runner/evidence/V21-2WAY-018.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-num_prbs-32__dmrs_id-41",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-015",
+          "V21-AWGN-HIGH",
+          "V21-AWGN-LOW",
+          "V21-AWGN-TRANSITION",
+          "V21-PARAM-MCS_0",
+          "V21-PARAM-MCS_1",
+          "V21-PARAM-MCS_2",
+          "V21-PARAM-MCS_3",
+          "V21-PARAM-MCS_4",
+          "V21-PARAM-MCS_5",
+          "V21-PARAM-MCS_6",
+          "V21-PARAM-MCS_7",
+          "V21-PARAM-MCS_8",
+          "V21-PARAM-MCS_9",
+          "V21-PARAM-RX_1"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-AWGN-HIGH/runner/evidence/V21-AWGN-HIGH.json",
+          "cases/V21-AWGN-LOW/runner/evidence/V21-AWGN-LOW.json",
+          "cases/V21-AWGN-TRANSITION/runner/evidence/V21-AWGN-TRANSITION.json",
+          "cases/V21-2WAY-015/runner/evidence/V21-2WAY-015.json",
+          "cases/V21-PARAM-MCS_0/runner/evidence/V21-PARAM-MCS_0.json",
+          "cases/V21-PARAM-MCS_1/runner/evidence/V21-PARAM-MCS_1.json",
+          "cases/V21-PARAM-MCS_2/runner/evidence/V21-PARAM-MCS_2.json",
+          "cases/V21-PARAM-MCS_3/runner/evidence/V21-PARAM-MCS_3.json",
+          "cases/V21-PARAM-MCS_4/runner/evidence/V21-PARAM-MCS_4.json",
+          "cases/V21-PARAM-MCS_5/runner/evidence/V21-PARAM-MCS_5.json",
+          "cases/V21-PARAM-MCS_6/runner/evidence/V21-PARAM-MCS_6.json",
+          "cases/V21-PARAM-MCS_7/runner/evidence/V21-PARAM-MCS_7.json",
+          "cases/V21-PARAM-MCS_8/runner/evidence/V21-PARAM-MCS_8.json",
+          "cases/V21-PARAM-MCS_9/runner/evidence/V21-PARAM-MCS_9.json",
+          "cases/V21-PARAM-RX_1/runner/evidence/V21-PARAM-RX_1.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-num_prbs-32__dmrs_id-42",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-002",
+          "V21-2WAY-017",
+          "V21-PARAM-DMRS_42",
+          "V21-THREE-028"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-028/runner/evidence/V21-THREE-028.json",
+          "cases/V21-2WAY-002/runner/evidence/V21-2WAY-002.json",
+          "cases/V21-2WAY-017/runner/evidence/V21-2WAY-017.json",
+          "cases/V21-PARAM-DMRS_42/runner/evidence/V21-PARAM-DMRS_42.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-num_prbs-100__dmrs_id-41",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-003",
+          "V21-2WAY-011",
+          "V21-PARAM-PRB_100"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-003/runner/evidence/V21-2WAY-003.json",
+          "cases/V21-2WAY-011/runner/evidence/V21-2WAY-011.json",
+          "cases/V21-PARAM-PRB_100/runner/evidence/V21-PARAM-PRB_100.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-num_prbs-100__dmrs_id-42",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-009"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-009/runner/evidence/V21-2WAY-009.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-num_prbs-273__dmrs_id-41",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-000",
+          "V21-2WAY-010",
+          "V21-PARAM-PRB_273",
+          "V21-THREE-022",
+          "V21-THREE-025"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-022/runner/evidence/V21-THREE-022.json",
+          "cases/V21-THREE-025/runner/evidence/V21-THREE-025.json",
+          "cases/V21-2WAY-000/runner/evidence/V21-2WAY-000.json",
+          "cases/V21-2WAY-010/runner/evidence/V21-2WAY-010.json",
+          "cases/V21-PARAM-PRB_273/runner/evidence/V21-PARAM-PRB_273.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-num_prbs-273__dmrs_id-42",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-004",
+          "V21-2WAY-012",
+          "V21-THREE-024"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-024/runner/evidence/V21-THREE-024.json",
+          "cases/V21-2WAY-004/runner/evidence/V21-2WAY-004.json",
+          "cases/V21-2WAY-012/runner/evidence/V21-2WAY-012.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-num_prbs-1__num_rx_ant-1",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-008",
+          "V21-2WAY-014"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-008/runner/evidence/V21-2WAY-008.json",
+          "cases/V21-2WAY-014/runner/evidence/V21-2WAY-014.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-num_prbs-1__num_rx_ant-2",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-001",
+          "V21-PARAM-PRB_1",
+          "V21-SMALL_TBS"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-SMALL_TBS/runner/evidence/V21-SMALL_TBS.json",
+          "cases/V21-2WAY-001/runner/evidence/V21-2WAY-001.json",
+          "cases/V21-PARAM-PRB_1/runner/evidence/V21-PARAM-PRB_1.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-num_prbs-8__num_rx_ant-1",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-007",
+          "V21-2WAY-013",
+          "V21-2WAY-018",
+          "V21-THREE-026",
+          "V21-THREE-027"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-026/runner/evidence/V21-THREE-026.json",
+          "cases/V21-THREE-027/runner/evidence/V21-THREE-027.json",
+          "cases/V21-2WAY-007/runner/evidence/V21-2WAY-007.json",
+          "cases/V21-2WAY-013/runner/evidence/V21-2WAY-013.json",
+          "cases/V21-2WAY-018/runner/evidence/V21-2WAY-018.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-num_prbs-8__num_rx_ant-2",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-PARAM-PRB_8",
+          "V21-THREE-020"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-020/runner/evidence/V21-THREE-020.json",
+          "cases/V21-PARAM-PRB_8/runner/evidence/V21-PARAM-PRB_8.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-num_prbs-32__num_rx_ant-1",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-002",
+          "V21-2WAY-015",
+          "V21-PARAM-RX_1",
+          "V21-THREE-028"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-028/runner/evidence/V21-THREE-028.json",
+          "cases/V21-2WAY-002/runner/evidence/V21-2WAY-002.json",
+          "cases/V21-2WAY-015/runner/evidence/V21-2WAY-015.json",
+          "cases/V21-PARAM-RX_1/runner/evidence/V21-PARAM-RX_1.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-num_prbs-32__num_rx_ant-2",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-017",
+          "V21-AWGN-HIGH",
+          "V21-AWGN-LOW",
+          "V21-AWGN-TRANSITION",
+          "V21-PARAM-DMRS_42",
+          "V21-PARAM-MCS_0",
+          "V21-PARAM-MCS_1",
+          "V21-PARAM-MCS_2",
+          "V21-PARAM-MCS_3",
+          "V21-PARAM-MCS_4",
+          "V21-PARAM-MCS_5",
+          "V21-PARAM-MCS_6",
+          "V21-PARAM-MCS_7",
+          "V21-PARAM-MCS_8",
+          "V21-PARAM-MCS_9"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-AWGN-HIGH/runner/evidence/V21-AWGN-HIGH.json",
+          "cases/V21-AWGN-LOW/runner/evidence/V21-AWGN-LOW.json",
+          "cases/V21-AWGN-TRANSITION/runner/evidence/V21-AWGN-TRANSITION.json",
+          "cases/V21-2WAY-017/runner/evidence/V21-2WAY-017.json",
+          "cases/V21-PARAM-DMRS_42/runner/evidence/V21-PARAM-DMRS_42.json",
+          "cases/V21-PARAM-MCS_0/runner/evidence/V21-PARAM-MCS_0.json",
+          "cases/V21-PARAM-MCS_1/runner/evidence/V21-PARAM-MCS_1.json",
+          "cases/V21-PARAM-MCS_2/runner/evidence/V21-PARAM-MCS_2.json",
+          "cases/V21-PARAM-MCS_3/runner/evidence/V21-PARAM-MCS_3.json",
+          "cases/V21-PARAM-MCS_4/runner/evidence/V21-PARAM-MCS_4.json",
+          "cases/V21-PARAM-MCS_5/runner/evidence/V21-PARAM-MCS_5.json",
+          "cases/V21-PARAM-MCS_6/runner/evidence/V21-PARAM-MCS_6.json",
+          "cases/V21-PARAM-MCS_7/runner/evidence/V21-PARAM-MCS_7.json",
+          "cases/V21-PARAM-MCS_8/runner/evidence/V21-PARAM-MCS_8.json",
+          "cases/V21-PARAM-MCS_9/runner/evidence/V21-PARAM-MCS_9.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-num_prbs-100__num_rx_ant-1",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-003"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-003/runner/evidence/V21-2WAY-003.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-num_prbs-100__num_rx_ant-2",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-009",
+          "V21-2WAY-011",
+          "V21-PARAM-PRB_100"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-009/runner/evidence/V21-2WAY-009.json",
+          "cases/V21-2WAY-011/runner/evidence/V21-2WAY-011.json",
+          "cases/V21-PARAM-PRB_100/runner/evidence/V21-PARAM-PRB_100.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-num_prbs-273__num_rx_ant-1",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-004",
+          "V21-2WAY-010",
+          "V21-2WAY-012",
+          "V21-THREE-024"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-024/runner/evidence/V21-THREE-024.json",
+          "cases/V21-2WAY-004/runner/evidence/V21-2WAY-004.json",
+          "cases/V21-2WAY-010/runner/evidence/V21-2WAY-010.json",
+          "cases/V21-2WAY-012/runner/evidence/V21-2WAY-012.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-num_prbs-273__num_rx_ant-2",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-000",
+          "V21-PARAM-PRB_273",
+          "V21-THREE-022",
+          "V21-THREE-025"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-022/runner/evidence/V21-THREE-022.json",
+          "cases/V21-THREE-025/runner/evidence/V21-THREE-025.json",
+          "cases/V21-2WAY-000/runner/evidence/V21-2WAY-000.json",
+          "cases/V21-PARAM-PRB_273/runner/evidence/V21-PARAM-PRB_273.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-dmrs_id-41__num_rx_ant-1",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-003",
+          "V21-2WAY-008",
+          "V21-2WAY-010",
+          "V21-2WAY-013",
+          "V21-2WAY-015",
+          "V21-PARAM-RX_1",
+          "V21-THREE-026"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-026/runner/evidence/V21-THREE-026.json",
+          "cases/V21-2WAY-003/runner/evidence/V21-2WAY-003.json",
+          "cases/V21-2WAY-008/runner/evidence/V21-2WAY-008.json",
+          "cases/V21-2WAY-010/runner/evidence/V21-2WAY-010.json",
+          "cases/V21-2WAY-013/runner/evidence/V21-2WAY-013.json",
+          "cases/V21-2WAY-015/runner/evidence/V21-2WAY-015.json",
+          "cases/V21-PARAM-RX_1/runner/evidence/V21-PARAM-RX_1.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-dmrs_id-41__num_rx_ant-2",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-000",
+          "V21-2WAY-011",
+          "V21-AWGN-HIGH",
+          "V21-AWGN-LOW",
+          "V21-AWGN-TRANSITION",
+          "V21-LARGE_HIGH_INFORMATION",
+          "V21-LARGE_LOW_RATE",
+          "V21-LARGE_NORMAL_QUANTIZATION",
+          "V21-N_INFO_3824_ABOVE",
+          "V21-N_INFO_3824_BELOW",
+          "V21-PARAM-MCS_0",
+          "V21-PARAM-MCS_1",
+          "V21-PARAM-MCS_2",
+          "V21-PARAM-MCS_3",
+          "V21-PARAM-MCS_4",
+          "V21-PARAM-MCS_5",
+          "V21-PARAM-MCS_6",
+          "V21-PARAM-MCS_7",
+          "V21-PARAM-MCS_8",
+          "V21-PARAM-MCS_9",
+          "V21-PARAM-PRB_1",
+          "V21-PARAM-PRB_100",
+          "V21-PARAM-PRB_273",
+          "V21-PARAM-PRB_8",
+          "V21-SMALL_TBS",
+          "V21-THREE-022",
+          "V21-THREE-025"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-LARGE_HIGH_INFORMATION/runner/evidence/V21-LARGE_HIGH_INFORMATION.json",
+          "cases/V21-LARGE_LOW_RATE/runner/evidence/V21-LARGE_LOW_RATE.json",
+          "cases/V21-LARGE_NORMAL_QUANTIZATION/runner/evidence/V21-LARGE_NORMAL_QUANTIZATION.json",
+          "cases/V21-N_INFO_3824_ABOVE/runner/evidence/V21-N_INFO_3824_ABOVE.json",
+          "cases/V21-N_INFO_3824_BELOW/runner/evidence/V21-N_INFO_3824_BELOW.json",
+          "cases/V21-SMALL_TBS/runner/evidence/V21-SMALL_TBS.json",
+          "cases/V21-AWGN-HIGH/runner/evidence/V21-AWGN-HIGH.json",
+          "cases/V21-AWGN-LOW/runner/evidence/V21-AWGN-LOW.json",
+          "cases/V21-AWGN-TRANSITION/runner/evidence/V21-AWGN-TRANSITION.json",
+          "cases/V21-THREE-022/runner/evidence/V21-THREE-022.json",
+          "cases/V21-THREE-025/runner/evidence/V21-THREE-025.json",
+          "cases/V21-2WAY-000/runner/evidence/V21-2WAY-000.json",
+          "cases/V21-2WAY-011/runner/evidence/V21-2WAY-011.json",
+          "cases/V21-PARAM-MCS_0/runner/evidence/V21-PARAM-MCS_0.json",
+          "cases/V21-PARAM-MCS_1/runner/evidence/V21-PARAM-MCS_1.json",
+          "cases/V21-PARAM-MCS_2/runner/evidence/V21-PARAM-MCS_2.json",
+          "cases/V21-PARAM-MCS_3/runner/evidence/V21-PARAM-MCS_3.json",
+          "cases/V21-PARAM-MCS_4/runner/evidence/V21-PARAM-MCS_4.json",
+          "cases/V21-PARAM-MCS_5/runner/evidence/V21-PARAM-MCS_5.json",
+          "cases/V21-PARAM-MCS_6/runner/evidence/V21-PARAM-MCS_6.json",
+          "cases/V21-PARAM-MCS_7/runner/evidence/V21-PARAM-MCS_7.json",
+          "cases/V21-PARAM-MCS_8/runner/evidence/V21-PARAM-MCS_8.json",
+          "cases/V21-PARAM-MCS_9/runner/evidence/V21-PARAM-MCS_9.json",
+          "cases/V21-PARAM-PRB_1/runner/evidence/V21-PARAM-PRB_1.json",
+          "cases/V21-PARAM-PRB_100/runner/evidence/V21-PARAM-PRB_100.json",
+          "cases/V21-PARAM-PRB_273/runner/evidence/V21-PARAM-PRB_273.json",
+          "cases/V21-PARAM-PRB_8/runner/evidence/V21-PARAM-PRB_8.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-dmrs_id-42__num_rx_ant-1",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-002",
+          "V21-2WAY-004",
+          "V21-2WAY-007",
+          "V21-2WAY-012",
+          "V21-2WAY-014",
+          "V21-2WAY-018",
+          "V21-THREE-024",
+          "V21-THREE-027",
+          "V21-THREE-028"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-024/runner/evidence/V21-THREE-024.json",
+          "cases/V21-THREE-027/runner/evidence/V21-THREE-027.json",
+          "cases/V21-THREE-028/runner/evidence/V21-THREE-028.json",
+          "cases/V21-2WAY-002/runner/evidence/V21-2WAY-002.json",
+          "cases/V21-2WAY-004/runner/evidence/V21-2WAY-004.json",
+          "cases/V21-2WAY-007/runner/evidence/V21-2WAY-007.json",
+          "cases/V21-2WAY-012/runner/evidence/V21-2WAY-012.json",
+          "cases/V21-2WAY-014/runner/evidence/V21-2WAY-014.json",
+          "cases/V21-2WAY-018/runner/evidence/V21-2WAY-018.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "PAIR-dmrs_id-42__num_rx_ant-2",
+        "category": "PAIRWISE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-001",
+          "V21-2WAY-009",
+          "V21-2WAY-017",
+          "V21-PARAM-DMRS_42",
+          "V21-THREE-020"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-020/runner/evidence/V21-THREE-020.json",
+          "cases/V21-2WAY-001/runner/evidence/V21-2WAY-001.json",
+          "cases/V21-2WAY-009/runner/evidence/V21-2WAY-009.json",
+          "cases/V21-2WAY-017/runner/evidence/V21-2WAY-017.json",
+          "cases/V21-PARAM-DMRS_42/runner/evidence/V21-PARAM-DMRS_42.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "TRIPLE-0-8-41",
+        "category": "THREE_WAY",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-013"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-013/runner/evidence/V21-2WAY-013.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "TRIPLE-0-8-42",
+        "category": "THREE_WAY",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-THREE-027"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-027/runner/evidence/V21-THREE-027.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "TRIPLE-0-32-41",
+        "category": "THREE_WAY",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-PARAM-MCS_0"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-PARAM-MCS_0/runner/evidence/V21-PARAM-MCS_0.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "TRIPLE-0-32-42",
+        "category": "THREE_WAY",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-THREE-028"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-028/runner/evidence/V21-THREE-028.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "TRIPLE-0-273-41",
+        "category": "THREE_WAY",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-THREE-025"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-025/runner/evidence/V21-THREE-025.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "TRIPLE-0-273-42",
+        "category": "THREE_WAY",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-004"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-004/runner/evidence/V21-2WAY-004.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "TRIPLE-4-8-41",
+        "category": "THREE_WAY",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-PARAM-PRB_8"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-PARAM-PRB_8/runner/evidence/V21-PARAM-PRB_8.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "TRIPLE-4-8-42",
+        "category": "THREE_WAY",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-THREE-020"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-020/runner/evidence/V21-THREE-020.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "TRIPLE-4-32-41",
+        "category": "THREE_WAY",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-AWGN-HIGH",
+          "V21-AWGN-LOW",
+          "V21-AWGN-TRANSITION",
+          "V21-PARAM-MCS_4",
+          "V21-PARAM-RX_1"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-AWGN-HIGH/runner/evidence/V21-AWGN-HIGH.json",
+          "cases/V21-AWGN-LOW/runner/evidence/V21-AWGN-LOW.json",
+          "cases/V21-AWGN-TRANSITION/runner/evidence/V21-AWGN-TRANSITION.json",
+          "cases/V21-PARAM-MCS_4/runner/evidence/V21-PARAM-MCS_4.json",
+          "cases/V21-PARAM-RX_1/runner/evidence/V21-PARAM-RX_1.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "TRIPLE-4-32-42",
+        "category": "THREE_WAY",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-002",
+          "V21-PARAM-DMRS_42"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-002/runner/evidence/V21-2WAY-002.json",
+          "cases/V21-PARAM-DMRS_42/runner/evidence/V21-PARAM-DMRS_42.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "TRIPLE-4-273-41",
+        "category": "THREE_WAY",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-010",
+          "V21-PARAM-PRB_273"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-010/runner/evidence/V21-2WAY-010.json",
+          "cases/V21-PARAM-PRB_273/runner/evidence/V21-PARAM-PRB_273.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "TRIPLE-4-273-42",
+        "category": "THREE_WAY",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-THREE-024"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-024/runner/evidence/V21-THREE-024.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "TRIPLE-9-8-41",
+        "category": "THREE_WAY",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-THREE-026"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-026/runner/evidence/V21-THREE-026.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "TRIPLE-9-8-42",
+        "category": "THREE_WAY",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-018"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-018/runner/evidence/V21-2WAY-018.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "TRIPLE-9-32-41",
+        "category": "THREE_WAY",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-PARAM-MCS_9"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-PARAM-MCS_9/runner/evidence/V21-PARAM-MCS_9.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "TRIPLE-9-32-42",
+        "category": "THREE_WAY",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-017"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-017/runner/evidence/V21-2WAY-017.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "TRIPLE-9-273-41",
+        "category": "THREE_WAY",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-THREE-022"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-THREE-022/runner/evidence/V21-THREE-022.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "TRIPLE-9-273-42",
+        "category": "THREE_WAY",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-012"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-2WAY-012/runner/evidence/V21-2WAY-012.json"
+        ],
+        "oracle_checks": [
+          "static_case_valid",
+          "gpu_payload_crc",
+          "sdk_tbs_agreement"
+        ],
+        "pending_reason": null
+      }
+    ]
+  },
+  {
+    "requirement_id": "SDK-PUSCH-IO",
+    "description": "Sized outputs, matching decoded bits and CRC at the golden operating point, invalid IQ shape rejected by QA",
+    "specification": "NVIDIA pyAerial",
+    "version": "26-2",
+    "clause": "PuschRxPipeline and SeparablePuschRx",
+    "test_objective": null,
+    "obligations": [
+      {
+        "obligation_id": "IO-INPUT-CONTRACT",
+        "category": "RULE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-2WAY-000",
+          "V21-2WAY-001",
+          "V21-2WAY-002",
+          "V21-2WAY-003",
+          "V21-2WAY-004",
+          "V21-2WAY-007",
+          "V21-2WAY-008",
+          "V21-2WAY-009",
+          "V21-2WAY-010",
+          "V21-2WAY-011",
+          "V21-2WAY-012",
+          "V21-2WAY-013",
+          "V21-2WAY-014",
+          "V21-2WAY-015",
+          "V21-2WAY-017",
+          "V21-2WAY-018",
+          "V21-LARGE_HIGH_INFORMATION",
+          "V21-LARGE_LOW_RATE",
+          "V21-LARGE_NORMAL_QUANTIZATION",
+          "V21-N_INFO_3824_ABOVE",
+          "V21-N_INFO_3824_BELOW",
+          "V21-PARAM-DMRS_42",
+          "V21-PARAM-MCS_0",
+          "V21-PARAM-MCS_1",
+          "V21-PARAM-MCS_2",
+          "V21-PARAM-MCS_3",
+          "V21-PARAM-MCS_4",
+          "V21-PARAM-MCS_5",
+          "V21-PARAM-MCS_6",
+          "V21-PARAM-MCS_7",
+          "V21-PARAM-MCS_8",
+          "V21-PARAM-MCS_9",
+          "V21-PARAM-PRB_1",
+          "V21-PARAM-PRB_100",
+          "V21-PARAM-PRB_273",
+          "V21-PARAM-PRB_8",
+          "V21-PARAM-RX_1",
+          "V21-SMALL_TBS",
+          "V21-THREE-020",
+          "V21-THREE-022",
+          "V21-THREE-024",
+          "V21-THREE-025",
+          "V21-THREE-026",
+          "V21-THREE-027",
+          "V21-THREE-028"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-LARGE_HIGH_INFORMATION/runner/evidence/V21-LARGE_HIGH_INFORMATION.json",
+          "cases/V21-LARGE_LOW_RATE/runner/evidence/V21-LARGE_LOW_RATE.json",
+          "cases/V21-LARGE_NORMAL_QUANTIZATION/runner/evidence/V21-LARGE_NORMAL_QUANTIZATION.json",
+          "cases/V21-N_INFO_3824_ABOVE/runner/evidence/V21-N_INFO_3824_ABOVE.json",
+          "cases/V21-N_INFO_3824_BELOW/runner/evidence/V21-N_INFO_3824_BELOW.json",
+          "cases/V21-SMALL_TBS/runner/evidence/V21-SMALL_TBS.json",
+          "cases/V21-THREE-020/runner/evidence/V21-THREE-020.json",
+          "cases/V21-THREE-022/runner/evidence/V21-THREE-022.json",
+          "cases/V21-THREE-024/runner/evidence/V21-THREE-024.json",
+          "cases/V21-THREE-025/runner/evidence/V21-THREE-025.json",
+          "cases/V21-THREE-026/runner/evidence/V21-THREE-026.json",
+          "cases/V21-THREE-027/runner/evidence/V21-THREE-027.json",
+          "cases/V21-THREE-028/runner/evidence/V21-THREE-028.json",
+          "cases/V21-2WAY-000/runner/evidence/V21-2WAY-000.json",
+          "cases/V21-2WAY-001/runner/evidence/V21-2WAY-001.json",
+          "cases/V21-2WAY-002/runner/evidence/V21-2WAY-002.json",
+          "cases/V21-2WAY-003/runner/evidence/V21-2WAY-003.json",
+          "cases/V21-2WAY-004/runner/evidence/V21-2WAY-004.json",
+          "cases/V21-2WAY-007/runner/evidence/V21-2WAY-007.json",
+          "cases/V21-2WAY-008/runner/evidence/V21-2WAY-008.json",
+          "cases/V21-2WAY-009/runner/evidence/V21-2WAY-009.json",
+          "cases/V21-2WAY-010/runner/evidence/V21-2WAY-010.json",
+          "cases/V21-2WAY-011/runner/evidence/V21-2WAY-011.json",
+          "cases/V21-2WAY-012/runner/evidence/V21-2WAY-012.json",
+          "cases/V21-2WAY-013/runner/evidence/V21-2WAY-013.json",
+          "cases/V21-2WAY-014/runner/evidence/V21-2WAY-014.json",
+          "cases/V21-2WAY-015/runner/evidence/V21-2WAY-015.json",
+          "cases/V21-2WAY-017/runner/evidence/V21-2WAY-017.json",
+          "cases/V21-2WAY-018/runner/evidence/V21-2WAY-018.json",
+          "cases/V21-PARAM-DMRS_42/runner/evidence/V21-PARAM-DMRS_42.json",
+          "cases/V21-PARAM-MCS_0/runner/evidence/V21-PARAM-MCS_0.json",
+          "cases/V21-PARAM-MCS_1/runner/evidence/V21-PARAM-MCS_1.json",
+          "cases/V21-PARAM-MCS_2/runner/evidence/V21-PARAM-MCS_2.json",
+          "cases/V21-PARAM-MCS_3/runner/evidence/V21-PARAM-MCS_3.json",
+          "cases/V21-PARAM-MCS_4/runner/evidence/V21-PARAM-MCS_4.json",
+          "cases/V21-PARAM-MCS_5/runner/evidence/V21-PARAM-MCS_5.json",
+          "cases/V21-PARAM-MCS_6/runner/evidence/V21-PARAM-MCS_6.json",
+          "cases/V21-PARAM-MCS_7/runner/evidence/V21-PARAM-MCS_7.json",
+          "cases/V21-PARAM-MCS_8/runner/evidence/V21-PARAM-MCS_8.json",
+          "cases/V21-PARAM-MCS_9/runner/evidence/V21-PARAM-MCS_9.json",
+          "cases/V21-PARAM-PRB_1/runner/evidence/V21-PARAM-PRB_1.json",
+          "cases/V21-PARAM-PRB_100/runner/evidence/V21-PARAM-PRB_100.json",
+          "cases/V21-PARAM-PRB_273/runner/evidence/V21-PARAM-PRB_273.json",
+          "cases/V21-PARAM-PRB_8/runner/evidence/V21-PARAM-PRB_8.json",
+          "cases/V21-PARAM-RX_1/runner/evidence/V21-PARAM-RX_1.json"
+        ],
+        "oracle_checks": [
+          "input_contract",
+          "output_shape",
+          "payload_crc"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "IO-FUSED-SEPARABLE",
+        "category": "RULE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-IO-FUSED-SEPARABLE"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-IO-FUSED-SEPARABLE/runner/evidence/V21-IO-FUSED-SEPARABLE.coverage-view.json"
+        ],
+        "oracle_checks": [
+          "output_shape",
+          "payload_crc",
+          "receiver_consistency"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "F03-INVALID-TBS",
+        "category": "FAULT_DETECTION",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [],
+        "host_validation_case_ids": [
+          "V21-F03-INVALID-TBS"
+        ],
+        "evidence_ids": [
+          "cases/V21-F03-INVALID-TBS/runner/evidence/V21-F03-INVALID-TBS.json"
+        ],
+        "oracle_checks": [
+          "rejected_before_gpu",
+          "configuration_error"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "F04-INVALID-IQ-SHAPE",
+        "category": "FAULT_DETECTION",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [],
+        "host_validation_case_ids": [
+          "V21-F04-INVALID-IQ-SHAPE"
+        ],
+        "evidence_ids": [
+          "cases/V21-F04-INVALID-IQ-SHAPE/runner/evidence/V21-F04-INVALID-IQ-SHAPE.json"
+        ],
+        "oracle_checks": [
+          "rejected_before_gpu",
+          "configuration_error"
+        ],
+        "pending_reason": null
+      }
+    ]
+  },
+  {
+    "requirement_id": "MODEL-PUSCH-AWGN",
+    "description": "Estimate payload BLER, CRC failures and BER with declared sample size",
+    "specification": "NR-AI-QA Stage 2",
+    "version": "1",
+    "clause": "Frequency-domain AWGN and repeatability",
+    "test_objective": null,
+    "obligations": [
+      {
+        "obligation_id": "AWGN-LOW",
+        "category": "RULE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-AWGN-LOW"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-AWGN-LOW/runner/evidence/V21-AWGN-LOW.json"
+        ],
+        "oracle_checks": [
+          "samples",
+          "bler",
+          "wilson_ci",
+          "seed",
+          "snr_definition"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "AWGN-TRANSITION",
+        "category": "RULE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-AWGN-TRANSITION"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-AWGN-TRANSITION/runner/evidence/V21-AWGN-TRANSITION.json"
+        ],
+        "oracle_checks": [
+          "samples",
+          "bler",
+          "wilson_ci",
+          "seed",
+          "snr_definition"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "AWGN-HIGH",
+        "category": "RULE",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-AWGN-HIGH"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-AWGN-HIGH/runner/evidence/V21-AWGN-HIGH.json"
+        ],
+        "oracle_checks": [
+          "samples",
+          "bler",
+          "wilson_ci",
+          "seed",
+          "snr_definition"
+        ],
+        "pending_reason": null
+      }
+    ]
+  },
+  {
+    "requirement_id": "MODEL-PUSCH-FAULTS",
+    "description": "Repeated paired payload/CRC or active LLR deviations",
+    "specification": "NR-AI-QA Stage 2",
+    "version": "1",
+    "clause": "Paired receiver input perturbations",
+    "test_objective": null,
+    "obligations": [
+      {
+        "obligation_id": "F01-DMRS-MISMATCH",
+        "category": "FAULT_DETECTION",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-F01-DMRS-MISMATCH"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-F01-DMRS-MISMATCH/runner/evidence/V21-F01-DMRS-MISMATCH.json"
+        ],
+        "oracle_checks": [
+          "injection_succeeded",
+          "clean_control",
+          "observed_difference",
+          "detector"
+        ],
+        "pending_reason": null
+      },
+      {
+        "obligation_id": "F02-NOISE-VARIANCE-BIAS",
+        "category": "FAULT_DETECTION",
+        "status": "VERIFIED_PASS",
+        "verified": true,
+        "gpu_case_ids": [
+          "V21-F02-NOISE-VARIANCE-BIAS"
+        ],
+        "host_validation_case_ids": [],
+        "evidence_ids": [
+          "cases/V21-F02-NOISE-VARIANCE-BIAS/runner/evidence/V21-F02-NOISE-VARIANCE-BIAS.json"
+        ],
+        "oracle_checks": [
+          "injection_succeeded",
+          "clean_control",
+          "observed_difference",
+          "detector"
+        ],
+        "pending_reason": null
+      }
+    ]
+  },
+  {
+    "requirement_id": "MODEL-PUSCH-TDL",
+    "description": "TDL taps and delay scaling require separate validation",
+    "specification": "TR 38.901",
+    "version": "V17.1.0",
+    "clause": "§7.7.2–3",
+    "test_objective": null,
+    "obligations": [
+      {
+        "obligation_id": "TDL-PENDING",
+        "category": "RULE",
+        "status": "PENDING_SPEC_REVIEW",
+        "verified": false,
+        "gpu_case_ids": [],
+        "host_validation_case_ids": [],
+        "evidence_ids": [],
+        "oracle_checks": [],
+        "pending_reason": "Existing project marks TDL pending; V2.1 explicitly does not generate TDL/CDL GPU cases."
+      }
+    ]
+  }
+]

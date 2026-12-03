@@ -1,0 +1,42 @@
+{
+  "mode": "live",
+  "accepted": [],
+  "rejected": [
+    {
+      "experiment_id": "NOISE-NUMERIC",
+      "reason": "NO_OBSERVABLE_DISCRIMINATOR"
+    }
+  ],
+  "response_sha256": "11fa4c325d8a1574dc0aa3c1e6ff44a62b8646e4b97cead2e57d6d25dc28b083",
+  "calls": [
+    {
+      "purpose": "triage",
+      "suite": "pusch",
+      "mode": "live",
+      "model_id": "qwen3.8-flash",
+      "prompt_version": "nrqa-v23-v1",
+      "context_sha256": "afd59519082a74b407ecd6b073dec5b8566ac7130217ec0621abca74dc077733",
+      "request_id": "f94fc64c-9dde-92d3-8afb-e85112614310",
+      "tokens": {
+        "input": 1812,
+        "output": 190,
+        "total": 2002
+      },
+      "response_json": "PARSED",
+      "structure_validation": "REJECTED",
+      "request_sha256": "d09b6c0b07b1cf1f98f67eac4e6d30a2da9221b836024921e50082b74ef2c2f1",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "RESPONSE"
+        }
+      ],
+      "response_sha256": "e7cca61c4185d1bfe7059e409a9ec1adf287c7d8bb891ef928e0c27d7051f187",
+      "duration_seconds": 2.946034
+    }
+  ],
+  "model": "qwen3.8-flash",
+  "purpose": "PUSCH_NOISE_DIAGNOSTIC",
+  "execution": "NOT_EXECUTED",
+  "credential_values_recorded": false
+}

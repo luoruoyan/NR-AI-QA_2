@@ -14,9 +14,10 @@ PAGES=[('overview','项目总览'),('coverage','覆盖与测试规划'),('ai','A
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--url',default='http://127.0.0.1:8502/')
+    parser.add_argument('--screenshots',type=Path,default=ROOT/'docs/dashboard_redesign/screenshots')
     args=parser.parse_args();u=urlsplit(args.url)
     if u.scheme!='http' or u.hostname not in {'127.0.0.1','localhost','::1'}:raise ValueError('Local replay only')
-    directory=ROOT/'docs/dashboard_redesign/screenshots';directory.mkdir(parents=True,exist_ok=True)
+    directory=args.screenshots;directory.mkdir(parents=True,exist_ok=True)
     origin=f'{u.scheme}://{u.netloc}/';shots=[];errors=[];console_errors=[]
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True,args=['--no-sandbox'])
@@ -55,17 +56,17 @@ def main():
             page.get_by_role('heading',name=scenario+' 测试域',exact=True).wait_for(timeout=20000)
             other='LDPC' if scenario=='PUSCH' else 'PUSCH'
             page.get_by_role('heading',name=other+' 测试域',exact=True).wait_for(state='hidden',timeout=20000)
-            page.get_by_role('tab',name='组合覆盖').click()
+            page.get_by_role('tab',name='参数组合').click()
             selector=page.locator('[data-testid="stSelectbox"]').filter(has_text=scenario+'：参数组合')
             selector.click();page.get_by_role('option',name=pair,exact=True).click()
-            page.get_by_role('tab',name='组合覆盖').click()
+            page.get_by_role('tab',name='参数组合').click()
             page.locator('[data-testid="stCaptionContainer"]').filter(has_text='声明目标').first.wait_for(timeout=20000)
             pair_marks=page.locator('[data-testid="stVegaLiteChart"] .role-mark path[aria-label*="obligation_id:"]:visible')
             pair_marks.first.wait_for(timeout=20000);pair_marks.first.click()
             if scenario=='LDPC':
                 slice_selector=page.locator('[data-testid="stSelectbox"]').filter(has_text='LDPC：三元目标 bg 切片')
                 slice_selector.click();page.get_by_role('option',name='2',exact=True).click()
-                page.get_by_role('tab',name='组合覆盖').click()
+                page.get_by_role('tab',name='参数组合').click()
                 triple_marks=page.locator('[data-testid="stVegaLiteChart"] .role-mark path[aria-label*="obligation_id:"]:visible')
                 triple_marks.last.wait_for(timeout=20000);triple_marks.last.click()
         assert not errors,errors

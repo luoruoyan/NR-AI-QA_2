@@ -7,9 +7,9 @@ def test_registry_is_single_integrity_checked_offline_source():
     data = load_registry()
     assert data['kind'] == 'SANITIZED_OFFLINE_EVIDENCE'
     assert set(data['scenarios']) == {'PUSCH', 'LDPC'}
-    assert data['scenarios']['PUSCH']['qualification_scope'] == 'CURRENT_SOURCE_SCOPED_RESULT'
+    assert data['scenarios']['PUSCH']['qualification_scope'] == 'FROZEN_RUN_SOURCE_SCOPED_RESULT'
     assert data['scenarios']['LDPC']['qualification_scope'] == 'CURRENT_SOURCE_SCOPED_RESULT'
-    assert data['scenarios']['LDPC']['current_source_qualification'] == 'CURRENT_SOURCE_MATCH'
+    assert data['scenarios']['LDPC']['current_source_qualification'] == 'GPU_REQUALIFICATION_REQUIRED'
     assert data['scenarios']['LDPC']['coverage']['SELECTED_THREEWAY']['qualified'] == 25
 
 
@@ -110,7 +110,9 @@ def test_scenario_run_filter_does_not_mix_cases():
 
 def test_pusch_history_and_ldpc_records_have_distinct_provenance():
     data = load_registry()
-    assert data['scenarios']['PUSCH']['qualified_gpu_cases'] == 4
+    assert data['scenarios']['PUSCH']['qualified_gpu_cases'] == 51
+    assert data['scenarios']['PUSCH']['qualified_cases'] == 53
+    assert len(data['scenarios']['PUSCH']['host_validation_cases']) == 2
     assert data['scenarios']['PUSCH']['historical_qualified_gpu_cases'] == 15
     assert data['scenarios']['LDPC']['qualified_gpu_cases'] == 31
 
@@ -127,12 +129,37 @@ def test_current_ldpc_coverage_is_separate_from_historical_model_result():
     assert len(ldpc['run_ids']) == 2
     assert ldpc['coverage']['SELECTED_THREEWAY'] == {'qualified': 25, 'target': 25}
     assert ldpc['historical_coverage']['SELECTED_THREEWAY'] == {'qualified': 25, 'target': 25}
-    assert all(c['source_sha256'] == data['sources']['current_project_source_sha256'] for c in ldpc['cases'])
-    assert data['scenarios']['PUSCH']['coverage']['RULE'] == {'target':13,'qualified':2}
-    assert data['scenarios']['PUSCH']['coverage']['FAULT_DETECTION'] == {'target':4,'qualified':1}
+    assert all(c['source_sha256'] == data['sources']['gpu_execution_source_sha256'] for c in ldpc['cases'])
+    assert data['scenarios']['PUSCH']['coverage']['RULE'] == {'target':13,'qualified':13}
+    assert data['scenarios']['PUSCH']['coverage']['PARAMETER'] == {'target':19,'qualified':19}
+    assert data['scenarios']['PUSCH']['coverage']['PAIRWISE'] == {'target':60,'qualified':60}
+    assert data['scenarios']['PUSCH']['coverage']['THREE_WAY'] == {'target':18,'qualified':18}
+    assert data['scenarios']['PUSCH']['coverage']['FAULT_DETECTION'] == {'target':4,'qualified':4}
     assert data['scenarios']['PUSCH']['historical_coverage']['PAIRWISE'] == {'qualified': 60, 'target': 60}
     assert data['scenarios']['LDPC']['coverage']['PAIRWISE'] == {'qualified': 27, 'target': 27}
     assert all(x['evidence_status'] == 'QUALIFIED_RECORD' for x in data['scenarios']['PUSCH']['cases'])
     advice = data['ai']['pusch_advice']
     assert advice and advice[0]['validation'] == 'ACCEPTED'
     assert advice[0]['gpu_executed'] and advice[0]['evidence_qualified']
+
+
+def test_dashboard_distinguishes_current_project_source_from_frozen_gpu_source():
+    from nr_ai_qa.dashboard.app import project_scope
+    data=load_registry()
+    assert data['sources']['current_project_source_sha256'] != data['sources']['gpu_execution_source_sha256']
+    assert data['scenarios']['PUSCH']['current_source_qualification'] == 'GPU_REQUALIFICATION_REQUIRED'
+    scoped=project_scope(data,'Current Qualified')
+    assert scoped['scenarios']['PUSCH']['cases']
+    assert scoped['scenarios']['PUSCH']['coverage']['FAULT_DETECTION'] == {'target':4,'qualified':4}
+    assert len(scoped['scenarios']['PUSCH']['host_validation_cases']) == 2
+    assert all(row['source_sha256']==data['sources']['gpu_execution_source_sha256']
+               for row in scoped['scenarios']['PUSCH']['cases'])
+
+
+def test_pusch_pair_and_threeway_predicates_preserve_the_declared_values():
+    from nr_ai_qa.dashboard.scientific_models import predicate_combination_rows
+    obligations=load_registry()['scenarios']['PUSCH']['obligations']
+    pair=predicate_combination_rows(obligations, 'PAIRWISE', ('mcs','num_prbs'))
+    triple=predicate_combination_rows(obligations, 'THREE_WAY', ('mcs','num_prbs','dmrs_id'))
+    assert any(x['obligation_id']=='PAIR-mcs-0__num_prbs-1' and x['mcs']=='0' and x['num_prbs']=='1' and x['evidence_ids'] for x in pair)
+    assert triple and all(x['evidence_ids'] for x in triple)

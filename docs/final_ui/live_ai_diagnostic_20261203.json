@@ -1,0 +1,53 @@
+{
+  "mode": "LIVE",
+  "model": "qwen3.8-flash",
+  "purpose": "BG-R067_DIAGNOSTIC",
+  "calls": [
+    {
+      "purpose": "triage",
+      "suite": "ldpc",
+      "mode": "live",
+      "model_id": "qwen3.8-flash",
+      "prompt_version": "ldpc-diagnostic-v1",
+      "context_sha256": "15eaa9303291ecd10940e78fafc4c76612186f63040b1ba1983a19f909604560",
+      "request_id": "091235af-e7af-9def-9524-97e93b1fc959",
+      "tokens": {
+        "input": 413,
+        "output": 251,
+        "total": 664
+      },
+      "response_json": "PARSED",
+      "structure_validation": "ACCEPTED",
+      "request_sha256": "15c64e32b9f02323d605a41770b52a7f92b5661a563f3c0b25d8f3d28430e4d3",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "RESPONSE"
+        }
+      ],
+      "response_sha256": "a97db5a0564f455dcf6b0b5ab2a68ce312f3127ec3da6fb1b1045ab480b65e2d",
+      "duration_seconds": 4.839564
+    }
+  ],
+  "accepted": [
+    {
+      "anomaly_id": "BG-R067",
+      "hypothesis_ids": [
+        "H-BG-DECODER-SLICE"
+      ],
+      "evidence_ids": [
+        "reports/ldpc_v1/e2e-final-coverage-20261130-r2/round_01/evidence/BG-R067.json"
+      ],
+      "experiment_id": "BG-DECODER",
+      "action_type": "INDEPENDENT_SDK_PROBE",
+      "expected_discriminator": "Compare raw_decoded vs wrapper_output/payload/crc. Mismatch suggests slice corruption; match implies upstream data issue.",
+      "required_oracle_ids": [
+        "DECODER_SLICE",
+        "PAYLOAD_CRC"
+      ]
+    }
+  ],
+  "rejected": [],
+  "execution": "NOT_EXECUTED",
+  "credential_values_recorded": false
+}

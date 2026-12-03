@@ -1,0 +1,118 @@
+{
+  "run_id": "pusch-full-coverage-20261203-final",
+  "plan_sha256": "d71ad81dcf6f5e5cbcfb6ecf7e91f9301c40a200dbffeba52f4f6bf64623da41",
+  "qualified_result_records": 53,
+  "actual_gpu_cases": 51,
+  "gpu_status_counts": {
+    "EXPECTED_DETECTION": 2,
+    "PASS": 49
+  },
+  "host_validation_cases": 2,
+  "host_status_counts": {
+    "PASS": 2
+  },
+  "all_case_qualifications_pass": true,
+  "coverage": {
+    "FAULT_DETECTION": {
+      "verified": 4,
+      "target": 4
+    },
+    "PAIRWISE": {
+      "verified": 60,
+      "target": 60
+    },
+    "PARAMETER": {
+      "verified": 19,
+      "target": 19
+    },
+    "RULE": {
+      "verified": 13,
+      "target": 13
+    },
+    "THREE_WAY": {
+      "verified": 18,
+      "target": 18
+    }
+  },
+  "gpu_budget": {
+    "authorized": 200,
+    "used": 84,
+    "remaining": 116
+  },
+  "live_api": {
+    "authorized_calls": 20,
+    "calls_used_this_turn": 4,
+    "calls_remaining": 16,
+    "mode": "LIVE",
+    "status": "LIVE_CONNECTED",
+    "diagnostic_record": "docs/final_ui/live_ai_diagnostic_20261203.json",
+    "unrecorded_attempts": 1,
+    "unrecorded_attempt_reason": "PUSCH diagnostic result could not be persisted after client returned; counted conservatively",
+    "credential_values_recorded": false,
+    "new_gpu_run_live_ai_influence": "NO_SELECTION_EFFECT"
+  },
+  "dashboard": {
+    "app_test": "42 passed",
+    "host_suite": "380 passed; 43 historical-evidence deselected",
+    "http_8501": "ok",
+    "chromium": {
+      "status": "BROWSER_RENDERED",
+      "screenshots": [
+        {
+          "page": "项目总览",
+          "path": "docs/final_ui/screenshots/overview_after.png",
+          "sha256": "5fdd935a999a26eae82b1c2b50c22a64516c6429121ac0d51b7719a1da241a09"
+        },
+        {
+          "page": "覆盖与测试规划",
+          "path": "docs/final_ui/screenshots/coverage_after.png",
+          "sha256": "caf85d58806deae6d41a7dd2828a332b20289dc1ba9cdb8d179f48d0ede5c927"
+        },
+        {
+          "page": "AI 辅助",
+          "path": "docs/final_ui/screenshots/ai_after.png",
+          "sha256": "ae611e3e2739ef53422b62a214636bf8f44c1e72ae0577acb417a62d7cd166fe"
+        },
+        {
+          "page": "异常调查",
+          "path": "docs/final_ui/screenshots/investigation_after.png",
+          "sha256": "2f291e119708daaad41594f343a0e56b6fcb2bbb7c276b87a7b3534f8639820f"
+        },
+        {
+          "page": "回归与质量门禁",
+          "path": "docs/final_ui/screenshots/regression_after.png",
+          "sha256": "d65e05f0b808121710f5f59ff5bcc7f100794e407edaa1cf6e6439a29dd22af7"
+        },
+        {
+          "page": "viewport_1280",
+          "path": "docs/final_ui/screenshots/viewport_1280_after.png",
+          "sha256": "a0eb65c476ea9573b0f7e593f91dbe62c1cd86b395d5c9cd2ba86aa6163f8cc4"
+        },
+        {
+          "page": "viewport_390",
+          "path": "docs/final_ui/screenshots/viewport_390_after.png",
+          "sha256": "88a270312287a375f6a4ba82b3d371a5764e70344a050cf3985c3aeb4ea47288"
+        }
+      ],
+      "viewport_sizes": [
+        "1440x900",
+        "1280x800",
+        "390x844"
+      ],
+      "scenario_pair_filters": "VERIFIED",
+      "requirement_heatmap_click": "VERIFIED",
+      "pair_heatmap_click": "VERIFIED",
+      "ldpc_threeway_slice_and_click": "VERIFIED",
+      "animation": "PLAY_PAUSE_STEP_RESET_VERIFIED",
+      "page_errors": [],
+      "console_errors": []
+    }
+  },
+  "snapshot_sha256": "aa4fdda9096581d2e956c0fca980d612712f0025ace7b501b2a8df3c1dd987db",
+  "ldpc_gpu_cases": 31,
+  "pushed": false,
+  "gpu_execution_source_sha256": "2dd0b46eda69d24bf8311b02c4b06d9dfa6781894db6ccdfcfc1f1401837bb1b",
+  "source_manifest_unchanged_during_gpu_run": true,
+  "current_project_source_sha256": "d5ccfff3bf75b82332255f3d976bf566f065e30ee688081b9ae237208346adf6",
+  "current_project_gpu_qualification": "GPU_REQUALIFICATION_REQUIRED"
+}

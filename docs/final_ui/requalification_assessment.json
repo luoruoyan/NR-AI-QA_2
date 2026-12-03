@@ -1,0 +1,19 @@
+{
+  "status": "BLOCKED_BY_EXECUTION_ENVIRONMENT",
+  "reason": "Pinned container image ID does not match existing image; current project differs from frozen GPU source.",
+  "current_project_source_sha256": "d5ccfff3bf75b82332255f3d976bf566f065e30ee688081b9ae237208346adf6",
+  "gpu_execution_source_sha256": "2dd0b46eda69d24bf8311b02c4b06d9dfa6781894db6ccdfcfc1f1401837bb1b",
+  "source_changes": [
+    "src/nr_ai_qa/dashboard/app.py"
+  ],
+  "required_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+  "observed_image_id": "sha256:42d644994928d7af6b74427bd70864bfe04a8aa6552f2f6ccbbed6b8e5496394",
+  "gpu": "NVIDIA H20",
+  "driver": "580.126.09",
+  "gpu_budget_authorized": 200,
+  "gpu_budget_used": 84,
+  "gpu_budget_remaining": 116,
+  "requalification_plan": "NOT_FROZEN",
+  "remaining_workload_slots": "NOT_ESTIMATED",
+  "gpu_executed_since_dashboard_change": false
+}
