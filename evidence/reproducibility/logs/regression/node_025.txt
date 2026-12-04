@@ -1,0 +1,10 @@
+Log: [PRIVATE_PATH]
+Python arguments: -m pytest -q -p no:cacheprovider --junitxml reports/final_investigation/final-regression-20261203-r1/025-a685a2b495a234514abe4578.xml tests/ldpc/test_boundaries.py::test_segmentation_and_filler\[SEG-BG2-FOUR-4-24-24\]
+name, compute_cap, driver_version, memory.total [MiB]
+NVIDIA H20, 9.0, 580.126.09, 97871 MiB
+	libcudart.so.13 => /usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13 (0x00007f4ae4e00000)
+	libcuphy.so => [PRIVATE_PATH] (0x00007f4adf7da000)
+	libcuphy_ldpc.so => [PRIVATE_PATH] (0x00007f4adb48c000)
+	libcuda.so.1 => /usr/local/cuda-13.3/compat/libcuda.so.1 (0x00007f4ad48b9000)
+.                                                                        [100%]
+1 passed in 3.65s

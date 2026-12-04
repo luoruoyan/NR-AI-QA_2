@@ -1,0 +1,150 @@
+{
+  "case_id": "BG-A288",
+  "requirement_ids": [
+    "R-CRC",
+    "R-BG",
+    "R-LDPC",
+    "R-MCS-TBS",
+    "SDK-CHAIN",
+    "R-MOD"
+  ],
+  "SDK_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+  "GPU": "NVIDIA H20",
+  "CUDA_version": "13.3",
+  "test_parameters": {
+    "case_id": "BG-A288",
+    "requirement_ids": [
+      "R-CRC",
+      "R-BG",
+      "R-LDPC",
+      "R-MCS-TBS",
+      "SDK-CHAIN",
+      "R-MOD"
+    ],
+    "test_type": "boundary",
+    "tb_size": 288,
+    "mcs": 25,
+    "code_rate": 0.802734375,
+    "rv": 0,
+    "num_prbs": 1,
+    "data_re_per_prb": 60,
+    "channel_type": "noiseless",
+    "esno_db": null,
+    "seed": 18212,
+    "samples": 1,
+    "expected_behavior": "round_trip",
+    "risk_tags": [],
+    "fault": null
+  },
+  "seed": 18212,
+  "expected_result": {
+    "geometry": {
+      "bg": 2,
+      "tb_crc": 16,
+      "cb_crc": 0,
+      "count": 1,
+      "z": 40,
+      "k_prime": 304,
+      "k": 400,
+      "n": 2000
+    },
+    "filler_per_cb": 96,
+    "native_bg": 2,
+    "G": 360,
+    "E_r": [
+      360
+    ],
+    "Qm": 6,
+    "tb_crc": 0,
+    "bit_errors": 0,
+    "k0": 0,
+    "rx_bytes": 36,
+    "de_rate_matched_shape": [
+      2080,
+      1
+    ]
+  },
+  "actual_result": {
+    "cb_shape": [
+      400,
+      1
+    ],
+    "encoded_shape": [
+      2000,
+      1
+    ],
+    "native_bg": 2,
+    "native_bg_candidates": [
+      2
+    ],
+    "sdk_helper_bg": 2,
+    "checks": {
+      "crc_and_segmentation": true,
+      "sdk_filler_zero": true,
+      "native_geometry": true,
+      "systematic_bits": true,
+      "encoded_binary": true,
+      "rate_matching_length": true,
+      "rate_matching_bits": true,
+      "modulation": true,
+      "finite_llrs": true,
+      "de_rate_matching_shape": true,
+      "decoded_shape": true,
+      "received_length": true,
+      "payload_recovered": true,
+      "tb_crc_pass": true
+    },
+    "differences": {
+      "segmentation": null,
+      "systematic": null,
+      "rate_matching": null,
+      "payload": null
+    },
+    "payload_sha256": "258fec82cf5e5aa4339db35722c97b2fc0bececc00ed09d90ea30c2bac42ebe2",
+    "encoded_sha256": "c768b08dfe1e7927399e88a28b989bf19303b6d1bcd0b9b1d643cab2b66e524a",
+    "G": 360,
+    "E_r": [
+      360
+    ],
+    "rx_bytes": 36,
+    "tb_crc": 0,
+    "cb_crc": [
+      0
+    ],
+    "bit_errors": 0,
+    "decoded_shape": [
+      400,
+      1
+    ],
+    "de_rate_matched_shape": [
+      2080,
+      1
+    ],
+    "llr_shape": [
+      360,
+      1
+    ],
+    "matched_sha256": "5e7563e784f573eca5ee21ba0b632e319ee80e677c320acb14f3fde2b33309db",
+    "received_sha256": "258fec82cf5e5aa4339db35722c97b2fc0bececc00ed09d90ea30c2bac42ebe2",
+    "environment": {
+      "commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+      "GPU": "NVIDIA H20",
+      "compute_capability": "9.0",
+      "gpu_total_bytes": 102085361664,
+      "CUDA_version": "13.3",
+      "driver_api": 13030,
+      "cupy_runtime": 13020,
+      "native_runtime_path": "/usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13.3.29",
+      "pyaerial": "2026.2+build.1",
+      "extension_path": "[PRIVATE_PATH]",
+      "image_digest": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24"
+    },
+    "gpu_execution_started": true,
+    "array_evidence": "evidence/BG-A288.npz"
+  },
+  "status": "PASS",
+  "failure_reason": null,
+  "duration": 0.104673,
+  "evidence_path": "evidence/BG-A288.json",
+  "error_class": null
+}

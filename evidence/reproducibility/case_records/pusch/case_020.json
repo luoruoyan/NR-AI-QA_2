@@ -1,0 +1,640 @@
+{
+  "CUDA_version": "13.3",
+  "GPU": "NVIDIA H20",
+  "SDK_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+  "actual_result": {
+    "allocation": {
+      "Qm": 2,
+      "allocated_data_re": 4224,
+      "cell_id": 41,
+      "numerology": 1,
+      "rnti": 1234,
+      "rv": 0,
+      "rx_antennas": 2,
+      "target_code_rate": 0.30078125,
+      "tbs_bits": 2536,
+      "tx_antennas": 1
+    },
+    "array_evidence": "evidence/V21-F01-DMRS-MISMATCH.npz",
+    "bler_inference": "INCONCLUSIVE: finite paired diagnostic; BLER effect is outside the oracle",
+    "clean_input": {
+      "dmrs_scrambling_id": 41,
+      "equalizer_noise_offset_db": 0.0
+    },
+    "clean_passes": 8,
+    "crc_failures": {
+      "clean": 0,
+      "injected": 8
+    },
+    "detections": 8,
+    "environment": {
+      "CUDA_version": "13.3",
+      "GPU": "NVIDIA H20",
+      "commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+      "compute_capability": "9.0",
+      "cupy_runtime": 13020,
+      "driver_api": 13030,
+      "extension_path": "[PRIVATE_PATH]",
+      "gpu_total_bytes": 102085361664,
+      "image_digest": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+      "native_runtime_path": "/usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13.3.29",
+      "pyaerial": "2026.2+build.1"
+    },
+    "first_detected_frame": 0,
+    "frames": [
+      {
+        "clean": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "clean_pass": true,
+        "crc_changed": true,
+        "detected": true,
+        "index": 0,
+        "injected": {
+          "bit_errors": 1276,
+          "crc": [
+            39983
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": {
+            "coordinate": [
+              0
+            ],
+            "count": 1276,
+            "expected": 1,
+            "flat_index": 0,
+            "observed": 0
+          },
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "iq_sha256": "cedb64edfb3e896e8f3286448eb5998751f00c9cc72cd1b2fced77275c83803b",
+        "payload_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 1276,
+          "expected": 1,
+          "flat_index": 0,
+          "observed": 0
+        },
+        "slot": 0
+      },
+      {
+        "clean": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "clean_pass": true,
+        "crc_changed": true,
+        "detected": true,
+        "index": 1,
+        "injected": {
+          "bit_errors": 1286,
+          "crc": [
+            64365
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": {
+            "coordinate": [
+              1
+            ],
+            "count": 1286,
+            "expected": 0,
+            "flat_index": 1,
+            "observed": 1
+          },
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "iq_sha256": "3d89483fcfd1a0a4ead28f18d2d020a91b9814ddf1b7c64b0170e9729a3c89b5",
+        "payload_difference": {
+          "coordinate": [
+            1
+          ],
+          "count": 1286,
+          "expected": 0,
+          "flat_index": 1,
+          "observed": 1
+        },
+        "slot": 1
+      },
+      {
+        "clean": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "clean_pass": true,
+        "crc_changed": true,
+        "detected": true,
+        "index": 2,
+        "injected": {
+          "bit_errors": 1296,
+          "crc": [
+            63646
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": {
+            "coordinate": [
+              0
+            ],
+            "count": 1296,
+            "expected": 0,
+            "flat_index": 0,
+            "observed": 1
+          },
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "iq_sha256": "0ba0fe649a14eacaa4a8f56b9f0a957cbdec104c81e42263c9e8545b28d460fa",
+        "payload_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 1296,
+          "expected": 0,
+          "flat_index": 0,
+          "observed": 1
+        },
+        "slot": 2
+      },
+      {
+        "clean": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "clean_pass": true,
+        "crc_changed": true,
+        "detected": true,
+        "index": 3,
+        "injected": {
+          "bit_errors": 1310,
+          "crc": [
+            49827
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": {
+            "coordinate": [
+              0
+            ],
+            "count": 1310,
+            "expected": 1,
+            "flat_index": 0,
+            "observed": 0
+          },
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "iq_sha256": "9efe9039fe5c4c7a2124a8ae861dd70e6e9e684ad52ce1786d6b48171840d74c",
+        "payload_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 1310,
+          "expected": 1,
+          "flat_index": 0,
+          "observed": 0
+        },
+        "slot": 3
+      },
+      {
+        "clean": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "clean_pass": true,
+        "crc_changed": true,
+        "detected": true,
+        "index": 4,
+        "injected": {
+          "bit_errors": 1214,
+          "crc": [
+            36907
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": {
+            "coordinate": [
+              1
+            ],
+            "count": 1214,
+            "expected": 1,
+            "flat_index": 1,
+            "observed": 0
+          },
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "iq_sha256": "6676907ac5df2be63c9953c6b185138c9fd8c1fa735933fb163b2575b5a6fe41",
+        "payload_difference": {
+          "coordinate": [
+            1
+          ],
+          "count": 1214,
+          "expected": 1,
+          "flat_index": 1,
+          "observed": 0
+        },
+        "slot": 4
+      },
+      {
+        "clean": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "clean_pass": true,
+        "crc_changed": true,
+        "detected": true,
+        "index": 5,
+        "injected": {
+          "bit_errors": 1274,
+          "crc": [
+            24922
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": {
+            "coordinate": [
+              1
+            ],
+            "count": 1274,
+            "expected": 1,
+            "flat_index": 1,
+            "observed": 0
+          },
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "iq_sha256": "85f83836ead7e78bbb785c5e23be4b9c3d2c1956818b5d0e2884c5f30968ae67",
+        "payload_difference": {
+          "coordinate": [
+            1
+          ],
+          "count": 1274,
+          "expected": 1,
+          "flat_index": 1,
+          "observed": 0
+        },
+        "slot": 5
+      },
+      {
+        "clean": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "clean_pass": true,
+        "crc_changed": true,
+        "detected": true,
+        "index": 6,
+        "injected": {
+          "bit_errors": 1248,
+          "crc": [
+            61843
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": {
+            "coordinate": [
+              0
+            ],
+            "count": 1248,
+            "expected": 0,
+            "flat_index": 0,
+            "observed": 1
+          },
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "iq_sha256": "da515ee9ed9d54a216e93f21cb193830a2721659b5383cbc6b9cad7741748ba2",
+        "payload_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 1248,
+          "expected": 0,
+          "flat_index": 0,
+          "observed": 1
+        },
+        "slot": 6
+      },
+      {
+        "clean": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "clean_pass": true,
+        "crc_changed": true,
+        "detected": true,
+        "index": 7,
+        "injected": {
+          "bit_errors": 1263,
+          "crc": [
+            35143
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": {
+            "coordinate": [
+              2
+            ],
+            "count": 1263,
+            "expected": 1,
+            "flat_index": 2,
+            "observed": 0
+          },
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "iq_sha256": "78a6f18e324c99d61c57b083c8f63ae9ad0a7aa329f502491a9f57e320fc4d19",
+        "payload_difference": {
+          "coordinate": [
+            2
+          ],
+          "count": 1263,
+          "expected": 1,
+          "flat_index": 2,
+          "observed": 0
+        },
+        "slot": 7
+      }
+    ],
+    "gpu_execution_started": true,
+    "injected_input": {
+      "dmrs_scrambling_id": 777,
+      "equalizer_noise_offset_db": 0.0
+    },
+    "injection_location": "PuschConfig.dmrs_scrm_id",
+    "input_case": "evidence/V21-F01-DMRS-MISMATCH.case.json",
+    "numpy_version": "2.5.5",
+    "payload_errors": {
+      "clean": 0,
+      "injected": 8
+    },
+    "pyaerial_api": [
+      "PdschTxPipelineFactory",
+      "PuschRxPipelineFactory"
+    ],
+    "receiver": "fused",
+    "reproduction_command": "scripts/run_qa_container.sh -m nr_ai_qa.cli --json reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-F01-DMRS-MISMATCH/runner/evidence/V21-F01-DMRS-MISMATCH.case.json --out reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-F01-DMRS-MISMATCH/runner/reproduced",
+    "samples": 8,
+    "saved_frame": 0
+  },
+  "case_id": "V21-F01-DMRS-MISMATCH",
+  "container_log_path": "reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-F01-DMRS-MISMATCH/container.log",
+  "container_returncode": 0,
+  "duration": 6.804386,
+  "error_class": null,
+  "evidence_path": "cases/V21-F01-DMRS-MISMATCH/runner/evidence/V21-F01-DMRS-MISMATCH.json",
+  "expected_result": {
+    "llr_change_rule": null,
+    "oracle_type": "PAIRED_OUTPUT_DIFFERENCE",
+    "output_measure": "TB bits or CRC",
+    "required_detections": "At least three and at least 75% of pairs with all clean pairs recovering"
+  },
+  "failure_reason": null,
+  "requirement_ids": [
+    "MODEL-PUSCH-FAULTS"
+  ],
+  "seed": 5100,
+  "status": "EXPECTED_DETECTION",
+  "test_parameters": {
+    "case_id": "V21-F01-DMRS-MISMATCH",
+    "channel_type": "awgn",
+    "dmrs_config": {
+      "additional_positions": 0,
+      "cdm_groups_without_data": 2,
+      "config_type": 1,
+      "mapping_type": "A",
+      "scrambling_id": 41,
+      "symbol": 2
+    },
+    "kind": "pusch",
+    "mcs": 4,
+    "num_prbs": 32,
+    "num_rx_ant": 2,
+    "num_symbols": 12,
+    "num_transport_blocks": 8,
+    "requirement_ids": [
+      "MODEL-PUSCH-FAULTS"
+    ],
+    "risk_tags": [
+      "coverage_v2_1"
+    ],
+    "seed": 5100,
+    "snr_db": 20.0,
+    "tb_size": 2536,
+    "test_type": "dmrs_fault"
+  },
+  "v2_binding": {
+    "input_sha256": "b8bac8daa9358fe4f5d1c58fa6ecc317886db8341477bca4f3a7656ba58b2228",
+    "model_sha256": "0529c54e805ae5c0916b14641672dc1e663bf5da6adf4465f022583b58004b30",
+    "obligation_ids": [
+      "F01-DMRS-MISMATCH"
+    ]
+  }
+}

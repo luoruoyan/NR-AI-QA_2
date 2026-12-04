@@ -1,0 +1,10 @@
+Log: [PRIVATE_PATH]
+Python arguments: -c import\ runpy\;runpy.run_path\(\'reports/final_investigation/pusch-llr-replay-20261204-r2/worker.py\'\,run_name=\"__main__\"\) reports/final_investigation/pusch-llr-replay-20261204-r2 24-scaled_clean
+name, compute_cap, driver_version, memory.total [MiB]
+NVIDIA H20, 9.0, 580.126.09, 97871 MiB
+	libcudart.so.13 => /usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13 (0x00007f4be5c00000)
+	libcuphy.so => [PRIVATE_PATH] (0x00007f4be05da000)
+	libcuphy_ldpc.so => [PRIVATE_PATH] (0x00007f4bdc28c000)
+	libcuda.so.1 => /usr/local/cuda-13.3/compat/libcuda.so.1 (0x00007f4bd56b9000)
+{"job_id": "24-scaled_clean", "payload_bit_errors": 3, "crc": [11792]}
+03:32:25.246929 cuphy.hpp:105    CON[1     ] [CUPHY.MEMFOOT] cuphyMemoryFootprint - GPU allocation: 127.599 MiB for cuPHY PDSCH channel object (0x17e653a0).

@@ -1,0 +1,142 @@
+{
+  "CUDA_version": "13.3",
+  "GPU": "NVIDIA H20",
+  "SDK_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+  "actual_result": {
+    "allocation": {
+      "Qm": 2,
+      "allocated_data_re": 36036,
+      "cell_id": 41,
+      "numerology": 1,
+      "rnti": 1234,
+      "rv": 0,
+      "rx_antennas": 1,
+      "target_code_rate": 0.30078125,
+      "tbs_bits": 21504,
+      "tx_antennas": 1
+    },
+    "array_evidence": "evidence/V21-2WAY-010.npz",
+    "environment": {
+      "CUDA_version": "13.3",
+      "GPU": "NVIDIA H20",
+      "commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+      "compute_capability": "9.0",
+      "cupy_runtime": 13020,
+      "driver_api": 13030,
+      "extension_path": "[PRIVATE_PATH]",
+      "gpu_total_bytes": 102085361664,
+      "image_digest": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+      "native_runtime_path": "/usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13.3.29",
+      "pyaerial": "2026.2+build.1"
+    },
+    "frames": [
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_count": 36036,
+        "data_re_power": 0.9997863173484802,
+        "first_bit_difference": null,
+        "iq_sha256": "1636669f85ddb7e5875da20ea20ab5cc4166f53c68f38dc3db778778fdc6abe9",
+        "noise_variance": 0.0009997863173484803,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            2688
+          ]
+        ],
+        "slot": 0,
+        "valid_output": true
+      }
+    ],
+    "gpu_execution_started": true,
+    "input_case": "evidence/V21-2WAY-010.case.json",
+    "numpy_version": "2.5.5",
+    "pyaerial_api": [
+      "PdschTxPipelineFactory",
+      "PuschRxPipelineFactory"
+    ],
+    "reproduction_command": "scripts/run_qa_container.sh -m nr_ai_qa.cli --json reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-2WAY-010/runner/evidence/V21-2WAY-010.case.json --out reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-2WAY-010/runner/reproduced"
+  },
+  "case_id": "V21-2WAY-010",
+  "container_log_path": "reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-2WAY-010/container.log",
+  "container_returncode": 0,
+  "duration": 4.480496,
+  "error_class": null,
+  "evidence_path": "cases/V21-2WAY-010/runner/evidence/V21-2WAY-010.json",
+  "expected_result": {
+    "bit_errors": 0,
+    "crc": [
+      0
+    ],
+    "data_re_count": 36036,
+    "oracle_type": "BIT_EXACT"
+  },
+  "failure_reason": null,
+  "requirement_ids": [
+    "NR-PUSCH-MCS-TBS",
+    "NR-PUSCH-MAPPING",
+    "SDK-PUSCH-IO"
+  ],
+  "seed": 4110,
+  "status": "PASS",
+  "test_parameters": {
+    "case_id": "V21-2WAY-010",
+    "channel_type": "awgn",
+    "dmrs_config": {
+      "additional_positions": 0,
+      "cdm_groups_without_data": 2,
+      "config_type": 1,
+      "mapping_type": "A",
+      "scrambling_id": 41,
+      "symbol": 2
+    },
+    "kind": "pusch",
+    "mcs": 4,
+    "num_prbs": 273,
+    "num_rx_ant": 1,
+    "num_symbols": 12,
+    "num_transport_blocks": 1,
+    "requirement_ids": [
+      "NR-PUSCH-MCS-TBS",
+      "NR-PUSCH-MAPPING",
+      "SDK-PUSCH-IO"
+    ],
+    "risk_tags": [
+      "coverage_v2_1"
+    ],
+    "seed": 4110,
+    "snr_db": 30.0,
+    "tb_size": 21504,
+    "test_type": "golden"
+  },
+  "v2_binding": {
+    "input_sha256": "9b808b7c50b26981d47b23904713cacc56a202d485c869e3b5a95b84fefc69c4",
+    "model_sha256": "0529c54e805ae5c0916b14641672dc1e663bf5da6adf4465f022583b58004b30",
+    "obligation_ids": [
+      "DMRS-SCRAMBLING-ID-41",
+      "IO-INPUT-CONTRACT",
+      "MCS-VALUES-4",
+      "PAIR-dmrs_id-41__num_rx_ant-1",
+      "PAIR-mcs-4__dmrs_id-41",
+      "PAIR-mcs-4__num_prbs-273",
+      "PAIR-mcs-4__num_rx_ant-1",
+      "PAIR-num_prbs-273__dmrs_id-41",
+      "PAIR-num_prbs-273__num_rx_ant-1",
+      "PRB-PARTITIONS-273",
+      "RULE-NINFO-3824-ABOVE",
+      "RULE-TBS-LARGE-HIGH-INFO",
+      "RULE-TBS-QUANTIZATION",
+      "RX-ANTENNAS-1",
+      "TRIPLE-4-273-41",
+      "ULSCH-TB-RECOVERY"
+    ]
+  }
+}

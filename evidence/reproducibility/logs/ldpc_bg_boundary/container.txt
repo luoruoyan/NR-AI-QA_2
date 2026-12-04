@@ -1,0 +1,9 @@
+Log: [PRIVATE_PATH]
+Python arguments: -c import\ runpy\;\ runpy.run_path\(\'reports/final_investigation/bg-component-controls-20261203-r1/worker.py\'\,run_name=\"__main__\"\) reports/final_investigation/bg-component-controls-20261203-r1
+name, compute_cap, driver_version, memory.total [MiB]
+NVIDIA H20, 9.0, 580.126.09, 97871 MiB
+	libcudart.so.13 => /usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13 (0x00007ff1c7400000)
+	libcuphy.so => [PRIVATE_PATH] (0x00007ff1c1dda000)
+	libcuphy_ldpc.so => [PRIVATE_PATH] (0x00007ff1bda8c000)
+	libcuda.so.1 => /usr/local/cuda-13.3/compat/libcuda.so.1 (0x00007ff1b6eb9000)
+{"boundary_points": 9, "decoder_bit_errors": 0, "tb_crc": 0}

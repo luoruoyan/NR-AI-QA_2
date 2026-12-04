@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="1.184" timestamp="2026-12-03T14:59:37.073390+00:00" hostname="[PRIVATE_HOST]"><testcase classname="tests.ldpc.test_boundaries" name="test_native_bg_boundaries[BG-R067-ABOVE-1]" time="1.172" /></testsuite></testsuites>

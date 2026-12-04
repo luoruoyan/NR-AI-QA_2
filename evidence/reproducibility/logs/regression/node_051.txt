@@ -1,0 +1,11 @@
+Log: [PRIVATE_PATH]
+Python arguments: -m pytest -q -p no:cacheprovider --junitxml reports/final_investigation/final-regression-20261203-r1/051-5451bb74b16549078ae18a46.xml tests/pusch/test_pusch_faults.py::test_p05_detects_repeated_output_change\[P05-NOISE-FAULT-active\ LLR\]
+name, compute_cap, driver_version, memory.total [MiB]
+NVIDIA H20, 9.0, 580.126.09, 97871 MiB
+	libcudart.so.13 => /usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13 (0x00007f01fc200000)
+	libcuphy.so => [PRIVATE_PATH] (0x00007f01f6bda000)
+	libcuphy_ldpc.so => [PRIVATE_PATH] (0x00007f01f288c000)
+	libcuda.so.1 => /usr/local/cuda-13.3/compat/libcuda.so.1 (0x00007f01ebcb9000)
+.                                                                        [100%]
+1 passed in 5.84s
+15:01:54.804076 cuphy.hpp:105    CON[1     ] [CUPHY.MEMFOOT] cuphyMemoryFootprint - GPU allocation: 127.599 MiB for cuPHY PDSCH channel object (0x1eb8c5a0).

@@ -89,7 +89,7 @@ def export():
                         'redaction_applied': public != original})
     manifest = {'schema': 'nrqa-public-investigation-evidence',
                 'scope': 'Recorded observations only; original hashes do not grant current-source qualification.',
-                'private_assets': 'Raw IQ/LLR arrays, GPU logs, SDK binaries and raw LLM requests/responses remain on server.',
+                'private_assets': 'Original artifacts remain on server; reviewed arrays and sanitized logs/AI records are available in evidence/reproducibility. SDK binaries and complete HTTP requests are not included.',
                 'artifacts': records}
     (OUT / 'evidence_manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
     return len(records)

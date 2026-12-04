@@ -1,0 +1,62 @@
+{
+  "call_id": "d58e1b5456114736a7ebfbafd89a5c00",
+  "request_context_status": "NOT_RECORDED",
+  "request_context": null,
+  "model_response": {
+    "recommendations": [
+      {
+        "anomaly_id": "NOISE-VARIANCE",
+        "hypothesis_ids": [
+          "H-NOISE-NUMERICAL-STABILITY"
+        ],
+        "evidence_ids": [
+          "current:pusch-llr-replay-20261204-r2:59c9e9c902d21e87bf11d763d1a5dd5e7cf5856a97164b7beb65b70be2cfbb72"
+        ],
+        "experiment_id": "NOISE-NUMERIC",
+        "action_type": "PAIRED_CONTROL",
+        "expected_discriminator": "Index 24 scaled_clean CRC mismatch vs biased success suggests numerical instability in LLR scaling.",
+        "required_oracle_ids": [
+          "PAIRED_LLR_DIFFERENCE",
+          "PAYLOAD_CRC"
+        ]
+      }
+    ],
+    "explanation": "Evidence shows index 24 fails under scaled_clean but passes biased, indicating numerical sensitivity. Indices 22/42 pass both, isolating the anomaly to specific LLR handling rather than general noise."
+  },
+  "calls": [
+    {
+      "purpose": "triage",
+      "suite": "pusch",
+      "mode": "live",
+      "model_id": "qwen3.8-flash",
+      "prompt_version": "nrqa-completion-feedback-v1",
+      "context_sha256": "1e4527f97af1d5c997d231746a146ee61107c6431e4e7f4f24317d186476d6c6",
+      "request_id": "57169464-4966-9796-9bea-af38cb248d60",
+      "tokens": {
+        "input": 961,
+        "output": 237,
+        "total": 1198
+      },
+      "response_json": "PARSED",
+      "structure_validation": "REJECTED",
+      "request_sha256": "86ab98959352376dbbd0f4d9e9dd8270b429133049dfc8aedd27d46b4db2b06d",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "RESPONSE"
+        }
+      ],
+      "response_sha256": "166a12ebce914dc25c549c5ee4e88af77905d1ac07616a547a00f03f97dae280",
+      "duration_seconds": 5.237938
+    }
+  ],
+  "recorded_status": "SEE_VALIDATION_RECORD",
+  "accepted": [],
+  "rejected": [
+    {
+      "reason": "ValueError",
+      "detail": "Budget exceeded"
+    }
+  ],
+  "scope": "Sanitized captured context/response; not the complete HTTP request or a GPU execution."
+}

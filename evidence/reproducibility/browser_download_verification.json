@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "downloads": [
+    {
+      "artifact": "ai/noise_initial_advice.json",
+      "sha256": "a18de7a91a89cb249b84f0251360bf300c15691e4cdd70bc97ced436039221eb",
+      "bytes": 2645
+    },
+    {
+      "artifact": "arrays/ldpc_bg_boundary/scan_and_decoder.npz",
+      "sha256": "feb291e414f29fe91010669238b0891db157c790f68ab2d9cb510f390b986d08",
+      "bytes": 62650
+    },
+    {
+      "artifact": "logs/ldpc_bg_boundary/container.txt",
+      "sha256": "b4e5b74d0f976cab2541c1901c41e8b2dfff28f9cdc0198ed3c41e74dd8dd2f5",
+      "bytes": 682
+    },
+    {
+      "artifact": "arrays/pusch_noise/order_controls/22-reverse.npz",
+      "sha256": "2483437ac7f8234fcb4814fe4d1438393c93d332acc4aa4b72470acc551b83c8",
+      "bytes": 730251
+    },
+    {
+      "artifact": "logs/pusch_noise/order_controls/22-reverse.txt",
+      "sha256": "8a0e90ec483c55ac339af639846aaa6769604a3c85f4a8269d476edec92b9fc1",
+      "bytes": 823
+    },
+    {
+      "artifact": "arrays/coverage/pusch/case_017.npz",
+      "sha256": "c47c4b6ac8cf3b9c468971c1f9b70365277be2b1ee30e4b60f2991b6f09205ac",
+      "bytes": 680987
+    },
+    {
+      "artifact": "arrays/coverage/ldpc/case_008.npz",
+      "sha256": "362f7f7bc8469b0715962f9f6f94f3596c6ed0cda072dd333f3b7978e94d588e",
+      "bytes": 8493
+    }
+  ],
+  "page_errors": []
+}

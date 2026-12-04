@@ -1,0 +1,13 @@
+Log: [PRIVATE_PATH]
+Python arguments: -m nr_ai_qa.cli --json reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-PARAM-MCS_3/input.json --out reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-PARAM-MCS_3/runner
+name, compute_cap, driver_version, memory.total [MiB]
+NVIDIA H20, 9.0, 580.126.09, 97871 MiB
+	libcudart.so.13 => /usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13 (0x00007fa2ec600000)
+	libcuphy.so => [PRIVATE_PATH] (0x00007fa2e6fda000)
+	libcuphy_ldpc.so => [PRIVATE_PATH] (0x00007fa2e2c8c000)
+	libcuda.so.1 => /usr/local/cuda-13.3/compat/libcuda.so.1 (0x00007fa2dc0b9000)
+V21-PARAM-MCS_3 PASS
+Reports: reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-PARAM-MCS_3/runner
+16:31:41.907783 cuphy.hpp:105    CON[1     ] [CUPHY.MEMFOOT] cuphyMemoryFootprint - GPU allocation: 127.599 MiB for cuPHY PDSCH channel object (0x2586e0b0).
+16:31:45.684793 cuphy.hpp:105    CON[1     ] [CUPHY.MEMFOOT] cuphyMemoryFootprint - GPU allocation: 1006.589 MiB for cuPHY PUSCH channel object (0x39d0df90).
+16:31:45.684794 pusch_rx.cpp:1449 CON[1     ] [CUPHY.PUSCH_RX] PuschRx: Running with eqCoeffAlgo 1

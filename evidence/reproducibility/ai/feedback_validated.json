@@ -1,0 +1,198 @@
+{
+  "call_id": "cdfc7d71104c4f328ff571b82ef7826d",
+  "request_context_status": "RECORDED",
+  "request_context": {
+    "task": "FEEDBACK_ONLY_ON_COMPLETED_EXPERIMENTS",
+    "scope": "Three selected paired samples; no population or product-defect conclusion.",
+    "allowed_evidence_ids": [
+      "E-ORDER",
+      "E-PROCESS",
+      "E-LLR-REPLAY"
+    ],
+    "evidence_sha256": {
+      "E-ORDER": "6de28888725c9bdf0e3a5ac7975e4a4ca375a09abd48927308b12d7122db9a3d",
+      "E-PROCESS": "51ce31400d55396b64ce70d991e329ad3f9b3762f484a4245751c73b39cfb595",
+      "E-LLR-REPLAY": "59c9e9c902d21e87bf11d763d1a5dd5e7cf5856a97164b7beb65b70be2cfbb72"
+    },
+    "claim_definitions": {
+      "SCALED_RECOVERS_22_42": "Scaled clean LLR recovered samples 22 and 42.",
+      "SCALED_FAILS_24": "Scaled clean LLR still had 3 errors for sample 24.",
+      "REVERSED_PERSISTS": "Biased-first order retained the clean-fail/biased-pass pattern in all 3.",
+      "ISOLATED_PERSISTS": "Separate clean-only and biased-only processes retained that pattern in all 3."
+    },
+    "observations": {
+      "order": [
+        {
+          "index": 22,
+          "errors": [
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "index": 24,
+          "errors": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "index": 42,
+          "errors": [
+            0,
+            2,
+            0
+          ]
+        }
+      ],
+      "isolated": [
+        {
+          "index": 22,
+          "mode": "clean_only",
+          "errors": 3
+        },
+        {
+          "index": 22,
+          "mode": "biased_only",
+          "errors": 0
+        },
+        {
+          "index": 24,
+          "mode": "clean_only",
+          "errors": 2
+        },
+        {
+          "index": 24,
+          "mode": "biased_only",
+          "errors": 0
+        },
+        {
+          "index": 42,
+          "mode": "clean_only",
+          "errors": 2
+        },
+        {
+          "index": 42,
+          "mode": "biased_only",
+          "errors": 0
+        }
+      ],
+      "llr_replay": [
+        {
+          "index": 22,
+          "mode": "clean",
+          "errors": 3
+        },
+        {
+          "index": 22,
+          "mode": "biased",
+          "errors": 0
+        },
+        {
+          "index": 22,
+          "mode": "scaled_clean",
+          "errors": 0
+        },
+        {
+          "index": 24,
+          "mode": "clean",
+          "errors": 2
+        },
+        {
+          "index": 24,
+          "mode": "biased",
+          "errors": 0
+        },
+        {
+          "index": 24,
+          "mode": "scaled_clean",
+          "errors": 3
+        },
+        {
+          "index": 42,
+          "mode": "clean",
+          "errors": 2
+        },
+        {
+          "index": 42,
+          "mode": "biased",
+          "errors": 0
+        },
+        {
+          "index": 42,
+          "mode": "scaled_clean",
+          "errors": 0
+        }
+      ]
+    },
+    "instructions": [
+      "Assess only supplied observations; cite supplied evidence IDs.",
+      "Do not recommend or request new GPU execution.",
+      "For LLR scaling cite E-LLR-REPLAY and both SCALED claims; interpretation can be POSSIBLE_IN_SCOPE or INCONCLUSIVE.",
+      "For order effect cite E-ORDER and E-PROCESS and both PERSISTS claims; interpretation must be INCONCLUSIVE.",
+      "Do not claim product defect, a population effect or a confirmed root cause.",
+      "Use only the given claim IDs; no free-form text, commands, or new GPU requests."
+    ]
+  },
+  "model_response": {
+    "assessments": [
+      {
+        "hypothesis_id": "H-NOISE-ORDER-EFFECT",
+        "evidence_ids": [
+          "E-ORDER",
+          "E-PROCESS"
+        ],
+        "claim_ids": [
+          "REVERSED_PERSISTS",
+          "ISOLATED_PERSISTS"
+        ],
+        "interpretation": "INCONCLUSIVE"
+      },
+      {
+        "hypothesis_id": "H-NOISE-LLR-SCALING",
+        "evidence_ids": [
+          "E-LLR-REPLAY"
+        ],
+        "claim_ids": [
+          "SCALED_RECOVERS_22_42",
+          "SCALED_FAILS_24"
+        ],
+        "interpretation": "POSSIBLE_IN_SCOPE"
+      }
+    ],
+    "additional_gpu_request": "NONE"
+  },
+  "calls": [
+    {
+      "purpose": "triage",
+      "suite": "pusch",
+      "mode": "live",
+      "model_id": "qwen3.8-flash",
+      "prompt_version": "nrqa-feedback-only-v1",
+      "context_sha256": "4b75eab422aac355f7612300469efb56053e087c73415abe3537416761d2134b",
+      "request_id": "baae2816-5978-94ec-ade1-578439ea790d",
+      "tokens": {
+        "input": 955,
+        "output": 186,
+        "total": 1141
+      },
+      "response_json": "PARSED",
+      "structure_validation": "ACCEPTED",
+      "request_sha256": "7e5162fdb56d15e78a45ba24961a58b6d607c54a2f53c09596c209d2e5a0a1fd",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "RESPONSE"
+        }
+      ],
+      "response_sha256": "1fcd43826a8c673ca5b488631fa69798e7e0024f6690f2068f61aeef09798f89",
+      "duration_seconds": 9.088063
+    }
+  ],
+  "recorded_status": "VALIDATED_FEEDBACK_ONLY",
+  "accepted": null,
+  "rejected": null,
+  "scope": "Sanitized captured context/response; not the complete HTTP request or a GPU execution."
+}

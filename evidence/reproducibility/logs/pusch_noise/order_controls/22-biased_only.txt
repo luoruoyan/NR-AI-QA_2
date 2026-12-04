@@ -1,0 +1,10 @@
+Log: [PRIVATE_PATH]
+Python arguments: -c import\ runpy\;runpy.run_path\(\'reports/final_investigation/pusch-order-process-20261204-r1/worker.py\'\,run_name=\"__main__\"\) reports/final_investigation/pusch-order-process-20261204-r1 22-biased_only
+name, compute_cap, driver_version, memory.total [MiB]
+NVIDIA H20, 9.0, 580.126.09, 97871 MiB
+	libcudart.so.13 => /usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13 (0x00007f51fc600000)
+	libcuphy.so => [PRIVATE_PATH] (0x00007f51f6fda000)
+	libcuphy_ldpc.so => [PRIVATE_PATH] (0x00007f51f2c8c000)
+	libcuda.so.1 => /usr/local/cuda-13.3/compat/libcuda.so.1 (0x00007f51ec0b9000)
+{"job_id": "22-biased_only", "receives": 1}
+03:25:51.548731 cuphy.hpp:105    CON[1     ] [CUPHY.MEMFOOT] cuphyMemoryFootprint - GPU allocation: 127.599 MiB for cuPHY PDSCH channel object (0x7f3a0b0).

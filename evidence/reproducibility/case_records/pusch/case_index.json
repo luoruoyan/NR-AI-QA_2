@@ -1,0 +1,920 @@
+[
+  {
+    "case_id": "V21-2WAY-000",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 2,
+      "num_prbs": 273,
+      "num_rx_ant": 2,
+      "tb_size": 13576,
+      "snr_db": 30.0,
+      "seed": 4100
+    },
+    "array": "arrays/coverage/pusch/case_001.npz",
+    "case_record": "case_records/pusch/case_001.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "b9163d9b8730ea3b25cb549f9f9437b3e4455a4963ca0376bf4426993cc337a9"
+  },
+  {
+    "case_id": "V21-2WAY-001",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 9,
+      "num_prbs": 1,
+      "num_rx_ant": 2,
+      "tb_size": 168,
+      "snr_db": 30.0,
+      "seed": 4101
+    },
+    "array": "arrays/coverage/pusch/case_002.npz",
+    "case_record": "case_records/pusch/case_002.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "bb3cd7c8c36fd7dbd141dfbde60782031d6c8e3d95f936b046845bdcab8bb081"
+  },
+  {
+    "case_id": "V21-2WAY-002",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 4,
+      "num_prbs": 32,
+      "num_rx_ant": 1,
+      "tb_size": 2536,
+      "snr_db": 30.0,
+      "seed": 4102
+    },
+    "array": "arrays/coverage/pusch/case_003.npz",
+    "case_record": "case_records/pusch/case_003.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "b69a9402b4daf3d9ffeb07d9845f86a4520da3c1f5a881f79c13eb7dc49f59ed"
+  },
+  {
+    "case_id": "V21-2WAY-003",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 9,
+      "num_prbs": 100,
+      "num_rx_ant": 1,
+      "tb_size": 17424,
+      "snr_db": 30.0,
+      "seed": 4103
+    },
+    "array": "arrays/coverage/pusch/case_004.npz",
+    "case_record": "case_records/pusch/case_004.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "a676cff8d3716d541e412b2b9fd1b264964cbb148dc52ba8d98394a77f7282c6"
+  },
+  {
+    "case_id": "V21-2WAY-004",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 0,
+      "num_prbs": 273,
+      "num_rx_ant": 1,
+      "tb_size": 8448,
+      "snr_db": 30.0,
+      "seed": 4104
+    },
+    "array": "arrays/coverage/pusch/case_005.npz",
+    "case_record": "case_records/pusch/case_005.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "0977fe02af8aa8a371816ea9bf5a5a6975602acee8b626012bab20a999179a76"
+  },
+  {
+    "case_id": "V21-2WAY-007",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 2,
+      "num_prbs": 8,
+      "num_rx_ant": 1,
+      "tb_size": 408,
+      "snr_db": 30.0,
+      "seed": 4107
+    },
+    "array": "arrays/coverage/pusch/case_006.npz",
+    "case_record": "case_records/pusch/case_006.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "5b5d791b5ff976869946d3111e7776cfed251b55a21f397f721867b82538c065"
+  },
+  {
+    "case_id": "V21-2WAY-008",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 4,
+      "num_prbs": 1,
+      "num_rx_ant": 1,
+      "tb_size": 72,
+      "snr_db": 30.0,
+      "seed": 4108
+    },
+    "array": "arrays/coverage/pusch/case_007.npz",
+    "case_record": "case_records/pusch/case_007.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "2b049b4dad948ee0513d49cbefe0f675e9f5f6777414be09fec807893de01cb5"
+  },
+  {
+    "case_id": "V21-2WAY-009",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 2,
+      "num_prbs": 100,
+      "num_rx_ant": 2,
+      "tb_size": 5000,
+      "snr_db": 30.0,
+      "seed": 4109
+    },
+    "array": "arrays/coverage/pusch/case_008.npz",
+    "case_record": "case_records/pusch/case_008.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "9a18a3a5bc0860b082aa659ac9f9d7f727fb637f7b2d24da7a49b19d976791e8"
+  },
+  {
+    "case_id": "V21-2WAY-010",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 4,
+      "num_prbs": 273,
+      "num_rx_ant": 1,
+      "tb_size": 21504,
+      "snr_db": 30.0,
+      "seed": 4110
+    },
+    "array": "arrays/coverage/pusch/case_009.npz",
+    "case_record": "case_records/pusch/case_009.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "eae5f1bfa950e850381b00a01daaa432b3cb06f101ec3fefa8cfadcffc85e95f"
+  },
+  {
+    "case_id": "V21-2WAY-011",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 0,
+      "num_prbs": 100,
+      "num_rx_ant": 2,
+      "tb_size": 3104,
+      "snr_db": 30.0,
+      "seed": 4111
+    },
+    "array": "arrays/coverage/pusch/case_010.npz",
+    "case_record": "case_records/pusch/case_010.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "e35c638d66136fac1999126e5a328e49cd3d8cad47b79dafea2de56c4f36f4bb"
+  },
+  {
+    "case_id": "V21-2WAY-012",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 9,
+      "num_prbs": 273,
+      "num_rx_ant": 1,
+      "tb_size": 48168,
+      "snr_db": 30.0,
+      "seed": 4112
+    },
+    "array": "arrays/coverage/pusch/case_011.npz",
+    "case_record": "case_records/pusch/case_011.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "7502e8128b562a10f4ce36696e11a103deeb21b6b3b301cdb0afe0a9e8d5d89e"
+  },
+  {
+    "case_id": "V21-2WAY-013",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 0,
+      "num_prbs": 8,
+      "num_rx_ant": 1,
+      "tb_size": 240,
+      "snr_db": 30.0,
+      "seed": 4113
+    },
+    "array": "arrays/coverage/pusch/case_012.npz",
+    "case_record": "case_records/pusch/case_012.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "a0d6eb8e37064a6a51856a5bacfe9b3b1e72bb3957d19d117d396d9ed86552bc"
+  },
+  {
+    "case_id": "V21-2WAY-014",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 2,
+      "num_prbs": 1,
+      "num_rx_ant": 1,
+      "tb_size": 48,
+      "snr_db": 30.0,
+      "seed": 4114
+    },
+    "array": "arrays/coverage/pusch/case_013.npz",
+    "case_record": "case_records/pusch/case_013.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "5c9cfd6336aac9f256a8dafcbe1b9b8df3d2a2ecfc261d306c63e9e835c48edf"
+  },
+  {
+    "case_id": "V21-2WAY-015",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 2,
+      "num_prbs": 32,
+      "num_rx_ant": 1,
+      "tb_size": 1608,
+      "snr_db": 30.0,
+      "seed": 4115
+    },
+    "array": "arrays/coverage/pusch/case_014.npz",
+    "case_record": "case_records/pusch/case_014.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "d83c9700ceca8caff97f8805d33eea6eaebc66d6f683f5e3e97af9062cb5d089"
+  },
+  {
+    "case_id": "V21-2WAY-017",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 9,
+      "num_prbs": 32,
+      "num_rx_ant": 2,
+      "tb_size": 5632,
+      "snr_db": 30.0,
+      "seed": 4117
+    },
+    "array": "arrays/coverage/pusch/case_015.npz",
+    "case_record": "case_records/pusch/case_015.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "849a544f4dbb50dc7f6c9c18320e0828b6dd1e26a20431de3173291b61dd95bd"
+  },
+  {
+    "case_id": "V21-2WAY-018",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 9,
+      "num_prbs": 8,
+      "num_rx_ant": 1,
+      "tb_size": 1416,
+      "snr_db": 30.0,
+      "seed": 4118
+    },
+    "array": "arrays/coverage/pusch/case_016.npz",
+    "case_record": "case_records/pusch/case_016.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "3d6709e175c94a89aee84126ee357a730ed3df3774328d6b12fe02beb065fc5b"
+  },
+  {
+    "case_id": "V21-AWGN-HIGH",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 4,
+      "num_prbs": 32,
+      "num_rx_ant": 2,
+      "tb_size": 2536,
+      "snr_db": -3.0,
+      "seed": 6102
+    },
+    "array": "arrays/coverage/pusch/case_017.npz",
+    "case_record": "case_records/pusch/case_017.json",
+    "recorded_frames": 64,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "dd92c29d45c2afb765d222018ced18af09d0a66ec9341dbcedd23780d08c3422"
+  },
+  {
+    "case_id": "V21-AWGN-LOW",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 4,
+      "num_prbs": 32,
+      "num_rx_ant": 2,
+      "tb_size": 2536,
+      "snr_db": -7.0,
+      "seed": 6100
+    },
+    "array": "arrays/coverage/pusch/case_018.npz",
+    "case_record": "case_records/pusch/case_018.json",
+    "recorded_frames": 64,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "24e510e3ea7d5280e796e2d1451bce2abddf8546027da757245da0a3a560860f"
+  },
+  {
+    "case_id": "V21-AWGN-TRANSITION",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 4,
+      "num_prbs": 32,
+      "num_rx_ant": 2,
+      "tb_size": 2536,
+      "snr_db": -5.5,
+      "seed": 6101
+    },
+    "array": "arrays/coverage/pusch/case_019.npz",
+    "case_record": "case_records/pusch/case_019.json",
+    "recorded_frames": 64,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "882f4a23c23c68b6b23f04d9e4b78da5c0529b174d134c36a6a58764a409678c"
+  },
+  {
+    "case_id": "V21-F01-DMRS-MISMATCH",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "EXPECTED_DETECTION",
+    "parameters": {
+      "mcs": 4,
+      "num_prbs": 32,
+      "num_rx_ant": 2,
+      "tb_size": 2536,
+      "snr_db": 20.0,
+      "seed": 5100
+    },
+    "array": "arrays/coverage/pusch/case_020.npz",
+    "case_record": "case_records/pusch/case_020.json",
+    "recorded_frames": 8,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "b6dd87e633ba6f144224c41e8c145af06b2b7c2445592abca7b5c3f8278edba8"
+  },
+  {
+    "case_id": "V21-F02-NOISE-VARIANCE-BIAS",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "EXPECTED_DETECTION",
+    "parameters": {
+      "mcs": 4,
+      "num_prbs": 32,
+      "num_rx_ant": 2,
+      "tb_size": 2536,
+      "snr_db": 20.0,
+      "seed": 5101
+    },
+    "array": "arrays/coverage/pusch/case_021.npz",
+    "case_record": "case_records/pusch/case_021.json",
+    "recorded_frames": 8,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "9ab8cf30b0ff7fac675a18dca75f8e6ea90029a4d759ded234d465ba3cd2201f"
+  },
+  {
+    "case_id": "V21-IO-FUSED-SEPARABLE",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 2,
+      "num_prbs": 273,
+      "num_rx_ant": 2,
+      "tb_size": 13576,
+      "snr_db": 30.0,
+      "seed": 220601
+    },
+    "array": "arrays/coverage/pusch/case_022.npz",
+    "case_record": "case_records/pusch/case_022.json",
+    "recorded_frames": 3,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "b85bb23a615b503da31abc4f9bcf972c1fe931f676e2a8a3ea7770bb50ca0ebb"
+  },
+  {
+    "case_id": "V21-LARGE_HIGH_INFORMATION",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 4,
+      "num_prbs": 106,
+      "num_rx_ant": 2,
+      "tb_size": 8456,
+      "snr_db": 30.0,
+      "seed": 3100
+    },
+    "array": "arrays/coverage/pusch/case_023.npz",
+    "case_record": "case_records/pusch/case_023.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "b5a300d1749a36945903e9e0e469ec741deea7f81160ed7399e126e734e53e93"
+  },
+  {
+    "case_id": "V21-LARGE_LOW_RATE",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 0,
+      "num_prbs": 124,
+      "num_rx_ant": 2,
+      "tb_size": 3848,
+      "snr_db": 30.0,
+      "seed": 3101
+    },
+    "array": "arrays/coverage/pusch/case_024.npz",
+    "case_record": "case_records/pusch/case_024.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "bf082bb8614258c09dace71640dbb44c4c9ccff07cc3f4462079769688cb85f7"
+  },
+  {
+    "case_id": "V21-LARGE_NORMAL_QUANTIZATION",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 4,
+      "num_prbs": 49,
+      "num_rx_ant": 2,
+      "tb_size": 3840,
+      "snr_db": 30.0,
+      "seed": 3102
+    },
+    "array": "arrays/coverage/pusch/case_025.npz",
+    "case_record": "case_records/pusch/case_025.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "c68ce9485486251072113125777f9fc386d13758dc510cb4699300b6899fbb59"
+  },
+  {
+    "case_id": "V21-N_INFO_3824_ABOVE",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 2,
+      "num_prbs": 77,
+      "num_rx_ant": 2,
+      "tb_size": 3848,
+      "snr_db": 30.0,
+      "seed": 3106
+    },
+    "array": "arrays/coverage/pusch/case_026.npz",
+    "case_record": "case_records/pusch/case_026.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "df1360fed8c21031f9bffa9430fb9d5c16752dca1a2ffe3e2f209f11ccfe3a17"
+  },
+  {
+    "case_id": "V21-N_INFO_3824_BELOW",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 6,
+      "num_prbs": 33,
+      "num_rx_ant": 2,
+      "tb_size": 3824,
+      "snr_db": 30.0,
+      "seed": 3105
+    },
+    "array": "arrays/coverage/pusch/case_027.npz",
+    "case_record": "case_records/pusch/case_027.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "7a07264492d9456e33f9fce6c769d4abce5c9c622204eddbc62cc8ad39779dc1"
+  },
+  {
+    "case_id": "V21-PARAM-DMRS_42",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 4,
+      "num_prbs": 32,
+      "num_rx_ant": 2,
+      "tb_size": 2536,
+      "snr_db": 30.0,
+      "seed": 2117
+    },
+    "array": "arrays/coverage/pusch/case_028.npz",
+    "case_record": "case_records/pusch/case_028.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "44a83e25c804943ff47ca2fe1593b4d4aaa81705d2e5a60b4e9258cbe577a551"
+  },
+  {
+    "case_id": "V21-PARAM-MCS_0",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 0,
+      "num_prbs": 32,
+      "num_rx_ant": 2,
+      "tb_size": 984,
+      "snr_db": 30.0,
+      "seed": 2101
+    },
+    "array": "arrays/coverage/pusch/case_029.npz",
+    "case_record": "case_records/pusch/case_029.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "0c90dd1d2a28b5c7a7b5714706eda41966e4b8f263037a5cdc6a33cab9932c4b"
+  },
+  {
+    "case_id": "V21-PARAM-MCS_1",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 1,
+      "num_prbs": 32,
+      "num_rx_ant": 2,
+      "tb_size": 1288,
+      "snr_db": 30.0,
+      "seed": 2102
+    },
+    "array": "arrays/coverage/pusch/case_030.npz",
+    "case_record": "case_records/pusch/case_030.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "bed785f6d366926f3b6083e2cfa8a7f602c52676d7f7e0650454f0ee86daa397"
+  },
+  {
+    "case_id": "V21-PARAM-MCS_2",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 2,
+      "num_prbs": 32,
+      "num_rx_ant": 2,
+      "tb_size": 1608,
+      "snr_db": 30.0,
+      "seed": 2103
+    },
+    "array": "arrays/coverage/pusch/case_031.npz",
+    "case_record": "case_records/pusch/case_031.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "eec4ff298be9a06f1d3d4595d0d5b93752c9e7240b63ec7e8d880ae31882c5d4"
+  },
+  {
+    "case_id": "V21-PARAM-MCS_3",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 3,
+      "num_prbs": 32,
+      "num_rx_ant": 2,
+      "tb_size": 2088,
+      "snr_db": 30.0,
+      "seed": 2104
+    },
+    "array": "arrays/coverage/pusch/case_032.npz",
+    "case_record": "case_records/pusch/case_032.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "e150e1967574c80596c489ef4c51a74217dbeca9ff268310b132da4520eb4d4a"
+  },
+  {
+    "case_id": "V21-PARAM-MCS_4",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 4,
+      "num_prbs": 32,
+      "num_rx_ant": 2,
+      "tb_size": 2536,
+      "snr_db": 30.0,
+      "seed": 2105
+    },
+    "array": "arrays/coverage/pusch/case_033.npz",
+    "case_record": "case_records/pusch/case_033.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "7cfa2d85ccf8601034ff72568ea345bdc74195ea31b3fe005591929fe4f1aceb"
+  },
+  {
+    "case_id": "V21-PARAM-MCS_5",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 5,
+      "num_prbs": 32,
+      "num_rx_ant": 2,
+      "tb_size": 3104,
+      "snr_db": 30.0,
+      "seed": 2106
+    },
+    "array": "arrays/coverage/pusch/case_034.npz",
+    "case_record": "case_records/pusch/case_034.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "f1c533dbad769be6809fc65c671a81084ddd7809baf21f729bbe048fe221c7a1"
+  },
+  {
+    "case_id": "V21-PARAM-MCS_6",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 6,
+      "num_prbs": 32,
+      "num_rx_ant": 2,
+      "tb_size": 3752,
+      "snr_db": 30.0,
+      "seed": 2107
+    },
+    "array": "arrays/coverage/pusch/case_035.npz",
+    "case_record": "case_records/pusch/case_035.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "db846c94a1fee5f6ce4336ff8c7c1995d69bd0020a03bfdeefb4c0e83d3a44e1"
+  },
+  {
+    "case_id": "V21-PARAM-MCS_7",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 7,
+      "num_prbs": 32,
+      "num_rx_ant": 2,
+      "tb_size": 4352,
+      "snr_db": 30.0,
+      "seed": 2108
+    },
+    "array": "arrays/coverage/pusch/case_036.npz",
+    "case_record": "case_records/pusch/case_036.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "bbea0486f9b45f62bd09d5f3dfd0017a53ce865968a4ab6f7b2a3af23af7c1eb"
+  },
+  {
+    "case_id": "V21-PARAM-MCS_8",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 8,
+      "num_prbs": 32,
+      "num_rx_ant": 2,
+      "tb_size": 4992,
+      "snr_db": 30.0,
+      "seed": 2109
+    },
+    "array": "arrays/coverage/pusch/case_037.npz",
+    "case_record": "case_records/pusch/case_037.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "4607d1009ac467c548e842561d4e01fa2441e3841d242a7a74b62309dd745e93"
+  },
+  {
+    "case_id": "V21-PARAM-MCS_9",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 9,
+      "num_prbs": 32,
+      "num_rx_ant": 2,
+      "tb_size": 5632,
+      "snr_db": 30.0,
+      "seed": 2110
+    },
+    "array": "arrays/coverage/pusch/case_038.npz",
+    "case_record": "case_records/pusch/case_038.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "e11f4e025c3787be561d6f1ab31f1277fb6d430cecb0f15ea4b8847082b77e5f"
+  },
+  {
+    "case_id": "V21-PARAM-PRB_1",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 4,
+      "num_prbs": 1,
+      "num_rx_ant": 2,
+      "tb_size": 72,
+      "snr_db": 30.0,
+      "seed": 2111
+    },
+    "array": "arrays/coverage/pusch/case_039.npz",
+    "case_record": "case_records/pusch/case_039.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "7b7515d6d570522b62bce7b4d63c9d2690d6f6bbe5bd2080efd4a74c2b06da5d"
+  },
+  {
+    "case_id": "V21-PARAM-PRB_100",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 4,
+      "num_prbs": 100,
+      "num_rx_ant": 2,
+      "tb_size": 7936,
+      "snr_db": 30.0,
+      "seed": 2114
+    },
+    "array": "arrays/coverage/pusch/case_040.npz",
+    "case_record": "case_records/pusch/case_040.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "02f88e8af5d38318774727e33824ce0a2915e2b7792cae0ede43d5952f56ae07"
+  },
+  {
+    "case_id": "V21-PARAM-PRB_273",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 4,
+      "num_prbs": 273,
+      "num_rx_ant": 2,
+      "tb_size": 21504,
+      "snr_db": 30.0,
+      "seed": 2115
+    },
+    "array": "arrays/coverage/pusch/case_041.npz",
+    "case_record": "case_records/pusch/case_041.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "24a29a118dc887aa1baab7145cf5c1e750d0346f9bbe43551937c12c694052fc"
+  },
+  {
+    "case_id": "V21-PARAM-PRB_8",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 4,
+      "num_prbs": 8,
+      "num_rx_ant": 2,
+      "tb_size": 640,
+      "snr_db": 30.0,
+      "seed": 2112
+    },
+    "array": "arrays/coverage/pusch/case_042.npz",
+    "case_record": "case_records/pusch/case_042.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "09b370ac4d5df8f081783fdb6c9c795cb2995e0f50097c03550ed807343dce31"
+  },
+  {
+    "case_id": "V21-PARAM-RX_1",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 4,
+      "num_prbs": 32,
+      "num_rx_ant": 1,
+      "tb_size": 2536,
+      "snr_db": 30.0,
+      "seed": 2118
+    },
+    "array": "arrays/coverage/pusch/case_043.npz",
+    "case_record": "case_records/pusch/case_043.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "3ddd68ce96532a6e7b6c49e4f498aaba2cacc4a777040e314483f3e5c34bf3c9"
+  },
+  {
+    "case_id": "V21-SMALL_TBS",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 0,
+      "num_prbs": 1,
+      "num_rx_ant": 2,
+      "tb_size": 24,
+      "snr_db": 30.0,
+      "seed": 3103
+    },
+    "array": "arrays/coverage/pusch/case_044.npz",
+    "case_record": "case_records/pusch/case_044.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "af9309e98c20bd8e1a8ba0cc66c6ba027feb0088c69d383266c5017170911230"
+  },
+  {
+    "case_id": "V21-THREE-020",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 4,
+      "num_prbs": 8,
+      "num_rx_ant": 2,
+      "tb_size": 640,
+      "snr_db": 30.0,
+      "seed": 236222
+    },
+    "array": "arrays/coverage/pusch/case_045.npz",
+    "case_record": "case_records/pusch/case_045.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "b288755fc5cd6f3e5334be5e68f6615dd55e4879401b302cca1760372d537d41"
+  },
+  {
+    "case_id": "V21-THREE-022",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 9,
+      "num_prbs": 273,
+      "num_rx_ant": 2,
+      "tb_size": 48168,
+      "snr_db": 30.0,
+      "seed": 236224
+    },
+    "array": "arrays/coverage/pusch/case_046.npz",
+    "case_record": "case_records/pusch/case_046.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "3bda0b3813fa161fca2252568c20a49a05eefb53c63343901fd045f7171eb66b"
+  },
+  {
+    "case_id": "V21-THREE-024",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 4,
+      "num_prbs": 273,
+      "num_rx_ant": 1,
+      "tb_size": 21504,
+      "snr_db": 30.0,
+      "seed": 236226
+    },
+    "array": "arrays/coverage/pusch/case_047.npz",
+    "case_record": "case_records/pusch/case_047.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "a2ecc2b4bc5ba0efe36539053d910808054c065ba54296dfbf1e99ed42a11632"
+  },
+  {
+    "case_id": "V21-THREE-025",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 0,
+      "num_prbs": 273,
+      "num_rx_ant": 2,
+      "tb_size": 8448,
+      "snr_db": 30.0,
+      "seed": 236227
+    },
+    "array": "arrays/coverage/pusch/case_048.npz",
+    "case_record": "case_records/pusch/case_048.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "08d02d9877f04a023f0325336234a6d9460bf44ae3139ffefd154049583074ce"
+  },
+  {
+    "case_id": "V21-THREE-026",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 9,
+      "num_prbs": 8,
+      "num_rx_ant": 1,
+      "tb_size": 1416,
+      "snr_db": 30.0,
+      "seed": 236228
+    },
+    "array": "arrays/coverage/pusch/case_049.npz",
+    "case_record": "case_records/pusch/case_049.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "f0908073b041df10776af2acc278e752743cb6d7ecc9d6a9a12f7d345445d16e"
+  },
+  {
+    "case_id": "V21-THREE-027",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 0,
+      "num_prbs": 8,
+      "num_rx_ant": 1,
+      "tb_size": 240,
+      "snr_db": 30.0,
+      "seed": 236229
+    },
+    "array": "arrays/coverage/pusch/case_050.npz",
+    "case_record": "case_records/pusch/case_050.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "dbe1f776a85eac1822daff93013214e245c7d7b9fccfffa581204cfed1f56ce6"
+  },
+  {
+    "case_id": "V21-THREE-028",
+    "run_id": "pusch-full-coverage-20261203-final",
+    "status": "PASS",
+    "parameters": {
+      "mcs": 0,
+      "num_prbs": 32,
+      "num_rx_ant": 1,
+      "tb_size": 984,
+      "snr_db": 30.0,
+      "seed": 236230
+    },
+    "array": "arrays/coverage/pusch/case_051.npz",
+    "case_record": "case_records/pusch/case_051.json",
+    "recorded_frames": 1,
+    "array_scope": "FIRST_SAVED_FRAME_ONLY",
+    "case_evidence_sha256": "a3d0c440eb75dc4544e57e5e3734665b59af8bc302ff30ff82fae89292015cda"
+  }
+]

@@ -5,6 +5,8 @@
 /exports/
 /specs/references/
 *.npz
+# Explicitly reviewed, synthetic-input research evidence only
+!evidence/reproducibility/arrays/**/*.npz
 *.npy
 *.iq
 *.pdf

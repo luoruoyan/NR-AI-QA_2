@@ -1,0 +1,24 @@
+Log: [PRIVATE_PATH]
+Python arguments: -c import\ runpy\;runpy.run_path\(\'reports/final_investigation/pusch-llr-replay-20261204-r1/worker.py\'\,run_name=\"__main__\"\) reports/final_investigation/pusch-llr-replay-20261204-r1 22-clean
+name, compute_cap, driver_version, memory.total [MiB]
+NVIDIA H20, 9.0, 580.126.09, 97871 MiB
+	libcudart.so.13 => /usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13 (0x00007f6f38400000)
+	libcuphy.so => [PRIVATE_PATH] (0x00007f6f32dda000)
+	libcuphy_ldpc.so => [PRIVATE_PATH] (0x00007f6f2ea8c000)
+	libcuda.so.1 => /usr/local/cuda-13.3/compat/libcuda.so.1 (0x00007f6f27eb9000)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "reports/final_investigation/pusch-llr-replay-20261204-r1/worker.py", line 69, in <module>
+    main()
+  File "reports/final_investigation/pusch-llr-replay-20261204-r1/worker.py", line 43, in main
+    coded = pipeline.derate_match.derate_match(input_llrs=[cp.array(llr, order='F')], pusch_configs=[config])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[PRIVATE_PATH]", line 94, in derate_match
+    with self._cuda_stream:
+  File "[PRIVATE_PATH]", line 100, in __enter__
+    raise RuntimeError(
+RuntimeError: CudaStream is not re-entrant; already used as a context manager
+03:31:13.937242 cuphy.hpp:105    CON[1     ] [CUPHY.MEMFOOT] cuphyMemoryFootprint - GPU allocation: 127.599 MiB for cuPHY PDSCH channel object (0x1711c0b0).

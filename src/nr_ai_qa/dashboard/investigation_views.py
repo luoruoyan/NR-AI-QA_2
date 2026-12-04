@@ -105,3 +105,74 @@ def noise_events(data):
         add(x.get('run_id'), '保存的 LLR 及近似缩放回放', x.get('records', []),
             evidence=x, core_runtime_qualification='NOT_ASSESSED')
     return events
+
+
+def noise_array_relative(run_id, record):
+    """Map only recorded jobs to public arrays; never construct arbitrary paths."""
+    import re
+    if run_id == 'noise-live-redesign-20261203-r1':
+        return 'arrays/pusch_noise/controlled_fault_frame.npz' if record.get('index') == 0 else None
+    if run_id == 'pusch-reversal-controls-20261203-r2':
+        return 'arrays/pusch_noise/reproduction_three_frames.npz'
+    job = record.get('job_id', '')
+    if not isinstance(job, str): return None
+    if run_id == 'pusch-order-process-20261204-r1' and re.fullmatch(r'(22|24|42)-(reverse|clean_only|biased_only)', job):
+        return 'arrays/pusch_noise/order_controls/'+job+'.npz'
+    if run_id == 'pusch-llr-replay-20261204-r2' and re.fullmatch(r'(22|24|42)-(clean|biased|scaled_clean)', job):
+        return 'arrays/pusch_noise/llr_replay/'+job+'.npz'
+    return None
+
+
+def bundle_artifact_bytes(relative, root):
+    """Read only manifest-listed, hash-matching public evidence."""
+    import hashlib
+    import json
+    from pathlib import Path
+    try:
+        bundle = (Path(root)/'evidence/reproducibility').resolve()
+        path = (bundle/relative).resolve()
+        if not path.is_relative_to(bundle) or not path.is_file(): return None
+        manifest = json.loads((bundle/'manifest.json').read_text())
+        entries = [x for x in manifest['artifacts'] if x.get('public_path') == relative]
+        if len(entries) != 1: return None
+        data = path.read_bytes()
+        return data if hashlib.sha256(data).hexdigest() == entries[0].get('public_sha256') else None
+    except (OSError, ValueError, TypeError, KeyError):
+        return None
+
+
+def ai_bundle_relative(call_id, root):
+    """Resolve a captured Live call by its explicitly recorded ID."""
+    import json
+    from pathlib import Path
+    try:
+        manifest = json.loads((Path(root)/'evidence/reproducibility/manifest.json').read_text())
+        rows = [x for x in manifest['artifacts'] if x.get('kind') == 'SANITIZED_AI_RECORD' and x.get('call_id') == call_id]
+        return rows[0]['public_path'] if len(rows) == 1 else None
+    except (OSError, ValueError, TypeError, KeyError):
+        return None
+
+
+def noise_log_relative(run_id, record):
+    """Return the sanitized log for an explicitly recorded noise experiment."""
+    if run_id == 'noise-live-redesign-20261203-r1':
+        return 'logs/pusch_noise/controlled_fault/container.txt'
+    if run_id == 'pusch-reversal-controls-20261203-r2':
+        return 'logs/pusch_noise/reproduction/container.txt'
+    array = noise_array_relative(run_id, record)
+    if array and run_id in ('pusch-order-process-20261204-r1','pusch-llr-replay-20261204-r2'):
+        return array.replace('arrays/pusch_noise/', 'logs/pusch_noise/').replace('.npz', '.txt')
+    return None
+
+
+def coverage_bundle_relative(scenario, run_id, case_id, kind, root):
+    """Resolve source-bound coverage evidence by explicit scenario/run/case IDs."""
+    import json
+    from pathlib import Path
+    try:
+        manifest=json.loads((Path(root)/'evidence/reproducibility/manifest.json').read_text())
+        matches=[x for x in manifest['artifacts'] if x.get('kind')==kind and x.get('scenario')==scenario
+                 and x.get('run_id')==run_id and x.get('case_id')==case_id]
+        return matches[0]['public_path'] if len(matches)==1 else None
+    except (OSError,ValueError,TypeError,KeyError):
+        return None

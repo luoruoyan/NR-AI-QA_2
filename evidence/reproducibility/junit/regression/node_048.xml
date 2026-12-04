@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="5.142" timestamp="2026-12-03T15:01:34.130580+00:00" hostname="[PRIVATE_HOST]"><testcase classname="tests.pusch.test_pusch_awgn" name="test_p03_gpu_awgn_statistics[P03-SMOKE-MID]" time="4.982" /></testsuite></testsuites>

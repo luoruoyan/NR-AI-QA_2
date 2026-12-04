@@ -46,7 +46,7 @@ PUSCH 覆盖批次包含 51 个真实 H20 GPU 案例（49 PASS、2 EXPECTED_DETE
 - [Live AI 调查跟进](evidence/investigations/README.md#live-ai建议校验和后续)：原始调用元数据、建议、拒绝原因、后续校验和实际执行之间的关系。
 - [回归与质量门禁](evidence/investigations/README.md#回归与质量门禁)：节点清单、证据缺口、正式流程状态及范围限定的门禁结果。
 
-公开 JSON 是真实文件的脱敏投影，不包含私有原始 IQ / LLR、GPU 日志、模型原始请求与回复或 NVIDIA 专有源码。[证据清单](evidence/investigations/evidence_manifest.json)记录原始文件哈希及公开投影哈希，保留真实 Run ID、源码和实验身份。发布文件及其哈希见 [发布清单](evidence/publication_manifest.json)。
+公开 JSON 是真实文件的脱敏投影。经用户授权及安全检查后，项目另提供真实合成测试的原始 IQ / LLR 数组、脱敏 GPU 日志和已记录的脱敏模型上下文与回复；不包含 API Key、NVIDIA 专有源码或 SDK 二进制。[证据清单](evidence/investigations/evidence_manifest.json)记录原始文件哈希及公开投影哈希，保留真实 Run ID、源码和实验身份。发布文件及其哈希见 [发布清单](evidence/publication_manifest.json)。
 
 ### 主要调查结论
 
@@ -54,11 +54,15 @@ PUSCH 覆盖批次包含 51 个真实 H20 GPU 案例（49 PASS、2 EXPECTED_DETE
 - **LDPC BG 边界**：九个组件输入中四点的 Python helper 与 native 几何不同。一个组件级 Decoder / Wrapper 对照得到 CRC 0、payload 0 bit errors；尚未验证完整 parity 或调度路径影响，不能认定为已确认产品缺陷。
 - **RV 测试契约**：一个 RV1 单次传输观察到 payload 错误，但该配置没有独立的单次恢复成功保证，不能据此认定解码器缺陷。HARQ 软合并尚未验证。
 
+## 原始数据复核
+
+[原始数据复核包](evidence/reproducibility/README.md)包含 103 个字节级保真的数组包（含 51 个 PUSCH 与 31 个 LDPC 覆盖案例）、141 份脱敏日志、82 条脱敏案例记录、66 份脱敏 JUnit、10 条脱敏 Live 记录及 4 个原始测试执行脚本。它提供一个无 GPU 的校验命令，可核对文件哈希并用实际数组复算载荷错误、CRC 和 BG 组件结果。部分历史 Live 请求上下文未保存，不能事后补造。
+
 ## Dashboard
 
 ![Dashboard 项目总览](docs/final_investigation/screenshots/overview_after.png)
 
-五个页面分别展示项目总览、覆盖、AI 辅助、异常调查和回归。异常调查可以选择实际运行及逐点 / 逐帧记录；AI 跟进把建议校验、阻塞及实际执行分开。日期来自 Run ID 的记录会明确标注时分未记录。
+五个页面分别展示项目总览、覆盖、AI 辅助、异常调查和回归。异常调查可以选择实际运行及逐点 / 逐帧记录，并下载已核验的原始数组和脱敏日志；AI 跟进把建议校验、阻塞及实际执行分开，并提供已保存的脱敏调用记录。日期来自 Run ID 的记录会明确标注时分未记录。
 
 ```bash
 python -m pip install -r requirements-dashboard.txt -r environment/requirements-ai.txt
@@ -89,7 +93,7 @@ specs/             需求与覆盖模型
 tests/             Host、GPU、AI、回归及 Dashboard 测试
 scripts/           执行入口和证据整理工具
 data/replay/       离线 Dashboard 快照
-evidence/          按调查主题整理的真实实验与来源清单
+evidence/          按调查主题整理的实验、原始数据与来源清单
 docs/              技术说明和历史来源记录
 ```
 
