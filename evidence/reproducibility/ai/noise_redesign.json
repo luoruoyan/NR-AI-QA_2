@@ -1,0 +1,74 @@
+{
+  "call_id": "a355a6c928af4ccc881345252fa00043",
+  "request_context_status": "NOT_RECORDED",
+  "request_context": null,
+  "model_response": {
+    "recommendations": [
+      {
+        "anomaly_id": "NOISE-VARIANCE",
+        "hypothesis_ids": [
+          "H-NOISE-NUMERICAL-STABILITY"
+        ],
+        "evidence_ids": [
+          "historical:v23-20261127:NOISE-STAT:212befe0ced3fa96f1c59406e7dcf82c7a65543675c63621773a4cb9a64fddb1"
+        ],
+        "experiment_id": "NOISE-NUMERIC",
+        "action_type": "PAIRED_CONTROL",
+        "expected_discriminator": "Clean vs biased LLR delta exceeds clean-repeat variance; scaling distinct from baseline noise.",
+        "required_oracle_ids": [
+          "PAIRED_LLR_DIFFERENCE",
+          "PAYLOAD_CRC"
+        ]
+      }
+    ],
+    "explanation": "Historical data shows +36dB injection caused FAIL_PASS reversals. Paired LLR differences must exceed clean-repeat variation to distinguish numerical scaling from baseline stability, avoiding defect claims."
+  },
+  "calls": [
+    {
+      "purpose": "triage",
+      "suite": "pusch",
+      "mode": "live",
+      "model_id": "qwen3.8-flash",
+      "prompt_version": "nrqa-final-investigation-v1",
+      "context_sha256": "06fa7310f3c04655cdf632c46eac9801f104c77b43786424e5b05fa6fe3aa8b6",
+      "request_id": "bc2b4273-fa97-9901-9d75-e91fd76d0d43",
+      "tokens": {
+        "input": 1286,
+        "output": 257,
+        "total": 1543
+      },
+      "response_json": "PARSED",
+      "structure_validation": "ACCEPTED",
+      "request_sha256": "15128dc7a92ec3239d1c1eea1bb94caed4e2d7fc58a71cc6c4c0afdd609ea061",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "RESPONSE"
+        }
+      ],
+      "response_sha256": "55b97905d08a0ad3a44104d680115c2b3406ce5d35411423bb3ceb41cf0ea584",
+      "duration_seconds": 4.071643
+    }
+  ],
+  "recorded_status": "SEE_VALIDATION_RECORD",
+  "accepted": [
+    {
+      "anomaly_id": "NOISE-VARIANCE",
+      "hypothesis_ids": [
+        "H-NOISE-NUMERICAL-STABILITY"
+      ],
+      "evidence_ids": [
+        "historical:v23-20261127:NOISE-STAT:212befe0ced3fa96f1c59406e7dcf82c7a65543675c63621773a4cb9a64fddb1"
+      ],
+      "experiment_id": "NOISE-NUMERIC",
+      "action_type": "PAIRED_CONTROL",
+      "expected_discriminator": "Clean vs biased LLR delta exceeds clean-repeat variance; scaling distinct from baseline noise.",
+      "required_oracle_ids": [
+        "PAIRED_LLR_DIFFERENCE",
+        "PAYLOAD_CRC"
+      ]
+    }
+  ],
+  "rejected": [],
+  "scope": "Sanitized captured context/response; not the complete HTTP request or a GPU execution."
+}

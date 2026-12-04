@@ -1,0 +1,13 @@
+Log: [PRIVATE_PATH]
+Python arguments: -m pytest -q -p no:cacheprovider --junitxml reports/final_investigation/final-regression-20261203-r1/058-3f8ee6c622168626ad5880f9.xml tests/pusch/test_pusch_parameters.py::test_p04_json_validate_execute_collect
+name, compute_cap, driver_version, memory.total [MiB]
+NVIDIA H20, 9.0, 580.126.09, 97871 MiB
+	libcudart.so.13 => /usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13 (0x00007f0ca1000000)
+	libcuphy.so => [PRIVATE_PATH] (0x00007f0c9b9da000)
+	libcuphy_ldpc.so => [PRIVATE_PATH] (0x00007f0c9768c000)
+	libcuda.so.1 => /usr/local/cuda-13.3/compat/libcuda.so.1 (0x00007f0c90ab9000)
+.                                                                        [100%]
+1 passed in 4.85s
+15:02:30.855222 cuphy.hpp:105    CON[1     ] [CUPHY.MEMFOOT] cuphyMemoryFootprint - GPU allocation: 127.599 MiB for cuPHY PDSCH channel object (0x19ff09f0).
+15:02:34.640509 cuphy.hpp:105    CON[1     ] [CUPHY.MEMFOOT] cuphyMemoryFootprint - GPU allocation: 1006.589 MiB for cuPHY PUSCH channel object (0x2f6ab8e0).
+15:02:34.640511 pusch_rx.cpp:1449 CON[1     ] [CUPHY.PUSCH_RX] PuschRx: Running with eqCoeffAlgo 1

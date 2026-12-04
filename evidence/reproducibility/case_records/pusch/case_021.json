@@ -1,0 +1,736 @@
+{
+  "CUDA_version": "13.3",
+  "GPU": "NVIDIA H20",
+  "SDK_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+  "actual_result": {
+    "allocation": {
+      "Qm": 2,
+      "allocated_data_re": 4224,
+      "cell_id": 41,
+      "numerology": 1,
+      "rnti": 1234,
+      "rv": 0,
+      "rx_antennas": 2,
+      "target_code_rate": 0.30078125,
+      "tbs_bits": 2536,
+      "tx_antennas": 1
+    },
+    "array_evidence": "evidence/V21-F02-NOISE-VARIANCE-BIAS.npz",
+    "bler_inference": "INCONCLUSIVE: finite paired diagnostic; BLER effect is outside the oracle",
+    "clean_input": {
+      "dmrs_scrambling_id": 41,
+      "equalizer_noise_offset_db": 0.0
+    },
+    "clean_passes": 8,
+    "crc_failures": {
+      "clean": 0,
+      "injected": 0
+    },
+    "detections": 8,
+    "environment": {
+      "CUDA_version": "13.3",
+      "GPU": "NVIDIA H20",
+      "commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+      "compute_capability": "9.0",
+      "cupy_runtime": 13020,
+      "driver_api": 13030,
+      "extension_path": "[PRIVATE_PATH]",
+      "gpu_total_bytes": 102085361664,
+      "image_digest": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+      "native_runtime_path": "/usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13.3.29",
+      "pyaerial": "2026.2+build.1"
+    },
+    "first_detected_frame": 0,
+    "frames": [
+      {
+        "applied_noise_db": [
+          16.155057907104492
+        ],
+        "clean": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "clean_noise_db": [
+          -19.844942092895508
+        ],
+        "clean_pass": true,
+        "clean_repeat_llr_difference": {
+          "comparable": true,
+          "first_difference": null,
+          "fraction_changed": 0.0,
+          "max_abs_difference": 0.0
+        },
+        "crc_changed": false,
+        "detected": true,
+        "estimated_noise_db": [
+          -19.844942092895508
+        ],
+        "index": 0,
+        "injected": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "iq_sha256": "cc4574435aba22ade111dc42a66725e6d4ae35738e00bc958cebab6abf44d639",
+        "llr_difference": {
+          "comparable": true,
+          "first_difference": {
+            "clean": -501.25,
+            "flat_index": 0,
+            "injected": -0.1258544921875
+          },
+          "fraction_changed": 1.0,
+          "max_abs_difference": 555.3604736328125
+        },
+        "measured_noise_delta_db": [
+          36.0
+        ],
+        "payload_difference": null,
+        "slot": 0
+      },
+      {
+        "applied_noise_db": [
+          16.306541442871094
+        ],
+        "clean": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "clean_noise_db": [
+          -19.693458557128906
+        ],
+        "clean_pass": true,
+        "clean_repeat_llr_difference": {
+          "comparable": true,
+          "first_difference": null,
+          "fraction_changed": 0.0,
+          "max_abs_difference": 0.0
+        },
+        "crc_changed": false,
+        "detected": true,
+        "estimated_noise_db": [
+          -19.693458557128906
+        ],
+        "index": 1,
+        "injected": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "iq_sha256": "e2dd7f1671ee136693ff4257c78832d4bebafaa6a57f10b3a64ca1afab28f05f",
+        "llr_difference": {
+          "comparable": true,
+          "first_difference": {
+            "clean": 456.25,
+            "flat_index": 0,
+            "injected": 0.11456298828125
+          },
+          "fraction_changed": 1.0,
+          "max_abs_difference": 544.36328125
+        },
+        "measured_noise_delta_db": [
+          36.0
+        ],
+        "payload_difference": null,
+        "slot": 1
+      },
+      {
+        "applied_noise_db": [
+          16.351512908935547
+        ],
+        "clean": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "clean_noise_db": [
+          -19.648487091064453
+        ],
+        "clean_pass": true,
+        "clean_repeat_llr_difference": {
+          "comparable": true,
+          "first_difference": null,
+          "fraction_changed": 0.0,
+          "max_abs_difference": 0.0
+        },
+        "crc_changed": false,
+        "detected": true,
+        "estimated_noise_db": [
+          -19.648487091064453
+        ],
+        "index": 2,
+        "injected": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "iq_sha256": "b1a4c73c6c0e802ffe8538ec885c19d4eae286f807126eb450f5ac37629ed1ec",
+        "llr_difference": {
+          "comparable": true,
+          "first_difference": {
+            "clean": 398.75,
+            "flat_index": 0,
+            "injected": 0.10015869140625
+          },
+          "fraction_changed": 1.0,
+          "max_abs_difference": 534.36572265625
+        },
+        "measured_noise_delta_db": [
+          36.0
+        ],
+        "payload_difference": null,
+        "slot": 2
+      },
+      {
+        "applied_noise_db": [
+          16.277626037597656
+        ],
+        "clean": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "clean_noise_db": [
+          -19.722373962402344
+        ],
+        "clean_pass": true,
+        "clean_repeat_llr_difference": {
+          "comparable": true,
+          "first_difference": null,
+          "fraction_changed": 0.0,
+          "max_abs_difference": 0.0
+        },
+        "crc_changed": false,
+        "detected": true,
+        "estimated_noise_db": [
+          -19.722373962402344
+        ],
+        "index": 3,
+        "injected": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "iq_sha256": "511d4211c9025c98e91a4ff5f818b2e0045f2d33c5bf55f95c6e498320b4f1b9",
+        "llr_difference": {
+          "comparable": true,
+          "first_difference": {
+            "clean": 433.5,
+            "flat_index": 0,
+            "injected": 0.10894775390625
+          },
+          "fraction_changed": 1.0,
+          "max_abs_difference": 527.8673095703125
+        },
+        "measured_noise_delta_db": [
+          36.0
+        ],
+        "payload_difference": null,
+        "slot": 3
+      },
+      {
+        "applied_noise_db": [
+          16.183820724487305
+        ],
+        "clean": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "clean_noise_db": [
+          -19.816179275512695
+        ],
+        "clean_pass": true,
+        "clean_repeat_llr_difference": {
+          "comparable": true,
+          "first_difference": null,
+          "fraction_changed": 0.0,
+          "max_abs_difference": 0.0
+        },
+        "crc_changed": false,
+        "detected": true,
+        "estimated_noise_db": [
+          -19.816179275512695
+        ],
+        "index": 4,
+        "injected": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "iq_sha256": "7e5ab3a1523b7bc683ff438ee1fca5af623294f776e58bfcd91db9856f38584b",
+        "llr_difference": {
+          "comparable": true,
+          "first_difference": {
+            "clean": -349.25,
+            "flat_index": 0,
+            "injected": -0.0877685546875
+          },
+          "fraction_changed": 1.0,
+          "max_abs_difference": 551.861328125
+        },
+        "measured_noise_delta_db": [
+          36.0
+        ],
+        "payload_difference": null,
+        "slot": 4
+      },
+      {
+        "applied_noise_db": [
+          16.316875457763672
+        ],
+        "clean": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "clean_noise_db": [
+          -19.683124542236328
+        ],
+        "clean_pass": true,
+        "clean_repeat_llr_difference": {
+          "comparable": true,
+          "first_difference": null,
+          "fraction_changed": 0.0,
+          "max_abs_difference": 0.0
+        },
+        "crc_changed": false,
+        "detected": true,
+        "estimated_noise_db": [
+          -19.683124542236328
+        ],
+        "index": 5,
+        "injected": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "iq_sha256": "b046a949ca27059ecca300d13b074967018c77696ab25fd5019629893c9aa282",
+        "llr_difference": {
+          "comparable": true,
+          "first_difference": {
+            "clean": 438.5,
+            "flat_index": 0,
+            "injected": 0.11016845703125
+          },
+          "fraction_changed": 1.0,
+          "max_abs_difference": 537.86474609375
+        },
+        "measured_noise_delta_db": [
+          36.0
+        ],
+        "payload_difference": null,
+        "slot": 5
+      },
+      {
+        "applied_noise_db": [
+          16.38741111755371
+        ],
+        "clean": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "clean_noise_db": [
+          -19.61258888244629
+        ],
+        "clean_pass": true,
+        "clean_repeat_llr_difference": {
+          "comparable": true,
+          "first_difference": null,
+          "fraction_changed": 0.0,
+          "max_abs_difference": 0.0
+        },
+        "crc_changed": false,
+        "detected": true,
+        "estimated_noise_db": [
+          -19.61258888244629
+        ],
+        "index": 6,
+        "injected": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "iq_sha256": "beb2c3845b2e47bd77bcb19626c810b732e375be2a4584d309f217781a7c2504",
+        "llr_difference": {
+          "comparable": true,
+          "first_difference": {
+            "clean": 408.25,
+            "flat_index": 0,
+            "injected": 0.10247802734375
+          },
+          "fraction_changed": 1.0,
+          "max_abs_difference": 525.367919921875
+        },
+        "measured_noise_delta_db": [
+          36.0
+        ],
+        "payload_difference": null,
+        "slot": 6
+      },
+      {
+        "applied_noise_db": [
+          16.324277877807617
+        ],
+        "clean": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "clean_noise_db": [
+          -19.675722122192383
+        ],
+        "clean_pass": true,
+        "clean_repeat_llr_difference": {
+          "comparable": true,
+          "first_difference": null,
+          "fraction_changed": 0.0,
+          "max_abs_difference": 0.0
+        },
+        "crc_changed": false,
+        "detected": true,
+        "estimated_noise_db": [
+          -19.675722122192383
+        ],
+        "index": 7,
+        "injected": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "valid_output": true
+        },
+        "iq_sha256": "87d17fdfbc5fca116947103fc31f8f9351d9d206bd509e63baadfa354c5fdbe4",
+        "llr_difference": {
+          "comparable": true,
+          "first_difference": {
+            "clean": 433.25,
+            "flat_index": 0,
+            "injected": 0.10888671875
+          },
+          "fraction_changed": 1.0,
+          "max_abs_difference": 528.8670654296875
+        },
+        "measured_noise_delta_db": [
+          36.0
+        ],
+        "payload_difference": null,
+        "slot": 7
+      }
+    ],
+    "gpu_execution_started": true,
+    "injected_input": {
+      "dmrs_scrambling_id": 41,
+      "equalizer_noise_offset_db": 36.0
+    },
+    "injection_location": "ChannelEqualizer.equalize noise_var_pre_eq",
+    "input_case": "evidence/V21-F02-NOISE-VARIANCE-BIAS.case.json",
+    "numpy_version": "2.5.5",
+    "payload_errors": {
+      "clean": 0,
+      "injected": 0
+    },
+    "pyaerial_api": [
+      "PdschTxPipelineFactory",
+      "SeparablePuschRxPipelineFactory"
+    ],
+    "receiver": "separable",
+    "reproduction_command": "scripts/run_qa_container.sh -m nr_ai_qa.cli --json reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-F02-NOISE-VARIANCE-BIAS/runner/evidence/V21-F02-NOISE-VARIANCE-BIAS.case.json --out reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-F02-NOISE-VARIANCE-BIAS/runner/reproduced",
+    "samples": 8,
+    "saved_frame": 0
+  },
+  "case_id": "V21-F02-NOISE-VARIANCE-BIAS",
+  "container_log_path": "reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-F02-NOISE-VARIANCE-BIAS/container.log",
+  "container_returncode": 0,
+  "duration": 5.477518,
+  "error_class": null,
+  "evidence_path": "cases/V21-F02-NOISE-VARIANCE-BIAS/runner/evidence/V21-F02-NOISE-VARIANCE-BIAS.json",
+  "expected_result": {
+    "llr_change_rule": "rtol=1e-3, atol=1e-3; clean repeat ≤1%, injected ≥10%, and injected fraction ≥10× clean repeat fraction",
+    "oracle_type": "PAIRED_OUTPUT_DIFFERENCE",
+    "output_measure": "active LLR",
+    "required_detections": "At least three and at least 75% of pairs with all clean pairs recovering"
+  },
+  "failure_reason": null,
+  "requirement_ids": [
+    "MODEL-PUSCH-FAULTS"
+  ],
+  "seed": 5101,
+  "status": "EXPECTED_DETECTION",
+  "test_parameters": {
+    "case_id": "V21-F02-NOISE-VARIANCE-BIAS",
+    "channel_type": "awgn",
+    "dmrs_config": {
+      "additional_positions": 0,
+      "cdm_groups_without_data": 2,
+      "config_type": 1,
+      "mapping_type": "A",
+      "scrambling_id": 41,
+      "symbol": 2
+    },
+    "kind": "pusch",
+    "mcs": 4,
+    "num_prbs": 32,
+    "num_rx_ant": 2,
+    "num_symbols": 12,
+    "num_transport_blocks": 8,
+    "requirement_ids": [
+      "MODEL-PUSCH-FAULTS"
+    ],
+    "risk_tags": [
+      "coverage_v2_1"
+    ],
+    "seed": 5101,
+    "snr_db": 20.0,
+    "tb_size": 2536,
+    "test_type": "noise_fault"
+  },
+  "v2_binding": {
+    "input_sha256": "712e22cec3ea385d59d3289ec0bfe6911645396262977afb5cd7624d2ad1e2a5",
+    "model_sha256": "0529c54e805ae5c0916b14641672dc1e663bf5da6adf4465f022583b58004b30",
+    "obligation_ids": [
+      "F02-NOISE-VARIANCE-BIAS"
+    ]
+  }
+}

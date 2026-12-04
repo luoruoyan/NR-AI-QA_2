@@ -1,0 +1,1671 @@
+{
+  "CUDA_version": "13.3",
+  "GPU": "NVIDIA H20",
+  "SDK_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+  "actual_result": {
+    "allocation": {
+      "Qm": 2,
+      "allocated_data_re": 4224,
+      "cell_id": 41,
+      "numerology": 1,
+      "rnti": 1234,
+      "rv": 0,
+      "rx_antennas": 2,
+      "target_code_rate": 0.30078125,
+      "tbs_bits": 2536,
+      "tx_antennas": 1
+    },
+    "array_evidence": "evidence/V21-AWGN-HIGH.npz",
+    "ber": 0.0,
+    "ber_ci95_tb_bootstrap": [
+      0.0,
+      0.0
+    ],
+    "ber_ci_degenerate": true,
+    "ber_conservative_upper_from_bler_ci95": 0.05662405979280534,
+    "bit_errors": 0,
+    "bits_tested": 162304,
+    "bler": 0.0,
+    "bler_ci95_wilson": [
+      0.0,
+      0.05662405979280534
+    ],
+    "crc_bler": 0.0,
+    "crc_bler_ci95_wilson": [
+      0.0,
+      0.05662405979280534
+    ],
+    "crc_failures": 0,
+    "environment": {
+      "CUDA_version": "13.3",
+      "GPU": "NVIDIA H20",
+      "commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+      "compute_capability": "9.0",
+      "cupy_runtime": 13020,
+      "driver_api": 13030,
+      "extension_path": "[PRIVATE_PATH]",
+      "gpu_total_bytes": 102085361664,
+      "image_digest": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+      "native_runtime_path": "/usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13.3.29",
+      "pyaerial": "2026.2+build.1"
+    },
+    "frames": [
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "98acfc51b58ec7cb9c6e01f9f79828eb174dcc64dd88c7a61ad846d4dfdf36a3",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 0,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "95d39e29fde93aea9728f2ed074cfad5e874ede2849dc6aa1728fc0df64141bb",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 1,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "7a03d4ef775d11486936e82e5fe39201024f537f1c8bd91d799aaf42f4e27170",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 2,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "ff44bf9bb52b05c8832e9858156fd3c84f273be936003548567b3f2c777a66cf",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 3,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "fc6bd06ef5d2d740784c970411b8dee8fab5e884a53d3094fce9a17cd10fafc3",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 4,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "d29a3fe029a7151814ba7c6d17a65c4449ab4bfde078ce683218e223f6bb4325",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 5,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "635dad5316a83891930e0a8c00f32a624a58f6e9bb5e96d4b3a4bf3d16743326",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 6,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "df20c5a9ea4bfba52c881383919cbec6d732871830f393c4a72396d81fcf7f93",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 7,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "c370f9cd270d6d7fd45ba76649a91985632e0f2df2792f214b22657fb4a3f440",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 8,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "382ccb16a6627e1d81ad1209b2caad2491a22a3ad8709db20eb53f95b3092845",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 9,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "83f04594b8a96aa774793082b5ce02d2bb0bc7fb803f5c74e97c4b707bcdcb39",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 10,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "515335c3770ad6da51e70f55db3776319e32d3ec4e0a7eb7e47e961fc204c0de",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 11,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "d2cda8eada090cd6128e275fd393fe9369f88f418afca46568684f1b4e9ad0ee",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 12,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "a35233ff15f63614996a3d659968a67f25b5945d6a52682adbb79cfa98ee0943",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 13,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "d0c8b7189add008617177f1380714de5abbc7cf30413614b308eee7324c3ad27",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 14,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "dce52926ddeda895fb1649d7416cdb88a75bee147375c2c806fe0b30d8db4c7e",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 15,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "ddfe26d9dc6bb16f76c7cb160d698cc2a38af96e4d17adc2dfb848aadc5a3d85",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 16,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "20e9e4a0f46c86515e731ab9445ecf3a975ae9889201b25a1449f22cbe97d5c4",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 17,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "e60b6022f092b377e454d9505b11b7748b999f907b3291f0025e6da4cc68e3ed",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 18,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "1276b194e4eef83b26d93789ae3b47107444e37c5aff55bf228a0b56f97cbfbc",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 19,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "e67d22a5f3fa700caeb406b541f3838ac5a56daa2c892f37a9cf6a17e3d0971b",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 0,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "a59e2e7d51a4e0d6eabd58325d1788d49bb77938746e33844f7354b476ef117b",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 1,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "79acf8b49a1a3c807b8dccb13da3fa2221f63d55e8e64fda9ba5101793a410bd",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 2,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "6e4833ac956c7199a51c41aa35619453542369813ef944f7946d3662f40acf35",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 3,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "3fb25f64d58dc9e735fdc6fb4a6a02e2d75e074e937a518d49c96617e7f2586d",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 4,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "f99f8f40e521565f97ad2b4d5a3c120ca5246062e4c3f2c74fc73b994c44ada5",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 5,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "1b778387895f1c8f7a9161e696c9d3bb4c7ce5891d1473e6719fbade9f83bcf0",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 6,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "dffc7bece71f3941732a7ce3ad3eb02db33e9e328bc8dc008a16b49832872a7a",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 7,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "af5418f80a6f64c5b52b977bd2ccdebaae496b493df44a5ab67328f6b2641c3d",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 8,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "ae503e0639f278ffa32dbf87e45bdc72d0895687c8256e1456071bdc14adaea1",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 9,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "b088badfd33e4540f2691fd8956ff86c9d1084c60a811657ec7dfcffcb768d2f",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 10,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "b8adb48a1ed1f771292c9f6339f0640a76f9ef023ab5ddb30aa016a3699b0103",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 11,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "4474421eda785d84127a9b3b318ed33b7c273f85c79981e08308d37e28dc2a92",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 12,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "d4c164b55908580b75ca0f7ee367de3d1fa143115c110564c87241e0ecf76e35",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 13,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "3ef32fee31ca59d13627de4744fd5cbb6dbe98faa27253f8dcfb52e135fe2955",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 14,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "158bbbbf9625a194ed464ea594d408281690bdca0c30b95e15597b78d90c0081",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 15,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "edb79cb3a8bd87bab6f8aeb2cbb4daab8d4e91eebdfcb0e0e46d0364f8719a22",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 16,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "bdedb9c419fcc58edbd6960666478938c4548ffd0423e4e30902359cc445d550",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 17,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "2078af04e9074ce5b508ed39de8d6c0d5b980bb37f17ea0c93b9ff4aff191999",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 18,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "713bd37a2d7ef2d93920adbca8d61c94dd3ac9411c0d4b3e0788aaefe7203a85",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 19,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "6fa0f45344cd691b0ca37e77106db6514bd83196bed27d75955a68c37c8172bc",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 0,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "583d6070e68483537ec487f87a0f617f2b3ebdc6e92e513e0d185d3dc47b07d1",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 1,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "4d1ec695fd2dc68fc21d5e905bffe6741193e2c9c05fb67d8c46c5150d023d9f",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 2,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "5e82fc5d8f3b963442677a03360ba6977a6e257ca2c77b56440c50f10162f526",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 3,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "85caf3aa1884a882b03cc5da2478b16a66fbd28cac1e6cee9ca2f6c91a989b73",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 4,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "50f594f07c675a6617ada1c0e154097304abf37d112cabca8992bb87f2b72b13",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 5,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "850bcacf31f4f30ca16f937d7ed39bd7fd09ba47aac1678f6d1b6e9afb462323",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 6,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "4bdd625ff2825630a8b5d521ef7d06ab1fbc3b3fbc6c889583afe513bf46cd69",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 7,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "1fae04ccf8c200712fd00563b4adca0e4ad04784e07407d0f8318301975f43a8",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 8,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "fbef4e25a9adab0cae353ce7f04cb9961a560f84fa384cc06748d16d2821f721",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 9,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "6bc212aab002b019a9e4fcee61581e7c388e91e0acc74a38fb07e6ca0da5f97a",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 10,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "407e0cfff1ba681e6186898b1487ac5a24a8d2de37b58c52e20f71043b4b807a",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 11,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "3e5897faa48a9ad5c432c23aa42fdfa3cd19fa948d162ce1d2063535314696cf",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 12,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "fb8eb2b9e031e5e0a1d88c34ca2b7c463bacba6f46189698ca81f957cf7633f6",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 13,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "d19b1396319782ba60190f5e2b8a125679bb71bfc9d9fe520d9b993a40b16010",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 14,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "1b521b8b54b59f10d2a3a06a05222ad78bd112c06b859233e63925f9473b7465",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 15,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "f72c457cde2079489ece131bfca41eb3963de9d2114a540f36a5018a3b99891a",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 16,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "10274849c1af821ff795b533641002706e9476aaff5cb2fe72b8afd22ab2f382",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 17,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "fc0d277035710a826830812cc92ee3e85ec8005d15df9600947d0dd6883c63bb",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 18,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "e543eb1afa4e9dcb26351b44d10ccf251327cd92a4e3e46ef8e4b19a551c54da",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 19,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "49c567a4b4b315908c53516f7e932e47a5404754248a0c6543529ed7991dcf0d",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 0,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "003899e8b04446e1297e3ff0d83a17a95404c142ef12c4a1bd7ec1a8f6acee25",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 1,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "1cd44a6ea4206462182bb16443b1917a76e65c31b509ab652fdaad5ade82f657",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 2,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 0,
+        "crc": [
+          0
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": null,
+        "iq_sha256": "af6c7e23a71c5fa0cbbd6ab948ba510d2a6b3156b6153028f911e4fb456b78d5",
+        "noise_variance_per_branch": 1.994836080953841,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 3,
+        "valid_output": true
+      }
+    ],
+    "gpu_execution_started": true,
+    "input_case": "evidence/V21-AWGN-HIGH.case.json",
+    "link_duration_seconds": 4.213304,
+    "numpy_version": "2.5.5",
+    "payload_errors": 0,
+    "pyaerial_api": [
+      "PdschTxPipelineFactory",
+      "PuschRxPipelineFactory"
+    ],
+    "reproduction_command": "scripts/run_qa_container.sh -m nr_ai_qa.cli --json reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-AWGN-HIGH/runner/evidence/V21-AWGN-HIGH.case.json --out reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-AWGN-HIGH/runner/reproduced",
+    "rng": "NumPy default_rng(SeedSequence([seed, frame_index])); first TB bytes, then real/imag normals",
+    "samples": 64,
+    "snr_db": -3.0,
+    "snr_definition": "Average TX data-RE power divided by complex noise variance per RX branch; unity gain",
+    "tb_errors": 0
+  },
+  "case_id": "V21-AWGN-HIGH",
+  "container_log_path": "reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-AWGN-HIGH/container.log",
+  "container_returncode": 0,
+  "duration": 4.865507,
+  "error_class": null,
+  "evidence_path": "cases/V21-AWGN-HIGH/runner/evidence/V21-AWGN-HIGH.json",
+  "expected_result": {
+    "max_wilson_width": 0.28,
+    "minimum_samples": 48,
+    "oracle_type": "STATISTICAL"
+  },
+  "failure_reason": null,
+  "requirement_ids": [
+    "MODEL-PUSCH-AWGN"
+  ],
+  "seed": 6102,
+  "status": "PASS",
+  "test_parameters": {
+    "case_id": "V21-AWGN-HIGH",
+    "channel_type": "awgn",
+    "dmrs_config": {
+      "additional_positions": 0,
+      "cdm_groups_without_data": 2,
+      "config_type": 1,
+      "mapping_type": "A",
+      "scrambling_id": 41,
+      "symbol": 2
+    },
+    "kind": "pusch",
+    "mcs": 4,
+    "num_prbs": 32,
+    "num_rx_ant": 2,
+    "num_symbols": 12,
+    "num_transport_blocks": 64,
+    "requirement_ids": [
+      "MODEL-PUSCH-AWGN"
+    ],
+    "risk_tags": [
+      "coverage_v2_1"
+    ],
+    "seed": 6102,
+    "snr_db": -3.0,
+    "tb_size": 2536,
+    "test_type": "awgn"
+  },
+  "v2_binding": {
+    "input_sha256": "85df897601593c5301d0dce1938fe90f333a1fadaa941be43cfeed090deb62ac",
+    "model_sha256": "0529c54e805ae5c0916b14641672dc1e663bf5da6adf4465f022583b58004b30",
+    "obligation_ids": [
+      "AWGN-HIGH",
+      "DMRS-SCRAMBLING-ID-41",
+      "MCS-VALUES-4",
+      "PAIR-dmrs_id-41__num_rx_ant-2",
+      "PAIR-mcs-4__dmrs_id-41",
+      "PAIR-mcs-4__num_prbs-32",
+      "PAIR-mcs-4__num_rx_ant-2",
+      "PAIR-num_prbs-32__dmrs_id-41",
+      "PAIR-num_prbs-32__num_rx_ant-2",
+      "PRB-PARTITIONS-32",
+      "RULE-NINFO-3824-BELOW",
+      "RULE-TBS-SMALL",
+      "RX-ANTENNAS-2",
+      "TRIPLE-4-32-41"
+    ]
+  }
+}

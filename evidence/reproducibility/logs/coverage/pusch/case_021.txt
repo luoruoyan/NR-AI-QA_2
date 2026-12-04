@@ -1,0 +1,11 @@
+Log: [PRIVATE_PATH]
+Python arguments: -m nr_ai_qa.cli --json reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-F02-NOISE-VARIANCE-BIAS/input.json --out reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-F02-NOISE-VARIANCE-BIAS/runner
+name, compute_cap, driver_version, memory.total [MiB]
+NVIDIA H20, 9.0, 580.126.09, 97871 MiB
+	libcudart.so.13 => /usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13 (0x00007fa052400000)
+	libcuphy.so => [PRIVATE_PATH] (0x00007fa04cdda000)
+	libcuphy_ldpc.so => [PRIVATE_PATH] (0x00007fa048a8c000)
+	libcuda.so.1 => /usr/local/cuda-13.3/compat/libcuda.so.1 (0x00007fa041eb9000)
+V21-F02-NOISE-VARIANCE-BIAS EXPECTED_DETECTION
+Reports: reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-F02-NOISE-VARIANCE-BIAS/runner
+16:28:15.628864 cuphy.hpp:105    CON[1     ] [CUPHY.MEMFOOT] cuphyMemoryFootprint - GPU allocation: 127.599 MiB for cuPHY PDSCH channel object (0x2001b1a0).

@@ -1,0 +1,76 @@
+{
+  "call_id": "2e5a6bbf3d0e41ef8de3e6f2f3cdd900",
+  "request_context_status": "NOT_RECORDED",
+  "request_context": null,
+  "model_response": {
+    "recommendations": [
+      {
+        "anomaly_id": "NOISE-VARIANCE",
+        "hypothesis_ids": [
+          "H-NOISE-BLER-IMPACT",
+          "H-NOISE-NO-DETECTABLE-IMPACT"
+        ],
+        "evidence_ids": [
+          "historical:v23-20261127:NOISE-STAT:212befe0ced3fa96f1c59406e7dcf82c7a65543675c63621773a4cb9a64fddb1"
+        ],
+        "experiment_id": "NOISE-STAT",
+        "action_type": "STATISTICAL_CONFIRMATION",
+        "expected_discriminator": "McNemar exact p=0.25 > alpha=0.05; discordant clean-only=3, biased-only=0.",
+        "required_oracle_ids": [
+          "EXACT_MCNEMAR",
+          "PAYLOAD_CRC"
+        ]
+      }
+    ],
+    "explanation": "Historical NOISE-STAT data shows no statistically significant BLER impact from +36dB noise injection (p=0.25). Reversals indicate noise occasionally aids decoding, but overall effect is inconclusive for equivalence claims."
+  },
+  "calls": [
+    {
+      "purpose": "triage",
+      "suite": "pusch",
+      "mode": "live",
+      "model_id": "qwen3.8-flash",
+      "prompt_version": "nrqa-final-investigation-v1",
+      "context_sha256": "ab2448aec2b1861076940fb4a5f313131d329477eeb543a021c75cdd78226198",
+      "request_id": "7865f857-f031-9e2b-89bd-1e74bea4233b",
+      "tokens": {
+        "input": 1433,
+        "output": 295,
+        "total": 1728
+      },
+      "response_json": "PARSED",
+      "structure_validation": "ACCEPTED",
+      "request_sha256": "b4b846e80a3e1bf29174494df3cd9048f8424f2658a991381eb37fe1c080d0a8",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "RESPONSE"
+        }
+      ],
+      "response_sha256": "3e6a4d89b3a5bc9cd75dc7bb83d797c57f42ad29a479eda86efdb309cfe69c6b",
+      "duration_seconds": 3.460621
+    }
+  ],
+  "recorded_status": "SEE_VALIDATION_RECORD",
+  "accepted": [
+    {
+      "anomaly_id": "NOISE-VARIANCE",
+      "hypothesis_ids": [
+        "H-NOISE-BLER-IMPACT",
+        "H-NOISE-NO-DETECTABLE-IMPACT"
+      ],
+      "evidence_ids": [
+        "historical:v23-20261127:NOISE-STAT:212befe0ced3fa96f1c59406e7dcf82c7a65543675c63621773a4cb9a64fddb1"
+      ],
+      "experiment_id": "NOISE-STAT",
+      "action_type": "STATISTICAL_CONFIRMATION",
+      "expected_discriminator": "McNemar exact p=0.25 > alpha=0.05; discordant clean-only=3, biased-only=0.",
+      "required_oracle_ids": [
+        "EXACT_MCNEMAR",
+        "PAYLOAD_CRC"
+      ]
+    }
+  ],
+  "rejected": [],
+  "scope": "Sanitized captured context/response; not the complete HTTP request or a GPU execution."
+}

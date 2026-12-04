@@ -1,0 +1,11 @@
+Log: [PRIVATE_PATH]
+Python arguments: -m nr_ai_qa.cli --json reports/final_investigation/noise-live-redesign-20261203-r1/case.json --out reports/final_investigation/noise-live-redesign-20261203-r1/runner --capture-passing-arrays --runtime-inventory
+name, compute_cap, driver_version, memory.total [MiB]
+NVIDIA H20, 9.0, 580.126.09, 97871 MiB
+	libcudart.so.13 => /usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13 (0x00007f93b7200000)
+	libcuphy.so => [PRIVATE_PATH] (0x00007f93b1bda000)
+	libcuphy_ldpc.so => [PRIVATE_PATH] (0x00007f93ad88c000)
+	libcuda.so.1 => /usr/local/cuda-13.3/compat/libcuda.so.1 (0x00007f93a6cb9000)
+PUSCH-NOISE-LIVE-REDESIGN-R1 EXPECTED_DETECTION
+Reports: reports/final_investigation/noise-live-redesign-20261203-r1/runner
+15:07:52.600802 cuphy.hpp:105    CON[1     ] [CUPHY.MEMFOOT] cuphyMemoryFootprint - GPU allocation: 127.599 MiB for cuPHY PDSCH channel object (0x4032dd40).

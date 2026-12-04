@@ -5,9 +5,13 @@ import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
 from copy import deepcopy
+from pathlib import Path
 from nr_ai_qa.dashboard.final_registry import load_registry, unique_cases, workflow_html
-from nr_ai_qa.dashboard.investigation_views import ai_followup_groups, bg_scan_rows, noise_events
+from nr_ai_qa.dashboard.investigation_views import (ai_followup_groups, bg_scan_rows, noise_events,
+    bundle_artifact_bytes, noise_array_relative, noise_log_relative, ai_bundle_relative, coverage_bundle_relative)
 from nr_ai_qa.dashboard.scientific_models import scoped_cases, requirement_links, predicate_combination_rows, coverage_counts, gate_status
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 PAGES = ['项目总览', '覆盖与测试规划', 'AI 辅助', '异常调查', '回归与质量门禁']
 COVERAGE_TABS = ['需求与义务', '参数组合', '受控故障']
@@ -157,6 +161,18 @@ def coverage_page(data, scenario, run):
                     linked_evidence={x['evidence_id'] for x in selected_links}
                     linked_cases=[x for x in rows_for(record,run) if x.get('evidence_id') in linked_evidence]
                     st.dataframe(linked_cases,hide_index=True,width='stretch')
+                    if linked_cases:
+                        chosen=st.selectbox(name+'：选择案例以下载证据',range(len(linked_cases)),
+                            format_func=lambda i, cases=tuple(linked_cases): cases[i]['case_id']+' · '+cases[i]['run_id'], key='case_download_'+name)
+                        case=linked_cases[chosen]
+                        for kind,label,mime in [('ORIGINAL_COVERAGE_ARRAY','下载案例原始数组','application/octet-stream'),
+                                                ('SANITIZED_CASE_RECORD','下载案例结果记录','application/json'),
+                                                ('SANITIZED_LOG','下载案例脱敏日志','text/plain')]:
+                            relative=coverage_bundle_relative(name,case['run_id'],case['case_id'],kind,PROJECT_ROOT)
+                            content=bundle_artifact_bytes(relative,PROJECT_ROOT) if relative else None
+                            if content:
+                                st.download_button(label,content,file_name=Path(relative).name,mime=mime,key='case_'+name+'_'+kind)
+                        if name=='PUSCH': st.caption('多帧测试的数组包含已保存的首帧；其他帧的摘要见案例结果。')
             else: st.info('DATA_NOT_AVAILABLE')
         with tabs[1]:
             opts=[o for o in record['obligations'] if o.get('category') in {'PAIRWISE','THREE_WAY','SELECTED_THREEWAY'}] if run == '全部' else []
@@ -227,6 +243,12 @@ def ai_page(data,scenario,run):
                 for proposal in item.get('proposals', []):
                     st.write('建议实验：', proposal.get('experiment_id'), '；目的：', proposal.get('expected_discriminator'))
                     st.write('假设：', proposal.get('hypothesis_ids', []), '；证据：', proposal.get('evidence_ids', []))
+                relative = ai_bundle_relative(item.get('call_id'), PROJECT_ROOT)
+                raw_record = bundle_artifact_bytes(relative, PROJECT_ROOT) if relative else None
+                if raw_record:
+                    st.download_button('下载脱敏 Live 调用记录', raw_record,
+                        file_name=Path(relative).name, mime='application/json', key='ai_record_'+str(item.get('call_id')))
+                    st.caption('包含当时保存的上下文与模型回复；未记录的完整请求不作补造。')
                 if item.get('supplemental_validation'): st.write('补充判别能力校验：', item['supplemental_validation'])
                 if item.get('rejected'): st.write('被拒建议：', item['rejected'])
                 if item.get('feedback'):
@@ -360,7 +382,16 @@ def investigations_page(data,scenario,run):
             with st.expander('所选点配置、输出及原始证据', expanded=True):
                 st.json(current_rows[point])
                 st.json(current_evidence)
-                st.caption('完整数组保存在服务器私有原始证据目录 reports/final_investigation/bg-component-controls-20261203-r1/；上方哈希绑定整个数组包，不能冒充逐点文件哈希。')
+                st.caption('上方哈希绑定整个原始数组包，不能冒充逐点文件哈希。原件仍保留在服务器。')
+                bg_array = bundle_artifact_bytes('arrays/ldpc_bg_boundary/scan_and_decoder.npz', PROJECT_ROOT)
+                if bg_array:
+                    st.download_button('下载 BG 原始数组包', bg_array, file_name='bg_scan_and_decoder.npz',
+                        mime='application/octet-stream', key='bg_original_array')
+                else: st.caption('原始数组未提供或哈希不匹配。')
+                bg_log = bundle_artifact_bytes('logs/ldpc_bg_boundary/container.txt', PROJECT_ROOT)
+                if bg_log:
+                    st.download_button('下载 BG 脱敏执行日志', bg_log, file_name='bg_scan_log.txt',
+                        mime='text/plain', key='bg_sanitized_log')
                 st.caption('公开结果：docs/final_investigation/bg_current_component_results.json；原始计划、运行输出及数组仍按原运行保存。')
                 st.download_button('下载九点脱敏结果', json.dumps({'evidence':current_evidence,'records':current_rows}, ensure_ascii=False, indent=2), file_name='bg_scan_sanitized.json', mime='application/json')
             decoder=historical.get('bg_current_component',{}).get('decoder',{})
@@ -457,7 +488,20 @@ def investigations_page(data,scenario,run):
                     st.json(records[index])
                     evidence=event.get('evidence',{})
                     st.json({k:evidence.get(k,'NOT_RECORDED') for k in ('plan_sha256','source_sha256','qualification','core_runtime_qualification')})
-                    st.caption('原始 IQ/LLR 数组保存在服务器私有目录 reports/final_investigation/'+event['run_id']+'/；此处展示脱敏结果及已记录的原始数组哈希。历史载荷身份无法独立核验。')
+                    st.caption('原件仍保存在服务器；历史载荷身份无法独立核验。公开的合成输入和 GPU 输出可按下方哈希下载。')
+                    relative=noise_array_relative(event['run_id'], records[index])
+                    array=bundle_artifact_bytes(relative, PROJECT_ROOT) if relative else None
+                    if array:
+                        st.download_button('下载本实验原始数组', array, file_name=Path(relative).name,
+                            mime='application/octet-stream', key='noise_array_'+event['run_id']+'_'+str(index))
+                        if event['run_id']=='pusch-reversal-controls-20261203-r2': st.caption('该原始包包含三个复现帧。')
+                        if event['run_id']=='noise-live-redesign-20261203-r1': st.caption('该原始数组只对应第 0 帧。')
+                    else: st.caption('该帧原始数组未提供或哈希不匹配。')
+                    log_path=noise_log_relative(event['run_id'], records[index])
+                    log_data=bundle_artifact_bytes(log_path, PROJECT_ROOT) if log_path else None
+                    if log_data:
+                        st.download_button('下载本实验脱敏日志', log_data, file_name=Path(log_path).name,
+                            mime='text/plain', key='noise_log_'+event['run_id']+'_'+str(index))
                 st.download_button('下载该次脱敏实验结果',json.dumps({'run_id':event['run_id'],'records':records},ensure_ascii=False,indent=2),file_name=event['run_id']+'-sanitized.json',mime='application/json')
             st.caption('选定的三个反向样本属于诊断性复测，不构成无偏总体性能估计；根因仍为 INCONCLUSIVE。')
         if run != '全部' and run != 'v23-20261127':

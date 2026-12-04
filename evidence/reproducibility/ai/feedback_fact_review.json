@@ -1,0 +1,184 @@
+{
+  "call_id": "7390e9da9a8043c0a80246e93f099757",
+  "request_context_status": "RECORDED",
+  "request_context": {
+    "task": "FEEDBACK_ONLY_ON_COMPLETED_EXPERIMENTS",
+    "scope": "Three selected paired samples; no population or product-defect conclusion.",
+    "allowed_evidence_ids": [
+      "E-ORDER",
+      "E-PROCESS",
+      "E-LLR-REPLAY"
+    ],
+    "evidence_sha256": {
+      "E-ORDER": "6de28888725c9bdf0e3a5ac7975e4a4ca375a09abd48927308b12d7122db9a3d",
+      "E-PROCESS": "51ce31400d55396b64ce70d991e329ad3f9b3762f484a4245751c73b39cfb595",
+      "E-LLR-REPLAY": "59c9e9c902d21e87bf11d763d1a5dd5e7cf5856a97164b7beb65b70be2cfbb72"
+    },
+    "observations": {
+      "order": [
+        {
+          "index": 22,
+          "errors": [
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "index": 24,
+          "errors": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "index": 42,
+          "errors": [
+            0,
+            2,
+            0
+          ]
+        }
+      ],
+      "isolated": [
+        {
+          "index": 22,
+          "mode": "clean_only",
+          "errors": 3
+        },
+        {
+          "index": 22,
+          "mode": "biased_only",
+          "errors": 0
+        },
+        {
+          "index": 24,
+          "mode": "clean_only",
+          "errors": 2
+        },
+        {
+          "index": 24,
+          "mode": "biased_only",
+          "errors": 0
+        },
+        {
+          "index": 42,
+          "mode": "clean_only",
+          "errors": 2
+        },
+        {
+          "index": 42,
+          "mode": "biased_only",
+          "errors": 0
+        }
+      ],
+      "llr_replay": [
+        {
+          "index": 22,
+          "mode": "clean",
+          "errors": 3
+        },
+        {
+          "index": 22,
+          "mode": "biased",
+          "errors": 0
+        },
+        {
+          "index": 22,
+          "mode": "scaled_clean",
+          "errors": 0
+        },
+        {
+          "index": 24,
+          "mode": "clean",
+          "errors": 2
+        },
+        {
+          "index": 24,
+          "mode": "biased",
+          "errors": 0
+        },
+        {
+          "index": 24,
+          "mode": "scaled_clean",
+          "errors": 3
+        },
+        {
+          "index": 42,
+          "mode": "clean",
+          "errors": 2
+        },
+        {
+          "index": 42,
+          "mode": "biased",
+          "errors": 0
+        },
+        {
+          "index": 42,
+          "mode": "scaled_clean",
+          "errors": 0
+        }
+      ]
+    },
+    "instructions": [
+      "Assess only supplied observations; cite supplied evidence IDs.",
+      "Do not recommend or request new GPU execution.",
+      "Do not claim product defect, a population effect or a confirmed root cause.",
+      "Limit each consideration to 250 characters and return valid schema.",
+      "Previous output was rejected. Return the exact schema, only allowed evidence IDs, no confirmed defect and no GPU request."
+    ]
+  },
+  "model_response": {
+    "assessments": [
+      {
+        "hypothesis_id": "H-NOISE-ORDER-EFFECT",
+        "evidence_ids": [
+          "E-ORDER",
+          "E-PROCESS"
+        ],
+        "consideration": "Paired samples show non-zero errors in 'clean_only' modes (indices 22, 24, 42) but zero in 'biased_only'. This suggests order or isolation context influences error manifestation rather than inherent bias."
+      },
+      {
+        "hypothesis_id": "H-NOISE-LLR-SCALING",
+        "evidence_ids": [
+          "E-LLR-REPLAY",
+          "E-PROCESS"
+        ],
+        "consideration": "LLR replay shows index 24 has 3 errors in 'scaled_clean' vs 2 in 'clean', while others remain stable. Scaling parameters may introduce variance for specific indices, warranting bounded investigation."
+      }
+    ],
+    "additional_gpu_request": "NONE"
+  },
+  "calls": [
+    {
+      "purpose": "triage",
+      "suite": "pusch",
+      "mode": "live",
+      "model_id": "qwen3.8-flash",
+      "prompt_version": "nrqa-feedback-only-v1",
+      "context_sha256": "abc58ab35093b88b374314547ed9c6aa103494d0c5baa5a11f5141626f6ba230",
+      "request_id": "94e82fde-cea2-9969-88c9-9d40e758a791",
+      "tokens": {
+        "input": 803,
+        "output": 188,
+        "total": 991
+      },
+      "response_json": "PARSED",
+      "structure_validation": "ACCEPTED",
+      "request_sha256": "c1ff57b033f77f4bd539bfcbfc4439769ac9861b6418d63bad1307cb0637bd89",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "RESPONSE"
+        }
+      ],
+      "response_sha256": "a2ae72f7327051896034576246c3e6046cfe8406a9fb15591e16444c021e394b",
+      "duration_seconds": 3.22934
+    }
+  ],
+  "recorded_status": "VALIDATED_FEEDBACK_ONLY",
+  "accepted": null,
+  "rejected": null,
+  "scope": "Sanitized captured context/response; not the complete HTTP request or a GPU execution."
+}

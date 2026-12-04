@@ -1,0 +1,202 @@
+{
+  "case_id": "F07-CB-REORDER",
+  "requirement_ids": [
+    "R-CRC",
+    "R-BG",
+    "R-SEG",
+    "R-LDPC",
+    "R-RM",
+    "R-CONCAT",
+    "R-MCS-TBS",
+    "SDK-CHAIN",
+    "QA-FAULT"
+  ],
+  "SDK_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+  "GPU": "NVIDIA H20",
+  "CUDA_version": "13.3",
+  "test_parameters": {
+    "case_id": "F07-CB-REORDER",
+    "requirement_ids": [
+      "R-CRC",
+      "R-BG",
+      "R-SEG",
+      "R-LDPC",
+      "R-RM",
+      "R-CONCAT",
+      "R-MCS-TBS",
+      "SDK-CHAIN",
+      "QA-FAULT"
+    ],
+    "test_type": "fault",
+    "tb_size": 3848,
+    "mcs": 3,
+    "code_rate": 0.2451171875,
+    "rv": 0,
+    "num_prbs": 73,
+    "data_re_per_prb": 108,
+    "channel_type": "noiseless",
+    "esno_db": null,
+    "seed": 18212,
+    "samples": 1,
+    "expected_behavior": "detect",
+    "risk_tags": [],
+    "fault": "cb_reorder"
+  },
+  "seed": 18212,
+  "expected_result": {
+    "geometry": {
+      "bg": 2,
+      "tb_crc": 24,
+      "cb_crc": 24,
+      "count": 2,
+      "z": 208,
+      "k_prime": 1960,
+      "k": 2080,
+      "n": 10400
+    },
+    "filler_per_cb": 120,
+    "native_bg": 2,
+    "G": 15768,
+    "E_r": [
+      7884,
+      7884
+    ],
+    "Qm": 2,
+    "tb_crc": 0,
+    "bit_errors": 0,
+    "k0": 0,
+    "rx_bytes": 481,
+    "de_rate_matched_shape": [
+      10816,
+      2
+    ],
+    "fault_policy": "paired clean control and observed injected difference"
+  },
+  "actual_result": {
+    "cb_shape": [
+      2080,
+      2
+    ],
+    "encoded_shape": [
+      10400,
+      2
+    ],
+    "native_bg": 2,
+    "native_bg_candidates": [
+      2
+    ],
+    "sdk_helper_bg": 2,
+    "checks": {
+      "crc_and_segmentation": true,
+      "sdk_filler_zero": true,
+      "native_geometry": true,
+      "systematic_bits": true,
+      "encoded_binary": true,
+      "rate_matching_length": true,
+      "rate_matching_bits": true,
+      "modulation": true,
+      "finite_llrs": true,
+      "de_rate_matching_shape": true,
+      "decoded_shape": true,
+      "received_length": true,
+      "payload_recovered": false,
+      "tb_crc_pass": false,
+      "cb_crc_pass": true
+    },
+    "differences": {
+      "segmentation": null,
+      "systematic": null,
+      "rate_matching": null,
+      "payload": {
+        "flat_index": 0,
+        "coordinate": [
+          0
+        ],
+        "expected": 0,
+        "observed": 1,
+        "count": 1904
+      }
+    },
+    "payload_sha256": "60273c138af78342cb653b8d17c3fdf7dfa96e0207de2691fe18ec9718aba7bc",
+    "encoded_sha256": "efcb4edb368764007ea2b57d39d540c9817ecb4860f82febea62c4ed66e3b6fa",
+    "G": 15768,
+    "E_r": [
+      7884,
+      7884
+    ],
+    "rx_bytes": 481,
+    "tb_crc": 10629121,
+    "cb_crc": [
+      0,
+      0
+    ],
+    "bit_errors": 1904,
+    "decoded_shape": [
+      2080,
+      2
+    ],
+    "de_rate_matched_shape": [
+      10816,
+      2
+    ],
+    "llr_shape": [
+      15768,
+      1
+    ],
+    "matched_sha256": "72c086272192300c03357989a412a5795a799b2cb8b09161427a33fdf6c839d8",
+    "received_sha256": "93127712b40b712a09099808af03a1db99220053b34cc145d0037965a8219f66",
+    "clean_control_checks": {
+      "crc_and_segmentation": true,
+      "sdk_filler_zero": true,
+      "native_geometry": true,
+      "systematic_bits": true,
+      "encoded_binary": true,
+      "rate_matching_length": true,
+      "rate_matching_bits": true,
+      "modulation": true,
+      "finite_llrs": true,
+      "de_rate_matching_shape": true,
+      "decoded_shape": true,
+      "received_length": true,
+      "payload_recovered": true,
+      "tb_crc_pass": true,
+      "cb_crc_pass": true
+    },
+    "fault": {
+      "location": "before_cb_desegmentation",
+      "order": [
+        1,
+        0
+      ],
+      "first_difference": {
+        "count": 1948
+      },
+      "replay_case_id": "F07-CB-REORDER",
+      "seed": 18212,
+      "same_payload": true,
+      "same_pre_injection_signal": true,
+      "clean_valid": true,
+      "detector_result": true
+    },
+    "environment": {
+      "commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+      "GPU": "NVIDIA H20",
+      "compute_capability": "9.0",
+      "gpu_total_bytes": 102085361664,
+      "CUDA_version": "13.3",
+      "driver_api": 13030,
+      "cupy_runtime": 13020,
+      "native_runtime_path": "/usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13.3.29",
+      "pyaerial": "2026.2+build.1",
+      "extension_path": "[PRIVATE_PATH]",
+      "image_digest": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24"
+    },
+    "gpu_execution_started": true,
+    "array_evidence": "evidence/F07-CB-REORDER.npz"
+  },
+  "status": "EXPECTED_DETECTION",
+  "failure_reason": null,
+  "duration": 3.326499,
+  "evidence_path": "evidence/F07-CB-REORDER.json",
+  "error_class": null
+}

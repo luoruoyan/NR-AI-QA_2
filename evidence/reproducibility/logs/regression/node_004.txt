@@ -1,0 +1,10 @@
+Log: [PRIVATE_PATH]
+Python arguments: -m pytest -q -p no:cacheprovider --junitxml reports/final_investigation/final-regression-20261203-r1/004-2802bab95bce3d072fc23bfe.xml tests/ldpc/test_awgn.py::test_awgn_reproducible_point
+name, compute_cap, driver_version, memory.total [MiB]
+NVIDIA H20, 9.0, 580.126.09, 97871 MiB
+	libcudart.so.13 => /usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13 (0x00007f0942400000)
+	libcuphy.so => [PRIVATE_PATH] (0x00007f093cdda000)
+	libcuphy_ldpc.so => [PRIVATE_PATH] (0x00007f0938a8c000)
+	libcuda.so.1 => /usr/local/cuda-13.3/compat/libcuda.so.1 (0x00007f0931eb9000)
+.                                                                        [100%]
+1 passed in 4.20s

@@ -1,0 +1,10 @@
+Log: [PRIVATE_PATH]
+Python arguments: -m pytest -q -p no:cacheprovider --junitxml reports/final_investigation/final-regression-20261203-r1/043-e2c43fdc6b7fccf52066ad6a.xml tests/ldpc/test_rate_matching.py::test_gpu_rate_matching_every_rv\[2-1-start_factors0\]
+name, compute_cap, driver_version, memory.total [MiB]
+NVIDIA H20, 9.0, 580.126.09, 97871 MiB
+	libcudart.so.13 => /usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13 (0x00007f20de000000)
+	libcuphy.so => [PRIVATE_PATH] (0x00007f20d89da000)
+	libcuphy_ldpc.so => [PRIVATE_PATH] (0x00007f20d468c000)
+	libcuda.so.1 => /usr/local/cuda-13.3/compat/libcuda.so.1 (0x00007f20cdab9000)
+.                                                                        [100%]
+1 passed in 3.62s

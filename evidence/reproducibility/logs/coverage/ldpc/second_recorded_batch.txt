@@ -1,0 +1,18 @@
+Log: [PRIVATE_PATH]
+Python arguments: -m nr_ai_qa.ldpc.gpu_worker --plan reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01_plan.json --output reports/ldpc_v1/scientific-ldpc-20261202-r10/round_01
+name, compute_cap, driver_version, memory.total [MiB]
+NVIDIA H20, 9.0, 580.126.09, 97871 MiB
+	libcudart.so.13 => /usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13 (0x00007f4439a00000)
+	libcuphy.so => [PRIVATE_PATH] (0x00007f44343da000)
+	libcuphy_ldpc.so => [PRIVATE_PATH] (0x00007f443008c000)
+	libcuda.so.1 => /usr/local/cuda-13.3/compat/libcuda.so.1 (0x00007f44294b9000)
+SEG-BG2-FOUR PASS
+BG-A288 PASS
+RV-BG1-3 PASS
+GENERATED-GOLD-BG1-RV1 PASS
+GENERATED-GOLD-BG1-RV2 PASS
+RV-BG2-3 PASS
+GENERATED-GOLD-BG1-RV3 PASS
+BG-A304 PASS
+BG-A3840 PASS
+RV-BG1-1 PASS

@@ -1,0 +1,13 @@
+Log: [PRIVATE_PATH]
+Python arguments: -m pytest -q -p no:cacheprovider --junitxml reports/final_investigation/final-regression-20261203-r1/050-bc785f686d27739cc0a7be7e.xml tests/pusch/test_pusch_faults.py::test_p05_detects_repeated_output_change\[P05-DMRS-FAULT-TB\ bits\ or\ CRC\]
+name, compute_cap, driver_version, memory.total [MiB]
+NVIDIA H20, 9.0, 580.126.09, 97871 MiB
+	libcudart.so.13 => /usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13 (0x00007fd76aa00000)
+	libcuphy.so => [PRIVATE_PATH] (0x00007fd7653da000)
+	libcuphy_ldpc.so => [PRIVATE_PATH] (0x00007fd76108c000)
+	libcuda.so.1 => /usr/local/cuda-13.3/compat/libcuda.so.1 (0x00007fd75a4b9000)
+.                                                                        [100%]
+1 passed in 4.86s
+15:01:48.461635 cuphy.hpp:105    CON[1     ] [CUPHY.MEMFOOT] cuphyMemoryFootprint - GPU allocation: 127.599 MiB for cuPHY PDSCH channel object (0xab43360).
+15:01:52.301866 cuphy.hpp:105    CON[1     ] [CUPHY.MEMFOOT] cuphyMemoryFootprint - GPU allocation: 1006.589 MiB for cuPHY PUSCH channel object (0x1de4c3e0).
+15:01:52.301868 pusch_rx.cpp:1449 CON[1     ] [CUPHY.PUSCH_RX] PuschRx: Running with eqCoeffAlgo 1

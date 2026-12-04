@@ -1,0 +1,10 @@
+Log: [PRIVATE_PATH]
+Python arguments: -m pytest -q -p no:cacheprovider --junitxml reports/final_investigation/final-regression-20261203-r1/028-b3eb85887795425453ca11eb.xml tests/ldpc/test_case_interface.py::test_json_profile_uses_trusted_oracle_and_reports
+name, compute_cap, driver_version, memory.total [MiB]
+NVIDIA H20, 9.0, 580.126.09, 97871 MiB
+	libcudart.so.13 => /usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13 (0x00007feaeb800000)
+	libcuphy.so => [PRIVATE_PATH] (0x00007feae61da000)
+	libcuphy_ldpc.so => [PRIVATE_PATH] (0x00007feae1e8c000)
+	libcuda.so.1 => /usr/local/cuda-13.3/compat/libcuda.so.1 (0x00007feadb2b9000)
+.                                                                        [100%]
+1 passed in 3.45s

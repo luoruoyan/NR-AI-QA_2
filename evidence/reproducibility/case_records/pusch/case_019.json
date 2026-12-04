@@ -1,0 +1,2183 @@
+{
+  "CUDA_version": "13.3",
+  "GPU": "NVIDIA H20",
+  "SDK_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+  "actual_result": {
+    "allocation": {
+      "Qm": 2,
+      "allocated_data_re": 4224,
+      "cell_id": 41,
+      "numerology": 1,
+      "rnti": 1234,
+      "rv": 0,
+      "rx_antennas": 2,
+      "target_code_rate": 0.30078125,
+      "tbs_bits": 2536,
+      "tx_antennas": 1
+    },
+    "array_evidence": "evidence/V21-AWGN-TRANSITION.npz",
+    "ber": 0.30758946175078866,
+    "ber_ci95_tb_bootstrap": [
+      0.3044650778785489,
+      0.31085493888012616
+    ],
+    "ber_ci_degenerate": false,
+    "ber_conservative_upper_from_bler_ci95": 1.0,
+    "bit_errors": 49923,
+    "bits_tested": 162304,
+    "bler": 1.0,
+    "bler_ci95_wilson": [
+      0.9433759402071946,
+      1.0
+    ],
+    "crc_bler": 1.0,
+    "crc_bler_ci95_wilson": [
+      0.9433759402071946,
+      1.0
+    ],
+    "crc_failures": 64,
+    "environment": {
+      "CUDA_version": "13.3",
+      "GPU": "NVIDIA H20",
+      "commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+      "compute_capability": "9.0",
+      "cupy_runtime": 13020,
+      "driver_api": 13030,
+      "extension_path": "[PRIVATE_PATH]",
+      "gpu_total_bytes": 102085361664,
+      "image_digest": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+      "native_runtime_path": "/usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13.3.29",
+      "pyaerial": "2026.2+build.1"
+    },
+    "frames": [
+      {
+        "bit_errors": 767,
+        "crc": [
+          48455
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 767,
+          "expected": 1,
+          "flat_index": 0,
+          "observed": 0
+        },
+        "iq_sha256": "635a6ad7e476e4aa5cceaa5fb7a424fc911dacf2c5cc1a0491f26d757c311e7f",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 0,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 696,
+        "crc": [
+          28715
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            3
+          ],
+          "count": 696,
+          "expected": 1,
+          "flat_index": 3,
+          "observed": 0
+        },
+        "iq_sha256": "f2029b26da5b30cbf134b91997e21c3922d8960878e489184bcbead3cf901566",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 1,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 750,
+        "crc": [
+          25219
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            6
+          ],
+          "count": 750,
+          "expected": 1,
+          "flat_index": 6,
+          "observed": 0
+        },
+        "iq_sha256": "5b7b402b5cb6c088a9529918829e72d473df4ea84e04cf9fb17eb1b4a388f1dc",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 2,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 856,
+        "crc": [
+          56545
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            2
+          ],
+          "count": 856,
+          "expected": 1,
+          "flat_index": 2,
+          "observed": 0
+        },
+        "iq_sha256": "41a48184de85cb5d934482d9cf5ae84006a86a9212c822d965c5dbf0e80d8662",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 3,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 764,
+        "crc": [
+          5937
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            1
+          ],
+          "count": 764,
+          "expected": 0,
+          "flat_index": 1,
+          "observed": 1
+        },
+        "iq_sha256": "b3bb90a70336e14d0dcddcb61aae653e335e18010a85bf7a94b64de16a51cb2e",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 4,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 748,
+        "crc": [
+          17417
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            8
+          ],
+          "count": 748,
+          "expected": 1,
+          "flat_index": 8,
+          "observed": 0
+        },
+        "iq_sha256": "d0c71b09ec3563e0d96d155237838e28553d3f7ac06c24d947ba9ebaa4f79c9b",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 5,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 798,
+        "crc": [
+          11678
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 798,
+          "expected": 1,
+          "flat_index": 0,
+          "observed": 0
+        },
+        "iq_sha256": "33568551911d4aa9559b33102877125a662471ecc5b21a3637c172de81974b1f",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 6,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 756,
+        "crc": [
+          35769
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            1
+          ],
+          "count": 756,
+          "expected": 1,
+          "flat_index": 1,
+          "observed": 0
+        },
+        "iq_sha256": "97268785155d5ada8b802395252f0bf552ee271c62b7007ab934bf8332581f33",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 7,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 769,
+        "crc": [
+          60706
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            1
+          ],
+          "count": 769,
+          "expected": 0,
+          "flat_index": 1,
+          "observed": 1
+        },
+        "iq_sha256": "b7996eeee1287cb17b3daacc243e59aa7b14ea656e470a8082d1376bc9c79e74",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 8,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 786,
+        "crc": [
+          42430
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 786,
+          "expected": 0,
+          "flat_index": 0,
+          "observed": 1
+        },
+        "iq_sha256": "a3d97926980d6a2a2a9d6d17b93f06343bd1a61135ad8c325cef4673a306254a",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 9,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 853,
+        "crc": [
+          56911
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            2
+          ],
+          "count": 853,
+          "expected": 1,
+          "flat_index": 2,
+          "observed": 0
+        },
+        "iq_sha256": "d3743c712cca59477bdca3a4ff58e0e7493d49babfa0a5263cdaa17252119c2d",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 10,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 832,
+        "crc": [
+          58110
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            4
+          ],
+          "count": 832,
+          "expected": 1,
+          "flat_index": 4,
+          "observed": 0
+        },
+        "iq_sha256": "7252bf7b837e09b515501db35b466757403c728aa61ee8f2f5401defae5c7abe",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 11,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 752,
+        "crc": [
+          16107
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            1
+          ],
+          "count": 752,
+          "expected": 0,
+          "flat_index": 1,
+          "observed": 1
+        },
+        "iq_sha256": "b6f2beea04944e6df30fcbc184069b9a18de196721b2d9e567d96802d194ec26",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 12,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 702,
+        "crc": [
+          48212
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 702,
+          "expected": 0,
+          "flat_index": 0,
+          "observed": 1
+        },
+        "iq_sha256": "1afb31a214efe9ecd5c72220b30c29055d7bebdf5750e7e5a05f6fd992d25376",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 13,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 786,
+        "crc": [
+          58286
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            1
+          ],
+          "count": 786,
+          "expected": 1,
+          "flat_index": 1,
+          "observed": 0
+        },
+        "iq_sha256": "5f51d6df4d18ff36af8e0ceb655c5c298f98374dcd90c7f113c988bf6f40c519",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 14,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 792,
+        "crc": [
+          25090
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            2
+          ],
+          "count": 792,
+          "expected": 1,
+          "flat_index": 2,
+          "observed": 0
+        },
+        "iq_sha256": "f57f4c556783db37fc0ca3c76d68b753d12c033fe8735819edd339c1280c2eaa",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 15,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 778,
+        "crc": [
+          53788
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 778,
+          "expected": 0,
+          "flat_index": 0,
+          "observed": 1
+        },
+        "iq_sha256": "028eb52c0bb5c5e2ee3a70e6acbab3a7c6c30e96b75643378acca510fe41426e",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 16,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 739,
+        "crc": [
+          52909
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            1
+          ],
+          "count": 739,
+          "expected": 1,
+          "flat_index": 1,
+          "observed": 0
+        },
+        "iq_sha256": "2130e1595a0e805e9598379cb515dc66c34c7398c0abc948b5d6ac480635e88e",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 17,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 840,
+        "crc": [
+          26737
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 840,
+          "expected": 0,
+          "flat_index": 0,
+          "observed": 1
+        },
+        "iq_sha256": "83de42d7672bfdf857bac917de1d28743d8836905e8ffeb38b394b085cb9f17a",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 18,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 783,
+        "crc": [
+          56790
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 783,
+          "expected": 1,
+          "flat_index": 0,
+          "observed": 0
+        },
+        "iq_sha256": "879dabc62e14c8c4cffbe8c5f34c3e9733d991cd4c4cf8e842677581e7286d3f",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 19,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 773,
+        "crc": [
+          49723
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            6
+          ],
+          "count": 773,
+          "expected": 1,
+          "flat_index": 6,
+          "observed": 0
+        },
+        "iq_sha256": "de81c25d29fede905aea967a66bfc80412414961683d077f91e627b0447fd5d4",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 0,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 729,
+        "crc": [
+          63794
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 729,
+          "expected": 1,
+          "flat_index": 0,
+          "observed": 0
+        },
+        "iq_sha256": "2e23a722b59d1a5a47181541813a03b3e7d7046f03bf1275e62de92f24a54804",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 1,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 770,
+        "crc": [
+          870
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            1
+          ],
+          "count": 770,
+          "expected": 1,
+          "flat_index": 1,
+          "observed": 0
+        },
+        "iq_sha256": "d873db99157fc559c0756a966caaa92d2f8ec9c05fcc84f2f2b86f0d662de638",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 2,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 786,
+        "crc": [
+          2182
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            1
+          ],
+          "count": 786,
+          "expected": 0,
+          "flat_index": 1,
+          "observed": 1
+        },
+        "iq_sha256": "f23ecab60058b5130e6ccd0e9ea34b8fe302afece7c0dff01fbf5dbcad2a3827",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 3,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 754,
+        "crc": [
+          1169
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 754,
+          "expected": 1,
+          "flat_index": 0,
+          "observed": 0
+        },
+        "iq_sha256": "f86cfcd61538c8a72d5ec98d3ffe046852935b05e142aae7aaf3cba2ac8e5367",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 4,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 751,
+        "crc": [
+          56547
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 751,
+          "expected": 1,
+          "flat_index": 0,
+          "observed": 0
+        },
+        "iq_sha256": "ddbd0f14353411f4441631041b96702262f26ce2b22fd5734cca1820f52a8fb4",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 5,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 773,
+        "crc": [
+          4938
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            5
+          ],
+          "count": 773,
+          "expected": 0,
+          "flat_index": 5,
+          "observed": 1
+        },
+        "iq_sha256": "0812669386d67e6e71cae6ac7eb51d0ef1dc2ba98f3f49e27073540979d02aa1",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 6,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 786,
+        "crc": [
+          17342
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 786,
+          "expected": 0,
+          "flat_index": 0,
+          "observed": 1
+        },
+        "iq_sha256": "e868f5a7bcb3bd428a65a2ab3e7cc95d801b2d583f1bdfac56cf3e82ddeaa7a9",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 7,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 773,
+        "crc": [
+          4477
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            2
+          ],
+          "count": 773,
+          "expected": 1,
+          "flat_index": 2,
+          "observed": 0
+        },
+        "iq_sha256": "61e255fb6b0173f17e4ebce851a609fd78018971ce4c7370c43632e9b913d46f",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 8,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 805,
+        "crc": [
+          39867
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 805,
+          "expected": 1,
+          "flat_index": 0,
+          "observed": 0
+        },
+        "iq_sha256": "8e71e8cba96a8302fe3a5bdd0f88cf8299a806d5fd31f4314e9f6394579762ef",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 9,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 788,
+        "crc": [
+          47530
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 788,
+          "expected": 0,
+          "flat_index": 0,
+          "observed": 1
+        },
+        "iq_sha256": "b1276fb1c0e3a35b8fe6ec7af1adf1680dc405b8a40922181b1b18893475a568",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 10,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 805,
+        "crc": [
+          22147
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            1
+          ],
+          "count": 805,
+          "expected": 0,
+          "flat_index": 1,
+          "observed": 1
+        },
+        "iq_sha256": "1925689d1925f1b801f94d18e4011b42141afd5f20e193f87224864f1e0f26e7",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 11,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 782,
+        "crc": [
+          35910
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            2
+          ],
+          "count": 782,
+          "expected": 0,
+          "flat_index": 2,
+          "observed": 1
+        },
+        "iq_sha256": "617342bdb686bdfe2c71238cf4d6aa510ecff1c1a12204623024f7ad86de2557",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 12,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 829,
+        "crc": [
+          51532
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            2
+          ],
+          "count": 829,
+          "expected": 0,
+          "flat_index": 2,
+          "observed": 1
+        },
+        "iq_sha256": "3640d836d429083ab4d8985382a0dd1c60d68cccb4d53dac9e7ae46e0aa40859",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 13,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 812,
+        "crc": [
+          46135
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            2
+          ],
+          "count": 812,
+          "expected": 1,
+          "flat_index": 2,
+          "observed": 0
+        },
+        "iq_sha256": "4ffc25bf85571b9d78e66354ab22a83afcbbfa43ed60e1a7b11ee053825b892d",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 14,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 738,
+        "crc": [
+          56405
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 738,
+          "expected": 1,
+          "flat_index": 0,
+          "observed": 0
+        },
+        "iq_sha256": "4bc1b5eac8f9c96e97e4ff8964b2a2dd5cec20bc143aa01cf45df26d8418d516",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 15,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 801,
+        "crc": [
+          26029
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            3
+          ],
+          "count": 801,
+          "expected": 0,
+          "flat_index": 3,
+          "observed": 1
+        },
+        "iq_sha256": "87f56e6bf4f270739862cc1e77933dac55418b35cdc01bd92e9a89d26278b088",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 16,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 773,
+        "crc": [
+          17263
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            1
+          ],
+          "count": 773,
+          "expected": 0,
+          "flat_index": 1,
+          "observed": 1
+        },
+        "iq_sha256": "f4b804ba11856ba2069a4309f9a825287a25d4e98ad88e65589ff6bddefa51e8",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 17,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 766,
+        "crc": [
+          31906
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 766,
+          "expected": 0,
+          "flat_index": 0,
+          "observed": 1
+        },
+        "iq_sha256": "e33c8e06f4e52fc6340e7ddcc5598dab33fc804e507c426906f9c155ddcbee6a",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 18,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 767,
+        "crc": [
+          39266
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            2
+          ],
+          "count": 767,
+          "expected": 1,
+          "flat_index": 2,
+          "observed": 0
+        },
+        "iq_sha256": "7dc47bedf3ce8a7cc0851e848e2a68d16ddd9d93085a61c621774a403b8fad93",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 19,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 754,
+        "crc": [
+          53894
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 754,
+          "expected": 0,
+          "flat_index": 0,
+          "observed": 1
+        },
+        "iq_sha256": "7ef96e0a9bfe9c0898f9d18caec70f8f0ad8f821433413be017ad98878741a8f",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 0,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 832,
+        "crc": [
+          48158
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            2
+          ],
+          "count": 832,
+          "expected": 0,
+          "flat_index": 2,
+          "observed": 1
+        },
+        "iq_sha256": "86ccf93de3a34f56f75fe2e919140c20f6289101a553fdb09eb84cdc7f4c8071",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 1,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 798,
+        "crc": [
+          33731
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            7
+          ],
+          "count": 798,
+          "expected": 0,
+          "flat_index": 7,
+          "observed": 1
+        },
+        "iq_sha256": "3ba20e2dcce893b03c0dd490cc9f9a846480538ade5ab2b2f6386f3f59405f4e",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 2,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 796,
+        "crc": [
+          20690
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            1
+          ],
+          "count": 796,
+          "expected": 1,
+          "flat_index": 1,
+          "observed": 0
+        },
+        "iq_sha256": "86fac71a23c17e8de9dd112d3529f019eb64a3d2ae871b5a93fc4673a77dd1da",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 3,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 761,
+        "crc": [
+          40662
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            3
+          ],
+          "count": 761,
+          "expected": 0,
+          "flat_index": 3,
+          "observed": 1
+        },
+        "iq_sha256": "ddf9dc2c45c85bc6721f2090ce3155bf84f0186c9753ea4e6bf82cd61c19520b",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 4,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 762,
+        "crc": [
+          38085
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            1
+          ],
+          "count": 762,
+          "expected": 1,
+          "flat_index": 1,
+          "observed": 0
+        },
+        "iq_sha256": "5c40d9af1b66f9c51ac194f2be8dea4d381aad37f31c4fa94498861b3c598430",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 5,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 750,
+        "crc": [
+          60823
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            7
+          ],
+          "count": 750,
+          "expected": 0,
+          "flat_index": 7,
+          "observed": 1
+        },
+        "iq_sha256": "3a3dae6c590affb37264c8106035a16e372bf8bff70d38e91a26056b61ceb942",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 6,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 773,
+        "crc": [
+          64407
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            1
+          ],
+          "count": 773,
+          "expected": 1,
+          "flat_index": 1,
+          "observed": 0
+        },
+        "iq_sha256": "7c44bfecedde1ecb79fede7cce965c2a1563954b93ada206c9d5ad5364774b30",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 7,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 792,
+        "crc": [
+          62405
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 792,
+          "expected": 1,
+          "flat_index": 0,
+          "observed": 0
+        },
+        "iq_sha256": "98da82c706d745052d7ab9e323eb736ec5378727a05be5e34376749e3ce5578c",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 8,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 762,
+        "crc": [
+          14711
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            1
+          ],
+          "count": 762,
+          "expected": 1,
+          "flat_index": 1,
+          "observed": 0
+        },
+        "iq_sha256": "8d24ac7546618a4e2c7b0775471f0a0dc81084f4fb31585e0c5ffb72c8ecfd7d",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 9,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 787,
+        "crc": [
+          32962
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            1
+          ],
+          "count": 787,
+          "expected": 1,
+          "flat_index": 1,
+          "observed": 0
+        },
+        "iq_sha256": "48b10000317bbfd1fda20b65862e2f664f59940ddfbcb660c140faf7d9f2e663",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 10,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 777,
+        "crc": [
+          48946
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            2
+          ],
+          "count": 777,
+          "expected": 0,
+          "flat_index": 2,
+          "observed": 1
+        },
+        "iq_sha256": "5d4ce2b6a5c5ffe61a7bf5f7d1af821faaf44a6d852914138480bf16d40fa97c",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 11,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 786,
+        "crc": [
+          64541
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            2
+          ],
+          "count": 786,
+          "expected": 0,
+          "flat_index": 2,
+          "observed": 1
+        },
+        "iq_sha256": "63e583d67d8d29422b0749e36312328e310b4b9dd193633f8b7e1792ba29dea6",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 12,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 759,
+        "crc": [
+          57155
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            1
+          ],
+          "count": 759,
+          "expected": 1,
+          "flat_index": 1,
+          "observed": 0
+        },
+        "iq_sha256": "e438252a57159cb9711cacfb04005c205cd488c64c824bc39d3f51e8db8878c7",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 13,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 779,
+        "crc": [
+          23835
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 779,
+          "expected": 0,
+          "flat_index": 0,
+          "observed": 1
+        },
+        "iq_sha256": "841550e18b00db8ef32abe9320c689819942f22605ad4c4c8ccecdfe53347001",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 14,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 778,
+        "crc": [
+          17329
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 778,
+          "expected": 0,
+          "flat_index": 0,
+          "observed": 1
+        },
+        "iq_sha256": "5881949ee9cb6f52acf3f660ec513fbb31eb0cdc53b5830ff3855bbac6bbc9a7",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 15,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 847,
+        "crc": [
+          40029
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            3
+          ],
+          "count": 847,
+          "expected": 0,
+          "flat_index": 3,
+          "observed": 1
+        },
+        "iq_sha256": "a98e10d810de3b1b553ddb89520af627d4639282c79fca6d13e42988b4dd1f39",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 16,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 741,
+        "crc": [
+          49999
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            2
+          ],
+          "count": 741,
+          "expected": 1,
+          "flat_index": 2,
+          "observed": 0
+        },
+        "iq_sha256": "4b16ed84d6225dfbb625e2b8d9ad46b67472cd0a74a6987b5142f649cdba590b",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 17,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 782,
+        "crc": [
+          20868
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            1
+          ],
+          "count": 782,
+          "expected": 0,
+          "flat_index": 1,
+          "observed": 1
+        },
+        "iq_sha256": "787ab2e160b5c83a7f47af9c5f213cd3d7fd2577c1ef37022d68526c99b70a3d",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 18,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 795,
+        "crc": [
+          43190
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 795,
+          "expected": 0,
+          "flat_index": 0,
+          "observed": 1
+        },
+        "iq_sha256": "dfc1371b456a62ffceb42261343fb3c291abc112aa53da97c6bcd8d463c36b39",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 19,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 753,
+        "crc": [
+          24642
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            5
+          ],
+          "count": 753,
+          "expected": 0,
+          "flat_index": 5,
+          "observed": 1
+        },
+        "iq_sha256": "018cb57eb1340c16770179505b79c3a429b993d7eca1300cbe110ddf0b535776",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 0,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 816,
+        "crc": [
+          38044
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            5
+          ],
+          "count": 816,
+          "expected": 1,
+          "flat_index": 5,
+          "observed": 0
+        },
+        "iq_sha256": "38a033501a43df250fb09fa0633ca1e98e6708c57138c8d5b204d682ecc6e566",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 1,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 828,
+        "crc": [
+          39316
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 828,
+          "expected": 0,
+          "flat_index": 0,
+          "observed": 1
+        },
+        "iq_sha256": "441249543af2564c21f977bb5aa46cb3d1d61d2c6cf3ce2cd2e9b7d692217272",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 2,
+        "valid_output": true
+      },
+      {
+        "bit_errors": 807,
+        "crc": [
+          5389
+        ],
+        "crc_dtype": "uint32",
+        "crc_shape": [
+          1
+        ],
+        "data_re_power": 0.999786376953125,
+        "first_bit_difference": {
+          "coordinate": [
+            0
+          ],
+          "count": 807,
+          "expected": 1,
+          "flat_index": 0,
+          "observed": 0
+        },
+        "iq_sha256": "36b0c112f20d138c912a0421b04993f158a24d273585db074c6fffb33679776a",
+        "noise_variance_per_branch": 3.547375929162954,
+        "payload_dtypes": [
+          "uint8"
+        ],
+        "payload_shapes": [
+          [
+            317
+          ]
+        ],
+        "slot": 3,
+        "valid_output": true
+      }
+    ],
+    "gpu_execution_started": true,
+    "input_case": "evidence/V21-AWGN-TRANSITION.case.json",
+    "link_duration_seconds": 4.171582,
+    "numpy_version": "2.5.5",
+    "payload_errors": 64,
+    "pyaerial_api": [
+      "PdschTxPipelineFactory",
+      "PuschRxPipelineFactory"
+    ],
+    "reproduction_command": "scripts/run_qa_container.sh -m nr_ai_qa.cli --json reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-AWGN-TRANSITION/runner/evidence/V21-AWGN-TRANSITION.case.json --out reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-AWGN-TRANSITION/runner/reproduced",
+    "rng": "NumPy default_rng(SeedSequence([seed, frame_index])); first TB bytes, then real/imag normals",
+    "samples": 64,
+    "snr_db": -5.5,
+    "snr_definition": "Average TX data-RE power divided by complex noise variance per RX branch; unity gain",
+    "tb_errors": 64
+  },
+  "case_id": "V21-AWGN-TRANSITION",
+  "container_log_path": "reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-AWGN-TRANSITION/container.log",
+  "container_returncode": 0,
+  "duration": 4.835562,
+  "error_class": null,
+  "evidence_path": "cases/V21-AWGN-TRANSITION/runner/evidence/V21-AWGN-TRANSITION.json",
+  "expected_result": {
+    "max_wilson_width": 0.28,
+    "minimum_samples": 48,
+    "oracle_type": "STATISTICAL"
+  },
+  "failure_reason": null,
+  "requirement_ids": [
+    "MODEL-PUSCH-AWGN"
+  ],
+  "seed": 6101,
+  "status": "PASS",
+  "test_parameters": {
+    "case_id": "V21-AWGN-TRANSITION",
+    "channel_type": "awgn",
+    "dmrs_config": {
+      "additional_positions": 0,
+      "cdm_groups_without_data": 2,
+      "config_type": 1,
+      "mapping_type": "A",
+      "scrambling_id": 41,
+      "symbol": 2
+    },
+    "kind": "pusch",
+    "mcs": 4,
+    "num_prbs": 32,
+    "num_rx_ant": 2,
+    "num_symbols": 12,
+    "num_transport_blocks": 64,
+    "requirement_ids": [
+      "MODEL-PUSCH-AWGN"
+    ],
+    "risk_tags": [
+      "coverage_v2_1"
+    ],
+    "seed": 6101,
+    "snr_db": -5.5,
+    "tb_size": 2536,
+    "test_type": "awgn"
+  },
+  "v2_binding": {
+    "input_sha256": "bf64ee7f593047fc04b2b64f7b0feee6633635cad5d3771c83f4fe2409fe6c3e",
+    "model_sha256": "0529c54e805ae5c0916b14641672dc1e663bf5da6adf4465f022583b58004b30",
+    "obligation_ids": [
+      "AWGN-TRANSITION",
+      "DMRS-SCRAMBLING-ID-41",
+      "MCS-VALUES-4",
+      "PAIR-dmrs_id-41__num_rx_ant-2",
+      "PAIR-mcs-4__dmrs_id-41",
+      "PAIR-mcs-4__num_prbs-32",
+      "PAIR-mcs-4__num_rx_ant-2",
+      "PAIR-num_prbs-32__dmrs_id-41",
+      "PAIR-num_prbs-32__num_rx_ant-2",
+      "PRB-PARTITIONS-32",
+      "RULE-NINFO-3824-BELOW",
+      "RULE-TBS-SMALL",
+      "RX-ANTENNAS-2",
+      "TRIPLE-4-32-41"
+    ]
+  }
+}

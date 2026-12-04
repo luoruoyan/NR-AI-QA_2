@@ -1,0 +1,391 @@
+{
+  "CUDA_version": "13.3",
+  "GPU": "NVIDIA H20",
+  "SDK_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+  "actual_result": {
+    "allocation": {
+      "Qm": 2,
+      "allocated_data_re": 36036,
+      "cell_id": 41,
+      "numerology": 1,
+      "rnti": 1234,
+      "rv": 0,
+      "rx_antennas": 2,
+      "target_code_rate": 0.1884765625,
+      "tbs_bits": 13576,
+      "tx_antennas": 1
+    },
+    "array_evidence": "evidence/V21-IO-FUSED-SEPARABLE.npz",
+    "cross_receiver_intermediates": "UNSUPPORTED",
+    "environment": {
+      "CUDA_version": "13.3",
+      "GPU": "NVIDIA H20",
+      "commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+      "compute_capability": "9.0",
+      "cupy_runtime": 13020,
+      "driver_api": 13030,
+      "extension_path": "[PRIVATE_PATH]",
+      "gpu_total_bytes": 102085361664,
+      "image_digest": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+      "native_runtime_path": "/usr/local/cuda-13.3/targets/x86_64-linux/lib/libcudart.so.13.3.29",
+      "pyaerial": "2026.2+build.1"
+    },
+    "frames": [
+      {
+        "slot": 0,
+        "valid_output": true,
+        "crc": 0,
+        "bit_errors": 0,
+        "bit_exact": true,
+        "output_shapes_match": true,
+        "separable_repeat_numeric": {
+          "eq_symbols": {
+            "dtype": "complex64",
+            "max_abs_difference": 0.0,
+            "shape": [
+              1,
+              3276,
+              11
+            ],
+            "within_tolerance": true
+          },
+          "llrs": {
+            "dtype": "float16",
+            "max_abs_difference": 0.0,
+            "shape": [
+              2,
+              1,
+              3276,
+              11
+            ],
+            "within_tolerance": true
+          }
+        },
+        "iq_sha256": "be78247effe186e203e81131686b3d7d1507145de61743082b5918693749efd4",
+        "raw_fused": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              1697
+            ]
+          ],
+          "valid_output": true
+        },
+        "raw_separable": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              1697
+            ]
+          ],
+          "valid_output": true
+        },
+        "raw_repeat": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              1697
+            ]
+          ],
+          "valid_output": true
+        }
+      },
+      {
+        "slot": 1,
+        "valid_output": true,
+        "crc": 0,
+        "bit_errors": 0,
+        "bit_exact": true,
+        "output_shapes_match": true,
+        "separable_repeat_numeric": {
+          "eq_symbols": {
+            "dtype": "complex64",
+            "max_abs_difference": 0.0,
+            "shape": [
+              1,
+              3276,
+              11
+            ],
+            "within_tolerance": true
+          },
+          "llrs": {
+            "dtype": "float16",
+            "max_abs_difference": 0.0,
+            "shape": [
+              2,
+              1,
+              3276,
+              11
+            ],
+            "within_tolerance": true
+          }
+        },
+        "iq_sha256": "35c43582d8307cdf769d48dc44f2795c2581311c9da6a25f28c5124fe47ea834",
+        "raw_fused": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              1697
+            ]
+          ],
+          "valid_output": true
+        },
+        "raw_separable": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              1697
+            ]
+          ],
+          "valid_output": true
+        },
+        "raw_repeat": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              1697
+            ]
+          ],
+          "valid_output": true
+        }
+      },
+      {
+        "slot": 2,
+        "valid_output": true,
+        "crc": 0,
+        "bit_errors": 0,
+        "bit_exact": true,
+        "output_shapes_match": true,
+        "separable_repeat_numeric": {
+          "eq_symbols": {
+            "dtype": "complex64",
+            "max_abs_difference": 0.0,
+            "shape": [
+              1,
+              3276,
+              11
+            ],
+            "within_tolerance": true
+          },
+          "llrs": {
+            "dtype": "float16",
+            "max_abs_difference": 0.0,
+            "shape": [
+              2,
+              1,
+              3276,
+              11
+            ],
+            "within_tolerance": true
+          }
+        },
+        "iq_sha256": "48b4df132ae08cd210027449d6df26f3bc767fb772de9e91262a9a3404850ca0",
+        "raw_fused": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              1697
+            ]
+          ],
+          "valid_output": true
+        },
+        "raw_separable": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              1697
+            ]
+          ],
+          "valid_output": true
+        },
+        "raw_repeat": {
+          "bit_errors": 0,
+          "crc": [
+            0
+          ],
+          "crc_dtype": "uint32",
+          "crc_shape": [
+            1
+          ],
+          "first_bit_difference": null,
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "payload_shapes": [
+            [
+              1697
+            ]
+          ],
+          "valid_output": true
+        }
+      }
+    ],
+    "gpu_execution_started": true,
+    "input_case": "evidence/V21-IO-FUSED-SEPARABLE.case.json",
+    "intermediate_scope": "Separable repeat on identical IQ; Fused exposes only TB/CRC",
+    "numpy_version": "2.5.5",
+    "pyaerial_api": [
+      "PdschTxPipelineFactory",
+      "PuschRxPipelineFactory",
+      "SeparablePuschRxPipelineFactory"
+    ],
+    "reproduction_command": "scripts/run_qa_container.sh -m nr_ai_qa.cli --json reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-IO-FUSED-SEPARABLE/runner/evidence/V21-IO-FUSED-SEPARABLE.case.json --out reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-IO-FUSED-SEPARABLE/runner/reproduced"
+  },
+  "case_id": "V21-IO-FUSED-SEPARABLE",
+  "container_log_path": "reports/coverage_v2/pusch-full-coverage-20261203-final/cases/V21-IO-FUSED-SEPARABLE/container.log",
+  "container_returncode": 0,
+  "duration": 5.43047,
+  "error_class": null,
+  "evidence_path": "cases/V21-IO-FUSED-SEPARABLE/runner/evidence/V21-IO-FUSED-SEPARABLE.coverage-view.json",
+  "expected_result": {
+    "oracle_type": [
+      "BIT_EXACT",
+      "NUMERIC_TOLERANCE"
+    ],
+    "tolerances": {
+      "eq_symbols": {
+        "atol": 0.001,
+        "rtol": 0.002
+      },
+      "llrs": {
+        "atol": 0.001,
+        "rtol": 0.003
+      }
+    }
+  },
+  "failure_reason": null,
+  "requirement_ids": [
+    "NR-PUSCH-ULSCH",
+    "SDK-PUSCH-IO"
+  ],
+  "seed": 220601,
+  "status": "PASS",
+  "test_parameters": {
+    "case_id": "V21-IO-FUSED-SEPARABLE",
+    "channel_type": "awgn",
+    "dmrs_config": {
+      "additional_positions": 0,
+      "cdm_groups_without_data": 2,
+      "config_type": 1,
+      "mapping_type": "A",
+      "scrambling_id": 41,
+      "symbol": 2
+    },
+    "kind": "pusch",
+    "mcs": 2,
+    "num_prbs": 273,
+    "num_rx_ant": 2,
+    "num_symbols": 12,
+    "num_transport_blocks": 3,
+    "requirement_ids": [
+      "NR-PUSCH-ULSCH",
+      "SDK-PUSCH-IO"
+    ],
+    "risk_tags": [],
+    "seed": 220601,
+    "snr_db": 30.0,
+    "tb_size": 13576,
+    "test_type": "consistency"
+  },
+  "v2_binding": {
+    "input_sha256": "401fcd2548f390fae286ae690357fe41396626554ee1d5f7ad9aa909f2f9bf29",
+    "model_sha256": "0529c54e805ae5c0916b14641672dc1e663bf5da6adf4465f022583b58004b30",
+    "obligation_ids": [
+      "IO-FUSED-SEPARABLE"
+    ]
+  },
+  "coverage_projection": {
+    "kind": "NORMALIZED_VIEW_OF_RAW_GPU_OUTPUT",
+    "source_case_evidence": "cases/V21-IO-FUSED-SEPARABLE/runner/evidence/V21-IO-FUSED-SEPARABLE.coverage-view.json",
+    "raw_actual_result_sha256": "2117970e58e4a7810eb0b2b190a79dbbfc219fe49acf15243bd3f5bbc366f97b",
+    "fields": "flat payload/CRC and receiver consistency derived from nested fused/separable frame outputs; original evidence JSON and arrays unchanged"
+  }
+}

@@ -1,0 +1,591 @@
+[
+  {
+    "case_id": "GOLD-QPSK",
+    "run_id": "scientific-ldpc-20261202-r9",
+    "status": "PASS",
+    "parameters": {
+      "code_rate": 0.3701171875,
+      "mcs": 5,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 4,
+      "data_re_per_prb": 96
+    },
+    "array": "arrays/coverage/ldpc/case_001.npz",
+    "case_record": "case_records/ldpc/case_001.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "1313bcbb93d638de5c181e01cddd61dea58d0606d80c48b7541be5ef03683c9c"
+  },
+  {
+    "case_id": "GOLD-BG1",
+    "run_id": "scientific-ldpc-20261202-r9",
+    "status": "PASS",
+    "parameters": {
+      "code_rate": 0.33203125,
+      "mcs": 10,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 27,
+      "data_re_per_prb": 108
+    },
+    "array": "arrays/coverage/ldpc/case_002.npz",
+    "case_record": "case_records/ldpc/case_002.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "f6eb869e470ee8f5cbe8bc66100354da58fb7a5854881a0a4437fcb98965f4c1"
+  },
+  {
+    "case_id": "SEG-BG2-TWO",
+    "run_id": "scientific-ldpc-20261202-r9",
+    "status": "PASS",
+    "parameters": {
+      "code_rate": 0.2451171875,
+      "mcs": 3,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 73,
+      "data_re_per_prb": 108
+    },
+    "array": "arrays/coverage/ldpc/case_003.npz",
+    "case_record": "case_records/ldpc/case_003.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "0c870b320e97a38576bfc8d7132935fb8b91e878c32fee622f480a1941c62c1a"
+  },
+  {
+    "case_id": "SEG-BG1-TWO",
+    "run_id": "scientific-ldpc-20261202-r9",
+    "status": "PASS",
+    "parameters": {
+      "code_rate": 0.3701171875,
+      "mcs": 5,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 105,
+      "data_re_per_prb": 108
+    },
+    "array": "arrays/coverage/ldpc/case_004.npz",
+    "case_record": "case_records/ldpc/case_004.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "6240148adbe229964612a91f4af0d3d4c017b7dabb106ff5bafea3f9aba3a056"
+  },
+  {
+    "case_id": "LDPC-CLOSURE-MCS0-RV1",
+    "run_id": "scientific-ldpc-20261202-r9",
+    "status": "PASS",
+    "parameters": {
+      "code_rate": 0.1171875,
+      "mcs": 0,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 10,
+      "data_re_per_prb": 120
+    },
+    "array": "arrays/coverage/ldpc/case_005.npz",
+    "case_record": "case_records/ldpc/case_005.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "026198c1c93eb49e88b7fddbdba17bd1be4d7bc2030749e10ae9f21845464528"
+  },
+  {
+    "case_id": "LDPC-CLOSURE-MCS0-RV2",
+    "run_id": "scientific-ldpc-20261202-r9",
+    "status": "PASS",
+    "parameters": {
+      "code_rate": 0.1171875,
+      "mcs": 0,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 10,
+      "data_re_per_prb": 120
+    },
+    "array": "arrays/coverage/ldpc/case_006.npz",
+    "case_record": "case_records/ldpc/case_006.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "3bbb59c4285cfd36eca32954652900867edb80ebc7e8c35d146b1e749adee95c"
+  },
+  {
+    "case_id": "GENERATED-GOLD-QPSK-RV1",
+    "run_id": "scientific-ldpc-20261202-r9",
+    "status": "INCONCLUSIVE",
+    "parameters": {
+      "code_rate": 0.3701171875,
+      "mcs": 5,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 4,
+      "data_re_per_prb": 96
+    },
+    "array": "arrays/coverage/ldpc/case_007.npz",
+    "case_record": "case_records/ldpc/case_007.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "400b6ffabeb8b850a50fc066791b3ac5be214c2d2815db414356f5bc4ee64c56"
+  },
+  {
+    "case_id": "F01-TB-CRC",
+    "run_id": "scientific-ldpc-20261202-r9",
+    "status": "EXPECTED_DETECTION",
+    "parameters": {
+      "code_rate": 0.3701171875,
+      "mcs": 5,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 4,
+      "data_re_per_prb": 96
+    },
+    "array": "arrays/coverage/ldpc/case_008.npz",
+    "case_record": "case_records/ldpc/case_008.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "d23ec8269fd816d8b3c949614f240147fdc4bd3439644e2f1f581fcf861fc794"
+  },
+  {
+    "case_id": "F04-LLR-SIGN",
+    "run_id": "scientific-ldpc-20261202-r9",
+    "status": "EXPECTED_DETECTION",
+    "parameters": {
+      "code_rate": 0.3701171875,
+      "mcs": 5,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 4,
+      "data_re_per_prb": 96
+    },
+    "array": "arrays/coverage/ldpc/case_009.npz",
+    "case_record": "case_records/ldpc/case_009.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "6d689d8569d161ec586d28e3947e80e098841cc69ced9e75182a0b5a3687a062"
+  },
+  {
+    "case_id": "F08-SCRAMBLING",
+    "run_id": "scientific-ldpc-20261202-r9",
+    "status": "EXPECTED_DETECTION",
+    "parameters": {
+      "code_rate": 0.3701171875,
+      "mcs": 5,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 4,
+      "data_re_per_prb": 96
+    },
+    "array": "arrays/coverage/ldpc/case_010.npz",
+    "case_record": "case_records/ldpc/case_010.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "d446d6d6d136fb3ea4005fc633b93a608c6b91709a1887f644c60e49830fcea1"
+  },
+  {
+    "case_id": "SEG-BG2-FOUR",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "PASS",
+    "parameters": {
+      "code_rate": 0.2451171875,
+      "mcs": 3,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 205,
+      "data_re_per_prb": 114
+    },
+    "array": "arrays/coverage/ldpc/case_011.npz",
+    "case_record": "case_records/ldpc/case_011.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "07b13b8c7a13ffe2cccd4bbb6e7c92a835fad9abefc072332642651d52a1c632"
+  },
+  {
+    "case_id": "BG-A288",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "PASS",
+    "parameters": {
+      "code_rate": 0.802734375,
+      "mcs": 25,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 1,
+      "data_re_per_prb": 60
+    },
+    "array": "arrays/coverage/ldpc/case_012.npz",
+    "case_record": "case_records/ldpc/case_012.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "63d54b225f654ff6efbae13c38953bb5ad4dc263a1c73dff306b60d824aa9c00"
+  },
+  {
+    "case_id": "RV-BG1-3",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "PASS",
+    "parameters": {
+      "code_rate": 0.3701171875,
+      "mcs": 5,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 105,
+      "data_re_per_prb": 108
+    },
+    "array": "arrays/coverage/ldpc/case_013.npz",
+    "case_record": "case_records/ldpc/case_013.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "de9067b1fd4b5830c02173ee36dfedf360babf1adf5b157bed1ecd817a968baa"
+  },
+  {
+    "case_id": "GENERATED-GOLD-BG1-RV1",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "PASS",
+    "parameters": {
+      "code_rate": 0.33203125,
+      "mcs": 10,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 27,
+      "data_re_per_prb": 108
+    },
+    "array": "arrays/coverage/ldpc/case_014.npz",
+    "case_record": "case_records/ldpc/case_014.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "4a85532224eee2cdf7a807b2d1dabecd10af85dda967979a53239a09978d54e0"
+  },
+  {
+    "case_id": "GENERATED-GOLD-BG1-RV2",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "PASS",
+    "parameters": {
+      "code_rate": 0.33203125,
+      "mcs": 10,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 27,
+      "data_re_per_prb": 108
+    },
+    "array": "arrays/coverage/ldpc/case_015.npz",
+    "case_record": "case_records/ldpc/case_015.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "061559ce37b4f12217899e10706a4251c46cffc221698d82c2fa27b5b3baf1df"
+  },
+  {
+    "case_id": "RV-BG2-3",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "PASS",
+    "parameters": {
+      "code_rate": 0.2451171875,
+      "mcs": 3,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 73,
+      "data_re_per_prb": 108
+    },
+    "array": "arrays/coverage/ldpc/case_016.npz",
+    "case_record": "case_records/ldpc/case_016.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "dae0d1b2a2c20f791631d63362ac1768f61689c6031245dd9bc1020b952e6600"
+  },
+  {
+    "case_id": "GENERATED-GOLD-BG1-RV3",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "PASS",
+    "parameters": {
+      "code_rate": 0.33203125,
+      "mcs": 10,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 27,
+      "data_re_per_prb": 108
+    },
+    "array": "arrays/coverage/ldpc/case_017.npz",
+    "case_record": "case_records/ldpc/case_017.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "ca8b102291e728094789a54cffb9456da97d5158dc1720db5f7a66bb7abf9ea2"
+  },
+  {
+    "case_id": "BG-A304",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "PASS",
+    "parameters": {
+      "code_rate": 0.7021484375,
+      "mcs": 23,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 1,
+      "data_re_per_prb": 72
+    },
+    "array": "arrays/coverage/ldpc/case_018.npz",
+    "case_record": "case_records/ldpc/case_018.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "db5da1fe8e9a94f385be72fef82b17776a3427f89d33331818a4276291c4310d"
+  },
+  {
+    "case_id": "BG-A3840",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "PASS",
+    "parameters": {
+      "code_rate": 0.30078125,
+      "mcs": 4,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 59,
+      "data_re_per_prb": 108
+    },
+    "array": "arrays/coverage/ldpc/case_019.npz",
+    "case_record": "case_records/ldpc/case_019.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "c037270649dd615d974daa65f0aed06d07047e85b5d410070453c491f9aceb51"
+  },
+  {
+    "case_id": "RV-BG1-1",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "PASS",
+    "parameters": {
+      "code_rate": 0.3701171875,
+      "mcs": 5,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 105,
+      "data_re_per_prb": 108
+    },
+    "array": "arrays/coverage/ldpc/case_020.npz",
+    "case_record": "case_records/ldpc/case_020.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "36b2d9305574beab3c7b0b927798da2898bb47d5f581221a990f58947c225c9e"
+  },
+  {
+    "case_id": "RV-BG1-2",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "PASS",
+    "parameters": {
+      "code_rate": 0.3701171875,
+      "mcs": 5,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 105,
+      "data_re_per_prb": 108
+    },
+    "array": "arrays/coverage/ldpc/case_021.npz",
+    "case_record": "case_records/ldpc/case_021.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "5222fcc0792645d71637ea15804f7efb6e2d60170af8ca686b760c9e7895f563"
+  },
+  {
+    "case_id": "RV-BG2-1",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "PASS",
+    "parameters": {
+      "code_rate": 0.2451171875,
+      "mcs": 3,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 73,
+      "data_re_per_prb": 108
+    },
+    "array": "arrays/coverage/ldpc/case_022.npz",
+    "case_record": "case_records/ldpc/case_022.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "116c491c8976435b78fdc4a1327f78cd5a5d80aad0c9e592cbe49b2d39f0920f"
+  },
+  {
+    "case_id": "RV-BG2-2",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "PASS",
+    "parameters": {
+      "code_rate": 0.2451171875,
+      "mcs": 3,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 73,
+      "data_re_per_prb": 108
+    },
+    "array": "arrays/coverage/ldpc/case_023.npz",
+    "case_record": "case_records/ldpc/case_023.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "9c107982666ef54d03676010615c1556282eeb546082deca150054eff8f851da"
+  },
+  {
+    "case_id": "GENERATED-GOLD-QPSK-RV3",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "PASS",
+    "parameters": {
+      "code_rate": 0.3701171875,
+      "mcs": 5,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 4,
+      "data_re_per_prb": 96
+    },
+    "array": "arrays/coverage/ldpc/case_024.npz",
+    "case_record": "case_records/ldpc/case_024.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "480673ec9597e11a96a3c6bdbae024da5ec22d16e268583e2167c0b2abf3077f"
+  },
+  {
+    "case_id": "FAULT-RM-FLIP",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "EXPECTED_DETECTION",
+    "parameters": {
+      "code_rate": 0.3701171875,
+      "mcs": 5,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 4,
+      "data_re_per_prb": 96
+    },
+    "array": "arrays/coverage/ldpc/case_025.npz",
+    "case_record": "case_records/ldpc/case_025.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "a86180b682b449240c4c1d290fb26cd7223ee9d64ab908739a187fc674243cc4"
+  },
+  {
+    "case_id": "FAULT-CRC-FLIP",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "EXPECTED_DETECTION",
+    "parameters": {
+      "code_rate": 0.3701171875,
+      "mcs": 5,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 4,
+      "data_re_per_prb": 96
+    },
+    "array": "arrays/coverage/ldpc/case_026.npz",
+    "case_record": "case_records/ldpc/case_026.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "fa3954527d9f33ecfaf1f2c8c1c12fc22094537ec9b821a2e1c58f18de114b14"
+  },
+  {
+    "case_id": "F02-CB-CRC",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "EXPECTED_DETECTION",
+    "parameters": {
+      "code_rate": 0.2451171875,
+      "mcs": 3,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 73,
+      "data_re_per_prb": 108
+    },
+    "array": "arrays/coverage/ldpc/case_027.npz",
+    "case_record": "case_records/ldpc/case_027.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "e3af6d6329de5d0c489721b77f530ae23b47d4bdb0d0063ad4887d2ee81d0be5"
+  },
+  {
+    "case_id": "F03-RV",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "EXPECTED_DETECTION",
+    "parameters": {
+      "code_rate": 0.3701171875,
+      "mcs": 5,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 4,
+      "data_re_per_prb": 96
+    },
+    "array": "arrays/coverage/ldpc/case_028.npz",
+    "case_record": "case_records/ldpc/case_028.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "ff3db934a7d1d7b3e73e8254268bbfd1d13e89d2bf2a79adf07932eae8453bf5"
+  },
+  {
+    "case_id": "F05-LLR-ZERO",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "EXPECTED_DETECTION",
+    "parameters": {
+      "code_rate": 0.3701171875,
+      "mcs": 5,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 4,
+      "data_re_per_prb": 96
+    },
+    "array": "arrays/coverage/ldpc/case_029.npz",
+    "case_record": "case_records/ldpc/case_029.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "65719119135ffa6cf273c8aac9e934b87cbafb49acccd8b0ba5e3e1e835d6c15"
+  },
+  {
+    "case_id": "F06-FILLER",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "EXPECTED_DETECTION",
+    "parameters": {
+      "code_rate": 0.3701171875,
+      "mcs": 5,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 4,
+      "data_re_per_prb": 96
+    },
+    "array": "arrays/coverage/ldpc/case_030.npz",
+    "case_record": "case_records/ldpc/case_030.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "376d22e2b8311513b8af0dca5dc1fac10b63f9e51f442e9fd7dd0fd027fc2fe3"
+  },
+  {
+    "case_id": "F07-CB-REORDER",
+    "run_id": "scientific-ldpc-20261202-r10",
+    "status": "EXPECTED_DETECTION",
+    "parameters": {
+      "code_rate": 0.2451171875,
+      "mcs": 3,
+      "channel_type": "noiseless",
+      "seed": 18212,
+      "samples": 1,
+      "num_prbs": 73,
+      "data_re_per_prb": 108
+    },
+    "array": "arrays/coverage/ldpc/case_031.npz",
+    "case_record": "case_records/ldpc/case_031.json",
+    "recorded_frames": 1,
+    "array_scope": "RECORDED_CASE_ARRAYS",
+    "case_evidence_sha256": "78a6439c54423ff5da854ba46323373fd524c788d125a67b1cafcca176d72be2"
+  }
+]

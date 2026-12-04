@@ -1,6 +1,6 @@
 # 实际调查数据与证据
 
-这里按调查对象整理本项目已经运行的实验。JSON 是基于实际运行文件生成的脱敏投影，保留输入配置、运行 ID、测量值与来源哈希；不是新实验，也不因公开而改变资格。每个文件的原文件和公开文件 SHA-256 见 [证据清单](evidence_manifest.json)。原始 IQ、LLR 数组、GPU 日志和 Live 模型原始请求/回复保留在服务器私有证据区。
+这里按调查对象整理本项目已经运行的实验。JSON 是基于实际运行文件生成的脱敏投影，保留输入配置、运行 ID、测量值与来源哈希；不是新实验，也不因公开而改变资格。每个文件的原文件和公开文件 SHA-256 见 [证据清单](evidence_manifest.json)。原始资料仍保留在服务器；经授权公开的合成实验数组、脱敏日志和已记录的 Live 内容见 [原始数据复核包](../reproducibility/README.md)。
 
 ## PUSCH：噪声与 LLR 调查
 
@@ -24,7 +24,7 @@
 
 [初始噪声建议](ai_followup/noise_initial_advice.json) · [重设计建议](ai_followup/noise_redesign.json) · [实验反馈](ai_followup/noise_experiment_feedback.json) · [复现反馈](ai_followup/noise_reproduction_feedback.json) · [BG 反馈](ai_followup/bg_boundary_feedback.json) · [格式拒绝](ai_followup/feedback_format_rejection.json) · [预算拒绝](ai_followup/feedback_budget_rejection.json) · [事实复核](ai_followup/feedback_fact_review.json) · [限定范围内通过的反馈](ai_followup/validated_feedback.json) · [结果](ai_followup/feedback_outcome.json) · [跟进队列](ai_followup/followup_queue.json)
 
-建议通过校验、建议被执行、替代实验执行及对现有结果的反馈是不同状态；队列保留阻塞原因和下一步。原始模型请求和完整原始回复不公开。
+建议通过校验、建议被执行、替代实验执行及对现有结果的反馈是不同状态；队列保留阻塞原因和下一步。部分已记录的模型上下文和模型回复经脱敏后公开在 [Live 记录](../reproducibility/ai/)；未保存的完整 HTTP 请求不能恢复，详情见复核包说明。
 
 ## 回归与质量门禁
 
