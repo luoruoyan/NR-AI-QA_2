@@ -1,0 +1,814 @@
+{
+  "status": "IMPACT_REVIEW_REQUIRED",
+  "affected_modules": [
+    "bler",
+    "equalization",
+    "ldpc_decoder",
+    "llr",
+    "noise_variance",
+    "payload_crc"
+  ],
+  "affected_requirements": [
+    "NR-PUSCH-ULSCH",
+    "SDK-PUSCH-IO",
+    "MODEL-PUSCH-AWGN",
+    "MODEL-PUSCH-FAULTS"
+  ],
+  "affected_obligations": [
+    {
+      "obligation_id": "ULSCH-TB-RECOVERY",
+      "requirement_id": "NR-PUSCH-ULSCH",
+      "required_oracle_checks": [
+        "payload_bit_comparison",
+        "tb_crc",
+        "output_shape"
+      ],
+      "source_category": "3GPP_REQUIREMENT",
+      "mapping_scope": "potential impact via requirement, not execution evidence"
+    },
+    {
+      "obligation_id": "IO-INPUT-CONTRACT",
+      "requirement_id": "SDK-PUSCH-IO",
+      "required_oracle_checks": [
+        "input_contract",
+        "output_shape",
+        "payload_crc"
+      ],
+      "source_category": "SDK_INTERFACE_CONTRACT",
+      "mapping_scope": "potential impact via requirement, not execution evidence"
+    },
+    {
+      "obligation_id": "IO-FUSED-SEPARABLE",
+      "requirement_id": "SDK-PUSCH-IO",
+      "required_oracle_checks": [
+        "output_shape",
+        "payload_crc",
+        "receiver_consistency"
+      ],
+      "source_category": "SDK_INTERFACE_CONTRACT",
+      "mapping_scope": "potential impact via requirement, not execution evidence"
+    },
+    {
+      "obligation_id": "AWGN-LOW",
+      "requirement_id": "MODEL-PUSCH-AWGN",
+      "required_oracle_checks": [
+        "samples",
+        "bler",
+        "wilson_ci",
+        "seed",
+        "snr_definition"
+      ],
+      "source_category": "TEST_ASSUMPTION",
+      "mapping_scope": "potential impact via requirement, not execution evidence"
+    },
+    {
+      "obligation_id": "AWGN-TRANSITION",
+      "requirement_id": "MODEL-PUSCH-AWGN",
+      "required_oracle_checks": [
+        "samples",
+        "bler",
+        "wilson_ci",
+        "seed",
+        "snr_definition"
+      ],
+      "source_category": "TEST_ASSUMPTION",
+      "mapping_scope": "potential impact via requirement, not execution evidence"
+    },
+    {
+      "obligation_id": "AWGN-HIGH",
+      "requirement_id": "MODEL-PUSCH-AWGN",
+      "required_oracle_checks": [
+        "samples",
+        "bler",
+        "wilson_ci",
+        "seed",
+        "snr_definition"
+      ],
+      "source_category": "TEST_ASSUMPTION",
+      "mapping_scope": "potential impact via requirement, not execution evidence"
+    },
+    {
+      "obligation_id": "F01-DMRS-MISMATCH",
+      "requirement_id": "MODEL-PUSCH-FAULTS",
+      "required_oracle_checks": [
+        "injection_succeeded",
+        "clean_control",
+        "observed_difference",
+        "detector"
+      ],
+      "source_category": "TEST_ASSUMPTION",
+      "mapping_scope": "potential impact via requirement, not execution evidence"
+    },
+    {
+      "obligation_id": "F02-NOISE-VARIANCE-BIAS",
+      "requirement_id": "MODEL-PUSCH-FAULTS",
+      "required_oracle_checks": [
+        "injection_succeeded",
+        "clean_control",
+        "observed_difference",
+        "detector"
+      ],
+      "source_category": "TEST_ASSUMPTION",
+      "mapping_scope": "potential impact via requirement, not execution evidence"
+    },
+    {
+      "obligation_id": "F03-INVALID-TBS",
+      "requirement_id": "SDK-PUSCH-IO",
+      "required_oracle_checks": [
+        "rejected_before_gpu",
+        "configuration_error"
+      ],
+      "source_category": "SDK_INTERFACE_CONTRACT",
+      "mapping_scope": "potential impact via requirement, not execution evidence"
+    },
+    {
+      "obligation_id": "F04-INVALID-IQ-SHAPE",
+      "requirement_id": "SDK-PUSCH-IO",
+      "required_oracle_checks": [
+        "rejected_before_gpu",
+        "configuration_error"
+      ],
+      "source_category": "SDK_INTERFACE_CONTRACT",
+      "mapping_scope": "potential impact via requirement, not execution evidence"
+    }
+  ],
+  "affected_oracles": [
+    "PAYLOAD_CRC",
+    "PAIRED_LLR_DIFFERENCE"
+  ],
+  "requirements_without_pusch_obligation_model": [],
+  "direct_impact_targets": [
+    "noise_variance"
+  ],
+  "indirect_impact_targets": [
+    "bler",
+    "equalization",
+    "ldpc_decoder",
+    "llr",
+    "payload_crc"
+  ],
+  "unmapped_changes": [
+    "README.md",
+    "data/replay/final_release/snapshot.json",
+    "data/replay/final_release/snapshot.sha256",
+    "docs/final_investigation/00_audit.md",
+    "docs/final_investigation/01_ai_closed_loop.md",
+    "docs/final_investigation/02_bg_boundary.md",
+    "docs/final_investigation/03_bg_decoder_wrapper.md",
+    "docs/final_investigation/04_pusch_noise_pairing.md",
+    "docs/final_investigation/05_pusch_noise_statistics.md",
+    "docs/final_investigation/06_gpu_source_impact.md",
+    "docs/final_investigation/07_gpu_regression.md",
+    "docs/final_investigation/08_quality_gates.md",
+    "docs/final_investigation/09_dashboard.md",
+    "docs/final_investigation/10_public_evidence.md",
+    "docs/final_investigation/11_final_report.md",
+    "docs/final_investigation/ai_call_budget.json",
+    "docs/final_investigation/ai_followup_actions.json",
+    "docs/final_investigation/ai_investigation_queue.json",
+    "docs/final_investigation/ai_proposal_revisions.json",
+    "docs/final_investigation/bg_boundary_scan.json",
+    "docs/final_investigation/bg_current_component_results.json",
+    "docs/final_investigation/bg_decoder_wrapper_results.json",
+    "docs/final_investigation/boundary_scan.csv",
+    "docs/final_investigation/browser_investigation.json",
+    "docs/final_investigation/browser_run.json",
+    "docs/final_investigation/current_source_manifest.json",
+    "docs/final_investigation/final_evidence_manifest.json",
+    "docs/final_investigation/full_gpu_regression.json",
+    "docs/final_investigation/github_publication.md",
+    "docs/final_investigation/gpu_authorization_status.json",
+    "docs/final_investigation/gpu_regression_budget_request.json",
+    "docs/final_investigation/host_and_browser_results.json",
+    "docs/final_investigation/hypothesis_updates.json",
+    "docs/final_investigation/live_bg_feedback.json",
+    "docs/final_investigation/live_gpu_noise_result.json",
+    "docs/final_investigation/live_noise_advice.json",
+    "docs/final_investigation/live_noise_feedback.json",
+    "docs/final_investigation/live_noise_redesign.json",
+    "docs/final_investigation/live_reversal_feedback.json",
+    "docs/final_investigation/pusch_noise_diagnostics.json",
+    "docs/final_investigation/pusch_noise_pairs.json",
+    "docs/final_investigation/pusch_noise_statistics.json",
+    "docs/final_investigation/pusch_reversal_reproduction.json",
+    "docs/final_investigation/quality_gates.json",
+    "docs/final_investigation/screenshots/ai_after.png",
+    "docs/final_investigation/screenshots/ai_followup.png",
+    "docs/final_investigation/screenshots/bg_boundary_decoder.png",
+    "docs/final_investigation/screenshots/coverage_after.png",
+    "docs/final_investigation/screenshots/gates.png",
+    "docs/final_investigation/screenshots/investigation_after.png",
+    "docs/final_investigation/screenshots/overview_after.png",
+    "docs/final_investigation/screenshots/pusch_noise.png",
+    "docs/final_investigation/screenshots/regression_after.png",
+    "docs/final_investigation/screenshots/viewport_1280_after.png",
+    "docs/final_investigation/screenshots/viewport_390_after.png",
+    "docs/final_investigation/source_requalification.json",
+    "docs/final_ui/final_validation.md",
+    "docs/final_ui/pusch_full_qualification_report.md",
+    "scripts/bg_component_worker.py",
+    "scripts/budgeted_bg_component.py",
+    "scripts/budgeted_gpu_pytest.py",
+    "scripts/budgeted_pusch_diagnostic.py",
+    "scripts/budgeted_pusch_reversal.py",
+    "scripts/project_investigation_dashboard.py",
+    "scripts/project_investigation_evidence.py",
+    "scripts/project_source_requalification.py",
+    "scripts/pusch_reversal_worker.py",
+    "scripts/qualify_bg_component.py",
+    "scripts/qualify_pusch_reversal.py",
+    "scripts/run_final_investigation_live.py",
+    "src/nr_ai_qa/dashboard/app.py",
+    "src/nr_ai_qa/investigation/ai_investigator.py",
+    "src/nr_ai_qa/investigation/cli.py",
+    "src/nr_ai_qa/investigation/followup.py",
+    "tests/dashboard/browser_investigation.py",
+    "tests/dashboard/test_current_workflow.py",
+    "tests/dashboard/test_final_registry.py",
+    "tests/investigation/test_followup.py",
+    "tests/ldpc_ai_qa/test_pusch_diagnostic_plan.py",
+    "tests/ldpc_ai_qa/test_pytest_budget_supervisor.py"
+  ],
+  "unmapped_requirements": [],
+  "mandatory_targets": [
+    "pusch_golden",
+    "rx_consistency",
+    "noise_detector",
+    "dmrs",
+    "ldpc_golden",
+    "awgn_measurement"
+  ],
+  "candidate_case_ids": [
+    "P01-GOLDEN",
+    "P02-CONSISTENCY",
+    "P05-NOISE-FAULT",
+    "P04-DMRS",
+    "P03-SMOKE-HIGH",
+    "GOLD-QPSK",
+    "NOISE-NUMERIC"
+  ],
+  "admission_checks": {
+    "PATH_RECOGNIZED": false,
+    "REQUIREMENT_MAPPED": true,
+    "OBLIGATION_MAPPED": true,
+    "TEST_CASE_AVAILABLE": true,
+    "REQUIRED_ORACLE_AVAILABLE": true
+  },
+  "regression_obligations": [
+    "REGOBJ/pusch_golden",
+    "REGOBJ/rx_consistency",
+    "REGOBJ/noise_detector",
+    "REGOBJ/dmrs",
+    "REGOBJ/ldpc_golden",
+    "REGOBJ/awgn_measurement"
+  ],
+  "ldpc_requirement_references": [],
+  "edges": [
+    {
+      "source_node": "noise_variance",
+      "target_node": "equalization",
+      "dependency_type": "reviewed_data_flow",
+      "impact_reason": "downstream result depends on source",
+      "source_reference": "docs/v2_4_api_audit.md",
+      "confidence_or_scope": "engineering model; not exhaustive native dependency graph"
+    },
+    {
+      "source_node": "equalization",
+      "target_node": "llr",
+      "dependency_type": "reviewed_data_flow",
+      "impact_reason": "downstream result depends on source",
+      "source_reference": "docs/v2_4_api_audit.md",
+      "confidence_or_scope": "engineering model; not exhaustive native dependency graph"
+    },
+    {
+      "source_node": "llr",
+      "target_node": "ldpc_decoder",
+      "dependency_type": "reviewed_data_flow",
+      "impact_reason": "downstream result depends on source",
+      "source_reference": "docs/v2_4_api_audit.md",
+      "confidence_or_scope": "engineering model; not exhaustive native dependency graph"
+    },
+    {
+      "source_node": "ldpc_decoder",
+      "target_node": "payload_crc",
+      "dependency_type": "reviewed_data_flow",
+      "impact_reason": "downstream result depends on source",
+      "source_reference": "docs/v2_4_api_audit.md",
+      "confidence_or_scope": "engineering model; not exhaustive native dependency graph"
+    },
+    {
+      "source_node": "payload_crc",
+      "target_node": "bler",
+      "dependency_type": "reviewed_data_flow",
+      "impact_reason": "downstream result depends on source",
+      "source_reference": "docs/v2_4_api_audit.md",
+      "confidence_or_scope": "engineering model; not exhaustive native dependency graph"
+    }
+  ],
+  "source": "GIT_DIFF",
+  "source_qualification": "COMMITTED_DIFF_VERIFIED",
+  "source_details": {
+    "source": "GIT_DIFF",
+    "before_commit": "8fe5dc0945eca8f2c1f2779e5cba80e17bce1b00",
+    "after_commit": "b9c100a0d75b870ce141bf1b55981e5527859625",
+    "changed_files": [
+      {
+        "path": "README.md",
+        "before_sha256": "3ff2dcc3f5d1d643645a7cfc88d590c8000e9d582e216e200f8f711873bb20ea",
+        "after_sha256": "7c04c3d0efeae118ca1cf2acceddac923c33387998a3d5b65794cc12615b85b1"
+      },
+      {
+        "path": "data/replay/final_release/snapshot.json",
+        "before_sha256": "aa4fdda9096581d2e956c0fca980d612712f0025ace7b501b2a8df3c1dd987db",
+        "after_sha256": "e6276a9eaf11e0404ccc85988ebccf254e370e8f63ff6ea82751c0ba5d090198"
+      },
+      {
+        "path": "data/replay/final_release/snapshot.sha256",
+        "before_sha256": "632b2c87be47321a571e4297f83c6a9909d1e54c5ba0dfbd7543ffe761cd22b2",
+        "after_sha256": "add0c932ec4482469442df57c0556ea0edbbd8b96448f7c6e33a2bba32fb448d"
+      },
+      {
+        "path": "docs/final_investigation/00_audit.md",
+        "before_sha256": null,
+        "after_sha256": "aae9feaf17271e8695c2e32b87128f0289c0900202e21d5fdc0506a52278097a"
+      },
+      {
+        "path": "docs/final_investigation/01_ai_closed_loop.md",
+        "before_sha256": null,
+        "after_sha256": "3bf3b877576e42a792eaafc1d68634371bde696a1a0ea34f9bef9ef891ab5d6f"
+      },
+      {
+        "path": "docs/final_investigation/02_bg_boundary.md",
+        "before_sha256": null,
+        "after_sha256": "81b8f0bf832f0dc42b04711dec291cb5c7191d8e77e5ba92ee9977c0b197a730"
+      },
+      {
+        "path": "docs/final_investigation/03_bg_decoder_wrapper.md",
+        "before_sha256": null,
+        "after_sha256": "b8600633bbbc68b66236635e7b1694a7c30f2889777712dfa0efc1635a7a03a3"
+      },
+      {
+        "path": "docs/final_investigation/04_pusch_noise_pairing.md",
+        "before_sha256": null,
+        "after_sha256": "157594c0c3dbc9b62710fb1c0857fce47a11265322deb1db27a50d70fb2ee6bc"
+      },
+      {
+        "path": "docs/final_investigation/05_pusch_noise_statistics.md",
+        "before_sha256": null,
+        "after_sha256": "346533b84e1126a1d79dd97b14fa76a27b74a94a65242b559694a84fa2709e92"
+      },
+      {
+        "path": "docs/final_investigation/06_gpu_source_impact.md",
+        "before_sha256": null,
+        "after_sha256": "a772736496ce00df4c90abe5e0218dd2815dbb7ba1df6c36e720ae3fa5636f8e"
+      },
+      {
+        "path": "docs/final_investigation/07_gpu_regression.md",
+        "before_sha256": null,
+        "after_sha256": "afb79a835a52ed451299d315de0974839dd6691b4f86fe1d7492b207f8a2f730"
+      },
+      {
+        "path": "docs/final_investigation/08_quality_gates.md",
+        "before_sha256": null,
+        "after_sha256": "10ef0d8f4aadeb9c84234c49b9508750bc4f8b840080563cecf3419dcc808a2f"
+      },
+      {
+        "path": "docs/final_investigation/09_dashboard.md",
+        "before_sha256": null,
+        "after_sha256": "0f0288715251d39369fe961624025ee8f1b7ba01cf97e262b4eceb071497d614"
+      },
+      {
+        "path": "docs/final_investigation/10_public_evidence.md",
+        "before_sha256": null,
+        "after_sha256": "069fa2d0510f6b9edbe42f34ba67fdf0942b733b0dc52b05b9492bcab9eb55dd"
+      },
+      {
+        "path": "docs/final_investigation/11_final_report.md",
+        "before_sha256": null,
+        "after_sha256": "b583bc0b14da65439f78e90d73e4c9bf940ea553972520f50ddd15d4d3709f63"
+      },
+      {
+        "path": "docs/final_investigation/ai_call_budget.json",
+        "before_sha256": null,
+        "after_sha256": "169d6c28cae7ca17dbd5c4602b5a8049ac70e7e2c91b8b9275ff4938070fd2d0"
+      },
+      {
+        "path": "docs/final_investigation/ai_followup_actions.json",
+        "before_sha256": null,
+        "after_sha256": "2e0549d3e58faf8d821a11a9713b738035d2a36e7e85deedde73ed70d01ef673"
+      },
+      {
+        "path": "docs/final_investigation/ai_investigation_queue.json",
+        "before_sha256": null,
+        "after_sha256": "7db18da73f66337dfcfd361a86cd5fbd4e956da64feac865f25f59868722addf"
+      },
+      {
+        "path": "docs/final_investigation/ai_proposal_revisions.json",
+        "before_sha256": null,
+        "after_sha256": "674208f32bf310ebda4dd5f87a77c5b9619595e2895b609014c53232e57829a9"
+      },
+      {
+        "path": "docs/final_investigation/bg_boundary_scan.json",
+        "before_sha256": null,
+        "after_sha256": "723c4571744765862040f08f011e22e84976a8829e1fcc462b90ecdd3939e7cf"
+      },
+      {
+        "path": "docs/final_investigation/bg_current_component_results.json",
+        "before_sha256": null,
+        "after_sha256": "80d7ef2078c6989c4a7e673f8b2fa5b04e0d2865abd75de3c436257ee222f586"
+      },
+      {
+        "path": "docs/final_investigation/bg_decoder_wrapper_results.json",
+        "before_sha256": null,
+        "after_sha256": "0a48605bc6a2903f1c48189de65aa6ec0626645f8d38f5168f538cdd3faf4814"
+      },
+      {
+        "path": "docs/final_investigation/boundary_scan.csv",
+        "before_sha256": null,
+        "after_sha256": "66f0c8f03fe92f820ce7ec0ccdd68367b7eecf9ccf12efa4c74655952996e749"
+      },
+      {
+        "path": "docs/final_investigation/browser_investigation.json",
+        "before_sha256": null,
+        "after_sha256": "40ad229248de22a1fd2fe743cd5e889c3f96af1fb419b3bda96ee5bef4475885"
+      },
+      {
+        "path": "docs/final_investigation/browser_run.json",
+        "before_sha256": null,
+        "after_sha256": "6c12041c9c2dbd3528ccd6157b9d1809d7e0d75b69e329eea69b3c21fbfb338d"
+      },
+      {
+        "path": "docs/final_investigation/current_source_manifest.json",
+        "before_sha256": null,
+        "after_sha256": "1d8ca0ca6fdaf47fb8bdbce4cc3cca68f7bdf3f53d9c86dac022262ef7edea3c"
+      },
+      {
+        "path": "docs/final_investigation/final_evidence_manifest.json",
+        "before_sha256": null,
+        "after_sha256": "5abc270dae880e2d56cd383fc1e94aa3a8d9bef4272d19c3c8e418bc4aea0a39"
+      },
+      {
+        "path": "docs/final_investigation/full_gpu_regression.json",
+        "before_sha256": null,
+        "after_sha256": "0582a212223417a77be3b1a6c45616b62c6cb15fcf24c05132f3f302cfb3801b"
+      },
+      {
+        "path": "docs/final_investigation/github_publication.md",
+        "before_sha256": null,
+        "after_sha256": "373d745c5e9329eaa7b2563fd38d02139d2bcc6ca8a7ef30217349489571d5a1"
+      },
+      {
+        "path": "docs/final_investigation/gpu_authorization_status.json",
+        "before_sha256": null,
+        "after_sha256": "9ac6c6099159a4587249a4b5b2688afdbe81c99ee79056249b70aac0122b89af"
+      },
+      {
+        "path": "docs/final_investigation/gpu_regression_budget_request.json",
+        "before_sha256": null,
+        "after_sha256": "3b6abef3ee461fc992ba82cfb9b66e0704228257396b20f6b000407ad571eaa1"
+      },
+      {
+        "path": "docs/final_investigation/host_and_browser_results.json",
+        "before_sha256": null,
+        "after_sha256": "a240a1f222dad5fbaf72fc08beac3013f9c477e6b2a5fdcdc846fad41b5580f5"
+      },
+      {
+        "path": "docs/final_investigation/hypothesis_updates.json",
+        "before_sha256": null,
+        "after_sha256": "1103681148de5ffbe487e45dd8821ad33cc10f9a507962a71f58b6e252f26e92"
+      },
+      {
+        "path": "docs/final_investigation/live_bg_feedback.json",
+        "before_sha256": null,
+        "after_sha256": "7aa80c3d60622ad1f21689089f15db5344fa8aa58b1253941a6851e960141bda"
+      },
+      {
+        "path": "docs/final_investigation/live_gpu_noise_result.json",
+        "before_sha256": null,
+        "after_sha256": "a6974e4145d8962aa92360f5f5fde65608726ebacd40bc4bfaeda1cf3858ab90"
+      },
+      {
+        "path": "docs/final_investigation/live_noise_advice.json",
+        "before_sha256": null,
+        "after_sha256": "eaafd04f3df94dbdc14b4638161c653fe04cada6c79976639f7bd3deadeccd51"
+      },
+      {
+        "path": "docs/final_investigation/live_noise_feedback.json",
+        "before_sha256": null,
+        "after_sha256": "fcceba5076fee1f659940ec5ad3253ae4543349e747ef9b15ae431309f46ab4a"
+      },
+      {
+        "path": "docs/final_investigation/live_noise_redesign.json",
+        "before_sha256": null,
+        "after_sha256": "1b2e7470acdf5377b2fb6ca3dfcdd747726845eda3fc99e15382ac1f90210bd6"
+      },
+      {
+        "path": "docs/final_investigation/live_reversal_feedback.json",
+        "before_sha256": null,
+        "after_sha256": "acb1618b6ebdbf1cb3969e2cb8378feb7b03d251a7bc73f7c6d7e8a67b20fe41"
+      },
+      {
+        "path": "docs/final_investigation/pusch_noise_diagnostics.json",
+        "before_sha256": null,
+        "after_sha256": "67329abbb1843aec3d5bf95b830925cf4d8821adce950dae012d6e7adb4f04ad"
+      },
+      {
+        "path": "docs/final_investigation/pusch_noise_pairs.json",
+        "before_sha256": null,
+        "after_sha256": "f0b21d1d8e82dcdaa84fd3435ccdf7cb8f2f9e367c7e626132f1860eaa93fccd"
+      },
+      {
+        "path": "docs/final_investigation/pusch_noise_statistics.json",
+        "before_sha256": null,
+        "after_sha256": "01b992b927cd5a4933799bff934f9ef103ed71f1dc2187d91eba56797aa07fa1"
+      },
+      {
+        "path": "docs/final_investigation/pusch_reversal_reproduction.json",
+        "before_sha256": null,
+        "after_sha256": "058a88e881897e819467175609be146da12900833c65b11c4e978c25ca1cde90"
+      },
+      {
+        "path": "docs/final_investigation/quality_gates.json",
+        "before_sha256": null,
+        "after_sha256": "f1e8c7867b6201728c2f946201b3d6d1b48a69c41294693b66657161dd6f1ec3"
+      },
+      {
+        "path": "docs/final_investigation/screenshots/ai_after.png",
+        "before_sha256": null,
+        "after_sha256": "20b55a6c8700622ce57b2b065d6f2b7537bd6e6173d189e266c9f1842831d9ac"
+      },
+      {
+        "path": "docs/final_investigation/screenshots/ai_followup.png",
+        "before_sha256": null,
+        "after_sha256": "20b55a6c8700622ce57b2b065d6f2b7537bd6e6173d189e266c9f1842831d9ac"
+      },
+      {
+        "path": "docs/final_investigation/screenshots/bg_boundary_decoder.png",
+        "before_sha256": null,
+        "after_sha256": "1e2d0aef80c18d7dab7dd30c87b68009ad3887b1af37b60bf2c82ac2a894e29a"
+      },
+      {
+        "path": "docs/final_investigation/screenshots/coverage_after.png",
+        "before_sha256": null,
+        "after_sha256": "214312a9785c8bffaaec3a7cf7264702ebc811dc74b878c11640f3bdd0c36e77"
+      },
+      {
+        "path": "docs/final_investigation/screenshots/gates.png",
+        "before_sha256": null,
+        "after_sha256": "b4c0a1529d03438d94bd78b0bdf7dae3569cb14abd2a4ffd71ace6fddf277f48"
+      },
+      {
+        "path": "docs/final_investigation/screenshots/investigation_after.png",
+        "before_sha256": null,
+        "after_sha256": "1b6d4c02ca81e0cb488a7efd935ee0d20356fc72f7730fae55547f64ad951f31"
+      },
+      {
+        "path": "docs/final_investigation/screenshots/overview_after.png",
+        "before_sha256": null,
+        "after_sha256": "7e7f6776db56690497dade7eb1a3ac7ee07d92fac32c9bb21b7bfe1cb549c286"
+      },
+      {
+        "path": "docs/final_investigation/screenshots/pusch_noise.png",
+        "before_sha256": null,
+        "after_sha256": "8ba3589dffa4c6aadaa1c4055ad27ab22687efc595a995bff297a213ba2929f7"
+      },
+      {
+        "path": "docs/final_investigation/screenshots/regression_after.png",
+        "before_sha256": null,
+        "after_sha256": "201c27996de1a4dc7af53dbc74334092ec500cf8ad0afad1725087a762da65c5"
+      },
+      {
+        "path": "docs/final_investigation/screenshots/viewport_1280_after.png",
+        "before_sha256": null,
+        "after_sha256": "1204d3623e1800c56b495fdfab6f417498238a921c58b3325a787b01dd03e37e"
+      },
+      {
+        "path": "docs/final_investigation/screenshots/viewport_390_after.png",
+        "before_sha256": null,
+        "after_sha256": "e79f89820230fb34b712689eeae87ee672d105f93ca4380dd623264b39df80c4"
+      },
+      {
+        "path": "docs/final_investigation/source_requalification.json",
+        "before_sha256": null,
+        "after_sha256": "0d5424d9b0a1a098f8bac67034f6cc0a89a9e9a9e44287314f052724f1b7ed40"
+      },
+      {
+        "path": "docs/final_ui/final_validation.md",
+        "before_sha256": "3365b92fb11ccaec2e3c98652af62ae36afe47b54d58a95019f2cabc86c8ee2f",
+        "after_sha256": "cf4ea75f3a3c073484d08ad769c5fdb457b0fd8ad659a1e891b9b45aaa01e344"
+      },
+      {
+        "path": "docs/final_ui/pusch_full_qualification_report.md",
+        "before_sha256": "fa6f1b33fc6730175c549490ce3076387f36e6523b666dcd900e3f633394f074",
+        "after_sha256": "8563e492dc38da8ae250c82cb100219fa1f13c8a8bc40b5a7adde990b6ad7e3a"
+      },
+      {
+        "path": "scripts/bg_component_worker.py",
+        "before_sha256": null,
+        "after_sha256": "3fc186558f9fb6997ab1d95b0ed6b96ce2131c762f8643f9834c41fcb98b5e11"
+      },
+      {
+        "path": "scripts/budgeted_bg_component.py",
+        "before_sha256": null,
+        "after_sha256": "b34a204104c2ff0c4fbe4e047c65c77960a0df32421621d6913634e1a719af4e"
+      },
+      {
+        "path": "scripts/budgeted_gpu_pytest.py",
+        "before_sha256": null,
+        "after_sha256": "e536fb4c67f93c5f5b9b14a8758aab3da86965a862fd5d3d3d0ea416d9c29340"
+      },
+      {
+        "path": "scripts/budgeted_pusch_diagnostic.py",
+        "before_sha256": null,
+        "after_sha256": "b35889f3815879d4609c6c38f7dd8e3a562b086c037f7bf261d2f4ff807c2ec4"
+      },
+      {
+        "path": "scripts/budgeted_pusch_reversal.py",
+        "before_sha256": null,
+        "after_sha256": "55958a6c5f88f5913247680a166aa4dbf9199fce1c7bedd517384d78efce7caa"
+      },
+      {
+        "path": "scripts/project_investigation_dashboard.py",
+        "before_sha256": null,
+        "after_sha256": "94741f912bd7cbd475e17769416502beebc4eef4f72e7d816179faca3edd68e4"
+      },
+      {
+        "path": "scripts/project_investigation_evidence.py",
+        "before_sha256": null,
+        "after_sha256": "c9bafdcfaed9f29ca3ca6a1e056e49b6753b533be25d5aa57cf8581534c76d66"
+      },
+      {
+        "path": "scripts/project_source_requalification.py",
+        "before_sha256": null,
+        "after_sha256": "0bd88ff0ba525abd1a37e03738789189ddbdfd332bd82006e43fc9b346ec80e6"
+      },
+      {
+        "path": "scripts/pusch_reversal_worker.py",
+        "before_sha256": null,
+        "after_sha256": "ad0bd65a785a8d73f35e667764fd775d9d6dbc9a9d1bbed9ee5b551e740491c8"
+      },
+      {
+        "path": "scripts/qualify_bg_component.py",
+        "before_sha256": null,
+        "after_sha256": "f127e3af4af8bcda5b5d8da70edb2ac9b5ef0a7227d166e59ca998a801be97fe"
+      },
+      {
+        "path": "scripts/qualify_pusch_reversal.py",
+        "before_sha256": null,
+        "after_sha256": "7d689abb96058d3079c2732e0766010fbaea4de033daf893f872aeb1a29d5c50"
+      },
+      {
+        "path": "scripts/run_final_investigation_live.py",
+        "before_sha256": null,
+        "after_sha256": "b3107eae431881b21d08f0f0737d88de1404685481f14dd01abe0d07c03cebd5"
+      },
+      {
+        "path": "src/nr_ai_qa/dashboard/app.py",
+        "before_sha256": "48630721fab5ae13b468d4fec98094d9c46d84e257dcaa283664c61541c218aa",
+        "after_sha256": "d1310447aaa2fc311f5d3946ec70781a866436264d8048e40fb5cc016defb290"
+      },
+      {
+        "path": "src/nr_ai_qa/investigation/ai_investigator.py",
+        "before_sha256": "34bb59d35a1b9ab6bfcb715c2c8528bd2ea450c29a0a940368ef5bfd57fe4b58",
+        "after_sha256": "edac200f8a670bb2d603ccbe305554496b6098364e38cdaef47df7249236b94a"
+      },
+      {
+        "path": "src/nr_ai_qa/investigation/cli.py",
+        "before_sha256": "35c4c54fe2bdff23a5297ad783e40e43693a7320c84fa316875302a4ea8d8db4",
+        "after_sha256": "3c34de07e104a406c3e71afb1d3ea4afb262e03fc356c6d267e8028cfdc828b1"
+      },
+      {
+        "path": "src/nr_ai_qa/investigation/followup.py",
+        "before_sha256": null,
+        "after_sha256": "230577f3404b73ac8a2ad27b98ac17fe0fe2f863cd00b063c4ab8f89a25aadbd"
+      },
+      {
+        "path": "tests/dashboard/browser_investigation.py",
+        "before_sha256": null,
+        "after_sha256": "11908c9f9ed206b2dc7fc358fc5f9c00986f670ae6fcf3e6a825fcf2055d1a38"
+      },
+      {
+        "path": "tests/dashboard/test_current_workflow.py",
+        "before_sha256": "a1b8aaf4d270e8175bae1b90db2648cd9c07e50786b5753ff4e491fac9ce9056",
+        "after_sha256": "7c5963552c4f3bca927a6b00ee2baa205adbfd47172b6bb36fc72afdbcb84fce"
+      },
+      {
+        "path": "tests/dashboard/test_final_registry.py",
+        "before_sha256": "fdcc304d7a498b036d3e68977c91a5619e5bec33e42c4bd2fe145f780f3a6952",
+        "after_sha256": "44d204066dcd6379a67c76e795a45b1a4974c30182c8ce8cdd6fb89852f33ec6"
+      },
+      {
+        "path": "tests/investigation/test_followup.py",
+        "before_sha256": null,
+        "after_sha256": "ff4787341034e283675c3a68efaf4625e3f7aadb9c0271101da5848fde76b34a"
+      },
+      {
+        "path": "tests/ldpc_ai_qa/test_pusch_diagnostic_plan.py",
+        "before_sha256": null,
+        "after_sha256": "24e4528e973211c61a81cba297c497eaa5fa2e103afd3f3ccf76710d57dbe5c0"
+      },
+      {
+        "path": "tests/ldpc_ai_qa/test_pytest_budget_supervisor.py",
+        "before_sha256": null,
+        "after_sha256": "9e1a6311480fead005e9684ffa4ceae82f80d5fdfb09e94cd04be1c81b14cc45"
+      }
+    ],
+    "diff_sha256": "1e18cc5c46f6834dda9994e41102ada2b370e2addb924d68cab6e4f9ebc7d9e4",
+    "changed_symbols": {
+      "scripts/bg_component_worker.py": [
+        "main"
+      ],
+      "scripts/budgeted_bg_component.py": [
+        "execute",
+        "prepare"
+      ],
+      "scripts/budgeted_gpu_pytest.py": [
+        "allocate",
+        "canonical_plan_sha",
+        "ledger_set",
+        "main",
+        "validate_plan"
+      ],
+      "scripts/budgeted_pusch_diagnostic.py": [
+        "execute",
+        "prepare"
+      ],
+      "scripts/budgeted_pusch_reversal.py": [
+        "execute",
+        "prepare"
+      ],
+      "scripts/project_investigation_dashboard.py": [
+        "main",
+        "read"
+      ],
+      "scripts/project_investigation_evidence.py": [
+        "main",
+        "sha",
+        "write"
+      ],
+      "scripts/project_source_requalification.py": [
+        "main"
+      ],
+      "scripts/pusch_reversal_worker.py": [
+        "main"
+      ],
+      "scripts/qualify_bg_component.py": [
+        "main",
+        "sha"
+      ],
+      "scripts/qualify_pusch_reversal.py": [
+        "main",
+        "sha"
+      ],
+      "scripts/run_final_investigation_live.py": [
+        "main",
+        "reserve"
+      ],
+      "src/nr_ai_qa/dashboard/app.py": [
+        "ai_page",
+        "coverage_page",
+        "investigations_page",
+        "main",
+        "overview",
+        "regression_page"
+      ],
+      "src/nr_ai_qa/investigation/ai_investigator.py": [
+        "ask"
+      ],
+      "src/nr_ai_qa/investigation/cli.py": [
+        "plan"
+      ],
+      "src/nr_ai_qa/investigation/followup.py": [
+        "FollowupStore"
+      ],
+      "tests/dashboard/browser_investigation.py": [
+        "main"
+      ],
+      "tests/dashboard/test_current_workflow.py": [
+        "test_current_gate_is_not_inherited_from_historical_run",
+        "test_investigation_dashboard_distinguishes_historical_evidence_from_new_gpu"
+      ],
+      "tests/dashboard/test_final_registry.py": [
+        "test_reversal_results_preserve_historical_and_current_observations"
+      ],
+      "tests/investigation/test_followup.py": [
+        "test_ai_workflow_preserves_invalid_response_and_records_followup",
+        "test_blocked_accepted_proposal_is_not_execution",
+        "test_caller_cannot_claim_evidence_is_verified_using_boolean",
+        "test_hypothesis_update_requires_experiment_evidence",
+        "test_rejection_survives_restart_and_cannot_close_without_resolution",
+        "test_revisions_are_immutable_and_require_monotonic_increment"
+      ],
+      "tests/ldpc_ai_qa/test_pusch_diagnostic_plan.py": [
+        "test_bg_tampered_plan_is_rejected_before_reservation",
+        "test_reversal_tampered_plan_is_rejected_before_reservation",
+        "test_tampered_diagnostic_plan_is_rejected_before_reservation"
+      ],
+      "tests/ldpc_ai_qa/test_pytest_budget_supervisor.py": [
+        "test_budget_exhaustion_never_reserves_partial_attempt",
+        "test_plan_hash_and_test_file_binding_reject_tampering",
+        "test_reservations_use_separate_existing_authorizations_and_survive_restart"
+      ]
+    }
+  }
+}

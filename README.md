@@ -49,13 +49,15 @@ PUSCH 51 个 GPU Case 中包括 Golden、接收机路径一致性、DMRS、MCS/P
 
 新源码 `db19381e…8eaf43` 上的 `final-regression-20261203-r1` 已在 H20 通过 66 个 pytest 节点，包含 48 个 LDPC 和 18 个 PUSCH 节点；节点数不是独立 GPU Case 数。逐节点 pytest 日志不能替代完整逐案例 Oracle/Evidence 资格，当前完整项目的来源再资格仍未结束。[回归记录](docs/final_investigation/07_gpu_regression.md)说明范围与预算。
 
+逐节点审计区分出 22 个 Host 检查与 44 个 GPU 相关节点；后者的原运行案例级原始资料仍有缺口。新运行另对 P01 Golden、P04 DMRS、P04 SISO 完成三个独立案例的 Oracle、证据和 Core Runtime 资格，不能回填为原节点的原始数据。[资格审核](docs/final_completion/02_regression_evidence_qualification.md)列出范围与缺口。
+
 ## AI 辅助与异常调查
 
-已记录的 Live 风险分析接受过 LDPC RV1 与 BG 边界案例，两者后来实际进入 GPU 计划。针对曾被拒绝的 PUSCH 建议，本轮 Live AI 重设计了 clean/biased LLR 诊断，随后经冻结计划执行 8 对 H20 受控对照，检测和案例级证据检查通过；新证据已反馈给 Live AI。历史 Live、Mock 与 Replay 在数据中分别标识，后续低 SNR 诊断尚未执行。[调查记录](docs/final_investigation/11_final_report.md)保留细节与限制。
+已记录的 Live 风险分析接受过 LDPC RV1 与 BG 边界案例，两者后来实际进入 GPU 计划。针对曾被拒绝的 PUSCH 建议，Live AI 重设计了 clean/biased LLR 诊断，随后经冻结计划执行 8 对 H20 受控对照；低 SNR 的三个选定反向样本又执行了顺序反转、新进程和 LLR 重放对照。新观察已反馈 Live AI，其两次回复分别因格式及预算校验被拒，未被当作已执行建议。[调查记录](docs/final_completion/03_pusch_noise_diagnostics.md)保留细节与限制。
 
 - **RV 测试契约复核**：`A=288、G=768` 的 RV1 实验观察到 138 个 payload bit errors，速率匹配检查通过；该配置没有独立的单次恢复成功保证，因而不能认定为解码器故障。此配置选中 768 个校验位位置、没有选中系统位位置；这个结果不适用于所有 RV1 配置。`G=2400` 下的 BG2 单码块 RV1/RV2 取得合格结果，不能替代前一配置的结论。HARQ 软合并尚未验证。
 - **BG 组件边界**：本轮 H20 九点组件扫描中有 4 点的 SDK Python helper 与 native 几何不同；一个非调度 Decoder/Wrapper 对照记录 CRC 0、载荷 0 bit errors。当前扫描没有完成完整 parity matrix 验证，完整调度路径的影响未确定；回归候选仍待人工审核，不是已确认 NVIDIA 产品缺陷。[实验记录](docs/final_investigation/02_bg_boundary.md)。
-- **PUSCH 噪声偏置**：历史 64 对中有 3 对 clean 失败、biased 通过。本轮重新生成的三个 IQ 哈希与历史记录一致，三对再次出现该现象；其中一对的同帧 clean-repeat 错误位数不同。历史 payload 哈希、完整顺序对照和足够的统计证据仍缺失，不能据此确认原因或产品缺陷。[实验与限制](docs/final_investigation/04_pusch_noise_pairing.md)。
+- **PUSCH 噪声偏置**：历史 64 对中有 3 对 clean 失败、biased 通过。重新生成的三个 IQ 哈希与历史记录一致；在顺序反转和独立进程对照下，三个选定样本仍出现这一现象。近似缩放 clean LLR 的解码重放使两个样本恢复，另一个仍有错误；历史 payload 哈希不可核验，不能据此确认总体性能改善或产品缺陷。[实验与限制](docs/final_completion/03_pusch_noise_diagnostics.md)。
 
 ## 回归与证据
 

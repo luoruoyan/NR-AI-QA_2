@@ -19566,6 +19566,54 @@
           "path": "reports/investigation/v23-20261127/rounds/round_02/NOISE-STAT/result.json",
           "sha256": "212befe0ced3fa96f1c59406e7dcf82c7a65543675c63621773a4cb9a64fddb1",
           "scope": "HISTORICAL_SCOPED_RESULT"
+        },
+        "current_diagnostics": {
+          "run_id": "pusch-order-process-20261204-r1",
+          "llr_replay_run_id": "pusch-llr-replay-20261204-r2",
+          "qualification": "SCOPED_ARRAYS_RECHECKED_CORE_RUNTIME_NOT_ASSESSED",
+          "historical_payload_identity": "NOT_INDEPENDENTLY_VERIFIABLE",
+          "population_inference": "NOT_VALID_FOR_SELECTED_SAMPLES",
+          "samples": [
+            {
+              "index": 22,
+              "reverse_errors": [
+                0,
+                3,
+                0
+              ],
+              "isolated_clean_errors": 3,
+              "isolated_biased_errors": 0,
+              "llr_replay_scaled_errors": 0,
+              "llr_sign_flips": 0,
+              "llr_max_scaling_residual": 2.727261744439602e-06
+            },
+            {
+              "index": 24,
+              "reverse_errors": [
+                0,
+                2,
+                0
+              ],
+              "isolated_clean_errors": 2,
+              "isolated_biased_errors": 0,
+              "llr_replay_scaled_errors": 3,
+              "llr_sign_flips": 0,
+              "llr_max_scaling_residual": 3.2545067369937897e-06
+            },
+            {
+              "index": 42,
+              "reverse_errors": [
+                0,
+                2,
+                0
+              ],
+              "isolated_clean_errors": 2,
+              "isolated_biased_errors": 0,
+              "llr_replay_scaled_errors": 0,
+              "llr_sign_flips": 0,
+              "llr_max_scaling_residual": 3.7169083952903748e-06
+            }
+          ]
         }
       }
     }
@@ -19637,7 +19685,19 @@
         "actual_gpu_cases": "NOT_MEASURED",
         "case_evidence_qualification": "NOT_ASSESSED",
         "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
-        "plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09"
+        "plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+        "node_audit": "66 passed; 22 host-only, 44 GPU-related; case evidence incomplete",
+        "formal_workflow_admission": "PLAN_BLOCKED: IMPACT_REVIEW_REQUIRED"
+      },
+      {
+        "run_id": "completion-pusch-targeted-20261204-r1",
+        "scenario": "PUSCH targeted qualification",
+        "status": "CORE_RUNTIME_QUALIFIED",
+        "actual_gpu_cases": 3,
+        "case_evidence_qualification": "QUALIFIED_CASES_IN_THIS_RUN_ONLY",
+        "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+        "plan_sha256": "d178047b80eea0bfdfebfa63a05cef8a5de61d3547dc9a0f6641259c2bee664d",
+        "qualified_case_ids": "P01-GOLDEN, P04-DMRS, P04-SISO"
       }
     ],
     "historical_pytest": {
@@ -19759,7 +19819,32 @@
       "src/nr_ai_qa/investigation/ai_investigator.py",
       "src/nr_ai_qa/investigation/cli.py",
       "src/nr_ai_qa/investigation/followup.py"
-    ]
+    ],
+    "completion_formal_workflow": {
+      "record_type": "FORMAL_WORKFLOW_ADMISSION_RESULT_NOT_COMPLETE_THREE_LAYER_GATE",
+      "workflow_run_id": "completion-impact-audit-20261204-r2",
+      "formal_admission_result": {
+        "actual_gpu_cases": 0,
+        "change_qualification": "BLOCKED",
+        "current": "BLOCKED",
+        "reason": "IMPACT_REVIEW_REQUIRED",
+        "status": "PLAN_BLOCKED"
+      },
+      "formal_current_run": "NOT_EXECUTED",
+      "formal_differential": "NOT_EXECUTED",
+      "formal_change_qualification": "NOT_EXECUTED",
+      "prior_engine_precheck": {
+        "current": "BLOCKED",
+        "differential": "INCOMPARABLE",
+        "change_qualification": "NOT_ASSESSED"
+      },
+      "missing": [
+        "Qualified case evidence for remaining GPU-related nodes",
+        "Approved impact mapping and admitted formal full-scope plan",
+        "Comparable product-change baseline"
+      ],
+      "product_change": "NOT_ASSESSED"
+    }
   },
   "limitations": [
     "Declared domains are not full NR conformance.",
@@ -19986,7 +20071,16 @@
         "reproduced_clean_errors": 3,
         "reproduced_biased_errors": 0,
         "clean_repeat_errors": 1,
-        "reproduced_llr_sign_flips": 0
+        "reproduced_llr_sign_flips": 0,
+        "current_reverse_errors": [
+          0,
+          3,
+          0
+        ],
+        "current_isolated_clean_errors": 3,
+        "current_isolated_biased_errors": 0,
+        "current_scaled_llr_replay_errors": 0,
+        "current_diagnostic_scope": "SCOPED_ARRAYS_RECHECKED_CORE_RUNTIME_NOT_ASSESSED"
       },
       {
         "index": 24,
@@ -20032,7 +20126,16 @@
         "reproduced_clean_errors": 2,
         "reproduced_biased_errors": 0,
         "clean_repeat_errors": 2,
-        "reproduced_llr_sign_flips": 0
+        "reproduced_llr_sign_flips": 0,
+        "current_reverse_errors": [
+          0,
+          2,
+          0
+        ],
+        "current_isolated_clean_errors": 2,
+        "current_isolated_biased_errors": 0,
+        "current_scaled_llr_replay_errors": 3,
+        "current_diagnostic_scope": "SCOPED_ARRAYS_RECHECKED_CORE_RUNTIME_NOT_ASSESSED"
       },
       {
         "index": 42,
@@ -20078,7 +20181,16 @@
         "reproduced_clean_errors": 2,
         "reproduced_biased_errors": 0,
         "clean_repeat_errors": 2,
-        "reproduced_llr_sign_flips": 0
+        "reproduced_llr_sign_flips": 0,
+        "current_reverse_errors": [
+          0,
+          2,
+          0
+        ],
+        "current_isolated_clean_errors": 2,
+        "current_isolated_biased_errors": 0,
+        "current_scaled_llr_replay_errors": 0,
+        "current_diagnostic_scope": "SCOPED_ARRAYS_RECHECKED_CORE_RUNTIME_NOT_ASSESSED"
       }
     ],
     "reversal_reproduction": {
@@ -20509,13 +20621,6 @@
           "evidence": []
         },
         {
-          "investigation_id": "NOISE-VARIANCE:5905b7296b2b4f4bb89065444fabe513:accepted-0",
-          "status": "PROPOSAL_REJECTED_DISCRIMINATION",
-          "blocking_reason": "NO_COMPETING_OUTCOME_OR_ORDER_CONTROL",
-          "next_action": "Design clean-first versus biased-first and fresh-process controls with distinct expected outcomes",
-          "evidence": []
-        },
-        {
           "investigation_id": "BG-R067:73bf8903aa124923aa0ed13cb96ff898:accepted-0",
           "status": "EXPERIMENT_BLOCKED",
           "blocking_reason": "CURRENT_PARITY_ORACLE_NOT_EXECUTED",
@@ -20530,6 +20635,27 @@
           "evidence": [
             "reports/final_investigation/bg-component-controls-20261203-r1/worker_result.json"
           ]
+        },
+        {
+          "investigation_id": "NOISE-COMPLETION:f018ecc468f34f2a8342d55caeee526e:rejected-0",
+          "status": "OPEN",
+          "blocking_reason": "SCHEMA_LENGTH_REPAIR_ATTEMPTED",
+          "next_action": "保留原始响应；已请求重写，修复响应因预算校验被拒；审核原假设和实际证据后再设计。",
+          "evidence": []
+        },
+        {
+          "investigation_id": "NOISE-COMPLETION:d58e1b5456114736a7ebfbafd89a5c00:rejected-0",
+          "status": "OPEN",
+          "blocking_reason": "REGISTERED_EXPERIMENT_BUDGET_EXCEEDED",
+          "next_action": "当前调用仅用于反馈且未授权新实验；若需要注册实验，先冻结计划并核算额外 GPU 预算。",
+          "evidence": []
+        },
+        {
+          "investigation_id": "NOISE-VARIANCE:5905b7296b2b4f4bb89065444fabe513:accepted-0",
+          "status": "OPEN",
+          "blocking_reason": "CONTROLS_EXECUTED_WITHOUT_APPROVING_REJECTED_PROPOSAL",
+          "next_action": "三帧顺序反转、新进程与 LLR 重放已独立执行；按各自运行结果复核后再判断假设，不能认定 SDK 缺陷。",
+          "evidence": []
         }
       ],
       "BLOCKED_INVESTIGATIONS": [
@@ -20582,13 +20708,6 @@
           "status": "PROPOSAL_REJECTED_FORMAT",
           "blocking_reason": "VALIDATION_ERROR",
           "next_action": "Obtain a new response with valid schema; do not truncate missing content",
-          "evidence": []
-        },
-        {
-          "investigation_id": "NOISE-VARIANCE:5905b7296b2b4f4bb89065444fabe513:accepted-0",
-          "status": "PROPOSAL_REJECTED_DISCRIMINATION",
-          "blocking_reason": "NO_COMPETING_OUTCOME_OR_ORDER_CONTROL",
-          "next_action": "Design clean-first versus biased-first and fresh-process controls with distinct expected outcomes",
           "evidence": []
         }
       ],
@@ -21399,6 +21518,247 @@
       "execution": "NOT_EXECUTED",
       "raw_response": "PRIVATE"
     },
-    "scope": "HISTORICAL_VERIFIED_WITH_SEPARATE_CURRENT_GPU_DIAGNOSTIC"
+    "scope": "HISTORICAL_VERIFIED_WITH_SEPARATE_CURRENT_GPU_DIAGNOSTIC",
+    "completion_diagnostics": {
+      "run_id": "pusch-order-process-20261204-r1",
+      "llr_replay_run_id": "pusch-llr-replay-20261204-r2",
+      "qualification": "SCOPED_ARRAYS_RECHECKED_CORE_RUNTIME_NOT_ASSESSED",
+      "historical_payload_identity": "NOT_INDEPENDENTLY_VERIFIABLE",
+      "population_inference": "NOT_VALID_FOR_SELECTED_SAMPLES",
+      "samples": [
+        {
+          "index": 22,
+          "reverse_errors": [
+            0,
+            3,
+            0
+          ],
+          "isolated_clean_errors": 3,
+          "isolated_biased_errors": 0,
+          "llr_replay_scaled_errors": 0,
+          "llr_sign_flips": 0,
+          "llr_max_scaling_residual": 2.727261744439602e-06
+        },
+        {
+          "index": 24,
+          "reverse_errors": [
+            0,
+            2,
+            0
+          ],
+          "isolated_clean_errors": 2,
+          "isolated_biased_errors": 0,
+          "llr_replay_scaled_errors": 3,
+          "llr_sign_flips": 0,
+          "llr_max_scaling_residual": 3.2545067369937897e-06
+        },
+        {
+          "index": 42,
+          "reverse_errors": [
+            0,
+            2,
+            0
+          ],
+          "isolated_clean_errors": 2,
+          "isolated_biased_errors": 0,
+          "llr_replay_scaled_errors": 0,
+          "llr_sign_flips": 0,
+          "llr_max_scaling_residual": 3.7169083952903748e-06
+        }
+      ]
+    },
+    "completion_regression_inventory": {
+      "run_id": "final-regression-20261203-r1",
+      "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+      "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+      "node_count": 66,
+      "pytest_passed_nodes": 66,
+      "node_types": {
+        "GPU_STATISTICAL": 7,
+        "HOST_ONLY": 22,
+        "GPU_COMPONENT": 23,
+        "INTEGRATION": 2,
+        "CONTROLLED_FAULT": 4,
+        "GPU_END_TO_END": 8
+      },
+      "host_assertions_qualified": 22,
+      "gpu_case_count": "NOT_ESTABLISHED",
+      "gpu_cases_qualified": "NOT_ASSESSED",
+      "gpu_case_gap_nodes": 44,
+      "new_separate_qualified_cases": 3,
+      "nodes_with_new_matching_case_evidence": 3,
+      "qualification": "BLOCKED_MISSING_ORIGINAL_CASE_EVIDENCE",
+      "counting_note": "One node can contain repeated cases or multiple frames; node reservation is not a dispatch measurement."
+    },
+    "completion_bg_boundary": {
+      "source_run_id": "bg-component-controls-20261203-r1",
+      "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+      "plan_sha256": "a65fa3450a15feb123e1a3f986315aa58f3be5616a404e4d80d54e5826803164",
+      "standard_registry": "ETSI TS 138 212 V17.13.0 section 6.2.2",
+      "standard_url": "https://www.etsi.org/deliver/etsi_ts/138200_138299/138212/17.13.00_60/ts_138212v171300p.pdf",
+      "spec_formula": "A<=292 OR (A<=3824 AND R<=0.67) OR R<=0.25 -> BG2; else BG1",
+      "helper_threshold": "2/3",
+      "native_threshold_float32": 0.6700000166893005,
+      "native_bg_observation": "INFERRED_FROM_N_AND_INDEPENDENT_GEOMETRY_NOT_DIRECT_BG_OUTPUT",
+      "records": [
+        {
+          "A": 3823,
+          "R": "0.6699",
+          "spec_expected_bg": 2,
+          "helper_bg": 1,
+          "native_bg_inferred_from_N_and_geometry": 2,
+          "native_N": 19200,
+          "helper_K": 3872,
+          "native_inferred_K": 3840,
+          "helper_matches_spec_selection": false,
+          "scope": "SYNTHETIC_COMPONENT_ONLY"
+        },
+        {
+          "A": 3823,
+          "R": "0.67",
+          "spec_expected_bg": 2,
+          "helper_bg": 1,
+          "native_bg_inferred_from_N_and_geometry": 2,
+          "native_N": 19200,
+          "helper_K": 3872,
+          "native_inferred_K": 3840,
+          "helper_matches_spec_selection": false,
+          "scope": "SYNTHETIC_COMPONENT_ONLY"
+        },
+        {
+          "A": 3823,
+          "R": "0.6701",
+          "spec_expected_bg": 1,
+          "helper_bg": 1,
+          "native_bg_inferred_from_N_and_geometry": 1,
+          "native_N": 11616,
+          "helper_K": 3872,
+          "native_inferred_K": 3872,
+          "helper_matches_spec_selection": true,
+          "scope": "SYNTHETIC_COMPONENT_ONLY"
+        },
+        {
+          "A": 3824,
+          "R": "0.6699",
+          "spec_expected_bg": 2,
+          "helper_bg": 1,
+          "native_bg_inferred_from_N_and_geometry": 2,
+          "native_N": 19200,
+          "helper_K": 3872,
+          "native_inferred_K": 3840,
+          "helper_matches_spec_selection": false,
+          "scope": "SYNTHETIC_COMPONENT_ONLY"
+        },
+        {
+          "A": 3824,
+          "R": "0.67",
+          "spec_expected_bg": 2,
+          "helper_bg": 1,
+          "native_bg_inferred_from_N_and_geometry": 2,
+          "native_N": 19200,
+          "helper_K": 3872,
+          "native_inferred_K": 3840,
+          "helper_matches_spec_selection": false,
+          "scope": "SYNTHETIC_COMPONENT_ONLY"
+        },
+        {
+          "A": 3824,
+          "R": "0.6701",
+          "spec_expected_bg": 1,
+          "helper_bg": 1,
+          "native_bg_inferred_from_N_and_geometry": 1,
+          "native_N": 11616,
+          "helper_K": 3872,
+          "native_inferred_K": 3872,
+          "helper_matches_spec_selection": true,
+          "scope": "SYNTHETIC_COMPONENT_ONLY"
+        },
+        {
+          "A": 3825,
+          "R": "0.6699",
+          "spec_expected_bg": 1,
+          "helper_bg": 1,
+          "native_bg_inferred_from_N_and_geometry": 1,
+          "native_N": 11616,
+          "helper_K": 3872,
+          "native_inferred_K": 3872,
+          "helper_matches_spec_selection": true,
+          "scope": "SYNTHETIC_COMPONENT_ONLY"
+        },
+        {
+          "A": 3825,
+          "R": "0.67",
+          "spec_expected_bg": 1,
+          "helper_bg": 1,
+          "native_bg_inferred_from_N_and_geometry": 1,
+          "native_N": 11616,
+          "helper_K": 3872,
+          "native_inferred_K": 3872,
+          "helper_matches_spec_selection": true,
+          "scope": "SYNTHETIC_COMPONENT_ONLY"
+        },
+        {
+          "A": 3825,
+          "R": "0.6701",
+          "spec_expected_bg": 1,
+          "helper_bg": 1,
+          "native_bg_inferred_from_N_and_geometry": 1,
+          "native_N": 11616,
+          "helper_K": 3872,
+          "native_inferred_K": 3872,
+          "helper_matches_spec_selection": true,
+          "scope": "SYNTHETIC_COMPONENT_ONLY"
+        }
+      ],
+      "disagreements": 4,
+      "scheduling": "SYNTHETIC_COMPONENT_INPUT_NOT_SCHEDULED_PUSCH",
+      "full_parity": "NOT_VERIFIED",
+      "scheduled_path_impact": "NOT_ESTABLISHED"
+    },
+    "completion_targeted_pusch": {
+      "run_id": "completion-pusch-targeted-20261204-r1",
+      "plan_sha256": "d178047b80eea0bfdfebfa63a05cef8a5de61d3547dc9a0f6641259c2bee664d",
+      "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+      "core_runtime_status": "CORE_RUNTIME_QUALIFIED",
+      "cases": [
+        {
+          "case_id": "P01-GOLDEN",
+          "result": "PASS",
+          "qualification": "PASS",
+          "oracle_qualified": true,
+          "evidence_qualified": true,
+          "input_sha256": "da65818d802ad0bcff1cd2f0a0ab2d78f6ee24c41c1cfcb6161605d1d9dd9db5",
+          "evidence_sha256": "b78a278393a0574069813f6bc610816eae5482f5d17155755b2266cd9e93265e",
+          "array_sha256": "51bfd5e5a34c63a39496a1187d32f12b45b60bb2002b7364a7092fa189227b25",
+          "public_arrays": "NOT_PUBLISHED",
+          "run_id": "completion-pusch-targeted-20261204-r1"
+        },
+        {
+          "case_id": "P04-DMRS",
+          "result": "PASS",
+          "qualification": "PASS",
+          "oracle_qualified": true,
+          "evidence_qualified": true,
+          "input_sha256": "f8361bd13c0e16892020d4aefa54831d8c6c2ae419c4e1e11a29d791548fdf84",
+          "evidence_sha256": "60a4970a2490b2a0a8c63656c00dd732c53c630d9678ed458aadd41384200b41",
+          "array_sha256": "fb00479b25ecc8ab2715ee428ccf8ef18fe302365b13de9108515bccbef64600",
+          "public_arrays": "NOT_PUBLISHED",
+          "run_id": "completion-pusch-targeted-20261204-r1"
+        },
+        {
+          "case_id": "P04-SISO",
+          "result": "PASS",
+          "qualification": "PASS",
+          "oracle_qualified": true,
+          "evidence_qualified": true,
+          "input_sha256": "10148b0a30604dfc5b9c84a34b44e0a932011f32c0587c2f8082b2ff2a750dbe",
+          "evidence_sha256": "543e6379b947eacb5f30231c3f4506bd756d4438da4342f67db28f70bf1ebe99",
+          "array_sha256": "daa9e8d024400e29d1bba8ab144dbc520c1e6eaadd8355b69b39abeffd9bf645",
+          "public_arrays": "NOT_PUBLISHED",
+          "run_id": "completion-pusch-targeted-20261204-r1"
+        }
+      ],
+      "scope": "New targeted execution; original 66-node raw evidence remains unavailable"
+    }
   }
 }

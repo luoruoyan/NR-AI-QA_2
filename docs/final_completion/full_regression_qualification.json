@@ -1,0 +1,23 @@
+{
+  "run_id": "final-regression-20261203-r1",
+  "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+  "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+  "node_count": 66,
+  "pytest_passed_nodes": 66,
+  "node_types": {
+    "GPU_STATISTICAL": 7,
+    "HOST_ONLY": 22,
+    "GPU_COMPONENT": 23,
+    "INTEGRATION": 2,
+    "CONTROLLED_FAULT": 4,
+    "GPU_END_TO_END": 8
+  },
+  "host_assertions_qualified": 22,
+  "gpu_case_count": "NOT_ESTABLISHED",
+  "gpu_cases_qualified": "NOT_ASSESSED",
+  "gpu_case_gap_nodes": 44,
+  "new_separate_qualified_cases": 3,
+  "nodes_with_new_matching_case_evidence": 3,
+  "qualification": "BLOCKED_MISSING_ORIGINAL_CASE_EVIDENCE",
+  "counting_note": "One node can contain repeated cases or multiple frames; node reservation is not a dispatch measurement."
+}
