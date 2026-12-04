@@ -1,0 +1,45 @@
+{
+  "mode": "live",
+  "accepted": [],
+  "rejected": [
+    {
+      "reason": "ValidationError"
+    }
+  ],
+  "response_sha256": "a5828d98be2edd8e0dff10d7db852207b6b460bbda54e62db80065b9e48b24a3",
+  "calls": [
+    {
+      "purpose": "triage",
+      "suite": "pusch",
+      "mode": "live",
+      "model_id": "qwen3.8-flash",
+      "prompt_version": "nrqa-completion-feedback-v1",
+      "context_sha256": "bff9054d395858c818a03ce185c2baaff4faa11963afa72c989694a501260a81",
+      "request_id": "ef63b020-e294-94b0-9044-77470f65c23b",
+      "tokens": {
+        "input": 927,
+        "output": 330,
+        "total": 1257
+      },
+      "response_json": "PARSED",
+      "structure_validation": "REJECTED",
+      "request_sha256": "3b5fd21cddef4077ba0b744c8215deb475e1a5b72ea7d0e530c7d20c9deb4597",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "RESPONSE"
+        }
+      ],
+      "response_sha256": "34796966979d54e2e3687fd55457b983accc993ae5690fbb2078b98911994090",
+      "duration_seconds": 8.107021
+    }
+  ],
+  "call_id": "f018ecc468f34f2a8342d55caeee526e",
+  "source_run_id": "pusch-llr-replay-20261204-r2",
+  "evidence_id": "current:pusch-llr-replay-20261204-r2:59c9e9c902d21e87bf11d763d1a5dd5e7cf5856a97164b7beb65b70be2cfbb72",
+  "scope": "Three selected samples only; no product defect or population inference",
+  "new_execution_from_this_proposal": "NOT_EXECUTED",
+  "supplemental_review": "REJECTED_SCHEMA",
+  "raw_response": "[PRIVATE]",
+  "reason": "Explanation exceeded the schema length; a new response was requested without truncation."
+}

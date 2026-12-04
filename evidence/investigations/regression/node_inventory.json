@@ -1,0 +1,2603 @@
+[
+  {
+    "node_id": "tests/ldpc/test_awgn.py::test_awgn_smoke_is_inconclusive",
+    "test_type": "GPU_STATISTICAL",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "AWGN-SMOKE"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "AWGN-SMOKE",
+        "sha256": "6f09034f81d58460c3d3f0635159cba4dc711b942e61fc3199221fcfed10f923",
+        "normalized_sha256": "8ccf5ab201af8130c913628e36d0beddb7930afc6c20e649b19407b63e7549ba",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "197eda7813a98c45fe8bd63234ee11b58095af7a3338bf59c6bc429e5782aec9",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 8,
+    "node_log_sha256": "f666ab96aab34f97d7a9906198c9f69f0f5762e798c8538bbdc008a22f6aa30d",
+    "junit_sha256": "cf92e25a1de711ae8838231eecf42bfc82a7f6ae5d1200842fae964db77bbc24",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_awgn.py::test_awgn_statistics[LOW]",
+    "test_type": "GPU_STATISTICAL",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "AWGN-LOW"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "AWGN-LOW",
+        "sha256": "a0707a4279eb717c38b8546f3797ece4515b1a2e67122c5139a3ed3bc05ba176",
+        "normalized_sha256": "ed9b4f3aa0d49af27085ecfb7b80e1a796f2e8e98358cb8f9df47e179cba2a9d",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "197eda7813a98c45fe8bd63234ee11b58095af7a3338bf59c6bc429e5782aec9",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 96,
+    "node_log_sha256": "28f9c6090414789fe3258543ace6d017040688db817dace3d4b2678a52bbcccf",
+    "junit_sha256": "f1fc5d470c40d32b8825d1da085ef39923d19e226126635561dbef3f26139d17",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_awgn.py::test_awgn_statistics[MID]",
+    "test_type": "GPU_STATISTICAL",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "AWGN-MID"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "AWGN-MID",
+        "sha256": "cd42b73a5d26ac0e07fba0edcf6ab7ae1de4739be0d3b74a7d3ec63c47a4e65b",
+        "normalized_sha256": "2b1ea9b22616071854ee6985bc54f2b4123d517288c6330cc52a58467fdddac2",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "197eda7813a98c45fe8bd63234ee11b58095af7a3338bf59c6bc429e5782aec9",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 96,
+    "node_log_sha256": "1dbb79c1f8b19fa8e06c7c8680f020078753863c2f86d0e909652bf73a706e2d",
+    "junit_sha256": "978e191e38a9f935291d47e0af3555d1523d17f9cdff29af09283345a7efc147",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_awgn.py::test_awgn_statistics[HIGH]",
+    "test_type": "GPU_STATISTICAL",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "AWGN-HIGH"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "AWGN-HIGH",
+        "sha256": "4a55885c68db4c463146ed9cb746a005cb31c6244f4cd37b9059f24fb849e8b1",
+        "normalized_sha256": "fe3ff61a15d194ea6c68e723d0650763cf500db756a149c49fa5f80d39732592",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "197eda7813a98c45fe8bd63234ee11b58095af7a3338bf59c6bc429e5782aec9",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 96,
+    "node_log_sha256": "1a49e0c5758665cd10ef191398b15ab62e4a288ce21f250856b1f57bf8f1fff3",
+    "junit_sha256": "546b5cb9e48a67442c826dd7f88e3d221abd74c8fe3041f775f784f840680fca",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_awgn.py::test_awgn_reproducible_point",
+    "test_type": "GPU_STATISTICAL",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "AWGN-MID"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "AWGN-MID",
+        "sha256": "cd42b73a5d26ac0e07fba0edcf6ab7ae1de4739be0d3b74a7d3ec63c47a4e65b",
+        "normalized_sha256": "2b1ea9b22616071854ee6985bc54f2b4123d517288c6330cc52a58467fdddac2",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "197eda7813a98c45fe8bd63234ee11b58095af7a3338bf59c6bc429e5782aec9",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 192,
+    "node_log_sha256": "c82fa327d6748fa67c862ed6ffbf93b5fc27cea67594f39a28d3ff7dc7ca5e11",
+    "junit_sha256": "4918cfd810e8bba3857b329796f0ebea47c8035dadaa95b7a1b1ad62e827ebae",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_clause_exact_boundaries[292-0.8-2]",
+    "test_type": "HOST_ONLY",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "3236b27e4a89de1a2d3a9c6c96682453dc7fad79171eef7158cb386a56f029f1",
+    "junit_sha256": "859be08d91b06821ac8126477fd660898e01e9e55839e228f0f034d771c6071d",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_clause_exact_boundaries[293-0.8-1]",
+    "test_type": "HOST_ONLY",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "cf977c47409fd60d87a2f98c27aa2ddbd8bb188b0b8f487f2b1845913595f8d8",
+    "junit_sha256": "c184303c43f21dd575f39169c4dfe45bd477ce4578b526fca9359db4b8602b8d",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_clause_exact_boundaries[3824-0.67-2]",
+    "test_type": "HOST_ONLY",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "6d03629cb8f2a47e2959b7929a59fd7c28f932eae2502df6409ec566b6b7f766",
+    "junit_sha256": "2484fa07820735dd4ec15ae6d6d2c191cd54d23622711807d62884d601873f57",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_clause_exact_boundaries[3825-0.67-1]",
+    "test_type": "HOST_ONLY",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "64d96fee7315cda9196c7b89e38375d799b7b29317baf6fcf271a1de9a945fb3",
+    "junit_sha256": "7c1e570f53ae98296dd61f93d029cb0bdd692c7cff52e757c2135adf650233d2",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_clause_exact_boundaries[3840-0.25-2]",
+    "test_type": "HOST_ONLY",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "ac7763b410857cd1450c477301eb4add1bd0159cc360a7b47468153dc13de1b3",
+    "junit_sha256": "c2bb4284da2611495af4e636fb47255110c6ad3240a646a792f40e0ffddc643f",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_clause_exact_boundaries[3840-0.25001-1]",
+    "test_type": "HOST_ONLY",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "1bc237bcb926ea8521235ae586a5bb41e82b4d625c0a78dd7547c1262030adc1",
+    "junit_sha256": "a0350d2190054e257162245432db2edfcea36a87ba0de6263e9b3c7e22f1c851",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_clause_exact_boundaries[3824-0.67001-1]",
+    "test_type": "HOST_ONLY",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "733443fa4297b05d49d12c756c9c51beafdfe119885a7ee2cdce48c3f19b00b8",
+    "junit_sha256": "247c776eb966191c5f1528c2915f26434eaae732575aaea789bb13a74aa64a79",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_native_bg_boundaries[BG-A288-2]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "BG-A288"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "BG-A288",
+        "sha256": "acab1abfba92f25c3cddba477ccde38ec8e2a2f1bd8511900679854de82b3641",
+        "normalized_sha256": "2a1d1081b8610fa4708e510aebadff807f9c13ad4dc17a608cf9692c35493e14",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "50ddd14d195208ca3ac04856ef433e18e850d364c1663aedc0aab11e209a0b51",
+    "junit_sha256": "b22ae24d75b64f13356de56d752f396e71bbed487713cc579ed08cc3849db571",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_native_bg_boundaries[BG-A304-1]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "BG-A304"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "BG-A304",
+        "sha256": "58abe93e8f2130b7de480ff0eee210bfee5d418a5b2249cded3119bb332d3f14",
+        "normalized_sha256": "632c66089f6e6c6a3b7fbb46cc15a0a4704043f9e63909735c794379c656f24b",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "e230d57c54352ea188343b13b169beb0bb51c55fe6a97fe9a0ab06a2110846d9",
+    "junit_sha256": "f9dc58cb6ef53beb1b70c8d6a3808a60fb80b75224bc24be8abda7a38c14c4fb",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_native_bg_boundaries[BG-A3824-2]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "BG-A3824"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "BG-A3824",
+        "sha256": "4fe05c6da7d435375877d2c1179bd0b57347fb51156c9643635da0c34147c3a8",
+        "normalized_sha256": "939005a4d01c3809343e6631954aff8f2ba0a1a3dcca7dbd50833a3899796500",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "851fbde425ef63d8561bf0ba9dd012b6bef093271efda8b2ce8dfe441807ac69",
+    "junit_sha256": "f6904ee520e58bfbb951c59820968657191658fe806f987931f8e461e5399628",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_native_bg_boundaries[BG-A3840-1]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "BG-A3840"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "BG-A3840",
+        "sha256": "717aeeb763a6c3712ff530271186049aa82a12c49599ee99fa51567193e0179c",
+        "normalized_sha256": "fd341947cdf0e5dd7586eb9595ece5e3314a231afc88b29ae944aab1e8827429",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "906a5d67223c56d186dbe656fe5f1131d06b28d3717698d591fd5faf98b14ad4",
+    "junit_sha256": "e36991aefcabdf852cdbdbc0d17c7745455bb0ddbbf472e7688ec7eecc9d9954",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_native_bg_boundaries[BG-RLOW-2]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "BG-RLOW"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "BG-RLOW",
+        "sha256": "24043875c3b17bd74eba8961abd99beda873b41427be6dde908f2b051986ae89",
+        "normalized_sha256": "8f2859e3d5dd1a9fd8ec7b03a2f2b880bed1ff027e75d05ba5bb06a6183d2cbb",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "d6d036c322caa6a0520d26165c4b17d71e112929d349be993f213a6feb854f5f",
+    "junit_sha256": "db53d7fb1ea5da39d40877a5dbaf315b6864c2dd51aa118a36242832534f0cfa",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_native_bg_boundaries[BG-RHIGH-1]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "BG-RHIGH"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "BG-RHIGH",
+        "sha256": "5fbd9eca2fe639835f08f7d7d2b9c074ed94950ef66092b542184a210e2320e7",
+        "normalized_sha256": "27ba53801079348c42fbde18e7db268e6586a09839b94a70a29a59990ced2d5f",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "794700c74362ad98bf0c58677782b55f07b5d29b6a502ac2494570058ecf995a",
+    "junit_sha256": "de0b648c7292e1c343e2a41e4d37a66ec4c9bce058db37475bd291c097f6f63c",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_native_bg_boundaries[BG-R25-2]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "BG-R25"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "BG-R25",
+        "sha256": "a21d69c71d61ed0dae2e29f9ced338c4ead2e88e1c174b6a060c0c5873488003",
+        "normalized_sha256": "1798828415bbe0322c2eb57223d50ab993d2f4a55ed0228c3c33158945bde18f",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "b69175dbeab3f1c9e2023db9219c19f2093f50a59b3e204cbb9b82b62e84e883",
+    "junit_sha256": "9ac6d9cab39f5017663938ddb590fda8aba3fd7f239aecf9ee50ef1fca585ff7",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_native_bg_boundaries[BG-R067-ABOVE-1]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "BG-R067-ABOVE"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "BG-R067-ABOVE",
+        "sha256": "44f689dd9550f29f434f15c39b26f3c70f0613b24a56d1a878a58959a84e74aa",
+        "normalized_sha256": "e636237debfdfca95ecf8b55e9192fbe26474c4942e722a581e27cf8f97aa8a8",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "3ce7a5018d186b302cc13cc32154b82ad5ccb212d85ab526dfd681a041c7e4cc",
+    "junit_sha256": "444f989b1922078d414483a28ef9fcc740d862f0c68b0d0f1299a5cfacd24c77",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_native_and_python_bg_disagree_at_release17_threshold",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "BG-R067"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "BG-R067",
+        "sha256": "94e2936e23a0257afc7e2f06f7f5a487982d08749371c9bfb87caf0dd9892de9",
+        "normalized_sha256": "190f8ae849cb0579d35bd3b090fcee60d77819ba0ae7042b44fabc216639c2d1",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "108870ffbfc654be15af31a4da6bb609c9e898300bc814df44c0adc4a0f870ef",
+    "junit_sha256": "43838b6c8a57ea0964b3a0c2dd619ae8f54c84c5a7d365bdf8562c116e411f47",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_segmentation_and_filler[SEG-BG2-ONE-1-16-0]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "SEG-BG2-ONE"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "SEG-BG2-ONE",
+        "sha256": "67fe6d7777b29888096e9a33b9504081d277989c6104abf34860e94c52717bd5",
+        "normalized_sha256": "d076a6b3fd27079b6c9973b752e4cff8ed1a0d23652d2acb12abb08fde70edb7",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "4a8704fe1668f8f0d2f6a0e18ba2a08e920e445f2f95315758cf525bf274a81b",
+    "junit_sha256": "559df0503c7e37b7e97f159ac60b8667754f53d2d1f8ffda3c1fb68d5cd832a5",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_segmentation_and_filler[SEG-BG2-TWO-2-24-24]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "SEG-BG2-TWO"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "SEG-BG2-TWO",
+        "sha256": "fa4899c77588821e01c6ee97a92d434be292a6df0d141fc3d5d17ccf14554dac",
+        "normalized_sha256": "3f348d97756f5afa38f88dc4aac39e49a092f5f7eea93a2b7b11edd2c3d56232",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "6f9039526d91ec971194ef523680fc28ed2665fde7a046157d267d4504a10493",
+    "junit_sha256": "b170ec4f05a93aad4354fbb2fac7c5c94b820bcf2c0d1c2a14cafc49f05ce96c",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_segmentation_and_filler[SEG-BG1-ONE-1-24-0]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "SEG-BG1-ONE"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "SEG-BG1-ONE",
+        "sha256": "ea84da84d5eae8d148b7cf2d8e4215856ba016d77b07f03fdc5162664081bed0",
+        "normalized_sha256": "ed5517922460711bf782a4fcdd5ad0aeb5596062e2e2c538afee7a783241e22d",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "d36aa9e026bca9593d918ed233d05a23647a01947eba9daf83e97528eee550f8",
+    "junit_sha256": "5020fd49295577ce01a7f90ba379aacaeb6d42bd50be11dfccb0d4fadd767d17",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_segmentation_and_filler[SEG-BG1-TWO-2-24-24]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "SEG-BG1-TWO"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "SEG-BG1-TWO",
+        "sha256": "f93650511e52ad4dddfe2cf95a2488b606c558d70187d6e6f8417fcf5ebe8309",
+        "normalized_sha256": "f5770e552513618c92777d00e6e5d697c0ed0e4981b58f0fedb48fd0f1d612d0",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "70d512e4ed419fe36ca78b5679f346be86e0773d69c8ce45835550cfb2720bd4",
+    "junit_sha256": "b577ad755b79ec038e947a2850d8431d285fe4bdb58b314c2b7715c48c7b5ac5",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_segmentation_and_filler[SEG-BG2-FOUR-4-24-24]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "SEG-BG2-FOUR"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "SEG-BG2-FOUR",
+        "sha256": "a72279762cb1d899f8675762a66fdca8a0c8e6ca32750226ca6c9548ccac592a",
+        "normalized_sha256": "34f2ea772151940a173853b532945aedfecc16021ab754b58fe606afe0bc873e",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "6b0e787fd8ca11fe7d4e0bc932f3e15bc7d88b262ff221b0800a55c1dcb861ee",
+    "junit_sha256": "5d608c5d2e2c2b9925aaf13ace536356223c3f96d8c2f3a1c8792198c54527a1",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_boundaries.py::test_rejects_non_schedulable_tbs_and_untrusted_expectation",
+    "test_type": "HOST_ONLY",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "5d61300b64171ea5df6dfbc46cb6a3bca71bd5be2602ba5a463237f9cda1c72e",
+    "junit_sha256": "9d65f3e85e763287b4fa945f9e7538a40fc142e506540d2710740de7088598d2",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_case_interface.py::test_all_requirements_and_profiles_link_both_directions",
+    "test_type": "HOST_ONLY",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "0c0ffdfbb14adf4e6aaf8f62109cf4e0d97a18a6a893959dd2a5518f61302892",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "0977da31f79fcaf58ed5a6c9aadbbf2c07d069bcdcd849a3abf3e27a6ae3db82",
+    "junit_sha256": "87cae9bf3ff9cbd20cc9044a5973388e74c0ea89088edae7ad9281f8626f8734",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_case_interface.py::test_json_profile_uses_trusted_oracle_and_reports",
+    "test_type": "INTEGRATION",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "JSON-GOLD-001"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "JSON-GOLD-001",
+        "sha256": "e1e0563c1e8c19e541724c525d0dc500e6bb176d9af826899513a83ae4c7012d",
+        "normalized_sha256": "bcf5537bf5fae0253143551a06ee9f5427a21c0c83ee86cff44be037829e5433",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "0c0ffdfbb14adf4e6aaf8f62109cf4e0d97a18a6a893959dd2a5518f61302892",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "be637b3ef685944249c2c2cae395551ea4660526ad4538cb2c6ab9b592b25f8a",
+    "junit_sha256": "9fa116d34145ba4cb7d35480503b191ae3b52e3a8b631233a9d6e436a57c69ab",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_case_interface.py::test_rejects_ambiguous_or_non_object_json[{\"seed\": 0, \"seed\": 1}]",
+    "test_type": "HOST_ONLY",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "0c0ffdfbb14adf4e6aaf8f62109cf4e0d97a18a6a893959dd2a5518f61302892",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "1a260a56b8116eb568e41e8a187e37727697b1e615824589774a2f710a01781a",
+    "junit_sha256": "6747122d57e81c6b41a92060c389f6e106d3ea302949c42d60938171e4fd8293",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_case_interface.py::test_rejects_ambiguous_or_non_object_json[{\"code_rate\":NaN}]",
+    "test_type": "HOST_ONLY",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "0c0ffdfbb14adf4e6aaf8f62109cf4e0d97a18a6a893959dd2a5518f61302892",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "838bc25057fb7f5514879437a52724867e16d73721456ac3515288d5d3e4b02a",
+    "junit_sha256": "3b58d63f9a372b6ad5edd6810b1b551ec64408b9ae51f3dbc4b9b98eefe02218",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_case_interface.py::test_rejects_ambiguous_or_non_object_json[[]]",
+    "test_type": "HOST_ONLY",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "0c0ffdfbb14adf4e6aaf8f62109cf4e0d97a18a6a893959dd2a5518f61302892",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "11047b34219a1de8505948b1e57b3709bd8ec9e0a7f035cb7fab1ae008d365e9",
+    "junit_sha256": "5c5ec7363c31470a24af59ccea46607b1387bd4290f4e429c99d8b48a9c1ba7e",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_fault_injection.py::test_fault_detected_consistently_by_data[FAULT-RM-FLIP-after_rate_matching]",
+    "test_type": "CONTROLLED_FAULT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "FAULT-RM-FLIP"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "FAULT-RM-FLIP",
+        "sha256": "cb5200ba9efa51ffe13b2c6ec924a1e70ba4b18bf1a90f5cbd015f690dd429ac",
+        "normalized_sha256": "5dd6734f78cae9f1a1dbc95f100bd285dada2cc655aa541fdb0080872e02bad7",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "206241ec9235baadb14730df517518d5cd862fff6af77d6b2e44e1a820c829d6",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 4,
+    "node_log_sha256": "d6c4d0459507fb0d3a1287da9725387f3cd5cb3e07519d8ceafd1ba6de04dd2e",
+    "junit_sha256": "88c1f50ad13b3dc3eb9c3b68861a3d605b1d4d31d19ed559263f0e070aa37f13",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_fault_injection.py::test_fault_detected_consistently_by_data[FAULT-CRC-FLIP-after_ldpc_decode_before_crc]",
+    "test_type": "CONTROLLED_FAULT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "FAULT-CRC-FLIP"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "FAULT-CRC-FLIP",
+        "sha256": "32d215d4208dbf447945e7ad54e290ec354341ba86f7d1954cc35e9a8330129d",
+        "normalized_sha256": "286b81b6521e5797520594e9e93a97006daf9e2f249bed905c101b1de3040267",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "206241ec9235baadb14730df517518d5cd862fff6af77d6b2e44e1a820c829d6",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 4,
+    "node_log_sha256": "e5b471b3cc15c64a6ad4d6ded63dd762fef402a5a73e8c862aff85de68d880fe",
+    "junit_sha256": "51bec0bc6b699b9b681487c14818d1873c084579ecf18c608f6eb1930035ddfe",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_fault_injection.py::test_invalid_rv_is_classified_without_calling_gpu",
+    "test_type": "HOST_ONLY",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "206241ec9235baadb14730df517518d5cd862fff6af77d6b2e44e1a820c829d6",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "82e514362c34d1812bf2859a89e7b4ced905682e0896d5885bdd17e345d656ba",
+    "junit_sha256": "0b860a6d3f89f9eca5de4ca3edcc97c420407648f08366ffa33c55d3b8051866",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_golden_cases.py::test_independent_crc16_check_value",
+    "test_type": "HOST_ONLY",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "2afac6c7fec3b25617dcc59ff7b01bd4a87e21c078e2041e6f4e984c6fd54e99",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "1b6d535b3d4cff08abe290f28a1a3670ad6faf01ed229ecda79260e2332b22bc",
+    "junit_sha256": "e5a4269cf96009dbd0a02324bd684ee9428a4e586e10fa91e61d5f93a32e4e43",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_golden_cases.py::test_golden_qpsk",
+    "test_type": "GPU_END_TO_END",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "GOLD-QPSK"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "GOLD-QPSK",
+        "sha256": "0e912d2cbd6277db297b84398e2b6fe2c0ba7644894286ef97f829c5f4443787",
+        "normalized_sha256": "0c37416fc7bbb8913c361c1c6de5bebd532449e0f3764b20242c30373b98be47",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "2afac6c7fec3b25617dcc59ff7b01bd4a87e21c078e2041e6f4e984c6fd54e99",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "4bb49ea8a5a5ac24218a4fb503eb2db02bb509ba2583430c3560923e72660f5c",
+    "junit_sha256": "270819a5de10af65211f4b9ea1ef1af628ce2606d47cbd7ed06276158a75df26",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_golden_cases.py::test_golden_bg1",
+    "test_type": "GPU_END_TO_END",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "GOLD-BG1"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "GOLD-BG1",
+        "sha256": "2f2c7fc7683c06cde46abcb0d08b8f8e0d4fce1dd04dee3750e2869899ebc7b3",
+        "normalized_sha256": "399dee25c4c4e98914413615d84cd5d58d3b9e73ad6b70cc42fc5baa98277493",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "2afac6c7fec3b25617dcc59ff7b01bd4a87e21c078e2041e6f4e984c6fd54e99",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "b9dccca130516f99a7f4a41acf85caf75f463e600fc4f8f6f7b530e5a1866e08",
+    "junit_sha256": "384e041033a7520357571c5540ecee85236bf8855fb2dca27a12ae3751856065",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_rate_matching.py::test_independent_circular_selection_sanity",
+    "test_type": "HOST_ONLY",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "f6bea7b044443681fd22f5afcb15c23c4b445cbac0fde3ba66177387a8675573",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "2567c0f09948ea48923db36be0f619e910d57e4b56cc233ff02e941e4a63c252",
+    "junit_sha256": "dc7c53fa34f4a53a13098226af93c0c32f87bcdede6bc0bfd8562de920b1829f",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_rate_matching.py::test_gpu_rate_matching_every_rv[0-1-start_factors0]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "RV-BG1-0"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "RV-BG1-0",
+        "sha256": "4941922038e4e807eaabaf661e61b860e86d2204bb81bac149ad14b400bf58fc",
+        "normalized_sha256": "a0761ac88725342ed4967c3502168770ebaea73a833665f86b29d633c4e01334",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "f6bea7b044443681fd22f5afcb15c23c4b445cbac0fde3ba66177387a8675573",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "2a2b5bc6b217c858bd7546439d863ab6f421343ed00fc6c17c2d5bc47324e539",
+    "junit_sha256": "fb05f3e2c6b957586bc91731258f9d823ad2f6e55beba08e50b140374fd3813a",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_rate_matching.py::test_gpu_rate_matching_every_rv[0-2-start_factors1]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "RV-BG2-0"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "RV-BG2-0",
+        "sha256": "0310eb66d214f6dd85e69f636be716fea4090e9f5c88fe29ee6b0ae5ecbe4c79",
+        "normalized_sha256": "a9fd1f27358ee137d63dcf8e151c696355aeec0f522a0572e5bc0ccf445716a0",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "f6bea7b044443681fd22f5afcb15c23c4b445cbac0fde3ba66177387a8675573",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "654025af899c4aedb1764ac6991e56bf8cb70f193a15f9319109e07e056dd680",
+    "junit_sha256": "b2de43bf262b18ca23cd92b7559b4b084138ea9d15bc104fd9e69513b7933d06",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_rate_matching.py::test_gpu_rate_matching_every_rv[1-1-start_factors0]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "RV-BG1-1"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "RV-BG1-1",
+        "sha256": "0c670b5a8c7ada2641693493e576d4e3074b8d52a38106c00cdd0f86fe5aba73",
+        "normalized_sha256": "37fe831e5f804a9687753132cf499f4fb00f0807b591cba4aa1d1c623e179e93",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "f6bea7b044443681fd22f5afcb15c23c4b445cbac0fde3ba66177387a8675573",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "63ae4ef81ed22f88455c636794ffd4edf29d81f9868df9fa5f6c56d4f5411b21",
+    "junit_sha256": "73373aaaf449d48a19967369d5288e4b196629d08ef0d8520f611e4c147c1392",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_rate_matching.py::test_gpu_rate_matching_every_rv[1-2-start_factors1]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "RV-BG2-1"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "RV-BG2-1",
+        "sha256": "52e34b40ceb47821818793b55f657612f598fcce7f848dcccf7f91810cd95f4c",
+        "normalized_sha256": "4b5a00f092cda66c269bedbbfd81c421f71d274d3ec289cd9c9a21b3f0162e1c",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "f6bea7b044443681fd22f5afcb15c23c4b445cbac0fde3ba66177387a8675573",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "d25ab88952cfc5ffcc72c01890a57cfa0a0718097fbf7b9b092e729d648c28cf",
+    "junit_sha256": "0edbbbbe01d5ac4c91ea2f0be1b08e15be7b1e7cebbeb4ba97d46649bde82b73",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_rate_matching.py::test_gpu_rate_matching_every_rv[2-1-start_factors0]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "RV-BG1-2"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "RV-BG1-2",
+        "sha256": "c8a8ff3f229d8cbd07a215c30ae41c5bcb5dada2541dc60ed79b48423e961b87",
+        "normalized_sha256": "b3c87701c2bced3bc8e0b14cc199354dabba9d38dde805dc556edba18b5c6242",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "f6bea7b044443681fd22f5afcb15c23c4b445cbac0fde3ba66177387a8675573",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "715e841c0ab3266e14f9318a08e03dddc28ab8028eb8016e4c43aa9a82d5ca1f",
+    "junit_sha256": "a3ae01c1e4b04ad486a2b6eb6de91e58fd3fa56621acfe9885e24692a5aecae0",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_rate_matching.py::test_gpu_rate_matching_every_rv[2-2-start_factors1]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "RV-BG2-2"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "RV-BG2-2",
+        "sha256": "d0c303e78b1333b380271372504272b51a9777296a4a6caba9256ff79a8fcfac",
+        "normalized_sha256": "182cefe33f18d2c37b23ff520580bff337b03feb9b4189dec44bea259eb5fad5",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "f6bea7b044443681fd22f5afcb15c23c4b445cbac0fde3ba66177387a8675573",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "cb0d724c2159513a3b443ece668d214f683dec465cd35f0b93bc42992a157969",
+    "junit_sha256": "1f0c4b72c9c4fa96b1f567c01a74ddc261d038f4ff1cab8713041f9e7f8e739b",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_rate_matching.py::test_gpu_rate_matching_every_rv[3-1-start_factors0]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "RV-BG1-3"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "RV-BG1-3",
+        "sha256": "48276f5320045d04ec1fc0243a454f11fb986aef1592ba42196c779236479872",
+        "normalized_sha256": "4489c09d8e27236942da4cefcf11390f1935403819758f07149d9aa29ee08a2a",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "f6bea7b044443681fd22f5afcb15c23c4b445cbac0fde3ba66177387a8675573",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "b6c66d149d192b4ad09869e904aad0fd6c6d731d64dbe8f8d4fd51d8cd436ed7",
+    "junit_sha256": "fb6f9025923794a273728d9aa5d2e28fae976cbb2be5caec6a3aefca5438e601",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_rate_matching.py::test_gpu_rate_matching_every_rv[3-2-start_factors1]",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "RV-BG2-3"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "RV-BG2-3",
+        "sha256": "2dc131bc8b78c37da1321df24261a63238f8851eb3311ede321a8c43452ab2ba",
+        "normalized_sha256": "a7c1f77f4db85d899c61be16ad33d68c1c7d99f388d310b966db14a841150ad5",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "f6bea7b044443681fd22f5afcb15c23c4b445cbac0fde3ba66177387a8675573",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "a99ee96aafc486e6185d2fc11987b5354e833c92c2a74afd428045456688b083",
+    "junit_sha256": "88ec1a24e6881ab56db073e362edb3033ab82bed5bebc4b9f8fa1bfde5ec06a4",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/ldpc/test_rate_matching.py::test_real_circular_repetition",
+    "test_type": "GPU_COMPONENT",
+    "scenario": "LDPC",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "RV-BG2-REPEAT"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "RV-BG2-REPEAT",
+        "sha256": "2fa13bd50e69c79c0497a6dd878b6a99e9ae5f7253ea356f749fef8a0eb7243d",
+        "normalized_sha256": "755ae08824027e5eff728ed4463a0be8d3ec862ad109a4e6560dee6ccc01e981",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "f6bea7b044443681fd22f5afcb15c23c4b445cbac0fde3ba66177387a8675573",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "f0321a82542a81be91db01d8f7624a0f190dcfde7c2c3902c9e58fe440276a04",
+    "junit_sha256": "f90d5cc0ed4ca10b3d0bafb82e4a6203aa96a98b6e7dd7b56395c72958337695",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/pusch/test_pusch_awgn.py::test_p03_gpu_awgn_statistics[P03-SMOKE-MID]",
+    "test_type": "GPU_STATISTICAL",
+    "scenario": "PUSCH",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "P03-SMOKE-MID"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "P03-SMOKE-MID",
+        "sha256": "4be2e53f122807ef3f3dd0cf6348bdcd38bdb19a4ed186de93a24146c75923dd",
+        "normalized_sha256": "d481fdac008c1f627a8f7cc8a98b39c692431806e9d7b3f6759880d056bcbcf4",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "d2a439beb51f9edddb94585fbe572bd5e4f57ac4d9f9c1542d4f085dbeac346c",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 6,
+    "node_log_sha256": "02293888f2429fd258936b0286e1a5a1f92e3a8d60d778156661e49e9b91cf49",
+    "junit_sha256": "8a3a3437f4a506decb4c60dd03163d1b3ff6270b21e2ade0465c35bd65ef81c4",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/pusch/test_pusch_awgn.py::test_p03_gpu_awgn_statistics[P03-MID]",
+    "test_type": "GPU_STATISTICAL",
+    "scenario": "PUSCH",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "P03-MID"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "P03-MID",
+        "sha256": "6a0e3cd82d85bc6efb7dda0b20a2ad4a66e1dacbade700697995b0b8104888f0",
+        "normalized_sha256": "3e0c783f850d16dfab594ccea9c1e69c77ce90060df5b28be8e9f9d3d687780a",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "d2a439beb51f9edddb94585fbe572bd5e4f57ac4d9f9c1542d4f085dbeac346c",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 64,
+    "node_log_sha256": "f7fbd2c82c337d00c061787fea38c22ef40bbed99346faf1a1edfef7be6396fe",
+    "junit_sha256": "d08feae189fc6cdaadfa1785b7a9cc2462ce910dc18acdd7c2bf06b94f460e71",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/pusch/test_pusch_faults.py::test_p05_detects_repeated_output_change[P05-DMRS-FAULT-TB bits or CRC]",
+    "test_type": "CONTROLLED_FAULT",
+    "scenario": "PUSCH",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "P05-DMRS-FAULT"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "P05-DMRS-FAULT",
+        "sha256": "1b969fb5521d7a3ee094c33c207e27058967d3db33951bdb28c8c6a606ad13be",
+        "normalized_sha256": "7c277abcb1b2fd00a52bd505c0ba0f3b76c7cdadfb9b9290c42812d06b8b2bb8",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "28c2488df294e0bf280f1ecdc6c0e4192100017e9878425847b0dfb86cceaca7",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 16,
+    "node_log_sha256": "d082247299aea81c5f1eabcde523e2e2ed7dc0c1f99b6716bf34d9e391b117d2",
+    "junit_sha256": "ab93168f64c186312d1d7eeba92504adb0ec1ecdcb8f711a094549a21ef43662",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/pusch/test_pusch_faults.py::test_p05_detects_repeated_output_change[P05-NOISE-FAULT-active LLR]",
+    "test_type": "CONTROLLED_FAULT",
+    "scenario": "PUSCH",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "P05-NOISE-FAULT"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "P05-NOISE-FAULT",
+        "sha256": "33977d9d3af71e065468fbf61b2268934102f6f6299b7965922ddc0909c84445",
+        "normalized_sha256": "baecec1a3aef66289150545af1b8c8349bfd8d40273ad2962263315f2c976ab0",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "28c2488df294e0bf280f1ecdc6c0e4192100017e9878425847b0dfb86cceaca7",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 24,
+    "node_log_sha256": "26e78b4bb8c55aedd36fb89d6bf90bbe7b8b677896fc344e414ed0a2d02678aa",
+    "junit_sha256": "405b29ce3ec4b349776377e5c09ca5d91b7789eda532a05cdb3ea4bee6b0a662",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/pusch/test_pusch_parameters.py::test_p04_legal_parameter_variations[P04-MCS]",
+    "test_type": "GPU_END_TO_END",
+    "scenario": "PUSCH",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "P04-MCS"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "P04-MCS",
+        "sha256": "1d7aebd8605716b5680a8e286cb2715a303b6043d556cd6d8404afcec3392469",
+        "normalized_sha256": "892ad54f1def9ea4ff5531705f985156deea20dd0fed63bb635d77848c08a15c",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 3,
+    "node_log_sha256": "4c17d864ebd8877a88429c38c55cdbf70afc7cf92c0fac8f2cd07e6fecc76e7a",
+    "junit_sha256": "6b79c40c0855bf4ee22c44f138ca95d1d761d95a112ead451f3a514cf60816c6",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/pusch/test_pusch_parameters.py::test_p04_legal_parameter_variations[P04-PRB]",
+    "test_type": "GPU_END_TO_END",
+    "scenario": "PUSCH",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "P04-PRB"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "P04-PRB",
+        "sha256": "e9bcd0b4a47bf592b8434b4ce23c70a36e70d9f2f59691d1b4cebdcdd1b582fa",
+        "normalized_sha256": "b57f761a16f0d8de8a8681c9c1c4ac98706790e6ad4a67e8f84d32342257b3a7",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 3,
+    "node_log_sha256": "b7060c5d8c25290feba49e206e2a371efb70770dd7138d418bc6611cfd2bbd15",
+    "junit_sha256": "480bcf840cb6fac5426aaf169e35ddaa7c9d206b0339b3ef258dfc4b5af30528",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/pusch/test_pusch_parameters.py::test_p04_legal_parameter_variations[P04-DMRS]",
+    "test_type": "GPU_END_TO_END",
+    "scenario": "PUSCH",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "P04-DMRS"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "P04-DMRS",
+        "sha256": "2ac0ac78c9cfd599ed262ab1f556d94e604cc150fa1cb772037a8cc6c1e96c11",
+        "normalized_sha256": "f8361bd13c0e16892020d4aefa54831d8c6c2ae419c4e1e11a29d791548fdf84",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 3,
+    "node_log_sha256": "540a06ae2c6aaf9a73415c565a7ca6596f56aac823fc409edd8450d264ef7caf",
+    "junit_sha256": "85911872b110759a84cfe6ef9a430d61c1683c6833e294c9b9b278f78d4136bd",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": [
+      {
+        "case_id": "P04-DMRS",
+        "run_id": "completion-pusch-targeted-20261204-r1",
+        "input_sha256": "f8361bd13c0e16892020d4aefa54831d8c6c2ae419c4e1e11a29d791548fdf84",
+        "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+        "qualification": "PASS",
+        "scope": "NEW_RUN_DOES_NOT_RESTORE_ORIGINAL_NODE_RAW_EVIDENCE"
+      }
+    ]
+  },
+  {
+    "node_id": "tests/pusch/test_pusch_parameters.py::test_p04_legal_parameter_variations[P04-SISO]",
+    "test_type": "GPU_END_TO_END",
+    "scenario": "PUSCH",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "P04-SISO"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "P04-SISO",
+        "sha256": "9b6205c7d439778a65d428be8af9d52b2193b3cc7732a548964218c3c0e75fd6",
+        "normalized_sha256": "10148b0a30604dfc5b9c84a34b44e0a932011f32c0587c2f8082b2ff2a750dbe",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 3,
+    "node_log_sha256": "21a044a3535da1f321b80494cb21e828d339f6a5cf2b2ee7d943898f76d4b0d8",
+    "junit_sha256": "e650e27ccc4875ef8362003ac0f322b5e083fc0694f5310b3b5d3c2b1a520f4b",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": [
+      {
+        "case_id": "P04-SISO",
+        "run_id": "completion-pusch-targeted-20261204-r1",
+        "input_sha256": "10148b0a30604dfc5b9c84a34b44e0a932011f32c0587c2f8082b2ff2a750dbe",
+        "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+        "qualification": "PASS",
+        "scope": "NEW_RUN_DOES_NOT_RESTORE_ORIGINAL_NODE_RAW_EVIDENCE"
+      }
+    ]
+  },
+  {
+    "node_id": "tests/pusch/test_pusch_parameters.py::test_p04_invalid_input_rejected_before_receiver[P04-BAD-TBS]",
+    "test_type": "HOST_ONLY",
+    "scenario": "PUSCH",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "02ae290ef77cf33ac09b84820bac3b4871c7382325bf618e7edab9bc04d12175",
+    "junit_sha256": "376b220cdd06a3f9326e49dee2bab4e7eb2f1932197f6556f7f9a4b1d56f36b1",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/pusch/test_pusch_parameters.py::test_p04_invalid_input_rejected_before_receiver[P04-BAD-IQ]",
+    "test_type": "HOST_ONLY",
+    "scenario": "PUSCH",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "0a5633c14fd88d7c3a7a51ee864a4a07db31ac3d15b8d97e18c4436b2fc7260d",
+    "junit_sha256": "c8faa93ebd58ba3ce22ac8faba6fadb8e2722bdaf5d9c7ae826d57c7254eef80",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/pusch/test_pusch_parameters.py::test_p04_json_validate_execute_collect",
+    "test_type": "INTEGRATION",
+    "scenario": "PUSCH",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "P04-MCS"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "P04-MCS",
+        "sha256": "1d7aebd8605716b5680a8e286cb2715a303b6043d556cd6d8404afcec3392469",
+        "normalized_sha256": "892ad54f1def9ea4ff5531705f985156deea20dd0fed63bb635d77848c08a15c",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 3,
+    "node_log_sha256": "3677e3acc5d004e1aee1a02b980d32ef0ce24de31a4ccb8857157ad9fec7c319",
+    "junit_sha256": "dcaf5db502f21db7cb201640f8e1fbd1725e38211154e7188bc520c159eab177",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/pusch/test_pusch_parameters.py::test_invalid_external_cases_do_not_initialize_gpu[update0-CONFIGURATION_ERROR]",
+    "test_type": "HOST_ONLY",
+    "scenario": "PUSCH",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "d4ca3676995f34847d4d3400577b4132ef1474e8cca17ea0de2da6b3778d37ba",
+    "junit_sha256": "3bc7b253ae6d5c2b0cd7035f48582d1bec69effc62a60d356a8c381fdf5aaebe",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/pusch/test_pusch_parameters.py::test_invalid_external_cases_do_not_initialize_gpu[update1-CONFIGURATION_ERROR]",
+    "test_type": "HOST_ONLY",
+    "scenario": "PUSCH",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "de7fa1718607964a27c41794e74652478f77846c2b163ff9ba1785b5ccae6c88",
+    "junit_sha256": "6e760e373f4a199bd8dfa296ce30b369036b74ea283fffe64437d535fc2e2c43",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/pusch/test_pusch_parameters.py::test_invalid_external_cases_do_not_initialize_gpu[update2-CONFIGURATION_ERROR]",
+    "test_type": "HOST_ONLY",
+    "scenario": "PUSCH",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "d38e954d215f55480f473ee059e30ae1b0076b7af9e18d0ba44caae7c71bf4f8",
+    "junit_sha256": "9469b88d890020e4bc6b8f087f1938de6430aa002057aebd89c423e1c90e5486",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/pusch/test_pusch_parameters.py::test_invalid_external_cases_do_not_initialize_gpu[update3-UNSUPPORTED]",
+    "test_type": "HOST_ONLY",
+    "scenario": "PUSCH",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "f6d088a418107bb16495e8d67ae813f67df028a0429e02216d893cdc85efa8aa",
+    "junit_sha256": "4873d5966151210c28583982b4255f929a5b29977bcd000bb1f24224a5042592",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/pusch/test_pusch_parameters.py::test_requirement_map_matches_profiles",
+    "test_type": "HOST_ONLY",
+    "scenario": "PUSCH",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "NO",
+    "gpu_dispatch_observed": "NOT_APPLICABLE",
+    "case_ids": [],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "NOT_APPLICABLE",
+      "case_input_hash": "NOT_APPLICABLE",
+      "case_oracle_result": "NOT_APPLICABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "QUALIFIED_HOST_ASSERTION",
+    "test_source_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "b7416ab8a54abf5f9df7c1c7f872cd87437f7b5a4c1ef52eb3e1e0af9d9ac0e4",
+    "junit_sha256": "0699f57226bbea84375f22ec08392b1119d22fc1dbb621d8f2112b9b7c2dfaea",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  },
+  {
+    "node_id": "tests/pusch/test_pusch_smoke.py::test_p01_gpu_golden",
+    "test_type": "GPU_END_TO_END",
+    "scenario": "PUSCH",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "P01-GOLDEN"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "P01-GOLDEN",
+        "sha256": "65503d72055a912cbd91e58b9837fb39a1c5e549f5d280949b2963763889fc3c",
+        "normalized_sha256": "da65818d802ad0bcff1cd2f0a0ab2d78f6ee24c41c1cfcb6161605d1d9dd9db5",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "ead072ecf79715ce18ea706d2f9df6c58f77686f7ec031594d38a30bfe16392c",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 1,
+    "node_log_sha256": "1718c94dec7852730d1bb8e51fba2fcf61e9277c14908b0f4d6a9730def0c12f",
+    "junit_sha256": "716d3288aa946bf1069deab7282be54785ec3015499b959db64826cd5159bef6",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": [
+      {
+        "case_id": "P01-GOLDEN",
+        "run_id": "completion-pusch-targeted-20261204-r1",
+        "input_sha256": "da65818d802ad0bcff1cd2f0a0ab2d78f6ee24c41c1cfcb6161605d1d9dd9db5",
+        "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+        "qualification": "PASS",
+        "scope": "NEW_RUN_DOES_NOT_RESTORE_ORIGINAL_NODE_RAW_EVIDENCE"
+      }
+    ]
+  },
+  {
+    "node_id": "tests/pusch/test_receiver_consistency.py::test_p02_gpu_receivers_on_same_iq",
+    "test_type": "GPU_END_TO_END",
+    "scenario": "PUSCH",
+    "actual_execution": "PYTEST_PASSED",
+    "gpu_required": "YES",
+    "gpu_dispatch_observed": "NOT_RECORDED_PER_CASE",
+    "case_ids": [
+      "P02-CONSISTENCY"
+    ],
+    "case_identity_scope": "FROZEN_TEST_SOURCE_CONTRACT_NOT_A_SAVED_CASE_RESULT",
+    "input_hashes": [
+      {
+        "case_id": "P02-CONSISTENCY",
+        "sha256": "b6abff28b2c1485bdf2ff4279b02ff0ddf149866b397f06517c4a10a72f22bb1",
+        "normalized_sha256": "22156a765e0bdc1ffc8830bb3e57757ce7147dc97c81e017bdca4b633c87bb05",
+        "scope": "DECLARED_PROFILE_RECONSTRUCTED_FROM_FROZEN_CONFIGURATION_NOT_RUNTIME_IQ"
+      }
+    ],
+    "oracle_refs": [],
+    "result_refs": [],
+    "artifacts": {
+      "node_log": "PRESENT_VERIFIED",
+      "junit": "PRESENT_VERIFIED",
+      "case_raw_result": "MISSING_UNRECOVERABLE",
+      "case_input_hash": "MISSING_UNRECOVERABLE",
+      "case_oracle_result": "MISSING_UNRECOVERABLE"
+    },
+    "case_evidence_scope": "Original node container; no per-case artifacts preserved in its run directory",
+    "evidence_qualification": "NOT_ASSESSED_CASE_EVIDENCE",
+    "test_source_sha256": "9809d97415f3c5937072b2859e4e74b76af01223e013e02131ac8672c157e081",
+    "test_source_binding": "PRESENT_VERIFIED",
+    "frozen_plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+    "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+    "container_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+    "reserved_slots": 9,
+    "node_log_sha256": "2ca926f96a048bda2ee5c3e1d1c2e5cb01118491a2642abf32bf7f70fff3aade",
+    "junit_sha256": "24c41b288f83c1f4f3b26f51d154de08709de6157984a00f8ca2768519de8538",
+    "exit_journal": "PRESENT_VERIFIED",
+    "new_targeted_evidence": []
+  }
+]

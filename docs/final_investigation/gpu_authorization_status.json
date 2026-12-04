@@ -1,0 +1,16 @@
+{
+  "authorization_id": "final-regression-extra-650-20261203",
+  "additional_gpu_slots": 650,
+  "approved_by": "USER",
+  "prior_authorization_id": "pusch-full-coverage-authorized-200",
+  "prior_remaining_slots_at_start": 116,
+  "execution_run_id": "final-regression-20261203-r1",
+  "plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09",
+  "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+  "node_count": 66,
+  "estimated_slots": 679,
+  "status": "AUTHORIZED_REGRESSION_EXECUTED",
+  "gpu_execution_started": true,
+  "new_authorization_slots_used": 610,
+  "new_authorization_slots_remaining": 40
+}

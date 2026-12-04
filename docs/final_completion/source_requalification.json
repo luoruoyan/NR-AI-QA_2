@@ -1,0 +1,10 @@
+{
+  "status": "REQUALIFICATION_BLOCKED_FOR_FULL_REGRESSION",
+  "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+  "full_pytest_source_pre_post": "MATCH",
+  "full_pytest_case_evidence": "INCOMPLETE",
+  "targeted_pusch": "CORE_RUNTIME_QUALIFIED_3_CASES",
+  "formal_git_impact": "IMPACT_REVIEW_REQUIRED",
+  "worktree_changes_in_git_diff": false,
+  "policy_changed": false
+}

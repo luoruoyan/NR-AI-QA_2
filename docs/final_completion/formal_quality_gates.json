@@ -1,0 +1,25 @@
+{
+  "record_type": "FORMAL_WORKFLOW_ADMISSION_RESULT_NOT_COMPLETE_THREE_LAYER_GATE",
+  "workflow_run_id": "completion-impact-audit-20261204-r2",
+  "formal_admission_result": {
+    "actual_gpu_cases": 0,
+    "change_qualification": "BLOCKED",
+    "current": "BLOCKED",
+    "reason": "IMPACT_REVIEW_REQUIRED",
+    "status": "PLAN_BLOCKED"
+  },
+  "formal_current_run": "NOT_EXECUTED",
+  "formal_differential": "NOT_EXECUTED",
+  "formal_change_qualification": "NOT_EXECUTED",
+  "prior_engine_precheck": {
+    "current": "BLOCKED",
+    "differential": "INCOMPARABLE",
+    "change_qualification": "NOT_ASSESSED"
+  },
+  "missing": [
+    "Qualified case evidence for remaining GPU-related nodes",
+    "Approved impact mapping and admitted formal full-scope plan",
+    "Comparable product-change baseline"
+  ],
+  "product_change": "NOT_ASSESSED"
+}

@@ -1,0 +1,356 @@
+{
+  "run_id": "pusch-reversal-controls-20261203-r2",
+  "plan_sha256": "b9ed385e17d3ea65c0951b4f9636a05702d1db8d23c61f8e87a8bde9fe70fb31",
+  "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+  "historical_result_sha256": "212befe0ced3fa96f1c59406e7dcf82c7a65543675c63621773a4cb9a64fddb1",
+  "execution_source": "REAL_GPU",
+  "records": [
+    {
+      "index": 22,
+      "seed": 231022,
+      "iq_sha256": "1b3f1c84a4cf9b9c2b115550d092a4b19bfdf7107f6a397483c680464ff74c09",
+      "historical_iq_match": true,
+      "payload_sha256": "550fc0d4c7f58e4202592ba90910f21bb11a3e81540cae44237bf396f164f459",
+      "same_frame_three_receives": true,
+      "observations": {
+        "clean": {
+          "valid_output": true,
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "crc_shape": [
+            1
+          ],
+          "crc_dtype": "uint32",
+          "crc": [
+            31460
+          ],
+          "bit_errors": 3,
+          "first_bit_difference": {
+            "flat_index": 753,
+            "coordinate": [
+              753
+            ],
+            "expected": 1,
+            "observed": 0,
+            "count": 3
+          }
+        },
+        "biased": {
+          "valid_output": true,
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "crc_shape": [
+            1
+          ],
+          "crc_dtype": "uint32",
+          "crc": [
+            0
+          ],
+          "bit_errors": 0,
+          "first_bit_difference": null
+        },
+        "repeat": {
+          "valid_output": true,
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "crc_shape": [
+            1
+          ],
+          "crc_dtype": "uint32",
+          "crc": [
+            47606
+          ],
+          "bit_errors": 1,
+          "first_bit_difference": {
+            "flat_index": 2283,
+            "coordinate": [
+              2283
+            ],
+            "expected": 1,
+            "observed": 0,
+            "count": 1
+          }
+        }
+      },
+      "llr_difference": {
+        "comparable": true,
+        "fraction_changed": 0.9998816287878788,
+        "max_abs_difference": 11.028480529785156,
+        "first_difference": {
+          "flat_index": 0,
+          "clean": 4.59375,
+          "injected": 0.0011548995971679688
+        }
+      },
+      "clean_repeat_difference": {
+        "comparable": true,
+        "fraction_changed": 0.0,
+        "max_abs_difference": 0.001953125,
+        "first_difference": null
+      },
+      "clean_mean_abs_llr": 2.2449913024902344,
+      "biased_mean_abs_llr": 0.0005640590679831803,
+      "llr_sign_flip_count": 0,
+      "clean_repeat_sign_flip_count": 0,
+      "noise_delta_db": [
+        36.0
+      ]
+    },
+    {
+      "index": 24,
+      "seed": 231024,
+      "iq_sha256": "83663da1b1e22ee4fae0f41b20c6e81719395f8d3c7c63d8d182f5bc1115a346",
+      "historical_iq_match": true,
+      "payload_sha256": "c288ac17eee091150a9330f52b16f5e3cff74abb65f9a972248e1186e62a2304",
+      "same_frame_three_receives": true,
+      "observations": {
+        "clean": {
+          "valid_output": true,
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "crc_shape": [
+            1
+          ],
+          "crc_dtype": "uint32",
+          "crc": [
+            27285
+          ],
+          "bit_errors": 2,
+          "first_bit_difference": {
+            "flat_index": 1224,
+            "coordinate": [
+              1224
+            ],
+            "expected": 1,
+            "observed": 0,
+            "count": 2
+          }
+        },
+        "biased": {
+          "valid_output": true,
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "crc_shape": [
+            1
+          ],
+          "crc_dtype": "uint32",
+          "crc": [
+            0
+          ],
+          "bit_errors": 0,
+          "first_bit_difference": null
+        },
+        "repeat": {
+          "valid_output": true,
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "crc_shape": [
+            1
+          ],
+          "crc_dtype": "uint32",
+          "crc": [
+            27285
+          ],
+          "bit_errors": 2,
+          "first_bit_difference": {
+            "flat_index": 1224,
+            "coordinate": [
+              1224
+            ],
+            "expected": 1,
+            "observed": 0,
+            "count": 2
+          }
+        }
+      },
+      "llr_difference": {
+        "comparable": true,
+        "fraction_changed": 0.9997632575757576,
+        "max_abs_difference": 10.778543472290039,
+        "first_difference": {
+          "flat_index": 0,
+          "clean": 1.98046875,
+          "injected": 0.0004973411560058594
+        }
+      },
+      "clean_repeat_difference": {
+        "comparable": true,
+        "fraction_changed": 0.0,
+        "max_abs_difference": 0.000244140625,
+        "first_difference": null
+      },
+      "clean_mean_abs_llr": 2.334902286529541,
+      "biased_mean_abs_llr": 0.0005866102292202413,
+      "llr_sign_flip_count": 0,
+      "clean_repeat_sign_flip_count": 0,
+      "noise_delta_db": [
+        36.0
+      ]
+    },
+    {
+      "index": 42,
+      "seed": 231042,
+      "iq_sha256": "9b922a21f07a079b6786368f0452e85ac679f43da56484a8146f2c84344047b6",
+      "historical_iq_match": true,
+      "payload_sha256": "b78c17f722f27d62f0af9067a8213ecb0aed3f9bd51f9ab548be580099d97857",
+      "same_frame_three_receives": true,
+      "observations": {
+        "clean": {
+          "valid_output": true,
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "crc_shape": [
+            1
+          ],
+          "crc_dtype": "uint32",
+          "crc": [
+            21371
+          ],
+          "bit_errors": 2,
+          "first_bit_difference": {
+            "flat_index": 642,
+            "coordinate": [
+              642
+            ],
+            "expected": 0,
+            "observed": 1,
+            "count": 2
+          }
+        },
+        "biased": {
+          "valid_output": true,
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "crc_shape": [
+            1
+          ],
+          "crc_dtype": "uint32",
+          "crc": [
+            0
+          ],
+          "bit_errors": 0,
+          "first_bit_difference": null
+        },
+        "repeat": {
+          "valid_output": true,
+          "payload_shapes": [
+            [
+              317
+            ]
+          ],
+          "payload_dtypes": [
+            "uint8"
+          ],
+          "crc_shape": [
+            1
+          ],
+          "crc_dtype": "uint32",
+          "crc": [
+            21371
+          ],
+          "bit_errors": 2,
+          "first_bit_difference": {
+            "flat_index": 642,
+            "coordinate": [
+              642
+            ],
+            "expected": 0,
+            "observed": 1,
+            "count": 2
+          }
+        }
+      },
+      "llr_difference": {
+        "comparable": true,
+        "fraction_changed": 0.9997632575757576,
+        "max_abs_difference": 11.55959701538086,
+        "first_difference": {
+          "flat_index": 0,
+          "clean": -0.8916015625,
+          "injected": -0.00022411346435546875
+        }
+      },
+      "clean_repeat_difference": {
+        "comparable": true,
+        "fraction_changed": 0.0,
+        "max_abs_difference": 0.001953125,
+        "first_difference": null
+      },
+      "clean_mean_abs_llr": 2.3519110679626465,
+      "biased_mean_abs_llr": 0.0005909290048293769,
+      "llr_sign_flip_count": 0,
+      "clean_repeat_sign_flip_count": 0,
+      "noise_delta_db": [
+        36.0
+      ]
+    }
+  ],
+  "arrays_sha256": "55e78b081d52b635109f2c925b09d5ffdd45f363f6f216d5de5c63bbc78f7fa8",
+  "worker_result_sha256": "b5336993c5d316525eaefe8eb627c7438d4f65e48be70f86f26bf8bb9cf84ae6",
+  "execution_sha256": "dfc0a040aa87a3d2ccec4a720259e16e2eae9ef9e66b916bfcc62c1cce59f966",
+  "rechecked": [
+    "SOURCE_PRE_POST",
+    "PLAN",
+    "IQ_HASH",
+    "PAYLOAD_BITWISE",
+    "LLR_DIFFERENCE",
+    "LLR_SIGN_COUNTS",
+    "RUNTIME_LOG"
+  ],
+  "qualification": "SCOPED_ARRAY_AND_OBSERVATION_RECHECKED",
+  "core_runtime_qualification": "NOT_ASSESSED",
+  "limitations": [
+    "Historical payload hash unavailable; identical historical TB identity is not independently proven.",
+    "CRC values are recorded SDK outputs; raw CRC arrays are not separately saved.",
+    "Three selected pairs cannot establish population performance or isolate execution-order effects."
+  ],
+  "gpu_slots_reserved": 9
+}

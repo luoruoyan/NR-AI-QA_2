@@ -1,0 +1,128 @@
+[
+  {
+    "investigation_id": "BG-R067:73bf8903aa124923aa0ed13cb96ff898:accepted-0",
+    "proposal_id": "73bf8903aa124923aa0ed13cb96ff898",
+    "revision": 1,
+    "scenario": "LDPC",
+    "status": "PROPOSAL_ACCEPTED",
+    "reason": "",
+    "next_action": "Check registered follow-up availability and budget"
+  },
+  {
+    "investigation_id": "BG-R067:component-controls-alternative",
+    "proposal_id": "bg-component-alternative",
+    "revision": 1,
+    "scenario": "LDPC",
+    "status": "PROPOSAL_ACCEPTED",
+    "reason": "",
+    "next_action": "Freeze approved component-only plan"
+  },
+  {
+    "investigation_id": "BG-R067:prior-accepted",
+    "proposal_id": "prior-bg",
+    "revision": 1,
+    "scenario": "LDPC",
+    "status": "PROPOSAL_ACCEPTED",
+    "reason": "",
+    "next_action": "Check current diagnostic capability"
+  },
+  {
+    "investigation_id": "NOISE-VARIANCE:2e5a6bbf3d0e41ef8de3e6f2f3cdd900:accepted-0",
+    "proposal_id": "2e5a6bbf3d0e41ef8de3e6f2f3cdd900",
+    "revision": 1,
+    "scenario": "PUSCH",
+    "status": "PROPOSAL_ACCEPTED",
+    "reason": "",
+    "next_action": "Check catalog availability, budget and frozen plan before execution"
+  },
+  {
+    "investigation_id": "NOISE-VARIANCE:5905b7296b2b4f4bb89065444fabe513:accepted-0",
+    "proposal_id": "5905b7296b2b4f4bb89065444fabe513",
+    "revision": 1,
+    "scenario": "PUSCH",
+    "status": "PROPOSAL_ACCEPTED",
+    "reason": "",
+    "next_action": "Check catalog availability, budget and frozen plan before execution"
+  },
+  {
+    "investigation_id": "NOISE-VARIANCE:5905b7296b2b4f4bb89065444fabe513:accepted-0",
+    "proposal_id": "5905b7296b2b4f4bb89065444fabe513",
+    "revision": 2,
+    "scenario": "PUSCH",
+    "status": "PROPOSAL_REJECTED_DISCRIMINATION",
+    "reason": "NO_COMPETING_OUTCOME_OR_ORDER_CONTROL",
+    "next_action": "Design clean-first versus biased-first and fresh-process controls with distinct expected outcomes"
+  },
+  {
+    "investigation_id": "NOISE-VARIANCE:a355a6c928af4ccc881345252fa00043:accepted-0",
+    "proposal_id": "a355a6c928af4ccc881345252fa00043",
+    "revision": 1,
+    "scenario": "PUSCH",
+    "status": "PROPOSAL_ACCEPTED",
+    "reason": "",
+    "next_action": "Check catalog availability, budget and frozen plan before execution"
+  },
+  {
+    "investigation_id": "NOISE-VARIANCE:bb2009ed15f44fa58eb50c260208cf35:accepted-0",
+    "proposal_id": "bb2009ed15f44fa58eb50c260208cf35",
+    "revision": 1,
+    "scenario": "PUSCH",
+    "status": "PROPOSAL_ACCEPTED",
+    "reason": "",
+    "next_action": "Check catalog availability, budget and frozen plan before execution"
+  },
+  {
+    "investigation_id": "NOISE-VARIANCE:prior-discriminator",
+    "proposal_id": "prior-discriminator",
+    "revision": 1,
+    "scenario": "PUSCH",
+    "status": "PROPOSAL_REJECTED_DISCRIMINATION",
+    "reason": "NO_OBSERVABLE_DISCRIMINATOR",
+    "next_action": "Redesign with explicit clean LLR discriminator and revalidate"
+  },
+  {
+    "investigation_id": "NOISE-VARIANCE:prior-discriminator",
+    "proposal_id": "prior-discriminator",
+    "revision": 2,
+    "scenario": "PUSCH",
+    "status": "PROPOSAL_ACCEPTED",
+    "reason": "",
+    "next_action": "Check diagnostic availability and freeze plan before any GPU execution"
+  },
+  {
+    "investigation_id": "NOISE-VARIANCE:prior-schema",
+    "proposal_id": "prior-schema",
+    "revision": 1,
+    "scenario": "PUSCH",
+    "status": "PROPOSAL_REJECTED_FORMAT",
+    "reason": "VALIDATION_ERROR",
+    "next_action": "Obtain a new response with valid schema; do not truncate missing content"
+  },
+  {
+    "investigation_id": "NOISE-VARIANCE:prior-unrecorded",
+    "proposal_id": "prior-unrecorded",
+    "revision": 1,
+    "scenario": "PUSCH",
+    "status": "PROPOSAL_REJECTED_FORMAT",
+    "reason": "RESPONSE_NOT_SAVED",
+    "next_action": "Recover original response if available or record as unavailable; no inferred success"
+  },
+  {
+    "investigation_id": "NOISE-VARIANCE:prior-unrecorded",
+    "proposal_id": "prior-unrecorded",
+    "revision": 2,
+    "scenario": "PUSCH",
+    "status": "OPEN",
+    "reason": "CORRECTS_INITIAL_MISCLASSIFICATION_RESPONSE_NOT_SAVED",
+    "next_action": "Locate original response or retain as unavailable; outcome is unknown"
+  },
+  {
+    "investigation_id": "NOISE-VARIANCE:registered-noise-fault-alternative",
+    "proposal_id": "live-noise-alternative",
+    "revision": 1,
+    "scenario": "PUSCH",
+    "status": "PROPOSAL_ACCEPTED",
+    "reason": "",
+    "next_action": "Validate registered alternative and freeze plan"
+  }
+]

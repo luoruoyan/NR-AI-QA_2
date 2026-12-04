@@ -1,0 +1,299 @@
+{
+  "run_id": "noise-live-redesign-20261203-r1",
+  "case_id": "PUSCH-NOISE-LIVE-REDESIGN-R1",
+  "actual_gpu_execution": true,
+  "status": "EXPECTED_DETECTION",
+  "plan_sha256": "856da9a71c203d760de8ba91a3577b8a1aada112e20ec00cb1c1198dfa8ee927",
+  "input_sha256": "603efb87d1c74c6aba1bf3a9e10ae2ad5b3e98200261c84f21121266733e791d",
+  "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+  "oracle": {
+    "case_id": "PUSCH-NOISE-LIVE-REDESIGN-R1",
+    "status": "PASS",
+    "original_status": "EXPECTED_DETECTION",
+    "input_sha256": "603efb87d1c74c6aba1bf3a9e10ae2ad5b3e98200261c84f21121266733e791d",
+    "registered_injection": true,
+    "oracle_qualified": true,
+    "evidence_qualified": true,
+    "observed_oracles": [
+      "PAIRED_LLR_DIFFERENCE"
+    ],
+    "failed_checks": [],
+    "qualified": true,
+    "performance_qualified": null
+  },
+  "core_runtime_qualification": "NOT_ASSESSED",
+  "evidence_sha256": "379780b944e6412b682e538d8c6ed22cf93442e87e62e96262a3691cbfb53eb1",
+  "private_array_sha256": "64a21293f6aabe17b4b2c402d5a412552a9555e565d18d438436e90647757acc",
+  "samples": 8,
+  "clean_passes": 8,
+  "detections": 8,
+  "frames": [
+    {
+      "index": 0,
+      "iq_sha256": "91320e191c22d7e04395b110299f53fc92ea28422c28fac84750a498e6037150",
+      "clean_pass": true,
+      "detected": true,
+      "clean_bit_errors": 0,
+      "injected_bit_errors": 0,
+      "clean_crc": [
+        0
+      ],
+      "injected_crc": [
+        0
+      ],
+      "llr_difference": {
+        "comparable": true,
+        "fraction_changed": 1.0,
+        "max_abs_difference": 506.122802734375,
+        "first_difference": {
+          "flat_index": 0,
+          "clean": 446.0,
+          "injected": 0.1121826171875
+        }
+      },
+      "clean_repeat_llr_difference": {
+        "comparable": true,
+        "fraction_changed": 0.0,
+        "max_abs_difference": 0.0,
+        "first_difference": null
+      },
+      "measured_noise_delta_db": [
+        36.0
+      ]
+    },
+    {
+      "index": 1,
+      "iq_sha256": "baa4ce17ebf742638066ee586581248d37142d1a25c3f0040e0ff5ee3a8058c3",
+      "clean_pass": true,
+      "detected": true,
+      "clean_bit_errors": 0,
+      "injected_bit_errors": 0,
+      "clean_crc": [
+        0
+      ],
+      "injected_crc": [
+        0
+      ],
+      "llr_difference": {
+        "comparable": true,
+        "fraction_changed": 1.0,
+        "max_abs_difference": 554.36083984375,
+        "first_difference": {
+          "flat_index": 0,
+          "clean": -430.0,
+          "injected": -0.1080322265625
+        }
+      },
+      "clean_repeat_llr_difference": {
+        "comparable": true,
+        "fraction_changed": 0.0,
+        "max_abs_difference": 0.0,
+        "first_difference": null
+      },
+      "measured_noise_delta_db": [
+        36.0
+      ]
+    },
+    {
+      "index": 2,
+      "iq_sha256": "e506b09eb611c9341d59b3cd29b950ceab14c90d648a5c24f1e1ae0c50980417",
+      "clean_pass": true,
+      "detected": true,
+      "clean_bit_errors": 0,
+      "injected_bit_errors": 0,
+      "clean_crc": [
+        0
+      ],
+      "injected_crc": [
+        0
+      ],
+      "llr_difference": {
+        "comparable": true,
+        "fraction_changed": 1.0,
+        "max_abs_difference": 576.8551025390625,
+        "first_difference": {
+          "flat_index": 0,
+          "clean": 444.25,
+          "injected": 0.11151123046875
+        }
+      },
+      "clean_repeat_llr_difference": {
+        "comparable": true,
+        "fraction_changed": 0.0,
+        "max_abs_difference": 0.0,
+        "first_difference": null
+      },
+      "measured_noise_delta_db": [
+        36.0
+      ]
+    },
+    {
+      "index": 3,
+      "iq_sha256": "9d42d8bb8a3fee595072674d4c0e549398e03c5757aaf8a1e2b0f84517a69439",
+      "clean_pass": true,
+      "detected": true,
+      "clean_bit_errors": 0,
+      "injected_bit_errors": 0,
+      "clean_crc": [
+        0
+      ],
+      "injected_crc": [
+        0
+      ],
+      "llr_difference": {
+        "comparable": true,
+        "fraction_changed": 1.0,
+        "max_abs_difference": 561.3590087890625,
+        "first_difference": {
+          "flat_index": 0,
+          "clean": -407.75,
+          "injected": -0.1025390625
+        }
+      },
+      "clean_repeat_llr_difference": {
+        "comparable": true,
+        "fraction_changed": 0.0,
+        "max_abs_difference": 0.0,
+        "first_difference": null
+      },
+      "measured_noise_delta_db": [
+        36.000003814697266
+      ]
+    },
+    {
+      "index": 4,
+      "iq_sha256": "b9fe602302ece19db0e150e1a132a754d29f9e313f9a173f76970d0d90901114",
+      "clean_pass": true,
+      "detected": true,
+      "clean_bit_errors": 0,
+      "injected_bit_errors": 0,
+      "clean_crc": [
+        0
+      ],
+      "injected_crc": [
+        0
+      ],
+      "llr_difference": {
+        "comparable": true,
+        "fraction_changed": 1.0,
+        "max_abs_difference": 539.364501953125,
+        "first_difference": {
+          "flat_index": 0,
+          "clean": -348.0,
+          "injected": -0.08740234375
+        }
+      },
+      "clean_repeat_llr_difference": {
+        "comparable": true,
+        "fraction_changed": 0.0,
+        "max_abs_difference": 0.0,
+        "first_difference": null
+      },
+      "measured_noise_delta_db": [
+        36.0
+      ]
+    },
+    {
+      "index": 5,
+      "iq_sha256": "1ded4e1a18be9e4ab49d95dda56357caa9ff5ec34043787b6119769200a1d0de",
+      "clean_pass": true,
+      "detected": true,
+      "clean_bit_errors": 0,
+      "injected_bit_errors": 0,
+      "clean_crc": [
+        0
+      ],
+      "injected_crc": [
+        0
+      ],
+      "llr_difference": {
+        "comparable": true,
+        "fraction_changed": 1.0,
+        "max_abs_difference": 533.3660888671875,
+        "first_difference": {
+          "flat_index": 0,
+          "clean": -374.25,
+          "injected": -0.09405517578125
+        }
+      },
+      "clean_repeat_llr_difference": {
+        "comparable": true,
+        "fraction_changed": 0.0,
+        "max_abs_difference": 0.0,
+        "first_difference": null
+      },
+      "measured_noise_delta_db": [
+        36.0
+      ]
+    },
+    {
+      "index": 6,
+      "iq_sha256": "7b834a61c7861452748cc51f1de8f3a89db7f58f93ba0b76fe02d6e38a9ed0b4",
+      "clean_pass": true,
+      "detected": true,
+      "clean_bit_errors": 0,
+      "injected_bit_errors": 0,
+      "clean_crc": [
+        0
+      ],
+      "injected_crc": [
+        0
+      ],
+      "llr_difference": {
+        "comparable": true,
+        "fraction_changed": 1.0,
+        "max_abs_difference": 520.3692626953125,
+        "first_difference": {
+          "flat_index": 0,
+          "clean": -410.75,
+          "injected": -0.10308837890625
+        }
+      },
+      "clean_repeat_llr_difference": {
+        "comparable": true,
+        "fraction_changed": 0.0,
+        "max_abs_difference": 0.0,
+        "first_difference": null
+      },
+      "measured_noise_delta_db": [
+        36.0
+      ]
+    },
+    {
+      "index": 7,
+      "iq_sha256": "0b37c9262693b52e5dd2407a1c158cc232c232eefb67a2e3a8078cd4c73da46d",
+      "clean_pass": true,
+      "detected": true,
+      "clean_bit_errors": 0,
+      "injected_bit_errors": 0,
+      "clean_crc": [
+        0
+      ],
+      "injected_crc": [
+        0
+      ],
+      "llr_difference": {
+        "comparable": true,
+        "fraction_changed": 1.0,
+        "max_abs_difference": 541.86376953125,
+        "first_difference": {
+          "flat_index": 0,
+          "clean": 441.25,
+          "injected": 0.11090087890625
+        }
+      },
+      "clean_repeat_llr_difference": {
+        "comparable": true,
+        "fraction_changed": 0.0,
+        "max_abs_difference": 0.0,
+        "first_difference": null
+      },
+      "measured_noise_delta_db": [
+        36.0
+      ]
+    }
+  ],
+  "scope": "PUSCH registered noise_fault alternative, same-frame controls, SNR 20 dB; not the original low-SNR three samples",
+  "ai_response_sha256": "6722f685cf0a7d12c5ae838cefe451af9eb23f0628301d0f9d3c11e358c4498a",
+  "new_gpu_slots_reserved": 24
+}

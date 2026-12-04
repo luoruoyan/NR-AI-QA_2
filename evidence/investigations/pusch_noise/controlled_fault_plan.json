@@ -1,0 +1,45 @@
+{
+  "run_id": "noise-live-redesign-20261203-r1",
+  "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+  "input_sha256": "603efb87d1c74c6aba1bf3a9e10ae2ad5b3e98200261c84f21121266733e791d",
+  "case": {
+    "kind": "pusch",
+    "case_id": "PUSCH-NOISE-LIVE-REDESIGN-R1",
+    "requirement_ids": [
+      "NR-PUSCH-MCS-TBS",
+      "NR-PUSCH-MAPPING",
+      "SDK-PUSCH-IO",
+      "MODEL-PUSCH-FAULTS"
+    ],
+    "test_type": "noise_fault",
+    "mcs": 4,
+    "tb_size": 2536,
+    "num_prbs": 32,
+    "num_rx_ant": 2,
+    "num_symbols": 12,
+    "dmrs_config": {
+      "scrambling_id": 41,
+      "mapping_type": "A",
+      "config_type": 1,
+      "symbol": 2,
+      "additional_positions": 0,
+      "cdm_groups_without_data": 2
+    },
+    "channel_type": "awgn",
+    "snr_db": 20.0,
+    "seed": 230100,
+    "num_transport_blocks": 8,
+    "risk_tags": [
+      "coverage_v2_1"
+    ]
+  },
+  "gpu_slots": 24,
+  "expected_oracle": "PAIRED_LLR_DIFFERENCE",
+  "scope": "registered PUSCH noise_fault alternative; not a replay of historical original inputs",
+  "ai_response_sha256": "6722f685cf0a7d12c5ae838cefe451af9eb23f0628301d0f9d3c11e358c4498a",
+  "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+  "platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+  "driver_sha256": "b35889f3815879d4609c6c38f7dd8e3a562b086c037f7bf261d2f4ff807c2ec4",
+  "container_runner_sha256": "8efb1d9d1c58b48d581af967dbce1b8b41ffe090d8a5cc4cb4fef1acab8067f4",
+  "plan_sha256": "856da9a71c203d760de8ba91a3577b8a1aada112e20ec00cb1c1198dfa8ee927"
+}

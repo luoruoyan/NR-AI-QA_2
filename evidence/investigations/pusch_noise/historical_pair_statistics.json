@@ -1,0 +1,31 @@
+{
+  "source_run_id": "v23-20261127",
+  "qualification": "HISTORICAL_GPU_VERIFIED",
+  "statistics": {
+    "alpha_predeclared": 0.05,
+    "biased_bler": 0.171875,
+    "biased_errors": 11,
+    "biased_minus_clean": -0.046875,
+    "bootstrap_ci_degenerate": false,
+    "bootstrap_replicates": 5000,
+    "bootstrap_seed": 240999,
+    "clean_bler": 0.21875,
+    "clean_errors": 14,
+    "discordant_biased_only": 0,
+    "discordant_clean_only": 3,
+    "interpretation": "INCONCLUSIVE_NO_EQUIVALENCE_CLAIM",
+    "mcnemar_exact_two_sided_p": 0.25,
+    "paired_bootstrap_95_ci": [
+      -0.109375,
+      0.0
+    ],
+    "samples": 64
+  },
+  "pair_counts": {
+    "PASS_PASS": 50,
+    "PASS_FAIL": 0,
+    "FAIL_PASS": 3,
+    "FAIL_FAIL": 11
+  },
+  "limitation": "The qualified historical record establishes the recorded pairing checks; full IQ and payload replay and independent state isolation remain unverified."
+}

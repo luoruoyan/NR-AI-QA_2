@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from uuid import uuid4
 
 import yaml
 from nr_ai_qa.ai.llm_client import LlmClient, LlmError
@@ -62,7 +63,9 @@ def plan(run_id, mode, replay=None):
     cfg=yaml.safe_load((ROOT/'configs/ai_config.yaml').read_text())['llm'] | {'max_retries':0,'max_completion_tokens':1800}
     try:
         client=LlmClient(mode,cfg,PROMPT,replay=Path(replay) if replay else None)
-        result=ask(client,context,exps)
+        from nr_ai_qa.investigation.followup import FollowupStore
+        result=ask(client,context,exps,followup_store=FollowupStore(root/'followup.sqlite'),
+                   investigation_id='NOISE-VARIANCE',proposal_id=f'{mode}-{uuid4().hex}')
     except LlmError as exc:
         result={'mode':mode,'accepted':[],'rejected':[{'reason':type(exc).__name__}], 'response':None,'calls':[]}
     if mode=='live': write_json(root/f'ai_live_attempt_{len(prior)+1:02d}.json',result)

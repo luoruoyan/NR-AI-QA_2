@@ -163,3 +163,14 @@ def test_pusch_pair_and_threeway_predicates_preserve_the_declared_values():
     triple=predicate_combination_rows(obligations, 'THREE_WAY', ('mcs','num_prbs','dmrs_id'))
     assert any(x['obligation_id']=='PAIR-mcs-0__num_prbs-1' and x['mcs']=='0' and x['num_prbs']=='1' and x['evidence_ids'] for x in pair)
     assert triple and all(x['evidence_ids'] for x in triple)
+
+
+def test_reversal_results_preserve_historical_and_current_observations():
+    data=load_registry()['final_investigation']
+    rows={x['index']:x for x in data['noise_reversals']}
+    assert set(rows)=={22,24,42}
+    assert all(x['historical_iq_match'] and x['reproduced_biased_errors']==0 for x in rows.values())
+    assert rows[22]['clean_bit_errors']==4
+    assert rows[22]['reproduced_clean_errors']==3
+    assert rows[22]['clean_repeat_errors']==1
+    assert data['reversal_reproduction']['core_runtime_qualification']=='NOT_ASSESSED'

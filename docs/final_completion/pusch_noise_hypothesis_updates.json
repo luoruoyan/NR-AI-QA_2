@@ -1,0 +1,13 @@
+{
+  "scope": "3 selected samples; not population sample",
+  "order_effect": {
+    "status": "NOT_OBSERVED_IN_THIS_CONTROL",
+    "reason": "All three preserved clean-fail/biased-pass under reversed and isolated-process controls; repeated test does not exclude all state effects"
+  },
+  "llr_scale_effect": {
+    "status": "SUPPORTED_IN_SELECTED_22_AND_42_ONLY",
+    "reason": "Scaled clean LLR replays recovered 22 and 42; 24 still had three errors; biased LLR recovered all three"
+  },
+  "root_cause": "INCONCLUSIVE",
+  "replay_run_id": "pusch-llr-replay-20261204-r2"
+}

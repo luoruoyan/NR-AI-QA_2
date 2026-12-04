@@ -1,0 +1,236 @@
+[
+  {
+    "id": 1,
+    "investigation_id": "NOISE-VARIANCE:2e5a6bbf3d0e41ef8de3e6f2f3cdd900:accepted-0",
+    "status": "PROPOSAL_ACCEPTED",
+    "reason": "",
+    "next_action": "Check catalog availability, budget and frozen plan before execution",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 14:36:53"
+  },
+  {
+    "id": 2,
+    "investigation_id": "NOISE-VARIANCE:prior-schema",
+    "status": "PROPOSAL_REJECTED_FORMAT",
+    "reason": "VALIDATION_ERROR",
+    "next_action": "Obtain a new response with valid schema; do not truncate missing content",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 14:37:17"
+  },
+  {
+    "id": 3,
+    "investigation_id": "NOISE-VARIANCE:prior-discriminator",
+    "status": "PROPOSAL_REJECTED_DISCRIMINATION",
+    "reason": "NO_OBSERVABLE_DISCRIMINATOR",
+    "next_action": "Redesign with explicit clean LLR discriminator and revalidate",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 14:37:17"
+  },
+  {
+    "id": 4,
+    "investigation_id": "NOISE-VARIANCE:prior-unrecorded",
+    "status": "PROPOSAL_REJECTED_FORMAT",
+    "reason": "RESPONSE_NOT_SAVED",
+    "next_action": "Recover original response if available or record as unavailable; no inferred success",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 14:37:17"
+  },
+  {
+    "id": 5,
+    "investigation_id": "BG-R067:prior-accepted",
+    "status": "PROPOSAL_ACCEPTED",
+    "reason": "",
+    "next_action": "Check current diagnostic capability",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 14:37:17"
+  },
+  {
+    "id": 6,
+    "investigation_id": "BG-R067:prior-accepted",
+    "status": "EXPERIMENT_BLOCKED",
+    "reason": "DIAGNOSTIC_UNAVAILABLE",
+    "next_action": "Review supported component APIs; historical decoder result is not a new run",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 14:37:17"
+  },
+  {
+    "id": 7,
+    "investigation_id": "NOISE-VARIANCE:2e5a6bbf3d0e41ef8de3e6f2f3cdd900:accepted-0",
+    "status": "EXPERIMENT_BLOCKED",
+    "reason": "DIAGNOSTIC_UNAVAILABLE",
+    "next_action": "Review a supported registered execution path and reserve GPU budget before a new test",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 14:37:17"
+  },
+  {
+    "id": 8,
+    "investigation_id": "NOISE-VARIANCE:prior-unrecorded",
+    "status": "OPEN",
+    "reason": "CORRECTS_INITIAL_MISCLASSIFICATION_RESPONSE_NOT_SAVED",
+    "next_action": "Locate original response or retain as unavailable; outcome is unknown",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 14:37:39"
+  },
+  {
+    "id": 9,
+    "investigation_id": "NOISE-VARIANCE:a355a6c928af4ccc881345252fa00043:accepted-0",
+    "status": "PROPOSAL_ACCEPTED",
+    "reason": "",
+    "next_action": "Check catalog availability, budget and frozen plan before execution",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 14:46:36"
+  },
+  {
+    "id": 10,
+    "investigation_id": "NOISE-VARIANCE:prior-discriminator",
+    "status": "PROPOSAL_ACCEPTED",
+    "reason": "",
+    "next_action": "Check diagnostic availability and freeze plan before any GPU execution",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 14:46:36"
+  },
+  {
+    "id": 11,
+    "investigation_id": "NOISE-VARIANCE:prior-discriminator",
+    "status": "EXPERIMENT_BLOCKED",
+    "reason": "DIAGNOSTIC_UNAVAILABLE",
+    "next_action": "Review a supported registered execution path; historical evidence is not a new run",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 14:46:36"
+  },
+  {
+    "id": 12,
+    "investigation_id": "NOISE-VARIANCE:a355a6c928af4ccc881345252fa00043:accepted-0",
+    "status": "EXPERIMENT_BLOCKED",
+    "reason": "DIAGNOSTIC_UNAVAILABLE",
+    "next_action": "Review a supported registered execution path; historical results are not a new test",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 14:46:51"
+  },
+  {
+    "id": 13,
+    "investigation_id": "NOISE-VARIANCE:registered-noise-fault-alternative",
+    "status": "PROPOSAL_ACCEPTED",
+    "reason": "",
+    "next_action": "Validate registered alternative and freeze plan",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 15:09:47"
+  },
+  {
+    "id": 14,
+    "investigation_id": "NOISE-VARIANCE:registered-noise-fault-alternative",
+    "status": "EXPERIMENT_READY",
+    "reason": "",
+    "next_action": "Reserve 24 slots and launch",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 15:09:47"
+  },
+  {
+    "id": 15,
+    "investigation_id": "NOISE-VARIANCE:registered-noise-fault-alternative",
+    "status": "EXPERIMENT_RUNNING",
+    "reason": "",
+    "next_action": "Collect actual result",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 15:09:47"
+  },
+  {
+    "id": 16,
+    "investigation_id": "NOISE-VARIANCE:registered-noise-fault-alternative",
+    "status": "EVIDENCE_REVIEW",
+    "reason": "",
+    "next_action": "真实 H20 替代实验已运行：8/8 检测，案例 Oracle 和原始数组检查通过；核心来源资格仍待审",
+    "evidence_json": "[\"reports/final_investigation/noise-live-redesign-20261203-r1/runner/evidence/PUSCH-NOISE-LIVE-REDESIGN-R1.json\"]",
+    "created_at": "2026-12-03 15:09:47"
+  },
+  {
+    "id": 17,
+    "investigation_id": "NOISE-VARIANCE:bb2009ed15f44fa58eb50c260208cf35:accepted-0",
+    "status": "PROPOSAL_ACCEPTED",
+    "reason": "",
+    "next_action": "Check catalog availability, budget and frozen plan before execution",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 15:14:19"
+  },
+  {
+    "id": 18,
+    "investigation_id": "NOISE-VARIANCE:bb2009ed15f44fa58eb50c260208cf35:accepted-0",
+    "status": "EXPERIMENT_BLOCKED",
+    "reason": "DIAGNOSTIC_UNAVAILABLE_AND_INSUFFICIENT_BUDGET",
+    "next_action": "Design and validate a supported 64-pair plan and request budget; absence of significance cannot prove no effect",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 15:14:43"
+  },
+  {
+    "id": 19,
+    "investigation_id": "NOISE-VARIANCE:5905b7296b2b4f4bb89065444fabe513:accepted-0",
+    "status": "PROPOSAL_ACCEPTED",
+    "reason": "",
+    "next_action": "Check catalog availability, budget and frozen plan before execution",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 15:24:35"
+  },
+  {
+    "id": 20,
+    "investigation_id": "NOISE-VARIANCE:5905b7296b2b4f4bb89065444fabe513:accepted-0",
+    "status": "PROPOSAL_REJECTED_DISCRIMINATION",
+    "reason": "NO_COMPETING_OUTCOME_OR_ORDER_CONTROL",
+    "next_action": "Design clean-first versus biased-first and fresh-process controls with distinct expected outcomes",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 15:25:02"
+  },
+  {
+    "id": 21,
+    "investigation_id": "BG-R067:73bf8903aa124923aa0ed13cb96ff898:accepted-0",
+    "status": "PROPOSAL_ACCEPTED",
+    "reason": "",
+    "next_action": "Check registered follow-up availability and budget",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 15:34:11"
+  },
+  {
+    "id": 22,
+    "investigation_id": "BG-R067:73bf8903aa124923aa0ed13cb96ff898:accepted-0",
+    "status": "EXPERIMENT_BLOCKED",
+    "reason": "CURRENT_PARITY_ORACLE_NOT_EXECUTED",
+    "next_action": "Review a licensed independent parity check and freeze a new plan; current geometry scan does not satisfy PARITY_ROW_ZERO",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 15:34:48"
+  },
+  {
+    "id": 23,
+    "investigation_id": "BG-R067:component-controls-alternative",
+    "status": "PROPOSAL_ACCEPTED",
+    "reason": "",
+    "next_action": "Freeze approved component-only plan",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 15:34:48"
+  },
+  {
+    "id": 24,
+    "investigation_id": "BG-R067:component-controls-alternative",
+    "status": "EXPERIMENT_READY",
+    "reason": "",
+    "next_action": "Reserve component budget",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 15:34:48"
+  },
+  {
+    "id": 25,
+    "investigation_id": "BG-R067:component-controls-alternative",
+    "status": "EXPERIMENT_RUNNING",
+    "reason": "",
+    "next_action": "Collect actual component results",
+    "evidence_json": "[]",
+    "created_at": "2026-12-03 15:34:48"
+  },
+  {
+    "id": 26,
+    "investigation_id": "BG-R067:component-controls-alternative",
+    "status": "EVIDENCE_REVIEW",
+    "reason": "",
+    "next_action": "真实 H20 几何扫描 9 点、Decoder 对照已执行并复核数组；完整 parity 与 Core Runtime 资格仍待审",
+    "evidence_json": "[\"reports/final_investigation/bg-component-controls-20261203-r1/worker_result.json\"]",
+    "created_at": "2026-12-03 15:34:48"
+  }
+]

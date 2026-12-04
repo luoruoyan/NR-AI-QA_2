@@ -1,0 +1,89 @@
+{
+  "status": "LIVE_FEEDBACK_VALIDATED",
+  "mode": "LIVE",
+  "model": "qwen3.8-flash",
+  "attempts": [
+    {
+      "call_id": "cdfc7d71104c4f328ff571b82ef7826d",
+      "status": "VALIDATED_FEEDBACK_ONLY",
+      "reason": "",
+      "calls": [
+        {
+          "purpose": "triage",
+          "suite": "pusch",
+          "mode": "live",
+          "model_id": "qwen3.8-flash",
+          "prompt_version": "nrqa-feedback-only-v1",
+          "context_sha256": "4b75eab422aac355f7612300469efb56053e087c73415abe3537416761d2134b",
+          "request_id": "baae2816-5978-94ec-ade1-578439ea790d",
+          "tokens": {
+            "input": 955,
+            "output": 186,
+            "total": 1141
+          },
+          "response_json": "PARSED",
+          "structure_validation": "ACCEPTED",
+          "request_sha256": "7e5162fdb56d15e78a45ba24961a58b6d607c54a2f53c09596c209d2e5a0a1fd",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "RESPONSE"
+            }
+          ],
+          "response_sha256": "1fcd43826a8c673ca5b488631fa69798e7e0024f6690f2068f61aeef09798f89",
+          "duration_seconds": 9.088063
+        }
+      ],
+      "raw_response": "PRIVATE"
+    }
+  ],
+  "accepted_feedback": {
+    "assessments": [
+      {
+        "hypothesis_id": "H-NOISE-ORDER-EFFECT",
+        "evidence_ids": [
+          "E-ORDER",
+          "E-PROCESS"
+        ],
+        "claim_ids": [
+          "REVERSED_PERSISTS",
+          "ISOLATED_PERSISTS"
+        ],
+        "interpretation": "INCONCLUSIVE"
+      },
+      {
+        "hypothesis_id": "H-NOISE-LLR-SCALING",
+        "evidence_ids": [
+          "E-LLR-REPLAY"
+        ],
+        "claim_ids": [
+          "SCALED_RECOVERS_22_42",
+          "SCALED_FAILS_24"
+        ],
+        "interpretation": "POSSIBLE_IN_SCOPE"
+      }
+    ],
+    "additional_gpu_request": "NONE"
+  },
+  "deterministic_updates": {
+    "scope": "THREE_SELECTED_SAMPLES_NOT_POPULATION",
+    "scaled_clean_recovers": [
+      22,
+      42
+    ],
+    "scaled_clean_not_recovered": [
+      24
+    ],
+    "root_cause": "INCONCLUSIVE",
+    "population_conclusion": "NOT_ASSESSED",
+    "decision_authority": "DETERMINISTIC_EVIDENCE_ONLY"
+  },
+  "evidence_sha256": {
+    "E-ORDER": "6de28888725c9bdf0e3a5ac7975e4a4ca375a09abd48927308b12d7122db9a3d",
+    "E-PROCESS": "51ce31400d55396b64ce70d991e329ad3f9b3762f484a4245751c73b39cfb595",
+    "E-LLR-REPLAY": "59c9e9c902d21e87bf11d763d1a5dd5e7cf5856a97164b7beb65b70be2cfbb72"
+  },
+  "gpu_scheduled": false,
+  "remaining_authorized_calls": 6,
+  "scope": "Feedback on existing evidence; no automatic GPU execution, product verdict or population claim."
+}

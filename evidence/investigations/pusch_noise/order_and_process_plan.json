@@ -1,0 +1,188 @@
+{
+  "run_id": "pusch-order-process-20261204-r1",
+  "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+  "samples": [
+    {
+      "index": 22,
+      "seed": 231022,
+      "case": {
+        "kind": "pusch",
+        "case_id": "REVERSAL-22",
+        "requirement_ids": [
+          "NR-PUSCH-MCS-TBS",
+          "NR-PUSCH-MAPPING",
+          "SDK-PUSCH-IO"
+        ],
+        "test_type": "golden",
+        "mcs": 4,
+        "tb_size": 2536,
+        "num_prbs": 32,
+        "num_rx_ant": 2,
+        "num_symbols": 12,
+        "dmrs_config": {
+          "scrambling_id": 41,
+          "mapping_type": "A",
+          "config_type": 1,
+          "symbol": 2,
+          "additional_positions": 0,
+          "cdm_groups_without_data": 2
+        },
+        "channel_type": "awgn",
+        "snr_db": -3.5,
+        "seed": 231022,
+        "num_transport_blocks": 1,
+        "risk_tags": [
+          "coverage_v2_1"
+        ]
+      },
+      "iq_sha256": "1b3f1c84a4cf9b9c2b115550d092a4b19bfdf7107f6a397483c680464ff74c09",
+      "payload_sha256": "550fc0d4c7f58e4202592ba90910f21bb11a3e81540cae44237bf396f164f459"
+    },
+    {
+      "index": 24,
+      "seed": 231024,
+      "case": {
+        "kind": "pusch",
+        "case_id": "REVERSAL-24",
+        "requirement_ids": [
+          "NR-PUSCH-MCS-TBS",
+          "NR-PUSCH-MAPPING",
+          "SDK-PUSCH-IO"
+        ],
+        "test_type": "golden",
+        "mcs": 4,
+        "tb_size": 2536,
+        "num_prbs": 32,
+        "num_rx_ant": 2,
+        "num_symbols": 12,
+        "dmrs_config": {
+          "scrambling_id": 41,
+          "mapping_type": "A",
+          "config_type": 1,
+          "symbol": 2,
+          "additional_positions": 0,
+          "cdm_groups_without_data": 2
+        },
+        "channel_type": "awgn",
+        "snr_db": -3.5,
+        "seed": 231024,
+        "num_transport_blocks": 1,
+        "risk_tags": [
+          "coverage_v2_1"
+        ]
+      },
+      "iq_sha256": "83663da1b1e22ee4fae0f41b20c6e81719395f8d3c7c63d8d182f5bc1115a346",
+      "payload_sha256": "c288ac17eee091150a9330f52b16f5e3cff74abb65f9a972248e1186e62a2304"
+    },
+    {
+      "index": 42,
+      "seed": 231042,
+      "case": {
+        "kind": "pusch",
+        "case_id": "REVERSAL-42",
+        "requirement_ids": [
+          "NR-PUSCH-MCS-TBS",
+          "NR-PUSCH-MAPPING",
+          "SDK-PUSCH-IO"
+        ],
+        "test_type": "golden",
+        "mcs": 4,
+        "tb_size": 2536,
+        "num_prbs": 32,
+        "num_rx_ant": 2,
+        "num_symbols": 12,
+        "dmrs_config": {
+          "scrambling_id": 41,
+          "mapping_type": "A",
+          "config_type": 1,
+          "symbol": 2,
+          "additional_positions": 0,
+          "cdm_groups_without_data": 2
+        },
+        "channel_type": "awgn",
+        "snr_db": -3.5,
+        "seed": 231042,
+        "num_transport_blocks": 1,
+        "risk_tags": [
+          "coverage_v2_1"
+        ]
+      },
+      "iq_sha256": "9b922a21f07a079b6786368f0452e85ac679f43da56484a8146f2c84344047b6",
+      "payload_sha256": "b78c17f722f27d62f0af9067a8213ecb0aed3f9bd51f9ab548be580099d97857"
+    }
+  ],
+  "jobs": [
+    {
+      "job_id": "22-reverse",
+      "index": 22,
+      "mode": "reverse",
+      "slots": 3,
+      "new_process": true
+    },
+    {
+      "job_id": "22-clean_only",
+      "index": 22,
+      "mode": "clean_only",
+      "slots": 1,
+      "new_process": true
+    },
+    {
+      "job_id": "22-biased_only",
+      "index": 22,
+      "mode": "biased_only",
+      "slots": 1,
+      "new_process": true
+    },
+    {
+      "job_id": "24-reverse",
+      "index": 24,
+      "mode": "reverse",
+      "slots": 3,
+      "new_process": true
+    },
+    {
+      "job_id": "24-clean_only",
+      "index": 24,
+      "mode": "clean_only",
+      "slots": 1,
+      "new_process": true
+    },
+    {
+      "job_id": "24-biased_only",
+      "index": 24,
+      "mode": "biased_only",
+      "slots": 1,
+      "new_process": true
+    },
+    {
+      "job_id": "42-reverse",
+      "index": 42,
+      "mode": "reverse",
+      "slots": 3,
+      "new_process": true
+    },
+    {
+      "job_id": "42-clean_only",
+      "index": 42,
+      "mode": "clean_only",
+      "slots": 1,
+      "new_process": true
+    },
+    {
+      "job_id": "42-biased_only",
+      "index": 42,
+      "mode": "biased_only",
+      "slots": 1,
+      "new_process": true
+    }
+  ],
+  "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+  "platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+  "prior_plan_sha256": "b9ed385e17d3ea65c0951b4f9636a05702d1db8d23c61f8e87a8bde9fe70fb31",
+  "prior_array_sha256": "55e78b081d52b635109f2c925b09d5ffdd45f363f6f216d5de5c63bbc78f7fa8",
+  "worker_sha256": "21d17cd3b6a27b2790d4f6d1cbcaf288dfd2033006af8d066146f36c129dee53",
+  "driver_sha256": "7b6b77261cbc32c9a9026068b28d64d040ecb43357b2ee343af335e33339a984",
+  "container_runner_sha256": "8efb1d9d1c58b48d581af967dbce1b8b41ffe090d8a5cc4cb4fef1acab8067f4",
+  "scope": "Selected IQ- and current-payload-bound samples; order/process diagnostics, not population inference",
+  "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0"
+}

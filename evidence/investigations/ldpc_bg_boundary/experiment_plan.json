@@ -1,0 +1,80 @@
+{
+  "run_id": "bg-component-controls-20261203-r1",
+  "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+  "boundary_points": [
+    {
+      "A": 3823,
+      "R": 0.6699,
+      "seed": 382467,
+      "input_scope": "SYNTHETIC_COMPONENT_ONLY"
+    },
+    {
+      "A": 3823,
+      "R": 0.67,
+      "seed": 382468,
+      "input_scope": "SYNTHETIC_COMPONENT_ONLY"
+    },
+    {
+      "A": 3823,
+      "R": 0.6701,
+      "seed": 382469,
+      "input_scope": "SYNTHETIC_COMPONENT_ONLY"
+    },
+    {
+      "A": 3824,
+      "R": 0.6699,
+      "seed": 382470,
+      "input_scope": "SYNTHETIC_COMPONENT_ONLY"
+    },
+    {
+      "A": 3824,
+      "R": 0.67,
+      "seed": 382471,
+      "input_scope": "SYNTHETIC_COMPONENT_ONLY"
+    },
+    {
+      "A": 3824,
+      "R": 0.6701,
+      "seed": 382472,
+      "input_scope": "SYNTHETIC_COMPONENT_ONLY"
+    },
+    {
+      "A": 3825,
+      "R": 0.6699,
+      "seed": 382473,
+      "input_scope": "SYNTHETIC_COMPONENT_ONLY"
+    },
+    {
+      "A": 3825,
+      "R": 0.67,
+      "seed": 382474,
+      "input_scope": "SYNTHETIC_COMPONENT_ONLY"
+    },
+    {
+      "A": 3825,
+      "R": 0.6701,
+      "seed": 382475,
+      "input_scope": "SYNTHETIC_COMPONENT_ONLY"
+    }
+  ],
+  "decoder_control": {
+    "A": 3824,
+    "R": 0.67,
+    "seed": 382468
+  },
+  "gpu_slots": 14,
+  "historical_boundary_result_sha256": "ccd5985a0d4519b18c53684b177567d43e6853f1a7728f4e7556d2b7c56df953",
+  "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+  "platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+  "worker_sha256": "3fc186558f9fb6997ab1d95b0ed6b96ce2131c762f8643f9834c41fcb98b5e11",
+  "driver_sha256": "b34a204104c2ff0c4fbe4e047c65c77960a0df32421621d6913634e1a719af4e",
+  "container_runner_sha256": "8efb1d9d1c58b48d581af967dbce1b8b41ffe090d8a5cc4cb4fef1acab8067f4",
+  "oracle": [
+    "INDEPENDENT_GEOMETRY",
+    "INDEPENDENT_TB_CRC_SEGMENTATION",
+    "PAYLOAD_BITWISE",
+    "SDK_CRC_OBSERVATION"
+  ],
+  "scope": "Direct component-only APIs; full parity and scheduled receiver impact not verified",
+  "plan_sha256": "a65fa3450a15feb123e1a3f986315aa58f3be5616a404e4d80d54e5826803164"
+}

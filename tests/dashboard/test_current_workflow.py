@@ -101,7 +101,7 @@ def test_current_gate_is_not_inherited_from_historical_run():
     app.sidebar.selectbox[0].set_value('LDPC').run()
     app.sidebar.radio[0].set_value('回归与质量门禁').run()
     gates=load_registry()['regression'].get('current_gates')
-    if gates:
+    if gates and not load_registry().get('final_investigation'):
         assert any(gates['current'] in item.value for item in app.markdown)
     else:
         assert any('当前运行尚未生成正式质量门禁' in item.value for item in app.info)
@@ -114,3 +114,12 @@ def test_missing_current_coverage_is_not_drawn_as_zero_or_pass():
     with patch('nr_ai_qa.dashboard.app.st.info') as info:
         coverage_chart({'coverage': {}}, 'PUSCH')
         info.assert_called_once()
+
+
+def test_investigation_dashboard_distinguishes_historical_evidence_from_new_gpu():
+    app=AppTest.from_file('src/nr_ai_qa/dashboard/app.py',default_timeout=15).run()
+    app.sidebar.radio[0].set_value('AI 辅助').run()
+    assert any('调查跟进' in item.value for item in app.subheader)
+    app.sidebar.radio[0].set_value('异常调查').run()
+    assert any('历史' in item.value and '9' in item.value for item in app.caption)
+    assert not app.exception

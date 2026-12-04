@@ -1,0 +1,147 @@
+{
+  "OPEN_INVESTIGATIONS": [
+    {
+      "investigation_id": "NOISE-VARIANCE:prior-schema",
+      "status": "PROPOSAL_REJECTED_FORMAT",
+      "blocking_reason": "VALIDATION_ERROR",
+      "next_action": "Obtain a new response with valid schema; do not truncate missing content",
+      "evidence": []
+    },
+    {
+      "investigation_id": "BG-R067:prior-accepted",
+      "status": "EXPERIMENT_BLOCKED",
+      "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
+      "next_action": "Review supported component APIs; historical decoder result is not a new run",
+      "evidence": []
+    },
+    {
+      "investigation_id": "NOISE-VARIANCE:2e5a6bbf3d0e41ef8de3e6f2f3cdd900:accepted-0",
+      "status": "EXPERIMENT_BLOCKED",
+      "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
+      "next_action": "Review a supported registered execution path and reserve GPU budget before a new test",
+      "evidence": []
+    },
+    {
+      "investigation_id": "NOISE-VARIANCE:prior-unrecorded",
+      "status": "OPEN",
+      "blocking_reason": "CORRECTS_INITIAL_MISCLASSIFICATION_RESPONSE_NOT_SAVED",
+      "next_action": "Locate original response or retain as unavailable; outcome is unknown",
+      "evidence": []
+    },
+    {
+      "investigation_id": "NOISE-VARIANCE:prior-discriminator",
+      "status": "EXPERIMENT_BLOCKED",
+      "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
+      "next_action": "Review a supported registered execution path; historical evidence is not a new run",
+      "evidence": []
+    },
+    {
+      "investigation_id": "NOISE-VARIANCE:a355a6c928af4ccc881345252fa00043:accepted-0",
+      "status": "EXPERIMENT_BLOCKED",
+      "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
+      "next_action": "Review a supported registered execution path; historical results are not a new test",
+      "evidence": []
+    },
+    {
+      "investigation_id": "NOISE-VARIANCE:registered-noise-fault-alternative",
+      "status": "EVIDENCE_REVIEW",
+      "blocking_reason": "",
+      "next_action": "真实 H20 替代实验已运行：8/8 检测，案例 Oracle 和原始数组检查通过；核心来源资格仍待审",
+      "evidence": [
+        "reports/final_investigation/noise-live-redesign-20261203-r1/runner/evidence/PUSCH-NOISE-LIVE-REDESIGN-R1.json"
+      ]
+    },
+    {
+      "investigation_id": "NOISE-VARIANCE:bb2009ed15f44fa58eb50c260208cf35:accepted-0",
+      "status": "EXPERIMENT_BLOCKED",
+      "blocking_reason": "DIAGNOSTIC_UNAVAILABLE_AND_INSUFFICIENT_BUDGET",
+      "next_action": "Design and validate a supported 64-pair plan and request budget; absence of significance cannot prove no effect",
+      "evidence": []
+    },
+    {
+      "investigation_id": "NOISE-VARIANCE:5905b7296b2b4f4bb89065444fabe513:accepted-0",
+      "status": "PROPOSAL_REJECTED_DISCRIMINATION",
+      "blocking_reason": "NO_COMPETING_OUTCOME_OR_ORDER_CONTROL",
+      "next_action": "Design clean-first versus biased-first and fresh-process controls with distinct expected outcomes",
+      "evidence": []
+    },
+    {
+      "investigation_id": "BG-R067:73bf8903aa124923aa0ed13cb96ff898:accepted-0",
+      "status": "EXPERIMENT_BLOCKED",
+      "blocking_reason": "CURRENT_PARITY_ORACLE_NOT_EXECUTED",
+      "next_action": "Review a licensed independent parity check and freeze a new plan; current geometry scan does not satisfy PARITY_ROW_ZERO",
+      "evidence": []
+    },
+    {
+      "investigation_id": "BG-R067:component-controls-alternative",
+      "status": "EVIDENCE_REVIEW",
+      "blocking_reason": "",
+      "next_action": "真实 H20 几何扫描 9 点、Decoder 对照已执行并复核数组；完整 parity 与 Core Runtime 资格仍待审",
+      "evidence": [
+        "reports/final_investigation/bg-component-controls-20261203-r1/worker_result.json"
+      ]
+    }
+  ],
+  "BLOCKED_INVESTIGATIONS": [
+    {
+      "investigation_id": "BG-R067:prior-accepted",
+      "status": "EXPERIMENT_BLOCKED",
+      "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
+      "next_action": "Review supported component APIs; historical decoder result is not a new run",
+      "evidence": []
+    },
+    {
+      "investigation_id": "NOISE-VARIANCE:2e5a6bbf3d0e41ef8de3e6f2f3cdd900:accepted-0",
+      "status": "EXPERIMENT_BLOCKED",
+      "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
+      "next_action": "Review a supported registered execution path and reserve GPU budget before a new test",
+      "evidence": []
+    },
+    {
+      "investigation_id": "NOISE-VARIANCE:prior-discriminator",
+      "status": "EXPERIMENT_BLOCKED",
+      "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
+      "next_action": "Review a supported registered execution path; historical evidence is not a new run",
+      "evidence": []
+    },
+    {
+      "investigation_id": "NOISE-VARIANCE:a355a6c928af4ccc881345252fa00043:accepted-0",
+      "status": "EXPERIMENT_BLOCKED",
+      "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
+      "next_action": "Review a supported registered execution path; historical results are not a new test",
+      "evidence": []
+    },
+    {
+      "investigation_id": "NOISE-VARIANCE:bb2009ed15f44fa58eb50c260208cf35:accepted-0",
+      "status": "EXPERIMENT_BLOCKED",
+      "blocking_reason": "DIAGNOSTIC_UNAVAILABLE_AND_INSUFFICIENT_BUDGET",
+      "next_action": "Design and validate a supported 64-pair plan and request budget; absence of significance cannot prove no effect",
+      "evidence": []
+    },
+    {
+      "investigation_id": "BG-R067:73bf8903aa124923aa0ed13cb96ff898:accepted-0",
+      "status": "EXPERIMENT_BLOCKED",
+      "blocking_reason": "CURRENT_PARITY_ORACLE_NOT_EXECUTED",
+      "next_action": "Review a licensed independent parity check and freeze a new plan; current geometry scan does not satisfy PARITY_ROW_ZERO",
+      "evidence": []
+    }
+  ],
+  "UNPROCESSED_REJECTIONS": [
+    {
+      "investigation_id": "NOISE-VARIANCE:prior-schema",
+      "status": "PROPOSAL_REJECTED_FORMAT",
+      "blocking_reason": "VALIDATION_ERROR",
+      "next_action": "Obtain a new response with valid schema; do not truncate missing content",
+      "evidence": []
+    },
+    {
+      "investigation_id": "NOISE-VARIANCE:5905b7296b2b4f4bb89065444fabe513:accepted-0",
+      "status": "PROPOSAL_REJECTED_DISCRIMINATION",
+      "blocking_reason": "NO_COMPETING_OUTCOME_OR_ORDER_CONTROL",
+      "next_action": "Design clean-first versus biased-first and fresh-process controls with distinct expected outcomes",
+      "evidence": []
+    }
+  ],
+  "READY_EXPERIMENTS": [],
+  "COMPLETED_DIAGNOSTICS": []
+}

@@ -1,0 +1,45 @@
+{
+  "run_id": "completion-pusch-targeted-20261204-r1",
+  "plan_sha256": "d178047b80eea0bfdfebfa63a05cef8a5de61d3547dc9a0f6641259c2bee664d",
+  "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+  "core_runtime_status": "CORE_RUNTIME_QUALIFIED",
+  "cases": [
+    {
+      "case_id": "P01-GOLDEN",
+      "result": "PASS",
+      "qualification": "PASS",
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "input_sha256": "da65818d802ad0bcff1cd2f0a0ab2d78f6ee24c41c1cfcb6161605d1d9dd9db5",
+      "evidence_sha256": "b78a278393a0574069813f6bc610816eae5482f5d17155755b2266cd9e93265e",
+      "array_sha256": "51bfd5e5a34c63a39496a1187d32f12b45b60bb2002b7364a7092fa189227b25",
+      "public_arrays": "NOT_PUBLISHED",
+      "run_id": "completion-pusch-targeted-20261204-r1"
+    },
+    {
+      "case_id": "P04-DMRS",
+      "result": "PASS",
+      "qualification": "PASS",
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "input_sha256": "f8361bd13c0e16892020d4aefa54831d8c6c2ae419c4e1e11a29d791548fdf84",
+      "evidence_sha256": "60a4970a2490b2a0a8c63656c00dd732c53c630d9678ed458aadd41384200b41",
+      "array_sha256": "fb00479b25ecc8ab2715ee428ccf8ef18fe302365b13de9108515bccbef64600",
+      "public_arrays": "NOT_PUBLISHED",
+      "run_id": "completion-pusch-targeted-20261204-r1"
+    },
+    {
+      "case_id": "P04-SISO",
+      "result": "PASS",
+      "qualification": "PASS",
+      "oracle_qualified": true,
+      "evidence_qualified": true,
+      "input_sha256": "10148b0a30604dfc5b9c84a34b44e0a932011f32c0587c2f8082b2ff2a750dbe",
+      "evidence_sha256": "543e6379b947eacb5f30231c3f4506bd756d4438da4342f67db28f70bf1ebe99",
+      "array_sha256": "daa9e8d024400e29d1bba8ab144dbc520c1e6eaadd8355b69b39abeffd9bf645",
+      "public_arrays": "NOT_PUBLISHED",
+      "run_id": "completion-pusch-targeted-20261204-r1"
+    }
+  ],
+  "scope": "New targeted execution; original 66-node raw evidence remains unavailable"
+}

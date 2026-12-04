@@ -1,0 +1,222 @@
+{
+  "run_id": "bg-component-controls-20261203-r1",
+  "plan_sha256": "a65fa3450a15feb123e1a3f986315aa58f3be5616a404e4d80d54e5826803164",
+  "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+  "execution_source": "REAL_GPU",
+  "boundary_records": [
+    {
+      "A": 3823,
+      "R": 0.6699,
+      "seed": 382467,
+      "input_scope": "SYNTHETIC_COMPONENT_ONLY",
+      "independent_bg": 2,
+      "independent_K": 3840,
+      "independent_Zc": 384,
+      "independent_N": 19200,
+      "native_N": 19200,
+      "python_bg": 1,
+      "python_K": 3872,
+      "encoded_shape": [
+        19200,
+        1
+      ],
+      "geometry_check": true,
+      "binary_check": true,
+      "parity_matrix_check": "NOT_ASSESSED"
+    },
+    {
+      "A": 3823,
+      "R": 0.67,
+      "seed": 382468,
+      "input_scope": "SYNTHETIC_COMPONENT_ONLY",
+      "independent_bg": 2,
+      "independent_K": 3840,
+      "independent_Zc": 384,
+      "independent_N": 19200,
+      "native_N": 19200,
+      "python_bg": 1,
+      "python_K": 3872,
+      "encoded_shape": [
+        19200,
+        1
+      ],
+      "geometry_check": true,
+      "binary_check": true,
+      "parity_matrix_check": "NOT_ASSESSED"
+    },
+    {
+      "A": 3823,
+      "R": 0.6701,
+      "seed": 382469,
+      "input_scope": "SYNTHETIC_COMPONENT_ONLY",
+      "independent_bg": 1,
+      "independent_K": 3872,
+      "independent_Zc": 176,
+      "independent_N": 11616,
+      "native_N": 11616,
+      "python_bg": 1,
+      "python_K": 3872,
+      "encoded_shape": [
+        11616,
+        1
+      ],
+      "geometry_check": true,
+      "binary_check": true,
+      "parity_matrix_check": "NOT_ASSESSED"
+    },
+    {
+      "A": 3824,
+      "R": 0.6699,
+      "seed": 382470,
+      "input_scope": "SYNTHETIC_COMPONENT_ONLY",
+      "independent_bg": 2,
+      "independent_K": 3840,
+      "independent_Zc": 384,
+      "independent_N": 19200,
+      "native_N": 19200,
+      "python_bg": 1,
+      "python_K": 3872,
+      "encoded_shape": [
+        19200,
+        1
+      ],
+      "geometry_check": true,
+      "binary_check": true,
+      "parity_matrix_check": "NOT_ASSESSED"
+    },
+    {
+      "A": 3824,
+      "R": 0.67,
+      "seed": 382471,
+      "input_scope": "SYNTHETIC_COMPONENT_ONLY",
+      "independent_bg": 2,
+      "independent_K": 3840,
+      "independent_Zc": 384,
+      "independent_N": 19200,
+      "native_N": 19200,
+      "python_bg": 1,
+      "python_K": 3872,
+      "encoded_shape": [
+        19200,
+        1
+      ],
+      "geometry_check": true,
+      "binary_check": true,
+      "parity_matrix_check": "NOT_ASSESSED"
+    },
+    {
+      "A": 3824,
+      "R": 0.6701,
+      "seed": 382472,
+      "input_scope": "SYNTHETIC_COMPONENT_ONLY",
+      "independent_bg": 1,
+      "independent_K": 3872,
+      "independent_Zc": 176,
+      "independent_N": 11616,
+      "native_N": 11616,
+      "python_bg": 1,
+      "python_K": 3872,
+      "encoded_shape": [
+        11616,
+        1
+      ],
+      "geometry_check": true,
+      "binary_check": true,
+      "parity_matrix_check": "NOT_ASSESSED"
+    },
+    {
+      "A": 3825,
+      "R": 0.6699,
+      "seed": 382473,
+      "input_scope": "SYNTHETIC_COMPONENT_ONLY",
+      "independent_bg": 1,
+      "independent_K": 3872,
+      "independent_Zc": 176,
+      "independent_N": 11616,
+      "native_N": 11616,
+      "python_bg": 1,
+      "python_K": 3872,
+      "encoded_shape": [
+        11616,
+        1
+      ],
+      "geometry_check": true,
+      "binary_check": true,
+      "parity_matrix_check": "NOT_ASSESSED"
+    },
+    {
+      "A": 3825,
+      "R": 0.67,
+      "seed": 382474,
+      "input_scope": "SYNTHETIC_COMPONENT_ONLY",
+      "independent_bg": 1,
+      "independent_K": 3872,
+      "independent_Zc": 176,
+      "independent_N": 11616,
+      "native_N": 11616,
+      "python_bg": 1,
+      "python_K": 3872,
+      "encoded_shape": [
+        11616,
+        1
+      ],
+      "geometry_check": true,
+      "binary_check": true,
+      "parity_matrix_check": "NOT_ASSESSED"
+    },
+    {
+      "A": 3825,
+      "R": 0.6701,
+      "seed": 382475,
+      "input_scope": "SYNTHETIC_COMPONENT_ONLY",
+      "independent_bg": 1,
+      "independent_K": 3872,
+      "independent_Zc": 176,
+      "independent_N": 11616,
+      "native_N": 11616,
+      "python_bg": 1,
+      "python_K": 3872,
+      "encoded_shape": [
+        11616,
+        1
+      ],
+      "geometry_check": true,
+      "binary_check": true,
+      "parity_matrix_check": "NOT_ASSESSED"
+    }
+  ],
+  "decoder": {
+    "A": 3824,
+    "R": 0.67,
+    "seed": 382468,
+    "scope": "UNSCHEDULED_COMPONENT_ONLY",
+    "independent_bg": 2,
+    "independent_K": 3840,
+    "python_K": 3872,
+    "raw_shape": [
+      8448,
+      1
+    ],
+    "wrapper_shape": [
+      3872,
+      1
+    ],
+    "raw_wrapper_prefix_equal": true,
+    "independent_crc_source_match": true,
+    "payload_bit_errors": 0,
+    "tb_crc": 0,
+    "decoder_independent_success_contract": "NOT_ESTABLISHED",
+    "scheduled_path_impact": "NOT_ESTABLISHED"
+  },
+  "arrays_sha256": "feb291e414f29fe91010669238b0891db157c790f68ab2d9cb510f390b986d08",
+  "worker_result_sha256": "1c68ed06469eb9e6a86dc970018fd89a7cfc6fcad69e158c2403f1c1fe34a2e6",
+  "execution_sha256": "2b7826e3d747c6a88b6b1eac761c24b678991aa8e004272dad3ff6380bb22f46",
+  "qualification": "SCOPED_GEOMETRY_AND_DECODER_ARRAY_RECHECKED",
+  "core_runtime_qualification": "NOT_ASSESSED",
+  "gpu_slots_reserved": 14,
+  "limitations": [
+    "Native BG inferred from reported N and independent geometry, without a full parity-matrix check.",
+    "Single decoder input does not establish a universal success contract or scheduled receiver impact.",
+    "Python helper values are recorded SDK outputs; full Core Runtime qualification is separate."
+  ]
+}

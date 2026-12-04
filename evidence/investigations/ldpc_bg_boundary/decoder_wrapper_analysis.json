@@ -1,0 +1,31 @@
+{
+  "run_id": "bg-component-controls-20261203-r1",
+  "plan_sha256": "a65fa3450a15feb123e1a3f986315aa58f3be5616a404e4d80d54e5826803164",
+  "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+  "decoder": {
+    "A": 3824,
+    "R": 0.67,
+    "seed": 382468,
+    "scope": "UNSCHEDULED_COMPONENT_ONLY",
+    "independent_bg": 2,
+    "independent_K": 3840,
+    "python_K": 3872,
+    "raw_shape": [
+      8448,
+      1
+    ],
+    "wrapper_shape": [
+      3872,
+      1
+    ],
+    "raw_wrapper_prefix_equal": true,
+    "independent_crc_source_match": true,
+    "payload_bit_errors": 0,
+    "tb_crc": 0,
+    "decoder_independent_success_contract": "NOT_ESTABLISHED",
+    "scheduled_path_impact": "NOT_ESTABLISHED"
+  },
+  "scope": "SINGLE_POINT_UNSCHEDULED",
+  "full_parity": "NOT_VERIFIED",
+  "scheduled_path_impact": "NOT_ESTABLISHED"
+}

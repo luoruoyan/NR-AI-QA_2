@@ -1,0 +1,288 @@
+{
+  "run_id": "pusch-order-process-20261204-r1",
+  "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0",
+  "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+  "execution_source": "REAL_GPU",
+  "new_process_per_job": true,
+  "historical_payload_identity": "NOT_INDEPENDENTLY_VERIFIABLE",
+  "current_iq_and_payload": "HASH_VERIFIED_AGAINST_PREVIOUS_CURRENT_RUN",
+  "statistical_inference": "NOT_VALID_FOR_SELECTED_REVERSAL_SAMPLES",
+  "records": [
+    {
+      "job_id": "22-clean_only",
+      "index": 22,
+      "mode": "clean_only",
+      "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0",
+      "input_iq_sha256": "1b3f1c84a4cf9b9c2b115550d092a4b19bfdf7107f6a397483c680464ff74c09",
+      "current_payload_sha256": "550fc0d4c7f58e4202592ba90910f21bb11a3e81540cae44237bf396f164f459",
+      "observations": [
+        {
+          "label": "clean",
+          "bias_db": 0.0,
+          "measurement": {
+            "valid_output": true,
+            "payload_shapes": [
+              [
+                317
+              ]
+            ],
+            "payload_dtypes": [
+              "uint8"
+            ],
+            "crc_shape": [
+              1
+            ],
+            "crc_dtype": "uint32",
+            "crc": [
+              31460
+            ],
+            "bit_errors": 3,
+            "first_bit_difference": {
+              "flat_index": 753,
+              "coordinate": [
+                753
+              ],
+              "expected": 1,
+              "observed": 0,
+              "count": 3
+            }
+          },
+          "llr_sha256": "7d50ac43aa51b270e0ef13129200bf39a4dcbd70c1524951e7c06c1d67a1d95f",
+          "llr_mean_abs": 2.2449913024902344,
+          "applied_noise_db": [
+            3.883847713470459
+          ]
+        }
+      ],
+      "array_sha256": "897e0c2c8f2ac8b04271432bc0554a25c8c2c8d3f2ad4d1d453b624ae476089a",
+      "scope": "RAW_ARRAYS_AND_OBSERVATIONS_RECHECKED",
+      "core_runtime_qualification": "NOT_ASSESSED"
+    },
+    {
+      "job_id": "22-biased_only",
+      "index": 22,
+      "mode": "biased_only",
+      "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0",
+      "input_iq_sha256": "1b3f1c84a4cf9b9c2b115550d092a4b19bfdf7107f6a397483c680464ff74c09",
+      "current_payload_sha256": "550fc0d4c7f58e4202592ba90910f21bb11a3e81540cae44237bf396f164f459",
+      "observations": [
+        {
+          "label": "biased",
+          "bias_db": 36.0,
+          "measurement": {
+            "valid_output": true,
+            "payload_shapes": [
+              [
+                317
+              ]
+            ],
+            "payload_dtypes": [
+              "uint8"
+            ],
+            "crc_shape": [
+              1
+            ],
+            "crc_dtype": "uint32",
+            "crc": [
+              0
+            ],
+            "bit_errors": 0,
+            "first_bit_difference": null
+          },
+          "llr_sha256": "69a70e7d07b1e11ab569b9172d27c6775d05e49a2c15bf722da606f902967217",
+          "llr_mean_abs": 0.0005640590679831803,
+          "applied_noise_db": [
+            39.883846282958984
+          ]
+        }
+      ],
+      "array_sha256": "2c00f3cdb256b10274dc3ef1eb7f9f514ac1f0acb633096509a6b212b2c3cf53",
+      "scope": "RAW_ARRAYS_AND_OBSERVATIONS_RECHECKED",
+      "core_runtime_qualification": "NOT_ASSESSED"
+    },
+    {
+      "job_id": "24-clean_only",
+      "index": 24,
+      "mode": "clean_only",
+      "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0",
+      "input_iq_sha256": "83663da1b1e22ee4fae0f41b20c6e81719395f8d3c7c63d8d182f5bc1115a346",
+      "current_payload_sha256": "c288ac17eee091150a9330f52b16f5e3cff74abb65f9a972248e1186e62a2304",
+      "observations": [
+        {
+          "label": "clean",
+          "bias_db": 0.0,
+          "measurement": {
+            "valid_output": true,
+            "payload_shapes": [
+              [
+                317
+              ]
+            ],
+            "payload_dtypes": [
+              "uint8"
+            ],
+            "crc_shape": [
+              1
+            ],
+            "crc_dtype": "uint32",
+            "crc": [
+              27285
+            ],
+            "bit_errors": 2,
+            "first_bit_difference": {
+              "flat_index": 1224,
+              "coordinate": [
+                1224
+              ],
+              "expected": 1,
+              "observed": 0,
+              "count": 2
+            }
+          },
+          "llr_sha256": "ea547b964cca5c3a9f1cd3fd694b98755e4fa40e38602e8698fc530dda5a7689",
+          "llr_mean_abs": 2.334902286529541,
+          "applied_noise_db": [
+            3.612344741821289
+          ]
+        }
+      ],
+      "array_sha256": "a1cb6ba8067de57728aff0f9a39ede48528986782603adb63fcb51c0da92df86",
+      "scope": "RAW_ARRAYS_AND_OBSERVATIONS_RECHECKED",
+      "core_runtime_qualification": "NOT_ASSESSED"
+    },
+    {
+      "job_id": "24-biased_only",
+      "index": 24,
+      "mode": "biased_only",
+      "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0",
+      "input_iq_sha256": "83663da1b1e22ee4fae0f41b20c6e81719395f8d3c7c63d8d182f5bc1115a346",
+      "current_payload_sha256": "c288ac17eee091150a9330f52b16f5e3cff74abb65f9a972248e1186e62a2304",
+      "observations": [
+        {
+          "label": "biased",
+          "bias_db": 36.0,
+          "measurement": {
+            "valid_output": true,
+            "payload_shapes": [
+              [
+                317
+              ]
+            ],
+            "payload_dtypes": [
+              "uint8"
+            ],
+            "crc_shape": [
+              1
+            ],
+            "crc_dtype": "uint32",
+            "crc": [
+              0
+            ],
+            "bit_errors": 0,
+            "first_bit_difference": null
+          },
+          "llr_sha256": "eaf0412e96431ab38e625822982e68b479daf10f4a04959e745d0a7128b97ee3",
+          "llr_mean_abs": 0.0005866105784662068,
+          "applied_noise_db": [
+            39.612342834472656
+          ]
+        }
+      ],
+      "array_sha256": "7828b10cf323a495b8525233e315b0a400ad8f35d15f57f636d7c598bb697212",
+      "scope": "RAW_ARRAYS_AND_OBSERVATIONS_RECHECKED",
+      "core_runtime_qualification": "NOT_ASSESSED"
+    },
+    {
+      "job_id": "42-clean_only",
+      "index": 42,
+      "mode": "clean_only",
+      "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0",
+      "input_iq_sha256": "9b922a21f07a079b6786368f0452e85ac679f43da56484a8146f2c84344047b6",
+      "current_payload_sha256": "b78c17f722f27d62f0af9067a8213ecb0aed3f9bd51f9ab548be580099d97857",
+      "observations": [
+        {
+          "label": "clean",
+          "bias_db": 0.0,
+          "measurement": {
+            "valid_output": true,
+            "payload_shapes": [
+              [
+                317
+              ]
+            ],
+            "payload_dtypes": [
+              "uint8"
+            ],
+            "crc_shape": [
+              1
+            ],
+            "crc_dtype": "uint32",
+            "crc": [
+              21371
+            ],
+            "bit_errors": 2,
+            "first_bit_difference": {
+              "flat_index": 642,
+              "coordinate": [
+                642
+              ],
+              "expected": 0,
+              "observed": 1,
+              "count": 2
+            }
+          },
+          "llr_sha256": "a701d0e8540c1ece9301316f28423e78e0e61a02d06501a993077aed9009318d",
+          "llr_mean_abs": 2.3519108295440674,
+          "applied_noise_db": [
+            3.703080654144287
+          ]
+        }
+      ],
+      "array_sha256": "499edc26accea4388f42f0341afdab0ce43e089301ca6e4382ff7ec0a62d661f",
+      "scope": "RAW_ARRAYS_AND_OBSERVATIONS_RECHECKED",
+      "core_runtime_qualification": "NOT_ASSESSED"
+    },
+    {
+      "job_id": "42-biased_only",
+      "index": 42,
+      "mode": "biased_only",
+      "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0",
+      "input_iq_sha256": "9b922a21f07a079b6786368f0452e85ac679f43da56484a8146f2c84344047b6",
+      "current_payload_sha256": "b78c17f722f27d62f0af9067a8213ecb0aed3f9bd51f9ab548be580099d97857",
+      "observations": [
+        {
+          "label": "biased",
+          "bias_db": 36.0,
+          "measurement": {
+            "valid_output": true,
+            "payload_shapes": [
+              [
+                317
+              ]
+            ],
+            "payload_dtypes": [
+              "uint8"
+            ],
+            "crc_shape": [
+              1
+            ],
+            "crc_dtype": "uint32",
+            "crc": [
+              0
+            ],
+            "bit_errors": 0,
+            "first_bit_difference": null
+          },
+          "llr_sha256": "41f9c1b2b985f4f82594e40700f2eb1e416f0cf006e0f14ea032f9c6597bb1c6",
+          "llr_mean_abs": 0.0005909290048293769,
+          "applied_noise_db": [
+            39.70307922363281
+          ]
+        }
+      ],
+      "array_sha256": "be84b0ca6922d8cf39d4556342c0e0f6b323b96cf2cdc4d1523cfb26c2faeab8",
+      "scope": "RAW_ARRAYS_AND_OBSERVATIONS_RECHECKED",
+      "core_runtime_qualification": "NOT_ASSESSED"
+    }
+  ]
+}

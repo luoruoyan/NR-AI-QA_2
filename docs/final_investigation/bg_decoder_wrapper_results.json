@@ -1,0 +1,28 @@
+{
+  "source_run_id": "v23-20261127",
+  "qualification": "HISTORICAL_GPU_VERIFIED",
+  "new_gpu_execution": false,
+  "A": 3824,
+  "rate": 0.67,
+  "scope": "unscheduled direct pyAerial components, not a valid scheduled MCS PUSCH TB",
+  "native_geometry_K": 3840,
+  "python_crop_K": 3872,
+  "raw_decoded_shape": [
+    8448,
+    1
+  ],
+  "wrapper_decoded_shape": [
+    3872,
+    1
+  ],
+  "source_shape": [
+    3840,
+    1
+  ],
+  "raw_vs_wrapped_prefix_equal": true,
+  "decoded_vs_source_prefix_equal": true,
+  "tb_bit_errors": 0,
+  "tb_payload_equal": true,
+  "crc": 0,
+  "arrays_sha256": "3acba6feff4493d353bc098f80e1b44cf58773efdf551a901e0148f2e8cdf934"
+}
