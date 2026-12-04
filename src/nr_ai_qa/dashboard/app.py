@@ -1,10 +1,12 @@
 """Unified read-only PUSCH and LDPC evidence dashboard."""
 import altair as alt
+import json
 import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
 from copy import deepcopy
 from nr_ai_qa.dashboard.final_registry import load_registry, unique_cases, workflow_html
+from nr_ai_qa.dashboard.investigation_views import ai_followup_groups, bg_scan_rows, noise_events
 from nr_ai_qa.dashboard.scientific_models import scoped_cases, requirement_links, predicate_combination_rows, coverage_counts, gate_status
 
 PAGES = ['项目总览', '覆盖与测试规划', 'AI 辅助', '异常调查', '回归与质量门禁']
@@ -211,19 +213,43 @@ def coverage_page(data, scenario, run):
 def ai_page(data,scenario,run):
     st.header('AI 辅助测试')
     st.write('模型提出风险与候选，确定性校验器检查需求、案例和预算；GPU 与独立 Oracle 提供最终观测。')
-    followup=data.get('final_investigation',{}).get('followup',{})
-    if followup:
-        st.subheader('调查跟进')
-        st.caption('建议的校验、阻塞和实际执行分别记录；下列跟进不表示新增 GPU 测试。')
-        redesigned=data.get('final_investigation',{}).get('live_redesign',{})
-        for proposal in redesigned.get('accepted',[]):
-            st.write('Live 重设计：',proposal.get('experiment_id'),'·',proposal.get('expected_discriminator'))
-            st.caption('校验已接受；当前诊断模块不可用，未产生本轮 GPU 结果。')
-        for entry in followup.get('OPEN_INVESTIGATIONS',[]):
+    st.subheader('调查跟进 · Live 调用')
+    st.caption('按建议校验、阻塞和实际执行分开查看。一次校验通过不表示对应实验已经执行。')
+    groups = ai_followup_groups(data, scenario)
+    categories = st.tabs(['建议与校验', '阻塞与下一步', '实际执行与反馈'])
+    with categories[0]:
+        if not groups['validation']: st.info('DATA_NOT_AVAILABLE：当前场景没有公开的 Live 调用记录。')
+        for item in groups['validation']:
+            with st.expander(f"{item['scenario']} · Live 调用 {item.get('call_id') or 'NOT_RECORDED'}"):
+                st.write('原建议执行状态：', item.get('execution', 'NOT_RECORDED'))
+                for call in item.get('calls', []):
+                    st.caption(f"模型 {call.get('model_id', 'NOT_RECORDED')} · 结构校验 {call.get('structure_validation', 'NOT_RECORDED')} · 请求 {call.get('request_id', 'NOT_RECORDED')}")
+                for proposal in item.get('proposals', []):
+                    st.write('建议实验：', proposal.get('experiment_id'), '；目的：', proposal.get('expected_discriminator'))
+                    st.write('假设：', proposal.get('hypothesis_ids', []), '；证据：', proposal.get('evidence_ids', []))
+                if item.get('supplemental_validation'): st.write('补充判别能力校验：', item['supplemental_validation'])
+                if item.get('rejected'): st.write('被拒建议：', item['rejected'])
+                if item.get('feedback'):
+                    st.write('已校验的反馈：', item['feedback'])
+                    st.caption('这是针对现有证据的反馈；没有安排新的 GPU 实验。此前拒绝：'+str(item.get('prior_rejections')))
+    with categories[1]:
+        if not groups['blocked']: st.info('当前场景没有登记为阻塞的调查。')
+        for item in groups['blocked']:
             with st.container(border=True):
-                st.write(entry['investigation_id'],'·',entry['status'])
-                st.caption('原因：'+(entry.get('blocking_reason') or '未记录'))
-                st.write('下一步：',entry.get('next_action','DATA_NOT_AVAILABLE'))
+                st.write(item.get('investigation_id'), '·', item.get('status'))
+                st.caption('阻塞原因：'+str(item.get('blocking_reason') or 'NOT_RECORDED'))
+                st.write('下一步：', item.get('next_action', 'NOT_RECORDED'))
+    with categories[2]:
+        if not groups['executed']: st.info('DATA_NOT_AVAILABLE：当前场景没有明确关联的实际执行记录。')
+        for item in groups['executed']:
+            with st.container(border=True):
+                st.write('真实 GPU 运行：', item['run_id'], '·', item['case_id'])
+                st.write('结果：', item['status'], '；Core Runtime：', item['core_runtime_qualification'])
+                st.caption(item['relationship'])
+                st.caption('Plan SHA-256: '+str(item.get('plan_sha256'))+' · Evidence SHA-256: '+str(item.get('evidence_sha256')))
+        if scenario in ('BOTH','PUSCH') and data.get('final_investigation',{}).get('live_feedback_cycle'):
+            st.write('已完成的范围限定反馈：', data['final_investigation']['live_feedback_cycle'].get('feedback_cycle'))
+            st.caption('反馈只针对三个选定样本，不代表总体性能或产品缺陷结论。')
     mode = st.selectbox('模型来源',['ALL','LIVE','RECORDED_REPLAY','MOCK'])
     if run != '全部':
         st.info('DATA_NOT_AVAILABLE：该单次运行没有单独发布完整的模型调用关联；请选择全部查看有来源的调用摘要。')
@@ -303,7 +329,7 @@ def ai_page(data,scenario,run):
         st.write('被拒绝：',data['ai']['ldpc_rejected_candidates'])
         with st.expander('AI 校验与可靠性'):
             st.json(data['ai'].get('current_diagnostic') or {'status':'DATA_NOT_AVAILABLE'})
-            st.caption('最新两次 Live 响应因 Schema 校验失败被拒绝，没有据此新增执行。')
+            st.caption('此处为历史校验记录；后续反馈及其验证结果见上方分类。')
     if scenario in ('BOTH','LDPC') and mode in ('ALL','MOCK'):
         st.subheader('LDPC · Mock 夹具')
         st.json(data['ai'].get('ldpc_mock',{'status':'DATA_NOT_AVAILABLE'}))
@@ -321,10 +347,27 @@ def investigations_page(data,scenario,run):
         st.warning('KNOWN_COMPONENT_DISCREPANCY；完整调度路径影响未确定，候选待人工审核。')
         st.caption('以下为原执行源码上的历史调查，不自动提升为当前源码的调查结果。')
         st.write('调查问题：相同边界输入下，SDK Python helper 与原生组件的 BG 和码块几何是否一致？')
-        st.write('实验比较两者的 BG/K 输出，并使用相邻边界作为对照。组件差异本身不能证明调度链路失败；下方组件 Decoder 记录属于历史实验，本轮尚未执行。')
+        st.write('实验比较两者的 BG/K 输出，并使用相邻边界作为对照。组件差异本身不能证明调度链路失败；当前与历史组件 Decoder 结果分别列出。')
         historical=data.get('final_investigation',{})
         boundary=historical.get('bg_boundary',{})
-        if boundary.get('records'):
+        current_rows, current_evidence = bg_scan_rows(data)
+        if current_rows and run in ('全部', current_evidence['run_id']):
+            st.subheader('逐点实验配置与原始证据')
+            st.caption('组件级真实 GPU 扫描；Native BG 根据输出长度与独立几何推断。每个点的种子、输入范围和输出均来自该运行，不与下方历史扫描混计。')
+            st.write('运行：', current_evidence['run_id'], '· 资格范围：', current_evidence['qualification'], '· Core Runtime：', current_evidence['core_runtime_qualification'])
+            st.dataframe(current_rows, hide_index=True, width='stretch')
+            point = st.selectbox('选择扫描点', range(len(current_rows)), format_func=lambda i: f"A={current_rows[i]['A']} bit / R={current_rows[i]['R']} / seed={current_rows[i]['seed']}")
+            with st.expander('所选点配置、输出及原始证据', expanded=True):
+                st.json(current_rows[point])
+                st.json(current_evidence)
+                st.caption('完整数组保存在服务器私有原始证据目录 reports/final_investigation/bg-component-controls-20261203-r1/；上方哈希绑定整个数组包，不能冒充逐点文件哈希。')
+                st.caption('公开结果：docs/final_investigation/bg_current_component_results.json；原始计划、运行输出及数组仍按原运行保存。')
+                st.download_button('下载九点脱敏结果', json.dumps({'evidence':current_evidence,'records':current_rows}, ensure_ascii=False, indent=2), file_name='bg_scan_sanitized.json', mime='application/json')
+            decoder=historical.get('bg_current_component',{}).get('decoder',{})
+            if decoder:
+                st.write('单点 Decoder/Wrapper：', 'A=',decoder.get('A'), 'R=',decoder.get('R'), 'payload errors=',decoder.get('payload_bit_errors'), 'CRC=',decoder.get('tb_crc'))
+                st.caption('单点组件对照；未完成全矩阵 Parity Oracle，也不能据此确认调度路径影响。')
+        if boundary.get('records') and run in ('全部', boundary.get('source_run_id')):
             st.caption('历史组件扫描：9 个实际 GPU 扫描点；以下结果绑定历史来源，并非本轮新执行。')
             frame=pd.DataFrame(boundary['records'])
             frame['组件是否一致']=frame['python_bg']==frame['native_bg_evidence']
@@ -359,10 +402,64 @@ def investigations_page(data,scenario,run):
         final=data.get('final_investigation',{})
         if final.get('noise_reversals'):
             st.write('历史实验向均衡器噪声输入加入 +36 dB 偏置；3 对样本出现未偏置失败、偏置通过。')
-            st.caption('历史统计记录声明同一 IQ；完整原始输入复现和执行顺序隔离尚未验证。')
+            st.caption('历史 IQ 哈希已在后续复现中核对；历史载荷哈希未保存，因此新旧载荷逐位相同无法独立验证。')
             with st.expander('三个反向样本与指标'):
                 st.dataframe(final['noise_reversals'],hide_index=True,width='stretch')
             st.write('64 对中 clean-only 失败 3 对、biased-only 失败 0 对；McNemar p=0.25，不支持显著差异或等效结论。')
+        events = noise_events(data)
+        if run != '全部': events = [event for event in events if event['run_id'] == run]
+        if events:
+            st.subheader('实际实验时间线与结果')
+            st.caption('按调查关系组织；日期取自 Run ID，时分未记录，不能据此推断同一天各实验的精确先后。每次运行的来源与资格独立。')
+            st.dataframe([{'运行日期（Run ID）': '2026-11-27' if e['run_id']=='v23-20261127' else '2026-12-03' if '20261203' in e['run_id'] else '2026-12-04', '实验':e['title'], 'Run ID':e['run_id'], '时间精度':'时分未记录'} for e in events], hide_index=True, width='stretch')
+            choice = st.selectbox('选择实际实验', range(len(events)), format_func=lambda i: f"{i+1}. {events[i]['run_id']} · {events[i]['title']}")
+            event = events[choice]
+            st.write('运行：', event['run_id'], '；目的：', event['title'])
+            if event['run_id'] == 'v23-20261127':
+                st.write('64 对历史样本：clean fail / biased pass 为 3，对向为 0；精确 McNemar p=0.25。')
+            elif event['run_id'] == 'noise-live-redesign-20261203-r1':
+                st.write('20 dB 条件下 8 对 clean 全部通过、8 次受控注入均被检测；不能与低 SNR 的 64 对混算。')
+            elif event['run_id'] == 'pusch-reversal-controls-20261203-r2':
+                st.write('原顺序：clean → biased → clean repeat；记录三个选定帧的 CRC 与 payload 错误。')
+            elif event['run_id'] == 'pusch-order-process-20261204-r1':
+                st.write('3 个顺序反转任务与 6 个独立进程任务；相同当前 IQ 和载荷哈希已核对。')
+            else:
+                st.write('9 个真实 GPU Decoder 回放任务，比较 clean、biased 与近似缩放 clean LLR；近似缩放不是完整接收链等价证明。')
+            st.caption('本项 Core Runtime：'+str(event.get('core_runtime_qualification', event.get('evidence',{}).get('core_runtime_qualification','NOT_RECORDED'))))
+            records=event['records']
+            if records:
+                summary_rows=[]
+                for row in records:
+                    observations=row.get('observations', [])
+                    if isinstance(observations, dict): observations=[dict(value, label=key) for key,value in observations.items()]
+                    if observations:
+                        for obs in observations:
+                            measure=obs.get('measurement',obs)
+                            summary_rows.append({'帧':row.get('index'),'任务':row.get('job_id',row.get('mode','原顺序')),
+                                '步骤':obs.get('label'),'偏置 dB':obs.get('bias_db','NOT_RECORDED'),
+                                '载荷错误 bit':measure.get('bit_errors','NOT_RECORDED'),'CRC':str(measure.get('crc','NOT_RECORDED'))})
+                    elif 'payload_bit_errors' in row:
+                        summary_rows.append({'帧':row.get('index'),'任务':row.get('job_id'),'步骤':row.get('mode'),
+                            '偏置 dB':'见实验配置','载荷错误 bit':row.get('payload_bit_errors'),'CRC':str(row.get('crc'))})
+                if summary_rows: st.dataframe(summary_rows,hide_index=True,width='stretch')
+                labels=[str(x.get('job_id', x.get('index',i))) for i,x in enumerate(records)]
+                index=st.selectbox('选择实验帧 / 任务',range(len(records)),format_func=lambda i:labels[i],key='noise_timeline_record')
+                with st.expander('实际配置、结果与原始证据哈希',expanded=True):
+                    plan=final.get('noise_timeline_evidence',{}).get('plans',{}).get(event['run_id'],{})
+                    if plan:
+                        sample = next((x for x in plan.get('samples',[]) if x.get('index') == records[index].get('index')), None)
+                        st.write('冻结计划中的实际实验配置：')
+                        st.json(sample if sample else plan.get('case', plan))
+                        st.caption('完整计划与执行数据：evidence/investigations/pusch_noise/；计划哈希见来源明细。')
+                    else:
+                        st.caption('该历史运行的完整配置未在此快照记录。')
+                    st.write('该次实际观测：')
+                    st.json(records[index])
+                    evidence=event.get('evidence',{})
+                    st.json({k:evidence.get(k,'NOT_RECORDED') for k in ('plan_sha256','source_sha256','qualification','core_runtime_qualification')})
+                    st.caption('原始 IQ/LLR 数组保存在服务器私有目录 reports/final_investigation/'+event['run_id']+'/；此处展示脱敏结果及已记录的原始数组哈希。历史载荷身份无法独立核验。')
+                st.download_button('下载该次脱敏实验结果',json.dumps({'run_id':event['run_id'],'records':records},ensure_ascii=False,indent=2),file_name=event['run_id']+'-sanitized.json',mime='application/json')
+            st.caption('选定的三个反向样本属于诊断性复测，不构成无偏总体性能估计；根因仍为 INCONCLUSIVE。')
         if run != '全部' and run != 'v23-20261127':
             st.info('DATA_NOT_AVAILABLE：该运行没有此调查证据。')
         elif numeric.get('frames'):
@@ -416,7 +513,10 @@ def regression_page(data,scenario,run):
     if scenario in ('BOTH','PUSCH'):
         st.subheader('PUSCH 回归')
         selected=[x for x in r['pusch_runs'] if run == '全部' or x['run_id']==run]
-        if selected: st.dataframe(selected,hide_index=True,width='stretch')
+        if selected:
+            table = pd.DataFrame(selected)
+            if 'actual_gpu_cases' in table: table['actual_gpu_cases'] = table['actual_gpu_cases'].astype('string')
+            st.dataframe(table,hide_index=True,width='stretch')
         else: st.info('DATA_NOT_AVAILABLE')
         st.caption('历史 pytest 节点与本次 GPU 案例采用不同口径，不能直接相加。')
     with st.expander('证据追溯与限制'):

@@ -1,0 +1,10 @@
+{
+  "status": "EXECUTED",
+  "returncode": 0,
+  "plan_sha256": "b9ed385e17d3ea65c0951b4f9636a05702d1db8d23c61f8e87a8bde9fe70fb31",
+  "input_sha256": "55077d262420dc31149f03bb72db471ba9020fe5cf63844964d2b5f8258738fe",
+  "source_unchanged": true,
+  "duration_seconds": 6.851,
+  "log_sha256": "f10c76b32c5559a608895e9f24aaf0a66cbea6bd7cc090afc29d723349288c4b",
+  "evidence_qualification": "NOT_ASSESSED"
+}

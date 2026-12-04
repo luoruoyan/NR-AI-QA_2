@@ -1,20 +1,6 @@
 {
   "OPEN_INVESTIGATIONS": [
     {
-      "investigation_id": "NOISE-VARIANCE:prior-schema",
-      "status": "PROPOSAL_REJECTED_FORMAT",
-      "blocking_reason": "VALIDATION_ERROR",
-      "next_action": "Obtain a new response with valid schema; do not truncate missing content",
-      "evidence": []
-    },
-    {
-      "investigation_id": "BG-R067:prior-accepted",
-      "status": "EXPERIMENT_BLOCKED",
-      "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
-      "next_action": "Review supported component APIs; historical decoder result is not a new run",
-      "evidence": []
-    },
-    {
       "investigation_id": "NOISE-VARIANCE:2e5a6bbf3d0e41ef8de3e6f2f3cdd900:accepted-0",
       "status": "EXPERIMENT_BLOCKED",
       "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
@@ -26,20 +12,6 @@
       "status": "OPEN",
       "blocking_reason": "CORRECTS_INITIAL_MISCLASSIFICATION_RESPONSE_NOT_SAVED",
       "next_action": "Locate original response or retain as unavailable; outcome is unknown",
-      "evidence": []
-    },
-    {
-      "investigation_id": "NOISE-VARIANCE:prior-discriminator",
-      "status": "EXPERIMENT_BLOCKED",
-      "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
-      "next_action": "Review a supported registered execution path; historical evidence is not a new run",
-      "evidence": []
-    },
-    {
-      "investigation_id": "NOISE-VARIANCE:a355a6c928af4ccc881345252fa00043:accepted-0",
-      "status": "EXPERIMENT_BLOCKED",
-      "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
-      "next_action": "Review a supported registered execution path; historical results are not a new test",
       "evidence": []
     },
     {
@@ -75,54 +47,61 @@
       ]
     },
     {
+      "investigation_id": "NOISE-VARIANCE:prior-schema",
+      "status": "OPEN",
+      "blocking_reason": "SUPERSEDED_ORIGINAL_RESPONSE_UNAVAILABLE",
+      "next_action": "原历史回复未保存，不能声称原建议已修复或接受；新证据的独立 Live 反馈已校验，根因仍为 INCONCLUSIVE。",
+      "evidence": []
+    },
+    {
       "investigation_id": "NOISE-COMPLETION:f018ecc468f34f2a8342d55caeee526e:rejected-0",
       "status": "OPEN",
-      "blocking_reason": "SCHEMA_LENGTH_REPAIR_ATTEMPTED",
-      "next_action": "保留原始响应；已请求重写，修复响应因预算校验被拒；审核原假设和实际证据后再设计。",
+      "blocking_reason": "FEEDBACK_RESULT_VALIDATED",
+      "next_action": "新 Live 反馈已完成事实与证据校验：顺序因素尚不确定；LLR 尺度可能影响所选样本。确定性复核中 22、42 恢复，24 仍有 3 位错误；未批准新 GPU 实验。",
       "evidence": []
     },
     {
       "investigation_id": "NOISE-COMPLETION:d58e1b5456114736a7ebfbafd89a5c00:rejected-0",
       "status": "OPEN",
-      "blocking_reason": "REGISTERED_EXPERIMENT_BUDGET_EXCEEDED",
-      "next_action": "当前调用仅用于反馈且未授权新实验；若需要注册实验，先冻结计划并核算额外 GPU 预算。",
+      "blocking_reason": "FEEDBACK_RESULT_VALIDATED",
+      "next_action": "新 Live 反馈已完成事实与证据校验：顺序因素尚不确定；LLR 尺度可能影响所选样本。确定性复核中 22、42 恢复，24 仍有 3 位错误；未批准新 GPU 实验。",
       "evidence": []
     },
     {
       "investigation_id": "NOISE-VARIANCE:5905b7296b2b4f4bb89065444fabe513:accepted-0",
       "status": "OPEN",
-      "blocking_reason": "CONTROLS_EXECUTED_WITHOUT_APPROVING_REJECTED_PROPOSAL",
-      "next_action": "三帧顺序反转、新进程与 LLR 重放已独立执行；按各自运行结果复核后再判断假设，不能认定 SDK 缺陷。",
+      "blocking_reason": "FEEDBACK_RESULT_VALIDATED",
+      "next_action": "新 Live 反馈已完成事实与证据校验：顺序因素尚不确定；LLR 尺度可能影响所选样本。确定性复核中 22、42 恢复，24 仍有 3 位错误；未批准新 GPU 实验。",
+      "evidence": []
+    },
+    {
+      "investigation_id": "NOISE-VARIANCE:prior-discriminator",
+      "status": "OPEN",
+      "blocking_reason": "SCOPED_ALTERNATIVE_EXECUTED",
+      "next_action": "替代运行 noise-live-redesign-20261203-r1 已有实际证据；原建议并未标记为执行，适用范围和未覆盖部分仍需区分。",
+      "evidence": []
+    },
+    {
+      "investigation_id": "NOISE-VARIANCE:a355a6c928af4ccc881345252fa00043:accepted-0",
+      "status": "OPEN",
+      "blocking_reason": "SCOPED_ALTERNATIVE_EXECUTED",
+      "next_action": "替代运行 noise-live-redesign-20261203-r1 已有实际证据；原建议并未标记为执行，适用范围和未覆盖部分仍需区分。",
+      "evidence": []
+    },
+    {
+      "investigation_id": "BG-R067:prior-accepted",
+      "status": "OPEN",
+      "blocking_reason": "SCOPED_ALTERNATIVE_EXECUTED",
+      "next_action": "替代运行 bg-component-controls-20261203-r1 已有实际证据；原建议并未标记为执行，适用范围和未覆盖部分仍需区分。",
       "evidence": []
     }
   ],
   "BLOCKED_INVESTIGATIONS": [
     {
-      "investigation_id": "BG-R067:prior-accepted",
-      "status": "EXPERIMENT_BLOCKED",
-      "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
-      "next_action": "Review supported component APIs; historical decoder result is not a new run",
-      "evidence": []
-    },
-    {
       "investigation_id": "NOISE-VARIANCE:2e5a6bbf3d0e41ef8de3e6f2f3cdd900:accepted-0",
       "status": "EXPERIMENT_BLOCKED",
       "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
       "next_action": "Review a supported registered execution path and reserve GPU budget before a new test",
-      "evidence": []
-    },
-    {
-      "investigation_id": "NOISE-VARIANCE:prior-discriminator",
-      "status": "EXPERIMENT_BLOCKED",
-      "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
-      "next_action": "Review a supported registered execution path; historical evidence is not a new run",
-      "evidence": []
-    },
-    {
-      "investigation_id": "NOISE-VARIANCE:a355a6c928af4ccc881345252fa00043:accepted-0",
-      "status": "EXPERIMENT_BLOCKED",
-      "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
-      "next_action": "Review a supported registered execution path; historical results are not a new test",
       "evidence": []
     },
     {
@@ -140,15 +119,7 @@
       "evidence": []
     }
   ],
-  "UNPROCESSED_REJECTIONS": [
-    {
-      "investigation_id": "NOISE-VARIANCE:prior-schema",
-      "status": "PROPOSAL_REJECTED_FORMAT",
-      "blocking_reason": "VALIDATION_ERROR",
-      "next_action": "Obtain a new response with valid schema; do not truncate missing content",
-      "evidence": []
-    }
-  ],
+  "UNPROCESSED_REJECTIONS": [],
   "READY_EXPERIMENTS": [],
   "COMPLETED_DIAGNOSTICS": []
 }

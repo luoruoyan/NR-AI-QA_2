@@ -1,0 +1,72 @@
+{
+  "run_id": "pusch-order-process-20261204-r1",
+  "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0",
+  "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+  "execution_source": "REAL_GPU",
+  "new_process_per_job": true,
+  "historical_payload_identity": "NOT_INDEPENDENTLY_VERIFIABLE",
+  "current_iq_and_payload": "HASH_VERIFIED_AGAINST_PREVIOUS_CURRENT_RUN",
+  "statistical_inference": "NOT_VALID_FOR_SELECTED_REVERSAL_SAMPLES",
+  "records": [
+    {
+      "index": 22,
+      "scope": "APPROXIMATE_EQUIVALENCE_ONLY",
+      "scale": 0.00025118864315095795,
+      "clean_shape": [
+        2,
+        1,
+        384,
+        11
+      ],
+      "clean_dtype": "float16",
+      "biased_dtype": "float16",
+      "sign_flips": 0,
+      "exact_equal": false,
+      "max_abs_residual": 2.727261744439602e-06,
+      "mean_abs_residual": 2.601551329917129e-07,
+      "clean_mean_abs": 2.2449915409088135,
+      "biased_mean_abs": 0.0005640590679831803
+    },
+    {
+      "index": 24,
+      "scope": "APPROXIMATE_EQUIVALENCE_ONLY",
+      "scale": 0.00025118864315095795,
+      "clean_shape": [
+        2,
+        1,
+        384,
+        11
+      ],
+      "clean_dtype": "float16",
+      "biased_dtype": "float16",
+      "sign_flips": 0,
+      "exact_equal": false,
+      "max_abs_residual": 3.2545067369937897e-06,
+      "mean_abs_residual": 2.6544282150098297e-07,
+      "clean_mean_abs": 2.334902286529541,
+      "biased_mean_abs": 0.0005866102292202413
+    },
+    {
+      "index": 42,
+      "scope": "APPROXIMATE_EQUIVALENCE_ONLY",
+      "scale": 0.00025118864315095795,
+      "clean_shape": [
+        2,
+        1,
+        384,
+        11
+      ],
+      "clean_dtype": "float16",
+      "biased_dtype": "float16",
+      "sign_flips": 0,
+      "exact_equal": false,
+      "max_abs_residual": 3.7169083952903748e-06,
+      "mean_abs_residual": 2.8014440545121033e-07,
+      "clean_mean_abs": 2.3519105911254883,
+      "biased_mean_abs": 0.0005909290048293769
+    }
+  ],
+  "decoder_on_scaled_saved_llr": "EXECUTED_SEPARATE_RUN",
+  "decoder_replay_run_id": "pusch-llr-replay-20261204-r2",
+  "decoder_replay_evidence": "pusch_noise_llr_replay.json"
+}

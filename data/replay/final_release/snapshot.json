@@ -19697,7 +19697,10 @@
         "case_evidence_qualification": "QUALIFIED_CASES_IN_THIS_RUN_ONLY",
         "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
         "plan_sha256": "d178047b80eea0bfdfebfa63a05cef8a5de61d3547dc9a0f6641259c2bee664d",
-        "qualified_case_ids": "P01-GOLDEN, P04-DMRS, P04-SISO"
+        "qualified_case_ids": "P01-GOLDEN, P04-DMRS, P04-SISO",
+        "scoped_current_gate": "PASS (仅 3 个 PUSCH 案例)",
+        "scoped_differential": "NO_BASELINE",
+        "scoped_change_qualification": "NOT_ASSESSED"
       }
     ],
     "historical_pytest": {
@@ -19785,7 +19788,7 @@
         "sha256": "b9529bcc0888d0aed44481956a64a11f0dcb14056773f86b5d8d22c4155d00ba"
       }
     ],
-    "current_project_source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+    "current_project_source_sha256": "7dc759b3ed5be9cc2f8ec17e3e808dcbce479fe6049365f3f31030390d537065",
     "current_ldpc_results": [
       {
         "run_id": "scientific-ldpc-20261202-r9",
@@ -19844,7 +19847,37 @@
         "Comparable product-change baseline"
       ],
       "product_change": "NOT_ASSESSED"
-    }
+    },
+    "scoped_demonstration_gate": {
+      "kind": "SCOPED_ENGINE_DECISION_NOT_FULL_REGRESSION_WORKFLOW",
+      "purpose": "Reviewable demonstration on three independently qualified PUSCH cases",
+      "run_id": "completion-pusch-targeted-20261204-r1",
+      "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+      "plan_sha256": "d178047b80eea0bfdfebfa63a05cef8a5de61d3547dc9a0f6641259c2bee664d",
+      "mandatory_cases": [
+        "P01-GOLDEN",
+        "P04-DMRS",
+        "P04-SISO"
+      ],
+      "qualified_cases": [
+        "P01-GOLDEN",
+        "P04-DMRS",
+        "P04-SISO"
+      ],
+      "core_runtime": "CORE_RUNTIME_QUALIFIED",
+      "core_record_sha256": "ac405dc6e074cf7aa159719db176d5ad23565e6466d116a1147b8f6f6f166958",
+      "verdicts": {
+        "current": "PASS",
+        "differential": "NO_BASELINE",
+        "change_qualification": "NOT_ASSESSED"
+      },
+      "limitations": [
+        "Does not qualify the full PUSCH/LDPC regression or missing original case evidence.",
+        "No comparable product-change baseline; no product change assessed.",
+        "LDPC remains represented by historical source-bound evidence."
+      ]
+    },
+    "dashboard_change_qualification": "GPU_REQUALIFICATION_REQUIRED"
   },
   "limitations": [
     "Declared domains are not full NR conformance.",
@@ -20563,20 +20596,6 @@
     "followup": {
       "OPEN_INVESTIGATIONS": [
         {
-          "investigation_id": "NOISE-VARIANCE:prior-schema",
-          "status": "PROPOSAL_REJECTED_FORMAT",
-          "blocking_reason": "VALIDATION_ERROR",
-          "next_action": "Obtain a new response with valid schema; do not truncate missing content",
-          "evidence": []
-        },
-        {
-          "investigation_id": "BG-R067:prior-accepted",
-          "status": "EXPERIMENT_BLOCKED",
-          "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
-          "next_action": "Review supported component APIs; historical decoder result is not a new run",
-          "evidence": []
-        },
-        {
           "investigation_id": "NOISE-VARIANCE:2e5a6bbf3d0e41ef8de3e6f2f3cdd900:accepted-0",
           "status": "EXPERIMENT_BLOCKED",
           "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
@@ -20588,20 +20607,6 @@
           "status": "OPEN",
           "blocking_reason": "CORRECTS_INITIAL_MISCLASSIFICATION_RESPONSE_NOT_SAVED",
           "next_action": "Locate original response or retain as unavailable; outcome is unknown",
-          "evidence": []
-        },
-        {
-          "investigation_id": "NOISE-VARIANCE:prior-discriminator",
-          "status": "EXPERIMENT_BLOCKED",
-          "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
-          "next_action": "Review a supported registered execution path; historical evidence is not a new run",
-          "evidence": []
-        },
-        {
-          "investigation_id": "NOISE-VARIANCE:a355a6c928af4ccc881345252fa00043:accepted-0",
-          "status": "EXPERIMENT_BLOCKED",
-          "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
-          "next_action": "Review a supported registered execution path; historical results are not a new test",
           "evidence": []
         },
         {
@@ -20637,54 +20642,61 @@
           ]
         },
         {
+          "investigation_id": "NOISE-VARIANCE:prior-schema",
+          "status": "OPEN",
+          "blocking_reason": "SUPERSEDED_ORIGINAL_RESPONSE_UNAVAILABLE",
+          "next_action": "原历史回复未保存，不能声称原建议已修复或接受；新证据的独立 Live 反馈已校验，根因仍为 INCONCLUSIVE。",
+          "evidence": []
+        },
+        {
           "investigation_id": "NOISE-COMPLETION:f018ecc468f34f2a8342d55caeee526e:rejected-0",
           "status": "OPEN",
-          "blocking_reason": "SCHEMA_LENGTH_REPAIR_ATTEMPTED",
-          "next_action": "保留原始响应；已请求重写，修复响应因预算校验被拒；审核原假设和实际证据后再设计。",
+          "blocking_reason": "FEEDBACK_RESULT_VALIDATED",
+          "next_action": "新 Live 反馈已完成事实与证据校验：顺序因素尚不确定；LLR 尺度可能影响所选样本。确定性复核中 22、42 恢复，24 仍有 3 位错误；未批准新 GPU 实验。",
           "evidence": []
         },
         {
           "investigation_id": "NOISE-COMPLETION:d58e1b5456114736a7ebfbafd89a5c00:rejected-0",
           "status": "OPEN",
-          "blocking_reason": "REGISTERED_EXPERIMENT_BUDGET_EXCEEDED",
-          "next_action": "当前调用仅用于反馈且未授权新实验；若需要注册实验，先冻结计划并核算额外 GPU 预算。",
+          "blocking_reason": "FEEDBACK_RESULT_VALIDATED",
+          "next_action": "新 Live 反馈已完成事实与证据校验：顺序因素尚不确定；LLR 尺度可能影响所选样本。确定性复核中 22、42 恢复，24 仍有 3 位错误；未批准新 GPU 实验。",
           "evidence": []
         },
         {
           "investigation_id": "NOISE-VARIANCE:5905b7296b2b4f4bb89065444fabe513:accepted-0",
           "status": "OPEN",
-          "blocking_reason": "CONTROLS_EXECUTED_WITHOUT_APPROVING_REJECTED_PROPOSAL",
-          "next_action": "三帧顺序反转、新进程与 LLR 重放已独立执行；按各自运行结果复核后再判断假设，不能认定 SDK 缺陷。",
+          "blocking_reason": "FEEDBACK_RESULT_VALIDATED",
+          "next_action": "新 Live 反馈已完成事实与证据校验：顺序因素尚不确定；LLR 尺度可能影响所选样本。确定性复核中 22、42 恢复，24 仍有 3 位错误；未批准新 GPU 实验。",
+          "evidence": []
+        },
+        {
+          "investigation_id": "NOISE-VARIANCE:prior-discriminator",
+          "status": "OPEN",
+          "blocking_reason": "SCOPED_ALTERNATIVE_EXECUTED",
+          "next_action": "替代运行 noise-live-redesign-20261203-r1 已有实际证据；原建议并未标记为执行，适用范围和未覆盖部分仍需区分。",
+          "evidence": []
+        },
+        {
+          "investigation_id": "NOISE-VARIANCE:a355a6c928af4ccc881345252fa00043:accepted-0",
+          "status": "OPEN",
+          "blocking_reason": "SCOPED_ALTERNATIVE_EXECUTED",
+          "next_action": "替代运行 noise-live-redesign-20261203-r1 已有实际证据；原建议并未标记为执行，适用范围和未覆盖部分仍需区分。",
+          "evidence": []
+        },
+        {
+          "investigation_id": "BG-R067:prior-accepted",
+          "status": "OPEN",
+          "blocking_reason": "SCOPED_ALTERNATIVE_EXECUTED",
+          "next_action": "替代运行 bg-component-controls-20261203-r1 已有实际证据；原建议并未标记为执行，适用范围和未覆盖部分仍需区分。",
           "evidence": []
         }
       ],
       "BLOCKED_INVESTIGATIONS": [
         {
-          "investigation_id": "BG-R067:prior-accepted",
-          "status": "EXPERIMENT_BLOCKED",
-          "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
-          "next_action": "Review supported component APIs; historical decoder result is not a new run",
-          "evidence": []
-        },
-        {
           "investigation_id": "NOISE-VARIANCE:2e5a6bbf3d0e41ef8de3e6f2f3cdd900:accepted-0",
           "status": "EXPERIMENT_BLOCKED",
           "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
           "next_action": "Review a supported registered execution path and reserve GPU budget before a new test",
-          "evidence": []
-        },
-        {
-          "investigation_id": "NOISE-VARIANCE:prior-discriminator",
-          "status": "EXPERIMENT_BLOCKED",
-          "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
-          "next_action": "Review a supported registered execution path; historical evidence is not a new run",
-          "evidence": []
-        },
-        {
-          "investigation_id": "NOISE-VARIANCE:a355a6c928af4ccc881345252fa00043:accepted-0",
-          "status": "EXPERIMENT_BLOCKED",
-          "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
-          "next_action": "Review a supported registered execution path; historical results are not a new test",
           "evidence": []
         },
         {
@@ -20702,15 +20714,7 @@
           "evidence": []
         }
       ],
-      "UNPROCESSED_REJECTIONS": [
-        {
-          "investigation_id": "NOISE-VARIANCE:prior-schema",
-          "status": "PROPOSAL_REJECTED_FORMAT",
-          "blocking_reason": "VALIDATION_ERROR",
-          "next_action": "Obtain a new response with valid schema; do not truncate missing content",
-          "evidence": []
-        }
-      ],
+      "UNPROCESSED_REJECTIONS": [],
       "READY_EXPERIMENTS": [],
       "COMPLETED_DIAGNOSTICS": []
     },
@@ -21759,6 +21763,1837 @@
         }
       ],
       "scope": "New targeted execution; original 66-node raw evidence remains unavailable"
-    }
+    },
+    "live_feedback_cycle": {
+      "feedback_cycle": "COMPLETE_IN_SCOPE",
+      "investigation_root_cause": "INCONCLUSIVE",
+      "population_conclusion": "NOT_ASSESSED",
+      "gpu_scheduled": false,
+      "accepted_feedback": {
+        "assessments": [
+          {
+            "hypothesis_id": "H-NOISE-ORDER-EFFECT",
+            "evidence_ids": [
+              "E-ORDER",
+              "E-PROCESS"
+            ],
+            "claim_ids": [
+              "REVERSED_PERSISTS",
+              "ISOLATED_PERSISTS"
+            ],
+            "interpretation": "INCONCLUSIVE"
+          },
+          {
+            "hypothesis_id": "H-NOISE-LLR-SCALING",
+            "evidence_ids": [
+              "E-LLR-REPLAY"
+            ],
+            "claim_ids": [
+              "SCALED_RECOVERS_22_42",
+              "SCALED_FAILS_24"
+            ],
+            "interpretation": "POSSIBLE_IN_SCOPE"
+          }
+        ],
+        "additional_gpu_request": "NONE"
+      },
+      "deterministic_updates": {
+        "scope": "THREE_SELECTED_SAMPLES_NOT_POPULATION",
+        "scaled_clean_recovers": [
+          22,
+          42
+        ],
+        "scaled_clean_not_recovered": [
+          24
+        ],
+        "root_cause": "INCONCLUSIVE",
+        "population_conclusion": "NOT_ASSESSED",
+        "decision_authority": "DETERMINISTIC_EVIDENCE_ONLY"
+      },
+      "evidence_sha256": {
+        "E-ORDER": "6de28888725c9bdf0e3a5ac7975e4a4ca375a09abd48927308b12d7122db9a3d",
+        "E-PROCESS": "51ce31400d55396b64ce70d991e329ad3f9b3762f484a4245751c73b39cfb595",
+        "E-LLR-REPLAY": "59c9e9c902d21e87bf11d763d1a5dd5e7cf5856a97164b7beb65b70be2cfbb72"
+      },
+      "scope": "Existing three-sample GPU investigation; no full-regression qualification implied",
+      "validated_feedback_sha256": "4cc5e36777e921414e05085190eadca54f2decdf039b10348852d217986dd498",
+      "accepted_call_id": "cdfc7d71104c4f328ff571b82ef7826d",
+      "prior_rejections": [
+        "schema length",
+        "experiment budget",
+        "unsupported model inference"
+      ]
+    },
+    "noise_timeline_evidence": {
+      "order": {
+        "run_id": "pusch-order-process-20261204-r1",
+        "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0",
+        "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+        "execution_source": "REAL_GPU",
+        "new_process_per_job": true,
+        "historical_payload_identity": "NOT_INDEPENDENTLY_VERIFIABLE",
+        "current_iq_and_payload": "HASH_VERIFIED_AGAINST_PREVIOUS_CURRENT_RUN",
+        "statistical_inference": "NOT_VALID_FOR_SELECTED_REVERSAL_SAMPLES",
+        "records": [
+          {
+            "job_id": "22-reverse",
+            "index": 22,
+            "mode": "reverse",
+            "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0",
+            "input_iq_sha256": "1b3f1c84a4cf9b9c2b115550d092a4b19bfdf7107f6a397483c680464ff74c09",
+            "current_payload_sha256": "550fc0d4c7f58e4202592ba90910f21bb11a3e81540cae44237bf396f164f459",
+            "observations": [
+              {
+                "label": "biased",
+                "bias_db": 36.0,
+                "measurement": {
+                  "valid_output": true,
+                  "payload_shapes": [
+                    [
+                      317
+                    ]
+                  ],
+                  "payload_dtypes": [
+                    "uint8"
+                  ],
+                  "crc_shape": [
+                    1
+                  ],
+                  "crc_dtype": "uint32",
+                  "crc": [
+                    0
+                  ],
+                  "bit_errors": 0,
+                  "first_bit_difference": null
+                },
+                "llr_sha256": "69a70e7d07b1e11ab569b9172d27c6775d05e49a2c15bf722da606f902967217",
+                "llr_mean_abs": 0.0005640590679831803,
+                "applied_noise_db": [
+                  39.883846282958984
+                ]
+              },
+              {
+                "label": "clean",
+                "bias_db": 0.0,
+                "measurement": {
+                  "valid_output": true,
+                  "payload_shapes": [
+                    [
+                      317
+                    ]
+                  ],
+                  "payload_dtypes": [
+                    "uint8"
+                  ],
+                  "crc_shape": [
+                    1
+                  ],
+                  "crc_dtype": "uint32",
+                  "crc": [
+                    31460
+                  ],
+                  "bit_errors": 3,
+                  "first_bit_difference": {
+                    "flat_index": 753,
+                    "coordinate": [
+                      753
+                    ],
+                    "expected": 1,
+                    "observed": 0,
+                    "count": 3
+                  }
+                },
+                "llr_sha256": "7d50ac43aa51b270e0ef13129200bf39a4dcbd70c1524951e7c06c1d67a1d95f",
+                "llr_mean_abs": 2.2449913024902344,
+                "applied_noise_db": [
+                  3.883847713470459
+                ]
+              },
+              {
+                "label": "biased_repeat",
+                "bias_db": 36.0,
+                "measurement": {
+                  "valid_output": true,
+                  "payload_shapes": [
+                    [
+                      317
+                    ]
+                  ],
+                  "payload_dtypes": [
+                    "uint8"
+                  ],
+                  "crc_shape": [
+                    1
+                  ],
+                  "crc_dtype": "uint32",
+                  "crc": [
+                    0
+                  ],
+                  "bit_errors": 0,
+                  "first_bit_difference": null
+                },
+                "llr_sha256": "585774d63af367ba094983615f6415eebcca484b47e5ee38d898f71464bd05de",
+                "llr_mean_abs": 0.0005640590097755194,
+                "applied_noise_db": [
+                  39.883846282958984
+                ]
+              }
+            ],
+            "array_sha256": "2483437ac7f8234fcb4814fe4d1438393c93d332acc4aa4b72470acc551b83c8",
+            "scope": "RAW_ARRAYS_AND_OBSERVATIONS_RECHECKED",
+            "core_runtime_qualification": "NOT_ASSESSED"
+          },
+          {
+            "job_id": "24-reverse",
+            "index": 24,
+            "mode": "reverse",
+            "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0",
+            "input_iq_sha256": "83663da1b1e22ee4fae0f41b20c6e81719395f8d3c7c63d8d182f5bc1115a346",
+            "current_payload_sha256": "c288ac17eee091150a9330f52b16f5e3cff74abb65f9a972248e1186e62a2304",
+            "observations": [
+              {
+                "label": "biased",
+                "bias_db": 36.0,
+                "measurement": {
+                  "valid_output": true,
+                  "payload_shapes": [
+                    [
+                      317
+                    ]
+                  ],
+                  "payload_dtypes": [
+                    "uint8"
+                  ],
+                  "crc_shape": [
+                    1
+                  ],
+                  "crc_dtype": "uint32",
+                  "crc": [
+                    0
+                  ],
+                  "bit_errors": 0,
+                  "first_bit_difference": null
+                },
+                "llr_sha256": "12e74d152fbae9b606a140d74bf1ebb7765ae8378ee650cc0bc045a9f14066cd",
+                "llr_mean_abs": 0.0005866102292202413,
+                "applied_noise_db": [
+                  39.61234664916992
+                ]
+              },
+              {
+                "label": "clean",
+                "bias_db": 0.0,
+                "measurement": {
+                  "valid_output": true,
+                  "payload_shapes": [
+                    [
+                      317
+                    ]
+                  ],
+                  "payload_dtypes": [
+                    "uint8"
+                  ],
+                  "crc_shape": [
+                    1
+                  ],
+                  "crc_dtype": "uint32",
+                  "crc": [
+                    27285
+                  ],
+                  "bit_errors": 2,
+                  "first_bit_difference": {
+                    "flat_index": 1224,
+                    "coordinate": [
+                      1224
+                    ],
+                    "expected": 1,
+                    "observed": 0,
+                    "count": 2
+                  }
+                },
+                "llr_sha256": "eea4e7468f8ad9d9d079b79e94f8af25476a850798fad8c51d791f09f279f30e",
+                "llr_mean_abs": 2.334902286529541,
+                "applied_noise_db": [
+                  3.612344741821289
+                ]
+              },
+              {
+                "label": "biased_repeat",
+                "bias_db": 36.0,
+                "measurement": {
+                  "valid_output": true,
+                  "payload_shapes": [
+                    [
+                      317
+                    ]
+                  ],
+                  "payload_dtypes": [
+                    "uint8"
+                  ],
+                  "crc_shape": [
+                    1
+                  ],
+                  "crc_dtype": "uint32",
+                  "crc": [
+                    0
+                  ],
+                  "bit_errors": 0,
+                  "first_bit_difference": null
+                },
+                "llr_sha256": "05688b9c617ce9dffca205a41829eec938f3d72d863593798250603424662e29",
+                "llr_mean_abs": 0.0005866106948815286,
+                "applied_noise_db": [
+                  39.612342834472656
+                ]
+              }
+            ],
+            "array_sha256": "f245fa3d06bac3ad06e16515673c35cee7050b04e13d9a6e3a0741e2a3dac660",
+            "scope": "RAW_ARRAYS_AND_OBSERVATIONS_RECHECKED",
+            "core_runtime_qualification": "NOT_ASSESSED"
+          },
+          {
+            "job_id": "42-reverse",
+            "index": 42,
+            "mode": "reverse",
+            "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0",
+            "input_iq_sha256": "9b922a21f07a079b6786368f0452e85ac679f43da56484a8146f2c84344047b6",
+            "current_payload_sha256": "b78c17f722f27d62f0af9067a8213ecb0aed3f9bd51f9ab548be580099d97857",
+            "observations": [
+              {
+                "label": "biased",
+                "bias_db": 36.0,
+                "measurement": {
+                  "valid_output": true,
+                  "payload_shapes": [
+                    [
+                      317
+                    ]
+                  ],
+                  "payload_dtypes": [
+                    "uint8"
+                  ],
+                  "crc_shape": [
+                    1
+                  ],
+                  "crc_dtype": "uint32",
+                  "crc": [
+                    0
+                  ],
+                  "bit_errors": 0,
+                  "first_bit_difference": null
+                },
+                "llr_sha256": "41f9c1b2b985f4f82594e40700f2eb1e416f0cf006e0f14ea032f9c6597bb1c6",
+                "llr_mean_abs": 0.0005909290048293769,
+                "applied_noise_db": [
+                  39.70307922363281
+                ]
+              },
+              {
+                "label": "clean",
+                "bias_db": 0.0,
+                "measurement": {
+                  "valid_output": true,
+                  "payload_shapes": [
+                    [
+                      317
+                    ]
+                  ],
+                  "payload_dtypes": [
+                    "uint8"
+                  ],
+                  "crc_shape": [
+                    1
+                  ],
+                  "crc_dtype": "uint32",
+                  "crc": [
+                    21371
+                  ],
+                  "bit_errors": 2,
+                  "first_bit_difference": {
+                    "flat_index": 642,
+                    "coordinate": [
+                      642
+                    ],
+                    "expected": 0,
+                    "observed": 1,
+                    "count": 2
+                  }
+                },
+                "llr_sha256": "a701d0e8540c1ece9301316f28423e78e0e61a02d06501a993077aed9009318d",
+                "llr_mean_abs": 2.3519108295440674,
+                "applied_noise_db": [
+                  3.703080654144287
+                ]
+              },
+              {
+                "label": "biased_repeat",
+                "bias_db": 36.0,
+                "measurement": {
+                  "valid_output": true,
+                  "payload_shapes": [
+                    [
+                      317
+                    ]
+                  ],
+                  "payload_dtypes": [
+                    "uint8"
+                  ],
+                  "crc_shape": [
+                    1
+                  ],
+                  "crc_dtype": "uint32",
+                  "crc": [
+                    0
+                  ],
+                  "bit_errors": 0,
+                  "first_bit_difference": null
+                },
+                "llr_sha256": "97b35532b8a4075c95a92667d8f5ef080db5d7712f889fc03311adfeb4f1e4ca",
+                "llr_mean_abs": 0.0005909290048293769,
+                "applied_noise_db": [
+                  39.70307922363281
+                ]
+              }
+            ],
+            "array_sha256": "c22ee6d22ad2d209f936ce36867e95ccb08f59477949cfbe5cf31268b18345ec",
+            "scope": "RAW_ARRAYS_AND_OBSERVATIONS_RECHECKED",
+            "core_runtime_qualification": "NOT_ASSESSED"
+          }
+        ]
+      },
+      "process": {
+        "run_id": "pusch-order-process-20261204-r1",
+        "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0",
+        "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+        "execution_source": "REAL_GPU",
+        "new_process_per_job": true,
+        "historical_payload_identity": "NOT_INDEPENDENTLY_VERIFIABLE",
+        "current_iq_and_payload": "HASH_VERIFIED_AGAINST_PREVIOUS_CURRENT_RUN",
+        "statistical_inference": "NOT_VALID_FOR_SELECTED_REVERSAL_SAMPLES",
+        "records": [
+          {
+            "job_id": "22-clean_only",
+            "index": 22,
+            "mode": "clean_only",
+            "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0",
+            "input_iq_sha256": "1b3f1c84a4cf9b9c2b115550d092a4b19bfdf7107f6a397483c680464ff74c09",
+            "current_payload_sha256": "550fc0d4c7f58e4202592ba90910f21bb11a3e81540cae44237bf396f164f459",
+            "observations": [
+              {
+                "label": "clean",
+                "bias_db": 0.0,
+                "measurement": {
+                  "valid_output": true,
+                  "payload_shapes": [
+                    [
+                      317
+                    ]
+                  ],
+                  "payload_dtypes": [
+                    "uint8"
+                  ],
+                  "crc_shape": [
+                    1
+                  ],
+                  "crc_dtype": "uint32",
+                  "crc": [
+                    31460
+                  ],
+                  "bit_errors": 3,
+                  "first_bit_difference": {
+                    "flat_index": 753,
+                    "coordinate": [
+                      753
+                    ],
+                    "expected": 1,
+                    "observed": 0,
+                    "count": 3
+                  }
+                },
+                "llr_sha256": "7d50ac43aa51b270e0ef13129200bf39a4dcbd70c1524951e7c06c1d67a1d95f",
+                "llr_mean_abs": 2.2449913024902344,
+                "applied_noise_db": [
+                  3.883847713470459
+                ]
+              }
+            ],
+            "array_sha256": "897e0c2c8f2ac8b04271432bc0554a25c8c2c8d3f2ad4d1d453b624ae476089a",
+            "scope": "RAW_ARRAYS_AND_OBSERVATIONS_RECHECKED",
+            "core_runtime_qualification": "NOT_ASSESSED"
+          },
+          {
+            "job_id": "22-biased_only",
+            "index": 22,
+            "mode": "biased_only",
+            "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0",
+            "input_iq_sha256": "1b3f1c84a4cf9b9c2b115550d092a4b19bfdf7107f6a397483c680464ff74c09",
+            "current_payload_sha256": "550fc0d4c7f58e4202592ba90910f21bb11a3e81540cae44237bf396f164f459",
+            "observations": [
+              {
+                "label": "biased",
+                "bias_db": 36.0,
+                "measurement": {
+                  "valid_output": true,
+                  "payload_shapes": [
+                    [
+                      317
+                    ]
+                  ],
+                  "payload_dtypes": [
+                    "uint8"
+                  ],
+                  "crc_shape": [
+                    1
+                  ],
+                  "crc_dtype": "uint32",
+                  "crc": [
+                    0
+                  ],
+                  "bit_errors": 0,
+                  "first_bit_difference": null
+                },
+                "llr_sha256": "69a70e7d07b1e11ab569b9172d27c6775d05e49a2c15bf722da606f902967217",
+                "llr_mean_abs": 0.0005640590679831803,
+                "applied_noise_db": [
+                  39.883846282958984
+                ]
+              }
+            ],
+            "array_sha256": "2c00f3cdb256b10274dc3ef1eb7f9f514ac1f0acb633096509a6b212b2c3cf53",
+            "scope": "RAW_ARRAYS_AND_OBSERVATIONS_RECHECKED",
+            "core_runtime_qualification": "NOT_ASSESSED"
+          },
+          {
+            "job_id": "24-clean_only",
+            "index": 24,
+            "mode": "clean_only",
+            "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0",
+            "input_iq_sha256": "83663da1b1e22ee4fae0f41b20c6e81719395f8d3c7c63d8d182f5bc1115a346",
+            "current_payload_sha256": "c288ac17eee091150a9330f52b16f5e3cff74abb65f9a972248e1186e62a2304",
+            "observations": [
+              {
+                "label": "clean",
+                "bias_db": 0.0,
+                "measurement": {
+                  "valid_output": true,
+                  "payload_shapes": [
+                    [
+                      317
+                    ]
+                  ],
+                  "payload_dtypes": [
+                    "uint8"
+                  ],
+                  "crc_shape": [
+                    1
+                  ],
+                  "crc_dtype": "uint32",
+                  "crc": [
+                    27285
+                  ],
+                  "bit_errors": 2,
+                  "first_bit_difference": {
+                    "flat_index": 1224,
+                    "coordinate": [
+                      1224
+                    ],
+                    "expected": 1,
+                    "observed": 0,
+                    "count": 2
+                  }
+                },
+                "llr_sha256": "ea547b964cca5c3a9f1cd3fd694b98755e4fa40e38602e8698fc530dda5a7689",
+                "llr_mean_abs": 2.334902286529541,
+                "applied_noise_db": [
+                  3.612344741821289
+                ]
+              }
+            ],
+            "array_sha256": "a1cb6ba8067de57728aff0f9a39ede48528986782603adb63fcb51c0da92df86",
+            "scope": "RAW_ARRAYS_AND_OBSERVATIONS_RECHECKED",
+            "core_runtime_qualification": "NOT_ASSESSED"
+          },
+          {
+            "job_id": "24-biased_only",
+            "index": 24,
+            "mode": "biased_only",
+            "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0",
+            "input_iq_sha256": "83663da1b1e22ee4fae0f41b20c6e81719395f8d3c7c63d8d182f5bc1115a346",
+            "current_payload_sha256": "c288ac17eee091150a9330f52b16f5e3cff74abb65f9a972248e1186e62a2304",
+            "observations": [
+              {
+                "label": "biased",
+                "bias_db": 36.0,
+                "measurement": {
+                  "valid_output": true,
+                  "payload_shapes": [
+                    [
+                      317
+                    ]
+                  ],
+                  "payload_dtypes": [
+                    "uint8"
+                  ],
+                  "crc_shape": [
+                    1
+                  ],
+                  "crc_dtype": "uint32",
+                  "crc": [
+                    0
+                  ],
+                  "bit_errors": 0,
+                  "first_bit_difference": null
+                },
+                "llr_sha256": "eaf0412e96431ab38e625822982e68b479daf10f4a04959e745d0a7128b97ee3",
+                "llr_mean_abs": 0.0005866105784662068,
+                "applied_noise_db": [
+                  39.612342834472656
+                ]
+              }
+            ],
+            "array_sha256": "7828b10cf323a495b8525233e315b0a400ad8f35d15f57f636d7c598bb697212",
+            "scope": "RAW_ARRAYS_AND_OBSERVATIONS_RECHECKED",
+            "core_runtime_qualification": "NOT_ASSESSED"
+          },
+          {
+            "job_id": "42-clean_only",
+            "index": 42,
+            "mode": "clean_only",
+            "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0",
+            "input_iq_sha256": "9b922a21f07a079b6786368f0452e85ac679f43da56484a8146f2c84344047b6",
+            "current_payload_sha256": "b78c17f722f27d62f0af9067a8213ecb0aed3f9bd51f9ab548be580099d97857",
+            "observations": [
+              {
+                "label": "clean",
+                "bias_db": 0.0,
+                "measurement": {
+                  "valid_output": true,
+                  "payload_shapes": [
+                    [
+                      317
+                    ]
+                  ],
+                  "payload_dtypes": [
+                    "uint8"
+                  ],
+                  "crc_shape": [
+                    1
+                  ],
+                  "crc_dtype": "uint32",
+                  "crc": [
+                    21371
+                  ],
+                  "bit_errors": 2,
+                  "first_bit_difference": {
+                    "flat_index": 642,
+                    "coordinate": [
+                      642
+                    ],
+                    "expected": 0,
+                    "observed": 1,
+                    "count": 2
+                  }
+                },
+                "llr_sha256": "a701d0e8540c1ece9301316f28423e78e0e61a02d06501a993077aed9009318d",
+                "llr_mean_abs": 2.3519108295440674,
+                "applied_noise_db": [
+                  3.703080654144287
+                ]
+              }
+            ],
+            "array_sha256": "499edc26accea4388f42f0341afdab0ce43e089301ca6e4382ff7ec0a62d661f",
+            "scope": "RAW_ARRAYS_AND_OBSERVATIONS_RECHECKED",
+            "core_runtime_qualification": "NOT_ASSESSED"
+          },
+          {
+            "job_id": "42-biased_only",
+            "index": 42,
+            "mode": "biased_only",
+            "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0",
+            "input_iq_sha256": "9b922a21f07a079b6786368f0452e85ac679f43da56484a8146f2c84344047b6",
+            "current_payload_sha256": "b78c17f722f27d62f0af9067a8213ecb0aed3f9bd51f9ab548be580099d97857",
+            "observations": [
+              {
+                "label": "biased",
+                "bias_db": 36.0,
+                "measurement": {
+                  "valid_output": true,
+                  "payload_shapes": [
+                    [
+                      317
+                    ]
+                  ],
+                  "payload_dtypes": [
+                    "uint8"
+                  ],
+                  "crc_shape": [
+                    1
+                  ],
+                  "crc_dtype": "uint32",
+                  "crc": [
+                    0
+                  ],
+                  "bit_errors": 0,
+                  "first_bit_difference": null
+                },
+                "llr_sha256": "41f9c1b2b985f4f82594e40700f2eb1e416f0cf006e0f14ea032f9c6597bb1c6",
+                "llr_mean_abs": 0.0005909290048293769,
+                "applied_noise_db": [
+                  39.70307922363281
+                ]
+              }
+            ],
+            "array_sha256": "be84b0ca6922d8cf39d4556342c0e0f6b323b96cf2cdc4d1523cfb26c2faeab8",
+            "scope": "RAW_ARRAYS_AND_OBSERVATIONS_RECHECKED",
+            "core_runtime_qualification": "NOT_ASSESSED"
+          }
+        ]
+      },
+      "llr_replay": {
+        "run_id": "pusch-llr-replay-20261204-r2",
+        "plan_sha256": "010b15d8501833b7cbe0f58d0ad6a4195c89dc7099e9270f8a9b2f3e971cdda9",
+        "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+        "source": "REAL_GPU",
+        "records": [
+          {
+            "job_id": "22-clean",
+            "run_id": "pusch-llr-replay-20261204-r2",
+            "plan_sha256": "010b15d8501833b7cbe0f58d0ad6a4195c89dc7099e9270f8a9b2f3e971cdda9",
+            "index": 22,
+            "mode": "clean",
+            "payload_sha256": "550fc0d4c7f58e4202592ba90910f21bb11a3e81540cae44237bf396f164f459",
+            "llr_sha256": "f959d1af1bc03e4d37de2c7124714d5bf763aab6be07d05e5cf75ca217096c99",
+            "llr_shape": [
+              2,
+              1,
+              384,
+              11
+            ],
+            "llr_dtype": "float16",
+            "derate_shape": [
+              13312,
+              1
+            ],
+            "decoded_cb_shape": [
+              2560,
+              1
+            ],
+            "payload_bit_errors": 3,
+            "crc": [
+              31460
+            ],
+            "array_sha256": "c6aef5fd24427e0d769b861707ff023c3668e6071888d9f0d1987f1d94e46c15",
+            "scale": null,
+            "raw_arrays_and_payload_rechecked": true,
+            "core_runtime_qualification": "NOT_ASSESSED"
+          },
+          {
+            "job_id": "22-biased",
+            "run_id": "pusch-llr-replay-20261204-r2",
+            "plan_sha256": "010b15d8501833b7cbe0f58d0ad6a4195c89dc7099e9270f8a9b2f3e971cdda9",
+            "index": 22,
+            "mode": "biased",
+            "payload_sha256": "550fc0d4c7f58e4202592ba90910f21bb11a3e81540cae44237bf396f164f459",
+            "llr_sha256": "69a70e7d07b1e11ab569b9172d27c6775d05e49a2c15bf722da606f902967217",
+            "llr_shape": [
+              2,
+              1,
+              384,
+              11
+            ],
+            "llr_dtype": "float16",
+            "derate_shape": [
+              13312,
+              1
+            ],
+            "decoded_cb_shape": [
+              2560,
+              1
+            ],
+            "payload_bit_errors": 0,
+            "crc": [
+              0
+            ],
+            "array_sha256": "5ae715c70a0406ea37bf530711756699d9384acaa87dd9dcc6f7c0c95e235f52",
+            "scale": null,
+            "raw_arrays_and_payload_rechecked": true,
+            "core_runtime_qualification": "NOT_ASSESSED"
+          },
+          {
+            "job_id": "22-scaled_clean",
+            "run_id": "pusch-llr-replay-20261204-r2",
+            "plan_sha256": "010b15d8501833b7cbe0f58d0ad6a4195c89dc7099e9270f8a9b2f3e971cdda9",
+            "index": 22,
+            "mode": "scaled_clean",
+            "payload_sha256": "550fc0d4c7f58e4202592ba90910f21bb11a3e81540cae44237bf396f164f459",
+            "llr_sha256": "7028124b551710d39e0b1d34b602a7f834f1d3c5b9759c22a0557013da120f30",
+            "llr_shape": [
+              2,
+              1,
+              384,
+              11
+            ],
+            "llr_dtype": "float16",
+            "derate_shape": [
+              13312,
+              1
+            ],
+            "decoded_cb_shape": [
+              2560,
+              1
+            ],
+            "payload_bit_errors": 0,
+            "crc": [
+              0
+            ],
+            "array_sha256": "0558ed213231cd56326c12aae0e6a7290c682e66a43f968659104b0f76d457b1",
+            "scale": 0.00025118864315095795,
+            "raw_arrays_and_payload_rechecked": true,
+            "core_runtime_qualification": "NOT_ASSESSED"
+          },
+          {
+            "job_id": "24-clean",
+            "run_id": "pusch-llr-replay-20261204-r2",
+            "plan_sha256": "010b15d8501833b7cbe0f58d0ad6a4195c89dc7099e9270f8a9b2f3e971cdda9",
+            "index": 24,
+            "mode": "clean",
+            "payload_sha256": "c288ac17eee091150a9330f52b16f5e3cff74abb65f9a972248e1186e62a2304",
+            "llr_sha256": "d085dead0a25d98da245a1b726367f13e039d550bfbab45ebabcf096d2713743",
+            "llr_shape": [
+              2,
+              1,
+              384,
+              11
+            ],
+            "llr_dtype": "float16",
+            "derate_shape": [
+              13312,
+              1
+            ],
+            "decoded_cb_shape": [
+              2560,
+              1
+            ],
+            "payload_bit_errors": 2,
+            "crc": [
+              27285
+            ],
+            "array_sha256": "496211e25799a00d41888b126ab1f99c3aa27d446859c6c7e93d9c8c67e9399f",
+            "scale": null,
+            "raw_arrays_and_payload_rechecked": true,
+            "core_runtime_qualification": "NOT_ASSESSED"
+          },
+          {
+            "job_id": "24-biased",
+            "run_id": "pusch-llr-replay-20261204-r2",
+            "plan_sha256": "010b15d8501833b7cbe0f58d0ad6a4195c89dc7099e9270f8a9b2f3e971cdda9",
+            "index": 24,
+            "mode": "biased",
+            "payload_sha256": "c288ac17eee091150a9330f52b16f5e3cff74abb65f9a972248e1186e62a2304",
+            "llr_sha256": "12e74d152fbae9b606a140d74bf1ebb7765ae8378ee650cc0bc045a9f14066cd",
+            "llr_shape": [
+              2,
+              1,
+              384,
+              11
+            ],
+            "llr_dtype": "float16",
+            "derate_shape": [
+              13312,
+              1
+            ],
+            "decoded_cb_shape": [
+              2560,
+              1
+            ],
+            "payload_bit_errors": 0,
+            "crc": [
+              0
+            ],
+            "array_sha256": "9d0485706b072860edd3961d54ad0d63959a4ab74f41cced079f7be2c7896ace",
+            "scale": null,
+            "raw_arrays_and_payload_rechecked": true,
+            "core_runtime_qualification": "NOT_ASSESSED"
+          },
+          {
+            "job_id": "24-scaled_clean",
+            "run_id": "pusch-llr-replay-20261204-r2",
+            "plan_sha256": "010b15d8501833b7cbe0f58d0ad6a4195c89dc7099e9270f8a9b2f3e971cdda9",
+            "index": 24,
+            "mode": "scaled_clean",
+            "payload_sha256": "c288ac17eee091150a9330f52b16f5e3cff74abb65f9a972248e1186e62a2304",
+            "llr_sha256": "ad2ff783863764c0372664f58f04e4911400104082191ee7f16d19b04379d62e",
+            "llr_shape": [
+              2,
+              1,
+              384,
+              11
+            ],
+            "llr_dtype": "float16",
+            "derate_shape": [
+              13312,
+              1
+            ],
+            "decoded_cb_shape": [
+              2560,
+              1
+            ],
+            "payload_bit_errors": 3,
+            "crc": [
+              11792
+            ],
+            "array_sha256": "54bbe4f87976f704765bceb1d83871cf930f228a5cd25a10eefe6d80c9e96ec6",
+            "scale": 0.00025118864315095795,
+            "raw_arrays_and_payload_rechecked": true,
+            "core_runtime_qualification": "NOT_ASSESSED"
+          },
+          {
+            "job_id": "42-clean",
+            "run_id": "pusch-llr-replay-20261204-r2",
+            "plan_sha256": "010b15d8501833b7cbe0f58d0ad6a4195c89dc7099e9270f8a9b2f3e971cdda9",
+            "index": 42,
+            "mode": "clean",
+            "payload_sha256": "b78c17f722f27d62f0af9067a8213ecb0aed3f9bd51f9ab548be580099d97857",
+            "llr_sha256": "ccb7a66686db03d879f0bee5e5bf06de1573e1f247c64e48b0ec530eb085cb53",
+            "llr_shape": [
+              2,
+              1,
+              384,
+              11
+            ],
+            "llr_dtype": "float16",
+            "derate_shape": [
+              13312,
+              1
+            ],
+            "decoded_cb_shape": [
+              2560,
+              1
+            ],
+            "payload_bit_errors": 2,
+            "crc": [
+              21371
+            ],
+            "array_sha256": "fa4696a6b7e9f1302e620cc49f04129c6bf34815d2c2eea7a0e15e6e6c6570ff",
+            "scale": null,
+            "raw_arrays_and_payload_rechecked": true,
+            "core_runtime_qualification": "NOT_ASSESSED"
+          },
+          {
+            "job_id": "42-biased",
+            "run_id": "pusch-llr-replay-20261204-r2",
+            "plan_sha256": "010b15d8501833b7cbe0f58d0ad6a4195c89dc7099e9270f8a9b2f3e971cdda9",
+            "index": 42,
+            "mode": "biased",
+            "payload_sha256": "b78c17f722f27d62f0af9067a8213ecb0aed3f9bd51f9ab548be580099d97857",
+            "llr_sha256": "41f9c1b2b985f4f82594e40700f2eb1e416f0cf006e0f14ea032f9c6597bb1c6",
+            "llr_shape": [
+              2,
+              1,
+              384,
+              11
+            ],
+            "llr_dtype": "float16",
+            "derate_shape": [
+              13312,
+              1
+            ],
+            "decoded_cb_shape": [
+              2560,
+              1
+            ],
+            "payload_bit_errors": 0,
+            "crc": [
+              0
+            ],
+            "array_sha256": "2a636c2c997fbdd5cb4a3064a956fc625802c8acd241d4bbf5b300e7e81eabe1",
+            "scale": null,
+            "raw_arrays_and_payload_rechecked": true,
+            "core_runtime_qualification": "NOT_ASSESSED"
+          },
+          {
+            "job_id": "42-scaled_clean",
+            "run_id": "pusch-llr-replay-20261204-r2",
+            "plan_sha256": "010b15d8501833b7cbe0f58d0ad6a4195c89dc7099e9270f8a9b2f3e971cdda9",
+            "index": 42,
+            "mode": "scaled_clean",
+            "payload_sha256": "b78c17f722f27d62f0af9067a8213ecb0aed3f9bd51f9ab548be580099d97857",
+            "llr_sha256": "496742bc2101442e7726e7fc22799cc219008b43e451e123784a857b1c760ad2",
+            "llr_shape": [
+              2,
+              1,
+              384,
+              11
+            ],
+            "llr_dtype": "float16",
+            "derate_shape": [
+              13312,
+              1
+            ],
+            "decoded_cb_shape": [
+              2560,
+              1
+            ],
+            "payload_bit_errors": 0,
+            "crc": [
+              0
+            ],
+            "array_sha256": "7b2256b6b82d4f28a878a9ec7ab9f6e6b4f840d01f60df2cc4521a2dd225d4aa",
+            "scale": 0.00025118864315095795,
+            "raw_arrays_and_payload_rechecked": true,
+            "core_runtime_qualification": "NOT_ASSESSED"
+          }
+        ],
+        "actual_gpu_receives": 9,
+        "reserved_slots": 9,
+        "scope": "Saved equalizer LLR replay through pyAerial derate/decode/CRC, each in fresh process",
+        "synthetic_scaling": "APPROXIMATE_EQUIVALENCE_ONLY",
+        "historical_payload_identity": "NOT_INDEPENDENTLY_VERIFIABLE",
+        "population_claim": "NOT_ASSESSED",
+        "qualification": "SCOPED_ARRAYS_AND_OUTPUTS_RECHECKED"
+      },
+      "public_reports": [
+        "docs/final_completion/pusch_noise_order_controls.json",
+        "docs/final_completion/pusch_noise_process_controls.json",
+        "docs/final_completion/pusch_noise_llr_replay.json"
+      ],
+      "private_raw_scope": "SERVER_ONLY_NOT_INCLUDED_IN_PUBLIC_REPLAY",
+      "plans": {
+        "noise-live-redesign-20261203-r1": {
+          "run_id": "noise-live-redesign-20261203-r1",
+          "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+          "input_sha256": "603efb87d1c74c6aba1bf3a9e10ae2ad5b3e98200261c84f21121266733e791d",
+          "case": {
+            "kind": "pusch",
+            "case_id": "PUSCH-NOISE-LIVE-REDESIGN-R1",
+            "requirement_ids": [
+              "NR-PUSCH-MCS-TBS",
+              "NR-PUSCH-MAPPING",
+              "SDK-PUSCH-IO",
+              "MODEL-PUSCH-FAULTS"
+            ],
+            "test_type": "noise_fault",
+            "mcs": 4,
+            "tb_size": 2536,
+            "num_prbs": 32,
+            "num_rx_ant": 2,
+            "num_symbols": 12,
+            "dmrs_config": {
+              "scrambling_id": 41,
+              "mapping_type": "A",
+              "config_type": 1,
+              "symbol": 2,
+              "additional_positions": 0,
+              "cdm_groups_without_data": 2
+            },
+            "channel_type": "awgn",
+            "snr_db": 20.0,
+            "seed": 230100,
+            "num_transport_blocks": 8,
+            "risk_tags": [
+              "coverage_v2_1"
+            ]
+          },
+          "gpu_slots": 24,
+          "expected_oracle": "PAIRED_LLR_DIFFERENCE",
+          "scope": "registered PUSCH noise_fault alternative; not a replay of historical original inputs",
+          "ai_response_sha256": "6722f685cf0a7d12c5ae838cefe451af9eb23f0628301d0f9d3c11e358c4498a",
+          "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+          "platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+          "driver_sha256": "b35889f3815879d4609c6c38f7dd8e3a562b086c037f7bf261d2f4ff807c2ec4",
+          "container_runner_sha256": "8efb1d9d1c58b48d581af967dbce1b8b41ffe090d8a5cc4cb4fef1acab8067f4",
+          "plan_sha256": "856da9a71c203d760de8ba91a3577b8a1aada112e20ec00cb1c1198dfa8ee927"
+        },
+        "pusch-reversal-controls-20261203-r2": {
+          "run_id": "pusch-reversal-controls-20261203-r2",
+          "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+          "samples": [
+            {
+              "index": 22,
+              "seed": 231022,
+              "historical_iq_sha256": "1b3f1c84a4cf9b9c2b115550d092a4b19bfdf7107f6a397483c680464ff74c09",
+              "historical_clean_errors": 4,
+              "historical_biased_errors": 0,
+              "case": {
+                "kind": "pusch",
+                "case_id": "REVERSAL-22",
+                "requirement_ids": [
+                  "NR-PUSCH-MCS-TBS",
+                  "NR-PUSCH-MAPPING",
+                  "SDK-PUSCH-IO"
+                ],
+                "test_type": "golden",
+                "mcs": 4,
+                "tb_size": 2536,
+                "num_prbs": 32,
+                "num_rx_ant": 2,
+                "num_symbols": 12,
+                "dmrs_config": {
+                  "scrambling_id": 41,
+                  "mapping_type": "A",
+                  "config_type": 1,
+                  "symbol": 2,
+                  "additional_positions": 0,
+                  "cdm_groups_without_data": 2
+                },
+                "channel_type": "awgn",
+                "snr_db": -3.5,
+                "seed": 231022,
+                "num_transport_blocks": 1,
+                "risk_tags": [
+                  "coverage_v2_1"
+                ]
+              }
+            },
+            {
+              "index": 24,
+              "seed": 231024,
+              "historical_iq_sha256": "83663da1b1e22ee4fae0f41b20c6e81719395f8d3c7c63d8d182f5bc1115a346",
+              "historical_clean_errors": 2,
+              "historical_biased_errors": 0,
+              "case": {
+                "kind": "pusch",
+                "case_id": "REVERSAL-24",
+                "requirement_ids": [
+                  "NR-PUSCH-MCS-TBS",
+                  "NR-PUSCH-MAPPING",
+                  "SDK-PUSCH-IO"
+                ],
+                "test_type": "golden",
+                "mcs": 4,
+                "tb_size": 2536,
+                "num_prbs": 32,
+                "num_rx_ant": 2,
+                "num_symbols": 12,
+                "dmrs_config": {
+                  "scrambling_id": 41,
+                  "mapping_type": "A",
+                  "config_type": 1,
+                  "symbol": 2,
+                  "additional_positions": 0,
+                  "cdm_groups_without_data": 2
+                },
+                "channel_type": "awgn",
+                "snr_db": -3.5,
+                "seed": 231024,
+                "num_transport_blocks": 1,
+                "risk_tags": [
+                  "coverage_v2_1"
+                ]
+              }
+            },
+            {
+              "index": 42,
+              "seed": 231042,
+              "historical_iq_sha256": "9b922a21f07a079b6786368f0452e85ac679f43da56484a8146f2c84344047b6",
+              "historical_clean_errors": 2,
+              "historical_biased_errors": 0,
+              "case": {
+                "kind": "pusch",
+                "case_id": "REVERSAL-42",
+                "requirement_ids": [
+                  "NR-PUSCH-MCS-TBS",
+                  "NR-PUSCH-MAPPING",
+                  "SDK-PUSCH-IO"
+                ],
+                "test_type": "golden",
+                "mcs": 4,
+                "tb_size": 2536,
+                "num_prbs": 32,
+                "num_rx_ant": 2,
+                "num_symbols": 12,
+                "dmrs_config": {
+                  "scrambling_id": 41,
+                  "mapping_type": "A",
+                  "config_type": 1,
+                  "symbol": 2,
+                  "additional_positions": 0,
+                  "cdm_groups_without_data": 2
+                },
+                "channel_type": "awgn",
+                "snr_db": -3.5,
+                "seed": 231042,
+                "num_transport_blocks": 1,
+                "risk_tags": [
+                  "coverage_v2_1"
+                ]
+              }
+            }
+          ],
+          "gpu_slots": 9,
+          "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+          "platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+          "worker_sha256": "ad0bd65a785a8d73f35e667764fd775d9d6dbc9a9d1bbed9ee5b551e740491c8",
+          "driver_sha256": "55958a6c5f88f5913247680a166aa4dbf9199fce1c7bedd517384d78efce7caa",
+          "container_runner_sha256": "8efb1d9d1c58b48d581af967dbce1b8b41ffe090d8a5cc4cb4fef1acab8067f4",
+          "oracle": [
+            "IQ_HASH_EXACT",
+            "PAYLOAD_BITWISE",
+            "TB_CRC",
+            "CLEAN_REPEAT_LLR_DIFFERENCE"
+          ],
+          "historical_result_sha256": "212befe0ced3fa96f1c59406e7dcf82c7a65543675c63621773a4cb9a64fddb1",
+          "scope": "Three deterministic history-bound inputs; no statistical performance inference",
+          "plan_sha256": "b9ed385e17d3ea65c0951b4f9636a05702d1db8d23c61f8e87a8bde9fe70fb31"
+        },
+        "pusch-order-process-20261204-r1": {
+          "run_id": "pusch-order-process-20261204-r1",
+          "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+          "samples": [
+            {
+              "index": 22,
+              "seed": 231022,
+              "case": {
+                "kind": "pusch",
+                "case_id": "REVERSAL-22",
+                "requirement_ids": [
+                  "NR-PUSCH-MCS-TBS",
+                  "NR-PUSCH-MAPPING",
+                  "SDK-PUSCH-IO"
+                ],
+                "test_type": "golden",
+                "mcs": 4,
+                "tb_size": 2536,
+                "num_prbs": 32,
+                "num_rx_ant": 2,
+                "num_symbols": 12,
+                "dmrs_config": {
+                  "scrambling_id": 41,
+                  "mapping_type": "A",
+                  "config_type": 1,
+                  "symbol": 2,
+                  "additional_positions": 0,
+                  "cdm_groups_without_data": 2
+                },
+                "channel_type": "awgn",
+                "snr_db": -3.5,
+                "seed": 231022,
+                "num_transport_blocks": 1,
+                "risk_tags": [
+                  "coverage_v2_1"
+                ]
+              },
+              "iq_sha256": "1b3f1c84a4cf9b9c2b115550d092a4b19bfdf7107f6a397483c680464ff74c09",
+              "payload_sha256": "550fc0d4c7f58e4202592ba90910f21bb11a3e81540cae44237bf396f164f459"
+            },
+            {
+              "index": 24,
+              "seed": 231024,
+              "case": {
+                "kind": "pusch",
+                "case_id": "REVERSAL-24",
+                "requirement_ids": [
+                  "NR-PUSCH-MCS-TBS",
+                  "NR-PUSCH-MAPPING",
+                  "SDK-PUSCH-IO"
+                ],
+                "test_type": "golden",
+                "mcs": 4,
+                "tb_size": 2536,
+                "num_prbs": 32,
+                "num_rx_ant": 2,
+                "num_symbols": 12,
+                "dmrs_config": {
+                  "scrambling_id": 41,
+                  "mapping_type": "A",
+                  "config_type": 1,
+                  "symbol": 2,
+                  "additional_positions": 0,
+                  "cdm_groups_without_data": 2
+                },
+                "channel_type": "awgn",
+                "snr_db": -3.5,
+                "seed": 231024,
+                "num_transport_blocks": 1,
+                "risk_tags": [
+                  "coverage_v2_1"
+                ]
+              },
+              "iq_sha256": "83663da1b1e22ee4fae0f41b20c6e81719395f8d3c7c63d8d182f5bc1115a346",
+              "payload_sha256": "c288ac17eee091150a9330f52b16f5e3cff74abb65f9a972248e1186e62a2304"
+            },
+            {
+              "index": 42,
+              "seed": 231042,
+              "case": {
+                "kind": "pusch",
+                "case_id": "REVERSAL-42",
+                "requirement_ids": [
+                  "NR-PUSCH-MCS-TBS",
+                  "NR-PUSCH-MAPPING",
+                  "SDK-PUSCH-IO"
+                ],
+                "test_type": "golden",
+                "mcs": 4,
+                "tb_size": 2536,
+                "num_prbs": 32,
+                "num_rx_ant": 2,
+                "num_symbols": 12,
+                "dmrs_config": {
+                  "scrambling_id": 41,
+                  "mapping_type": "A",
+                  "config_type": 1,
+                  "symbol": 2,
+                  "additional_positions": 0,
+                  "cdm_groups_without_data": 2
+                },
+                "channel_type": "awgn",
+                "snr_db": -3.5,
+                "seed": 231042,
+                "num_transport_blocks": 1,
+                "risk_tags": [
+                  "coverage_v2_1"
+                ]
+              },
+              "iq_sha256": "9b922a21f07a079b6786368f0452e85ac679f43da56484a8146f2c84344047b6",
+              "payload_sha256": "b78c17f722f27d62f0af9067a8213ecb0aed3f9bd51f9ab548be580099d97857"
+            }
+          ],
+          "jobs": [
+            {
+              "job_id": "22-reverse",
+              "index": 22,
+              "mode": "reverse",
+              "slots": 3,
+              "new_process": true
+            },
+            {
+              "job_id": "22-clean_only",
+              "index": 22,
+              "mode": "clean_only",
+              "slots": 1,
+              "new_process": true
+            },
+            {
+              "job_id": "22-biased_only",
+              "index": 22,
+              "mode": "biased_only",
+              "slots": 1,
+              "new_process": true
+            },
+            {
+              "job_id": "24-reverse",
+              "index": 24,
+              "mode": "reverse",
+              "slots": 3,
+              "new_process": true
+            },
+            {
+              "job_id": "24-clean_only",
+              "index": 24,
+              "mode": "clean_only",
+              "slots": 1,
+              "new_process": true
+            },
+            {
+              "job_id": "24-biased_only",
+              "index": 24,
+              "mode": "biased_only",
+              "slots": 1,
+              "new_process": true
+            },
+            {
+              "job_id": "42-reverse",
+              "index": 42,
+              "mode": "reverse",
+              "slots": 3,
+              "new_process": true
+            },
+            {
+              "job_id": "42-clean_only",
+              "index": 42,
+              "mode": "clean_only",
+              "slots": 1,
+              "new_process": true
+            },
+            {
+              "job_id": "42-biased_only",
+              "index": 42,
+              "mode": "biased_only",
+              "slots": 1,
+              "new_process": true
+            }
+          ],
+          "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+          "platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+          "prior_plan_sha256": "b9ed385e17d3ea65c0951b4f9636a05702d1db8d23c61f8e87a8bde9fe70fb31",
+          "prior_array_sha256": "55e78b081d52b635109f2c925b09d5ffdd45f363f6f216d5de5c63bbc78f7fa8",
+          "worker_sha256": "21d17cd3b6a27b2790d4f6d1cbcaf288dfd2033006af8d066146f36c129dee53",
+          "driver_sha256": "7b6b77261cbc32c9a9026068b28d64d040ecb43357b2ee343af335e33339a984",
+          "container_runner_sha256": "8efb1d9d1c58b48d581af967dbce1b8b41ffe090d8a5cc4cb4fef1acab8067f4",
+          "scope": "Selected IQ- and current-payload-bound samples; order/process diagnostics, not population inference",
+          "plan_sha256": "cbeb80f866eea18f16a1705d15c45abba64bfb70a5b22cb0bc384c786f3433c0"
+        },
+        "pusch-llr-replay-20261204-r2": {
+          "run_id": "pusch-llr-replay-20261204-r2",
+          "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+          "samples": [
+            {
+              "index": 22,
+              "seed": 231022,
+              "case": {
+                "kind": "pusch",
+                "case_id": "REVERSAL-22",
+                "requirement_ids": [
+                  "NR-PUSCH-MCS-TBS",
+                  "NR-PUSCH-MAPPING",
+                  "SDK-PUSCH-IO"
+                ],
+                "test_type": "golden",
+                "mcs": 4,
+                "tb_size": 2536,
+                "num_prbs": 32,
+                "num_rx_ant": 2,
+                "num_symbols": 12,
+                "dmrs_config": {
+                  "scrambling_id": 41,
+                  "mapping_type": "A",
+                  "config_type": 1,
+                  "symbol": 2,
+                  "additional_positions": 0,
+                  "cdm_groups_without_data": 2
+                },
+                "channel_type": "awgn",
+                "snr_db": -3.5,
+                "seed": 231022,
+                "num_transport_blocks": 1,
+                "risk_tags": [
+                  "coverage_v2_1"
+                ]
+              },
+              "iq_sha256": "1b3f1c84a4cf9b9c2b115550d092a4b19bfdf7107f6a397483c680464ff74c09",
+              "payload_sha256": "550fc0d4c7f58e4202592ba90910f21bb11a3e81540cae44237bf396f164f459"
+            },
+            {
+              "index": 24,
+              "seed": 231024,
+              "case": {
+                "kind": "pusch",
+                "case_id": "REVERSAL-24",
+                "requirement_ids": [
+                  "NR-PUSCH-MCS-TBS",
+                  "NR-PUSCH-MAPPING",
+                  "SDK-PUSCH-IO"
+                ],
+                "test_type": "golden",
+                "mcs": 4,
+                "tb_size": 2536,
+                "num_prbs": 32,
+                "num_rx_ant": 2,
+                "num_symbols": 12,
+                "dmrs_config": {
+                  "scrambling_id": 41,
+                  "mapping_type": "A",
+                  "config_type": 1,
+                  "symbol": 2,
+                  "additional_positions": 0,
+                  "cdm_groups_without_data": 2
+                },
+                "channel_type": "awgn",
+                "snr_db": -3.5,
+                "seed": 231024,
+                "num_transport_blocks": 1,
+                "risk_tags": [
+                  "coverage_v2_1"
+                ]
+              },
+              "iq_sha256": "83663da1b1e22ee4fae0f41b20c6e81719395f8d3c7c63d8d182f5bc1115a346",
+              "payload_sha256": "c288ac17eee091150a9330f52b16f5e3cff74abb65f9a972248e1186e62a2304"
+            },
+            {
+              "index": 42,
+              "seed": 231042,
+              "case": {
+                "kind": "pusch",
+                "case_id": "REVERSAL-42",
+                "requirement_ids": [
+                  "NR-PUSCH-MCS-TBS",
+                  "NR-PUSCH-MAPPING",
+                  "SDK-PUSCH-IO"
+                ],
+                "test_type": "golden",
+                "mcs": 4,
+                "tb_size": 2536,
+                "num_prbs": 32,
+                "num_rx_ant": 2,
+                "num_symbols": 12,
+                "dmrs_config": {
+                  "scrambling_id": 41,
+                  "mapping_type": "A",
+                  "config_type": 1,
+                  "symbol": 2,
+                  "additional_positions": 0,
+                  "cdm_groups_without_data": 2
+                },
+                "channel_type": "awgn",
+                "snr_db": -3.5,
+                "seed": 231042,
+                "num_transport_blocks": 1,
+                "risk_tags": [
+                  "coverage_v2_1"
+                ]
+              },
+              "iq_sha256": "9b922a21f07a079b6786368f0452e85ac679f43da56484a8146f2c84344047b6",
+              "payload_sha256": "b78c17f722f27d62f0af9067a8213ecb0aed3f9bd51f9ab548be580099d97857"
+            }
+          ],
+          "jobs": [
+            {
+              "job_id": "22-clean",
+              "index": 22,
+              "mode": "clean",
+              "slots": 1,
+              "new_process": true
+            },
+            {
+              "job_id": "22-biased",
+              "index": 22,
+              "mode": "biased",
+              "slots": 1,
+              "new_process": true
+            },
+            {
+              "job_id": "22-scaled_clean",
+              "index": 22,
+              "mode": "scaled_clean",
+              "slots": 1,
+              "new_process": true
+            },
+            {
+              "job_id": "24-clean",
+              "index": 24,
+              "mode": "clean",
+              "slots": 1,
+              "new_process": true
+            },
+            {
+              "job_id": "24-biased",
+              "index": 24,
+              "mode": "biased",
+              "slots": 1,
+              "new_process": true
+            },
+            {
+              "job_id": "24-scaled_clean",
+              "index": 24,
+              "mode": "scaled_clean",
+              "slots": 1,
+              "new_process": true
+            },
+            {
+              "job_id": "42-clean",
+              "index": 42,
+              "mode": "clean",
+              "slots": 1,
+              "new_process": true
+            },
+            {
+              "job_id": "42-biased",
+              "index": 42,
+              "mode": "biased",
+              "slots": 1,
+              "new_process": true
+            },
+            {
+              "job_id": "42-scaled_clean",
+              "index": 42,
+              "mode": "scaled_clean",
+              "slots": 1,
+              "new_process": true
+            }
+          ],
+          "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+          "platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+          "prior_plan_sha256": "b9ed385e17d3ea65c0951b4f9636a05702d1db8d23c61f8e87a8bde9fe70fb31",
+          "prior_arrays_sha256": "55e78b081d52b635109f2c925b09d5ffdd45f363f6f216d5de5c63bbc78f7fa8",
+          "prior_arrays_path": "reports/final_investigation/pusch-reversal-controls-20261203-r2/private_arrays.npz",
+          "worker_sha256": "8d8f1c58ba3833fd8e3410ce4030f90ab60ecb245a9ad10d1d1d2c1a709d6257",
+          "driver_sha256": "c77a995dc24fe784cf1fb7b167372864a73d62e1cfdd72a3a7c08e5464934f39",
+          "container_runner_sha256": "8efb1d9d1c58b48d581af967dbce1b8b41ffe090d8a5cc4cb4fef1acab8067f4",
+          "scope": "Decoder replay of selected saved LLRs; scaled clean is approximate equalizer output, not identical IQ processing",
+          "plan_sha256": "010b15d8501833b7cbe0f58d0ad6a4195c89dc7099e9270f8a9b2f3e971cdda9"
+        }
+      }
+    },
+    "live_feedback_call": {
+      "status": "LIVE_FEEDBACK_VALIDATED",
+      "mode": "LIVE",
+      "model": "qwen3.8-flash",
+      "attempts": [
+        {
+          "call_id": "cdfc7d71104c4f328ff571b82ef7826d",
+          "status": "VALIDATED_FEEDBACK_ONLY",
+          "reason": "",
+          "calls": [
+            {
+              "purpose": "triage",
+              "suite": "pusch",
+              "mode": "live",
+              "model_id": "qwen3.8-flash",
+              "prompt_version": "nrqa-feedback-only-v1",
+              "context_sha256": "4b75eab422aac355f7612300469efb56053e087c73415abe3537416761d2134b",
+              "request_id": "baae2816-5978-94ec-ade1-578439ea790d",
+              "tokens": {
+                "input": 955,
+                "output": 186,
+                "total": 1141
+              },
+              "response_json": "PARSED",
+              "structure_validation": "ACCEPTED",
+              "request_sha256": "7e5162fdb56d15e78a45ba24961a58b6d607c54a2f53c09596c209d2e5a0a1fd",
+              "attempts": [
+                {
+                  "attempt": 1,
+                  "status": "RESPONSE"
+                }
+              ],
+              "response_sha256": "1fcd43826a8c673ca5b488631fa69798e7e0024f6690f2068f61aeef09798f89",
+              "duration_seconds": 9.088063
+            }
+          ],
+          "raw_response": "PRIVATE"
+        }
+      ],
+      "accepted_feedback": {
+        "assessments": [
+          {
+            "hypothesis_id": "H-NOISE-ORDER-EFFECT",
+            "evidence_ids": [
+              "E-ORDER",
+              "E-PROCESS"
+            ],
+            "claim_ids": [
+              "REVERSED_PERSISTS",
+              "ISOLATED_PERSISTS"
+            ],
+            "interpretation": "INCONCLUSIVE"
+          },
+          {
+            "hypothesis_id": "H-NOISE-LLR-SCALING",
+            "evidence_ids": [
+              "E-LLR-REPLAY"
+            ],
+            "claim_ids": [
+              "SCALED_RECOVERS_22_42",
+              "SCALED_FAILS_24"
+            ],
+            "interpretation": "POSSIBLE_IN_SCOPE"
+          }
+        ],
+        "additional_gpu_request": "NONE"
+      },
+      "deterministic_updates": {
+        "scope": "THREE_SELECTED_SAMPLES_NOT_POPULATION",
+        "scaled_clean_recovers": [
+          22,
+          42
+        ],
+        "scaled_clean_not_recovered": [
+          24
+        ],
+        "root_cause": "INCONCLUSIVE",
+        "population_conclusion": "NOT_ASSESSED",
+        "decision_authority": "DETERMINISTIC_EVIDENCE_ONLY"
+      },
+      "evidence_sha256": {
+        "E-ORDER": "6de28888725c9bdf0e3a5ac7975e4a4ca375a09abd48927308b12d7122db9a3d",
+        "E-PROCESS": "51ce31400d55396b64ce70d991e329ad3f9b3762f484a4245751c73b39cfb595",
+        "E-LLR-REPLAY": "59c9e9c902d21e87bf11d763d1a5dd5e7cf5856a97164b7beb65b70be2cfbb72"
+      },
+      "gpu_scheduled": false,
+      "remaining_authorized_calls": 6,
+      "scope": "Feedback on existing evidence; no automatic GPU execution, product verdict or population claim."
+    },
+    "feedback_revisions": [
+      {
+        "mode": "live",
+        "accepted": [],
+        "rejected": [
+          {
+            "reason": "ValidationError"
+          }
+        ],
+        "response_sha256": "a5828d98be2edd8e0dff10d7db852207b6b460bbda54e62db80065b9e48b24a3",
+        "calls": [
+          {
+            "purpose": "triage",
+            "suite": "pusch",
+            "mode": "live",
+            "model_id": "qwen3.8-flash",
+            "prompt_version": "nrqa-completion-feedback-v1",
+            "context_sha256": "bff9054d395858c818a03ce185c2baaff4faa11963afa72c989694a501260a81",
+            "request_id": "ef63b020-e294-94b0-9044-77470f65c23b",
+            "tokens": {
+              "input": 927,
+              "output": 330,
+              "total": 1257
+            },
+            "response_json": "PARSED",
+            "structure_validation": "REJECTED",
+            "request_sha256": "3b5fd21cddef4077ba0b744c8215deb475e1a5b72ea7d0e530c7d20c9deb4597",
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "RESPONSE"
+              }
+            ],
+            "response_sha256": "34796966979d54e2e3687fd55457b983accc993ae5690fbb2078b98911994090",
+            "duration_seconds": 8.107021
+          }
+        ],
+        "call_id": "f018ecc468f34f2a8342d55caeee526e",
+        "source_run_id": "pusch-llr-replay-20261204-r2",
+        "evidence_id": "current:pusch-llr-replay-20261204-r2:59c9e9c902d21e87bf11d763d1a5dd5e7cf5856a97164b7beb65b70be2cfbb72",
+        "scope": "Three selected samples only; no product defect or population inference",
+        "new_execution_from_this_proposal": "NOT_EXECUTED",
+        "supplemental_review": "REJECTED_SCHEMA",
+        "raw_response": "PRIVATE",
+        "reason": "Explanation exceeded the schema length; a new response was requested without truncation."
+      },
+      {
+        "mode": "live",
+        "accepted": [],
+        "rejected": [
+          {
+            "reason": "ValueError"
+          }
+        ],
+        "response_sha256": "1534477ef8abd229af4fdf99157fc8880194077b2be8315da0537f13a328d842",
+        "calls": [
+          {
+            "purpose": "triage",
+            "suite": "pusch",
+            "mode": "live",
+            "model_id": "qwen3.8-flash",
+            "prompt_version": "nrqa-completion-feedback-v1",
+            "context_sha256": "1e4527f97af1d5c997d231746a146ee61107c6431e4e7f4f24317d186476d6c6",
+            "request_id": "57169464-4966-9796-9bea-af38cb248d60",
+            "tokens": {
+              "input": 961,
+              "output": 237,
+              "total": 1198
+            },
+            "response_json": "PARSED",
+            "structure_validation": "REJECTED",
+            "request_sha256": "86ab98959352376dbbd0f4d9e9dd8270b429133049dfc8aedd27d46b4db2b06d",
+            "attempts": [
+              {
+                "attempt": 1,
+                "status": "RESPONSE"
+              }
+            ],
+            "response_sha256": "166a12ebce914dc25c549c5ee4e88af77905d1ac07616a547a00f03f97dae280",
+            "duration_seconds": 5.237938
+          }
+        ],
+        "call_id": "d58e1b5456114736a7ebfbafd89a5c00",
+        "source_run_id": "pusch-llr-replay-20261204-r2",
+        "evidence_id": "current:pusch-llr-replay-20261204-r2:59c9e9c902d21e87bf11d763d1a5dd5e7cf5856a97164b7beb65b70be2cfbb72",
+        "scope": "Three selected samples only; no product defect or population inference",
+        "new_execution_from_this_proposal": "NOT_EXECUTED",
+        "supplemental_review": "REJECTED_BUDGET",
+        "raw_response": "PRIVATE",
+        "reason": "Registered NOISE-NUMERIC requires GPU/TB budget but feedback context allowed no additional execution; no GPU was scheduled."
+      },
+      {
+        "status": "REJECTED_BY_DETERMINISTIC_FACT_REVIEW",
+        "mode": "LIVE",
+        "model": "qwen3.8-flash",
+        "attempts": [
+          {
+            "call_id": "351f09ee80134f44a375fa1095defb8f",
+            "status": "REJECTED",
+            "reason": "ValueError",
+            "calls": [
+              {
+                "purpose": "triage",
+                "suite": "pusch",
+                "mode": "live",
+                "model_id": "qwen3.8-flash",
+                "prompt_version": "nrqa-feedback-only-v1",
+                "context_sha256": "d9cb5c177b4a3bbc5e277a5c61f434c1ddc5e1e4faeb30dec5ab10d9961366c1",
+                "request_id": "367f1216-d39c-985f-828b-70f0c9ef7211",
+                "tokens": {
+                  "input": 779,
+                  "output": 244,
+                  "total": 1023
+                },
+                "response_json": "PARSED",
+                "structure_validation": "REJECTED",
+                "request_sha256": "882fbf757a50e5ea69d9725bb5d613d94adb293e238822bc017fc6fd61ed3e56",
+                "attempts": [
+                  {
+                    "attempt": 1,
+                    "status": "RESPONSE"
+                  }
+                ],
+                "response_sha256": "207e247c8cb5c7a730ddea7cb238b7c9b23e48ac32d34ef1a48e3722c4b542d9",
+                "duration_seconds": 4.170969
+              }
+            ],
+            "raw_response": "PRIVATE"
+          },
+          {
+            "call_id": "7390e9da9a8043c0a80246e93f099757",
+            "status": "VALIDATED_FEEDBACK_ONLY",
+            "reason": "",
+            "calls": [
+              {
+                "purpose": "triage",
+                "suite": "pusch",
+                "mode": "live",
+                "model_id": "qwen3.8-flash",
+                "prompt_version": "nrqa-feedback-only-v1",
+                "context_sha256": "abc58ab35093b88b374314547ed9c6aa103494d0c5baa5a11f5141626f6ba230",
+                "request_id": "94e82fde-cea2-9969-88c9-9d40e758a791",
+                "tokens": {
+                  "input": 803,
+                  "output": 188,
+                  "total": 991
+                },
+                "response_json": "PARSED",
+                "structure_validation": "ACCEPTED",
+                "request_sha256": "c1ff57b033f77f4bd539bfcbfc4439769ac9861b6418d63bad1307cb0637bd89",
+                "attempts": [
+                  {
+                    "attempt": 1,
+                    "status": "RESPONSE"
+                  }
+                ],
+                "response_sha256": "a2ae72f7327051896034576246c3e6046cfe8406a9fb15591e16444c021e394b",
+                "duration_seconds": 3.22934
+              }
+            ],
+            "raw_response": "PRIVATE"
+          }
+        ],
+        "deterministic_updates": {
+          "scope": "THREE_SELECTED_SAMPLES_NOT_POPULATION",
+          "scaled_clean_recovers": [
+            22,
+            42
+          ],
+          "scaled_clean_not_recovered": [
+            24
+          ],
+          "root_cause": "INCONCLUSIVE",
+          "population_conclusion": "NOT_ASSESSED",
+          "decision_authority": "DETERMINISTIC_EVIDENCE_ONLY"
+        },
+        "evidence_sha256": {
+          "E-ORDER": "6de28888725c9bdf0e3a5ac7975e4a4ca375a09abd48927308b12d7122db9a3d",
+          "E-PROCESS": "51ce31400d55396b64ce70d991e329ad3f9b3762f484a4245751c73b39cfb595",
+          "E-LLR-REPLAY": "59c9e9c902d21e87bf11d763d1a5dd5e7cf5856a97164b7beb65b70be2cfbb72"
+        },
+        "gpu_scheduled": false,
+        "remaining_authorized_calls": 7,
+        "scope": "Feedback on existing evidence; no automatic GPU execution, product verdict or population claim.",
+        "fact_review": {
+          "reason": "First assessment attributes causation to order or isolation, not established by the controls; second says other samples remained stable, but scaled LLR restored samples 22 and 42.",
+          "next_action": "Request a structured revision tied to verified claim IDs; retain this raw response and hashes."
+        },
+        "rejected_response": "PRIVATE_FACT_REVIEW_FAILED"
+      }
+    ]
   }
 }

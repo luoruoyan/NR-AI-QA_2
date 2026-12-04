@@ -31,6 +31,21 @@ def merge_diagnostics(data, summary):
     return data
 
 
+def merge_feedback_and_gate(data, feedback, gate):
+    if feedback.get('feedback_cycle') != 'COMPLETE_IN_SCOPE':
+        raise ValueError('Feedback cycle is not validated')
+    if gate.get('kind') != 'SCOPED_ENGINE_DECISION_NOT_FULL_REGRESSION_WORKFLOW':
+        raise ValueError('Unexpected gate scope')
+    data['final_investigation']['live_feedback_cycle'] = feedback
+    data['sources']['scoped_demonstration_gate'] = gate
+    for row in data['regression']['pusch_runs']:
+        if row.get('run_id') == gate['run_id']:
+            row['scoped_current_gate'] = gate['verdicts']['current'] + ' (仅 3 个 PUSCH 案例)'
+            row['scoped_differential'] = gate['verdicts']['differential']
+            row['scoped_change_qualification'] = gate['verdicts']['change_qualification']
+    return data
+
+
 def main():
     data = json.loads(SNAPSHOT.read_text())
     order = json.loads((OUT / 'pusch_noise_order_controls.json').read_text())
@@ -54,6 +69,26 @@ def main():
                'historical_payload_identity': 'NOT_INDEPENDENTLY_VERIFIABLE',
                'population_inference': 'NOT_VALID_FOR_SELECTED_SAMPLES', 'samples': samples}
     merge_diagnostics(data, summary)
+    # Preserve the sanitized per-job observations, not the private IQ/LLR arrays.
+    data['final_investigation']['noise_timeline_evidence'] = {
+        'order': order, 'process': process, 'llr_replay': replay,
+        'public_reports': ['docs/final_completion/pusch_noise_order_controls.json',
+                           'docs/final_completion/pusch_noise_process_controls.json',
+                           'docs/final_completion/pusch_noise_llr_replay.json'],
+        'private_raw_scope': 'SERVER_ONLY_NOT_INCLUDED_IN_PUBLIC_REPLAY'}
+    public_noise = ROOT / 'evidence/investigations/pusch_noise'
+    plan_files = ('controlled_fault_plan.json', 'reproduction_plan.json',
+                  'order_and_process_plan.json', 'llr_replay_plan.json')
+    plans = [json.loads((public_noise / name).read_text()) for name in plan_files
+             if (public_noise / name).is_file()]
+    data['final_investigation']['noise_timeline_evidence']['plans'] = {p['run_id']: p for p in plans}
+    data['final_investigation']['feedback_revisions'] = [
+        json.loads((OUT / filename).read_text()) for filename in
+        ('live_pusch_feedback.json', 'live_pusch_feedback_repair.json', 'live_feedback_closed_loop.json')
+        if (OUT / filename).exists()]
+    live_call = OUT / 'live_feedback_closed_loop_v2.json'
+    if live_call.exists():
+        data['final_investigation']['live_feedback_call'] = json.loads(live_call.read_text())
     data['final_investigation']['followup'] = json.loads((OUT / 'ai_followup_ledger.json').read_text())
     data['final_investigation']['completion_regression_inventory'] = json.loads((OUT / 'full_regression_qualification.json').read_text())
     data['final_investigation']['completion_bg_boundary'] = json.loads((OUT / 'bg_boundary_qualification.json').read_text())
@@ -76,6 +111,20 @@ def main():
         if row.get('run_id') == 'final-regression-20261203-r1':
             row['node_audit'] = '66 passed; 22 host-only, 44 GPU-related; case evidence incomplete'
             row['formal_workflow_admission'] = 'PLAN_BLOCKED: IMPACT_REVIEW_REQUIRED'
+    feedback_path = OUT / 'live_feedback_closeout.json'
+    scoped_gate_path = OUT / 'scoped_demonstration_gate.json'
+    if feedback_path.exists() and scoped_gate_path.exists():
+        merge_feedback_and_gate(data, json.loads(feedback_path.read_text()), json.loads(scoped_gate_path.read_text()))
+    # An updated presentation module changes the project-wide source manifest.
+    # Preserve the historical GPU binding; do not elevate old evidence.
+    try:
+        from nr_ai_qa.ldpc.cli import source_manifest
+        from nr_ai_qa.regression.provenance import digest as source_digest
+        current = source_digest(source_manifest())
+        data['sources']['current_project_source_sha256'] = current
+        data['sources']['dashboard_change_qualification'] = 'GPU_REQUALIFICATION_REQUIRED'
+    except (ImportError, OSError, ValueError):
+        data['sources']['dashboard_change_qualification'] = 'CURRENT_SOURCE_MANIFEST_NOT_AVAILABLE'
     digest = write_snapshot(SNAPSHOT, data)
     print(json.dumps({'snapshot_sha256': digest, 'diagnostic_samples': len(samples)}))
 

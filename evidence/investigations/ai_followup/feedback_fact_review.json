@@ -1,0 +1,99 @@
+{
+  "status": "REJECTED_BY_DETERMINISTIC_FACT_REVIEW",
+  "mode": "LIVE",
+  "model": "qwen3.8-flash",
+  "attempts": [
+    {
+      "call_id": "351f09ee80134f44a375fa1095defb8f",
+      "status": "REJECTED",
+      "reason": "ValueError",
+      "calls": [
+        {
+          "purpose": "triage",
+          "suite": "pusch",
+          "mode": "live",
+          "model_id": "qwen3.8-flash",
+          "prompt_version": "nrqa-feedback-only-v1",
+          "context_sha256": "d9cb5c177b4a3bbc5e277a5c61f434c1ddc5e1e4faeb30dec5ab10d9961366c1",
+          "request_id": "367f1216-d39c-985f-828b-70f0c9ef7211",
+          "tokens": {
+            "input": 779,
+            "output": 244,
+            "total": 1023
+          },
+          "response_json": "PARSED",
+          "structure_validation": "REJECTED",
+          "request_sha256": "882fbf757a50e5ea69d9725bb5d613d94adb293e238822bc017fc6fd61ed3e56",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "RESPONSE"
+            }
+          ],
+          "response_sha256": "207e247c8cb5c7a730ddea7cb238b7c9b23e48ac32d34ef1a48e3722c4b542d9",
+          "duration_seconds": 4.170969
+        }
+      ],
+      "raw_response": "[PRIVATE]"
+    },
+    {
+      "call_id": "7390e9da9a8043c0a80246e93f099757",
+      "status": "VALIDATED_FEEDBACK_ONLY",
+      "reason": "",
+      "calls": [
+        {
+          "purpose": "triage",
+          "suite": "pusch",
+          "mode": "live",
+          "model_id": "qwen3.8-flash",
+          "prompt_version": "nrqa-feedback-only-v1",
+          "context_sha256": "abc58ab35093b88b374314547ed9c6aa103494d0c5baa5a11f5141626f6ba230",
+          "request_id": "94e82fde-cea2-9969-88c9-9d40e758a791",
+          "tokens": {
+            "input": 803,
+            "output": 188,
+            "total": 991
+          },
+          "response_json": "PARSED",
+          "structure_validation": "ACCEPTED",
+          "request_sha256": "c1ff57b033f77f4bd539bfcbfc4439769ac9861b6418d63bad1307cb0637bd89",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "RESPONSE"
+            }
+          ],
+          "response_sha256": "a2ae72f7327051896034576246c3e6046cfe8406a9fb15591e16444c021e394b",
+          "duration_seconds": 3.22934
+        }
+      ],
+      "raw_response": "[PRIVATE]"
+    }
+  ],
+  "deterministic_updates": {
+    "scope": "THREE_SELECTED_SAMPLES_NOT_POPULATION",
+    "scaled_clean_recovers": [
+      22,
+      42
+    ],
+    "scaled_clean_not_recovered": [
+      24
+    ],
+    "root_cause": "INCONCLUSIVE",
+    "population_conclusion": "NOT_ASSESSED",
+    "decision_authority": "DETERMINISTIC_EVIDENCE_ONLY"
+  },
+  "evidence_sha256": {
+    "E-ORDER": "6de28888725c9bdf0e3a5ac7975e4a4ca375a09abd48927308b12d7122db9a3d",
+    "E-PROCESS": "51ce31400d55396b64ce70d991e329ad3f9b3762f484a4245751c73b39cfb595",
+    "E-LLR-REPLAY": "59c9e9c902d21e87bf11d763d1a5dd5e7cf5856a97164b7beb65b70be2cfbb72"
+  },
+  "gpu_scheduled": false,
+  "remaining_authorized_calls": 7,
+  "scope": "Feedback on existing evidence; no automatic GPU execution, product verdict or population claim.",
+  "fact_review": {
+    "reason": "First assessment attributes causation to order or isolation, not established by the controls; second says other samples remained stable, but scaled LLR restored samples 22 and 42.",
+    "next_action": "Request a structured revision tied to verified claim IDs; retain this raw response and hashes."
+  },
+  "rejected_response": "PRIVATE_FACT_REVIEW_FAILED"
+}

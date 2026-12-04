@@ -1,0 +1,132 @@
+{
+  "run_id": "pusch-reversal-controls-20261203-r2",
+  "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+  "samples": [
+    {
+      "index": 22,
+      "seed": 231022,
+      "historical_iq_sha256": "1b3f1c84a4cf9b9c2b115550d092a4b19bfdf7107f6a397483c680464ff74c09",
+      "historical_clean_errors": 4,
+      "historical_biased_errors": 0,
+      "case": {
+        "kind": "pusch",
+        "case_id": "REVERSAL-22",
+        "requirement_ids": [
+          "NR-PUSCH-MCS-TBS",
+          "NR-PUSCH-MAPPING",
+          "SDK-PUSCH-IO"
+        ],
+        "test_type": "golden",
+        "mcs": 4,
+        "tb_size": 2536,
+        "num_prbs": 32,
+        "num_rx_ant": 2,
+        "num_symbols": 12,
+        "dmrs_config": {
+          "scrambling_id": 41,
+          "mapping_type": "A",
+          "config_type": 1,
+          "symbol": 2,
+          "additional_positions": 0,
+          "cdm_groups_without_data": 2
+        },
+        "channel_type": "awgn",
+        "snr_db": -3.5,
+        "seed": 231022,
+        "num_transport_blocks": 1,
+        "risk_tags": [
+          "coverage_v2_1"
+        ]
+      }
+    },
+    {
+      "index": 24,
+      "seed": 231024,
+      "historical_iq_sha256": "83663da1b1e22ee4fae0f41b20c6e81719395f8d3c7c63d8d182f5bc1115a346",
+      "historical_clean_errors": 2,
+      "historical_biased_errors": 0,
+      "case": {
+        "kind": "pusch",
+        "case_id": "REVERSAL-24",
+        "requirement_ids": [
+          "NR-PUSCH-MCS-TBS",
+          "NR-PUSCH-MAPPING",
+          "SDK-PUSCH-IO"
+        ],
+        "test_type": "golden",
+        "mcs": 4,
+        "tb_size": 2536,
+        "num_prbs": 32,
+        "num_rx_ant": 2,
+        "num_symbols": 12,
+        "dmrs_config": {
+          "scrambling_id": 41,
+          "mapping_type": "A",
+          "config_type": 1,
+          "symbol": 2,
+          "additional_positions": 0,
+          "cdm_groups_without_data": 2
+        },
+        "channel_type": "awgn",
+        "snr_db": -3.5,
+        "seed": 231024,
+        "num_transport_blocks": 1,
+        "risk_tags": [
+          "coverage_v2_1"
+        ]
+      }
+    },
+    {
+      "index": 42,
+      "seed": 231042,
+      "historical_iq_sha256": "9b922a21f07a079b6786368f0452e85ac679f43da56484a8146f2c84344047b6",
+      "historical_clean_errors": 2,
+      "historical_biased_errors": 0,
+      "case": {
+        "kind": "pusch",
+        "case_id": "REVERSAL-42",
+        "requirement_ids": [
+          "NR-PUSCH-MCS-TBS",
+          "NR-PUSCH-MAPPING",
+          "SDK-PUSCH-IO"
+        ],
+        "test_type": "golden",
+        "mcs": 4,
+        "tb_size": 2536,
+        "num_prbs": 32,
+        "num_rx_ant": 2,
+        "num_symbols": 12,
+        "dmrs_config": {
+          "scrambling_id": 41,
+          "mapping_type": "A",
+          "config_type": 1,
+          "symbol": 2,
+          "additional_positions": 0,
+          "cdm_groups_without_data": 2
+        },
+        "channel_type": "awgn",
+        "snr_db": -3.5,
+        "seed": 231042,
+        "num_transport_blocks": 1,
+        "risk_tags": [
+          "coverage_v2_1"
+        ]
+      }
+    }
+  ],
+  "gpu_slots": 9,
+  "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+  "platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+  "worker_sha256": "ad0bd65a785a8d73f35e667764fd775d9d6dbc9a9d1bbed9ee5b551e740491c8",
+  "driver_sha256": "55958a6c5f88f5913247680a166aa4dbf9199fce1c7bedd517384d78efce7caa",
+  "container_runner_sha256": "8efb1d9d1c58b48d581af967dbce1b8b41ffe090d8a5cc4cb4fef1acab8067f4",
+  "oracle": [
+    "IQ_HASH_EXACT",
+    "PAYLOAD_BITWISE",
+    "TB_CRC",
+    "CLEAN_REPEAT_LLR_DIFFERENCE"
+  ],
+  "historical_result_sha256": "212befe0ced3fa96f1c59406e7dcf82c7a65543675c63621773a4cb9a64fddb1",
+  "scope": "Three deterministic history-bound inputs; no statistical performance inference",
+  "plan_sha256": "b9ed385e17d3ea65c0951b4f9636a05702d1db8d23c61f8e87a8bde9fe70fb31"
+}

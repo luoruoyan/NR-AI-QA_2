@@ -1,0 +1,54 @@
+{
+  "mode": "live",
+  "accepted": [
+    {
+      "anomaly_id": "BG-R067",
+      "hypothesis_ids": [
+        "H-BG-THRESHOLD"
+      ],
+      "evidence_ids": [
+        "current:bg-component-controls-20261203-r1:1c68ed06469eb9e6a86dc970018fd89a7cfc6fcad69e158c2403f1c1fe34a2e6"
+      ],
+      "experiment_id": "BG-COMPONENT",
+      "action_type": "PARAMETER_BOUNDARY_SWEEP",
+      "expected_discriminator": "Independent BG flips from 2 to 1 at A=3825 or R>0.67, while Python helper remains constant.",
+      "required_oracle_ids": [
+        "PARITY_ROW_ZERO",
+        "BG_THRESHOLD"
+      ]
+    }
+  ],
+  "rejected": [],
+  "response_sha256": "2848bc594d368f58a2eb2270ab557ce9592273b8b3083f9a15fcfd11f6c04119",
+  "calls": [
+    {
+      "purpose": "triage",
+      "suite": "ldpc",
+      "mode": "live",
+      "model_id": "qwen3.8-flash",
+      "prompt_version": "nrqa-final-investigation-v1",
+      "context_sha256": "c20fc0a814c0fe61f24b58a2d07cab96b1259688fcd954085a92e8d84bb41330",
+      "request_id": "5b32358a-36f2-9c0d-888d-4718e8559681",
+      "tokens": {
+        "input": 2239,
+        "output": 240,
+        "total": 2479
+      },
+      "response_json": "PARSED",
+      "structure_validation": "ACCEPTED",
+      "request_sha256": "e93b88098b2631f731ffea8619cf5e48b4d2f061ee33ae8c2c3f46ba78506f99",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "RESPONSE"
+        }
+      ],
+      "response_sha256": "230f211005830fc00ce57d1e55cbce17f170a4dd7e3b45d3704eff6c048694f8",
+      "duration_seconds": 3.364833
+    }
+  ],
+  "call_id": "73bf8903aa124923aa0ed13cb96ff898",
+  "source_run_id": "bg-component-controls-20261203-r1",
+  "execution": "NOT_EXECUTED",
+  "raw_response": "[PRIVATE]"
+}

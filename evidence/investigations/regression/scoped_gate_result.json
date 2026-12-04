@@ -1,0 +1,29 @@
+{
+  "kind": "SCOPED_ENGINE_DECISION_NOT_FULL_REGRESSION_WORKFLOW",
+  "purpose": "Reviewable demonstration on three independently qualified PUSCH cases",
+  "run_id": "completion-pusch-targeted-20261204-r1",
+  "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+  "plan_sha256": "d178047b80eea0bfdfebfa63a05cef8a5de61d3547dc9a0f6641259c2bee664d",
+  "mandatory_cases": [
+    "P01-GOLDEN",
+    "P04-DMRS",
+    "P04-SISO"
+  ],
+  "qualified_cases": [
+    "P01-GOLDEN",
+    "P04-DMRS",
+    "P04-SISO"
+  ],
+  "core_runtime": "CORE_RUNTIME_QUALIFIED",
+  "core_record_sha256": "ac405dc6e074cf7aa159719db176d5ad23565e6466d116a1147b8f6f6f166958",
+  "verdicts": {
+    "current": "PASS",
+    "differential": "NO_BASELINE",
+    "change_qualification": "NOT_ASSESSED"
+  },
+  "limitations": [
+    "Does not qualify the full PUSCH/LDPC regression or missing original case evidence.",
+    "No comparable product-change baseline; no product change assessed.",
+    "LDPC remains represented by historical source-bound evidence."
+  ]
+}
