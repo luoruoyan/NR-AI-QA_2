@@ -1,0 +1,109 @@
+{
+  "source_run_id": "v23-20261127",
+  "qualification": "HISTORICAL_GPU_VERIFIED",
+  "new_gpu_execution": false,
+  "records": [
+    {
+      "A": 3823,
+      "R": 0.6699,
+      "python_bg": 1,
+      "native_bg_evidence": 2,
+      "python_crop_K": 3872,
+      "native_K": 3840,
+      "Zc": 384,
+      "parity_row_zero_weight": 0,
+      "flipped_control_weight": 1
+    },
+    {
+      "A": 3823,
+      "R": 0.67,
+      "python_bg": 1,
+      "native_bg_evidence": 2,
+      "python_crop_K": 3872,
+      "native_K": 3840,
+      "Zc": 384,
+      "parity_row_zero_weight": 0,
+      "flipped_control_weight": 1
+    },
+    {
+      "A": 3823,
+      "R": 0.6701,
+      "python_bg": 1,
+      "native_bg_evidence": 1,
+      "python_crop_K": 3872,
+      "native_K": 3872,
+      "Zc": 176,
+      "parity_row_zero_weight": 0,
+      "flipped_control_weight": 1
+    },
+    {
+      "A": 3824,
+      "R": 0.6699,
+      "python_bg": 1,
+      "native_bg_evidence": 2,
+      "python_crop_K": 3872,
+      "native_K": 3840,
+      "Zc": 384,
+      "parity_row_zero_weight": 0,
+      "flipped_control_weight": 1
+    },
+    {
+      "A": 3824,
+      "R": 0.67,
+      "python_bg": 1,
+      "native_bg_evidence": 2,
+      "python_crop_K": 3872,
+      "native_K": 3840,
+      "Zc": 384,
+      "parity_row_zero_weight": 0,
+      "flipped_control_weight": 1
+    },
+    {
+      "A": 3824,
+      "R": 0.6701,
+      "python_bg": 1,
+      "native_bg_evidence": 1,
+      "python_crop_K": 3872,
+      "native_K": 3872,
+      "Zc": 176,
+      "parity_row_zero_weight": 0,
+      "flipped_control_weight": 1
+    },
+    {
+      "A": 3825,
+      "R": 0.6699,
+      "python_bg": 1,
+      "native_bg_evidence": 1,
+      "python_crop_K": 3872,
+      "native_K": 3872,
+      "Zc": 176,
+      "parity_row_zero_weight": 0,
+      "flipped_control_weight": 1
+    },
+    {
+      "A": 3825,
+      "R": 0.67,
+      "python_bg": 1,
+      "native_bg_evidence": 1,
+      "python_crop_K": 3872,
+      "native_K": 3872,
+      "Zc": 176,
+      "parity_row_zero_weight": 0,
+      "flipped_control_weight": 1
+    },
+    {
+      "A": 3825,
+      "R": 0.6701,
+      "python_bg": 1,
+      "native_bg_evidence": 1,
+      "python_crop_K": 3872,
+      "native_K": 3872,
+      "Zc": 176,
+      "parity_row_zero_weight": 0,
+      "flipped_control_weight": 1
+    }
+  ],
+  "mcs_count": 86,
+  "mcs_in_mismatch_window": [],
+  "threshold_explanation": "Different threshold constants (2/3 versus 0.67f), with binary32 conversion."
+}

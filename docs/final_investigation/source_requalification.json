@@ -1,0 +1,61 @@
+{
+  "status": "REQUALIFICATION_BLOCKED",
+  "reason": [
+    "Formal impact review not completed",
+    "Full pytest node regression passed but per-case evidence qualification and core runtime provenance remain incomplete"
+  ],
+  "frozen_source_sha256": "2dd0b46eda69d24bf8311b02c4b06d9dfa6781894db6ccdfcfc1f1401837bb1b",
+  "current_source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+  "changes": [
+    {
+      "path": "src/nr_ai_qa/dashboard/app.py",
+      "before_sha256": "67bad2da533144ea641258b25ec8936db34c778def2d44432727723881566f22",
+      "after_sha256": "d1310447aaa2fc311f5d3946ec70781a866436264d8048e40fb5cc016defb290",
+      "component": "DASHBOARD_ONLY",
+      "runtime_dependency": "DYNAMIC_AND_TRANSITIVE_ANALYSIS_INCOMPLETE",
+      "required_requalification": "IMPACT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/nr_ai_qa/investigation/ai_investigator.py",
+      "before_sha256": "34bb59d35a1b9ab6bfcb715c2c8528bd2ea450c29a0a940368ef5bfd57fe4b58",
+      "after_sha256": "edac200f8a670bb2d603ccbe305554496b6098364e38cdaef47df7249236b94a",
+      "component": "INVESTIGATION_WORKFLOW",
+      "runtime_dependency": "DYNAMIC_AND_TRANSITIVE_ANALYSIS_INCOMPLETE",
+      "required_requalification": "IMPACT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/nr_ai_qa/investigation/cli.py",
+      "before_sha256": "35c4c54fe2bdff23a5297ad783e40e43693a7320c84fa316875302a4ea8d8db4",
+      "after_sha256": "3c34de07e104a406c3e71afb1d3ea4afb262e03fc356c6d267e8028cfdc828b1",
+      "component": "INVESTIGATION_WORKFLOW",
+      "runtime_dependency": "DYNAMIC_AND_TRANSITIVE_ANALYSIS_INCOMPLETE",
+      "required_requalification": "IMPACT_REVIEW_REQUIRED"
+    },
+    {
+      "path": "src/nr_ai_qa/investigation/followup.py",
+      "before_sha256": null,
+      "after_sha256": "230577f3404b73ac8a2ad27b98ac17fe0fe2f863cd00b063c4ab8f89a25aadbd",
+      "component": "INVESTIGATION_WORKFLOW",
+      "runtime_dependency": "DYNAMIC_AND_TRANSITIVE_ANALYSIS_INCOMPLETE",
+      "required_requalification": "IMPACT_REVIEW_REQUIRED"
+    }
+  ],
+  "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+  "required_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+  "observed_image_id": "sha256:42d644994928d7af6b74427bd70864bfe04a8aa6552f2f6ccbbed6b8e5496394",
+  "static_dependency_observation": "LDPC workflow references nr_ai_qa.dashboard.ldpc; do not infer isolation from names alone",
+  "historical_results_requalified_for_current_source": false,
+  "observed_platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+  "image_assessment": "PLATFORM_IMAGE_MATCH_INDEX_ID_DIFFERS",
+  "platform": "linux/amd64",
+  "full_pytest_regression": {
+    "run_id": "final-regression-20261203-r1",
+    "passed": 66,
+    "total": 66,
+    "evidence_qualification": "NOT_ASSESSED"
+  },
+  "current_execution_source_matches": true,
+  "current_execution_source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+  "current_execution_run_id": "final-regression-20261203-r1",
+  "current_execution_scope": "66 pytest nodes passed; per-case evidence and Core Runtime qualification incomplete"
+}

@@ -1,0 +1,62 @@
+{
+  "source_run_id": "v23-20261127",
+  "qualification": "HISTORICAL_GPU_VERIFIED",
+  "config": {
+    "mcs": 4,
+    "num_prbs": 32,
+    "offset_db": 36.0,
+    "samples": 8,
+    "seed": 230100,
+    "snr_db": 20.0
+  },
+  "injection": "controlled adapter-side +36 dB equalizer noise input; not an SDK product fault",
+  "llr_arrays_sha256": "e5013951a8db88e0f58e9180c1f7ba64d8c5af82c3647b71516a8ebf60359ac5",
+  "note": "Private numeric-control arrays were verified; arrays for the three statistical reversals are not present in this experiment.",
+  "new_gpu_execution": false,
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Single-sample non-monotonic decoding",
+      "status": "INCONCLUSIVE",
+      "needed": "Replay original 3 inputs and independent seeds",
+      "discriminator": "Paired outcome distribution with unchanged inputs"
+    },
+    {
+      "id": "H2",
+      "statement": "Bias improves LLR decision reliability",
+      "status": "NOT_EVALUATED",
+      "needed": "Original per-bit LLR and payload",
+      "discriminator": "Compare signed LLR margins and error locations"
+    },
+    {
+      "id": "H3",
+      "statement": "Inputs are not valid pairs",
+      "status": "INCONCLUSIVE",
+      "needed": "Original IQ, payload and receiver state",
+      "discriminator": "Verify each pair identity and state isolation"
+    },
+    {
+      "id": "H4",
+      "statement": "Noise estimate or harness configuration issue",
+      "status": "INCONCLUSIVE",
+      "needed": "Original per-bit arrays and configuration path audit",
+      "discriminator": "Check injection point, sign, scale and independent clean control"
+    },
+    {
+      "id": "H5",
+      "statement": "GPU buffer reuse or execution order affects result",
+      "status": "NOT_EVALUATED",
+      "needed": "Clean-first, biased-first and fresh-process repetitions",
+      "discriminator": "Compare output hashes for identical inputs under execution order"
+    },
+    {
+      "id": "H6",
+      "statement": "Finite-sample uncertainty",
+      "status": "INCONCLUSIVE_POWER_NOT_ESTIMATED",
+      "needed": "Predeclared power and independent paired sample design",
+      "discriminator": "Paired exact test and uncertainty interval; no equivalence from nonsignificance"
+    }
+  ],
+  "new_gpu_case": "live_gpu_noise_result.json",
+  "hypothesis_updates": "hypothesis_updates.json"
+}

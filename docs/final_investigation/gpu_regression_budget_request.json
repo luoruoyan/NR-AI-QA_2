@@ -1,0 +1,426 @@
+{
+  "request_id": "pusch-ldpc-full-regression-20261203-draft",
+  "status": "DRAFT_NOT_AUTHORIZED",
+  "gpu_execution_launched": false,
+  "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+  "sdk_commit": "4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c",
+  "platform": "linux/amd64",
+  "platform_image_id": "sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24",
+  "collected_nodes": 66,
+  "remaining_existing_gpu_slots": 116,
+  "estimated_full_regression_slots": 679,
+  "estimated_by_scenario": {
+    "LDPC": 537,
+    "PUSCH": 142
+  },
+  "suggested_additional_slots": 650,
+  "suggested_total_available_slots": 766,
+  "estimated_remaining_reserve": 87,
+  "nodes": [
+    {
+      "node_id": "tests/ldpc/test_awgn.py::test_awgn_smoke_is_inconclusive",
+      "scenario": "LDPC",
+      "estimated_slots": 8,
+      "test_file_sha256": "197eda7813a98c45fe8bd63234ee11b58095af7a3338bf59c6bc429e5782aec9"
+    },
+    {
+      "node_id": "tests/ldpc/test_awgn.py::test_awgn_statistics[LOW]",
+      "scenario": "LDPC",
+      "estimated_slots": 96,
+      "test_file_sha256": "197eda7813a98c45fe8bd63234ee11b58095af7a3338bf59c6bc429e5782aec9"
+    },
+    {
+      "node_id": "tests/ldpc/test_awgn.py::test_awgn_statistics[MID]",
+      "scenario": "LDPC",
+      "estimated_slots": 96,
+      "test_file_sha256": "197eda7813a98c45fe8bd63234ee11b58095af7a3338bf59c6bc429e5782aec9"
+    },
+    {
+      "node_id": "tests/ldpc/test_awgn.py::test_awgn_statistics[HIGH]",
+      "scenario": "LDPC",
+      "estimated_slots": 96,
+      "test_file_sha256": "197eda7813a98c45fe8bd63234ee11b58095af7a3338bf59c6bc429e5782aec9"
+    },
+    {
+      "node_id": "tests/ldpc/test_awgn.py::test_awgn_reproducible_point",
+      "scenario": "LDPC",
+      "estimated_slots": 192,
+      "test_file_sha256": "197eda7813a98c45fe8bd63234ee11b58095af7a3338bf59c6bc429e5782aec9"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_clause_exact_boundaries[292-0.8-2]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_clause_exact_boundaries[293-0.8-1]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_clause_exact_boundaries[3824-0.67-2]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_clause_exact_boundaries[3825-0.67-1]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_clause_exact_boundaries[3840-0.25-2]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_clause_exact_boundaries[3840-0.25001-1]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_clause_exact_boundaries[3824-0.67001-1]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_native_bg_boundaries[BG-A288-2]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_native_bg_boundaries[BG-A304-1]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_native_bg_boundaries[BG-A3824-2]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_native_bg_boundaries[BG-A3840-1]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_native_bg_boundaries[BG-RLOW-2]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_native_bg_boundaries[BG-RHIGH-1]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_native_bg_boundaries[BG-R25-2]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_native_bg_boundaries[BG-R067-ABOVE-1]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_native_and_python_bg_disagree_at_release17_threshold",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_segmentation_and_filler[SEG-BG2-ONE-1-16-0]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_segmentation_and_filler[SEG-BG2-TWO-2-24-24]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_segmentation_and_filler[SEG-BG1-ONE-1-24-0]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_segmentation_and_filler[SEG-BG1-TWO-2-24-24]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_segmentation_and_filler[SEG-BG2-FOUR-4-24-24]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_boundaries.py::test_rejects_non_schedulable_tbs_and_untrusted_expectation",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "31213337d51b03ff233ba8923ac0f2b31097db1869e59d8999920fb80d986597"
+    },
+    {
+      "node_id": "tests/ldpc/test_case_interface.py::test_all_requirements_and_profiles_link_both_directions",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "0c0ffdfbb14adf4e6aaf8f62109cf4e0d97a18a6a893959dd2a5518f61302892"
+    },
+    {
+      "node_id": "tests/ldpc/test_case_interface.py::test_json_profile_uses_trusted_oracle_and_reports",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "0c0ffdfbb14adf4e6aaf8f62109cf4e0d97a18a6a893959dd2a5518f61302892"
+    },
+    {
+      "node_id": "tests/ldpc/test_case_interface.py::test_rejects_ambiguous_or_non_object_json[{\"seed\": 0, \"seed\": 1}]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "0c0ffdfbb14adf4e6aaf8f62109cf4e0d97a18a6a893959dd2a5518f61302892"
+    },
+    {
+      "node_id": "tests/ldpc/test_case_interface.py::test_rejects_ambiguous_or_non_object_json[{\"code_rate\":NaN}]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "0c0ffdfbb14adf4e6aaf8f62109cf4e0d97a18a6a893959dd2a5518f61302892"
+    },
+    {
+      "node_id": "tests/ldpc/test_case_interface.py::test_rejects_ambiguous_or_non_object_json[[]]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "0c0ffdfbb14adf4e6aaf8f62109cf4e0d97a18a6a893959dd2a5518f61302892"
+    },
+    {
+      "node_id": "tests/ldpc/test_fault_injection.py::test_fault_detected_consistently_by_data[FAULT-RM-FLIP-after_rate_matching]",
+      "scenario": "LDPC",
+      "estimated_slots": 4,
+      "test_file_sha256": "206241ec9235baadb14730df517518d5cd862fff6af77d6b2e44e1a820c829d6"
+    },
+    {
+      "node_id": "tests/ldpc/test_fault_injection.py::test_fault_detected_consistently_by_data[FAULT-CRC-FLIP-after_ldpc_decode_before_crc]",
+      "scenario": "LDPC",
+      "estimated_slots": 4,
+      "test_file_sha256": "206241ec9235baadb14730df517518d5cd862fff6af77d6b2e44e1a820c829d6"
+    },
+    {
+      "node_id": "tests/ldpc/test_fault_injection.py::test_invalid_rv_is_classified_without_calling_gpu",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "206241ec9235baadb14730df517518d5cd862fff6af77d6b2e44e1a820c829d6"
+    },
+    {
+      "node_id": "tests/ldpc/test_golden_cases.py::test_independent_crc16_check_value",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "2afac6c7fec3b25617dcc59ff7b01bd4a87e21c078e2041e6f4e984c6fd54e99"
+    },
+    {
+      "node_id": "tests/ldpc/test_golden_cases.py::test_golden_qpsk",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "2afac6c7fec3b25617dcc59ff7b01bd4a87e21c078e2041e6f4e984c6fd54e99"
+    },
+    {
+      "node_id": "tests/ldpc/test_golden_cases.py::test_golden_bg1",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "2afac6c7fec3b25617dcc59ff7b01bd4a87e21c078e2041e6f4e984c6fd54e99"
+    },
+    {
+      "node_id": "tests/ldpc/test_rate_matching.py::test_independent_circular_selection_sanity",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "f6bea7b044443681fd22f5afcb15c23c4b445cbac0fde3ba66177387a8675573"
+    },
+    {
+      "node_id": "tests/ldpc/test_rate_matching.py::test_gpu_rate_matching_every_rv[0-1-start_factors0]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "f6bea7b044443681fd22f5afcb15c23c4b445cbac0fde3ba66177387a8675573"
+    },
+    {
+      "node_id": "tests/ldpc/test_rate_matching.py::test_gpu_rate_matching_every_rv[0-2-start_factors1]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "f6bea7b044443681fd22f5afcb15c23c4b445cbac0fde3ba66177387a8675573"
+    },
+    {
+      "node_id": "tests/ldpc/test_rate_matching.py::test_gpu_rate_matching_every_rv[1-1-start_factors0]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "f6bea7b044443681fd22f5afcb15c23c4b445cbac0fde3ba66177387a8675573"
+    },
+    {
+      "node_id": "tests/ldpc/test_rate_matching.py::test_gpu_rate_matching_every_rv[1-2-start_factors1]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "f6bea7b044443681fd22f5afcb15c23c4b445cbac0fde3ba66177387a8675573"
+    },
+    {
+      "node_id": "tests/ldpc/test_rate_matching.py::test_gpu_rate_matching_every_rv[2-1-start_factors0]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "f6bea7b044443681fd22f5afcb15c23c4b445cbac0fde3ba66177387a8675573"
+    },
+    {
+      "node_id": "tests/ldpc/test_rate_matching.py::test_gpu_rate_matching_every_rv[2-2-start_factors1]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "f6bea7b044443681fd22f5afcb15c23c4b445cbac0fde3ba66177387a8675573"
+    },
+    {
+      "node_id": "tests/ldpc/test_rate_matching.py::test_gpu_rate_matching_every_rv[3-1-start_factors0]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "f6bea7b044443681fd22f5afcb15c23c4b445cbac0fde3ba66177387a8675573"
+    },
+    {
+      "node_id": "tests/ldpc/test_rate_matching.py::test_gpu_rate_matching_every_rv[3-2-start_factors1]",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "f6bea7b044443681fd22f5afcb15c23c4b445cbac0fde3ba66177387a8675573"
+    },
+    {
+      "node_id": "tests/ldpc/test_rate_matching.py::test_real_circular_repetition",
+      "scenario": "LDPC",
+      "estimated_slots": 1,
+      "test_file_sha256": "f6bea7b044443681fd22f5afcb15c23c4b445cbac0fde3ba66177387a8675573"
+    },
+    {
+      "node_id": "tests/pusch/test_pusch_awgn.py::test_p03_gpu_awgn_statistics[P03-SMOKE-MID]",
+      "scenario": "PUSCH",
+      "estimated_slots": 6,
+      "test_file_sha256": "d2a439beb51f9edddb94585fbe572bd5e4f57ac4d9f9c1542d4f085dbeac346c"
+    },
+    {
+      "node_id": "tests/pusch/test_pusch_awgn.py::test_p03_gpu_awgn_statistics[P03-MID]",
+      "scenario": "PUSCH",
+      "estimated_slots": 64,
+      "test_file_sha256": "d2a439beb51f9edddb94585fbe572bd5e4f57ac4d9f9c1542d4f085dbeac346c"
+    },
+    {
+      "node_id": "tests/pusch/test_pusch_faults.py::test_p05_detects_repeated_output_change[P05-DMRS-FAULT-TB bits or CRC]",
+      "scenario": "PUSCH",
+      "estimated_slots": 16,
+      "test_file_sha256": "28c2488df294e0bf280f1ecdc6c0e4192100017e9878425847b0dfb86cceaca7"
+    },
+    {
+      "node_id": "tests/pusch/test_pusch_faults.py::test_p05_detects_repeated_output_change[P05-NOISE-FAULT-active LLR]",
+      "scenario": "PUSCH",
+      "estimated_slots": 24,
+      "test_file_sha256": "28c2488df294e0bf280f1ecdc6c0e4192100017e9878425847b0dfb86cceaca7"
+    },
+    {
+      "node_id": "tests/pusch/test_pusch_parameters.py::test_p04_legal_parameter_variations[P04-MCS]",
+      "scenario": "PUSCH",
+      "estimated_slots": 3,
+      "test_file_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6"
+    },
+    {
+      "node_id": "tests/pusch/test_pusch_parameters.py::test_p04_legal_parameter_variations[P04-PRB]",
+      "scenario": "PUSCH",
+      "estimated_slots": 3,
+      "test_file_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6"
+    },
+    {
+      "node_id": "tests/pusch/test_pusch_parameters.py::test_p04_legal_parameter_variations[P04-DMRS]",
+      "scenario": "PUSCH",
+      "estimated_slots": 3,
+      "test_file_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6"
+    },
+    {
+      "node_id": "tests/pusch/test_pusch_parameters.py::test_p04_legal_parameter_variations[P04-SISO]",
+      "scenario": "PUSCH",
+      "estimated_slots": 3,
+      "test_file_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6"
+    },
+    {
+      "node_id": "tests/pusch/test_pusch_parameters.py::test_p04_invalid_input_rejected_before_receiver[P04-BAD-TBS]",
+      "scenario": "PUSCH",
+      "estimated_slots": 1,
+      "test_file_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6"
+    },
+    {
+      "node_id": "tests/pusch/test_pusch_parameters.py::test_p04_invalid_input_rejected_before_receiver[P04-BAD-IQ]",
+      "scenario": "PUSCH",
+      "estimated_slots": 1,
+      "test_file_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6"
+    },
+    {
+      "node_id": "tests/pusch/test_pusch_parameters.py::test_p04_json_validate_execute_collect",
+      "scenario": "PUSCH",
+      "estimated_slots": 3,
+      "test_file_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6"
+    },
+    {
+      "node_id": "tests/pusch/test_pusch_parameters.py::test_invalid_external_cases_do_not_initialize_gpu[update0-CONFIGURATION_ERROR]",
+      "scenario": "PUSCH",
+      "estimated_slots": 1,
+      "test_file_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6"
+    },
+    {
+      "node_id": "tests/pusch/test_pusch_parameters.py::test_invalid_external_cases_do_not_initialize_gpu[update1-CONFIGURATION_ERROR]",
+      "scenario": "PUSCH",
+      "estimated_slots": 1,
+      "test_file_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6"
+    },
+    {
+      "node_id": "tests/pusch/test_pusch_parameters.py::test_invalid_external_cases_do_not_initialize_gpu[update2-CONFIGURATION_ERROR]",
+      "scenario": "PUSCH",
+      "estimated_slots": 1,
+      "test_file_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6"
+    },
+    {
+      "node_id": "tests/pusch/test_pusch_parameters.py::test_invalid_external_cases_do_not_initialize_gpu[update3-UNSUPPORTED]",
+      "scenario": "PUSCH",
+      "estimated_slots": 1,
+      "test_file_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6"
+    },
+    {
+      "node_id": "tests/pusch/test_pusch_parameters.py::test_requirement_map_matches_profiles",
+      "scenario": "PUSCH",
+      "estimated_slots": 1,
+      "test_file_sha256": "a5af72996cada2cc5d5db1749c7713a23e4aa632183bddc75a4cb5145a6440c6"
+    },
+    {
+      "node_id": "tests/pusch/test_pusch_smoke.py::test_p01_gpu_golden",
+      "scenario": "PUSCH",
+      "estimated_slots": 1,
+      "test_file_sha256": "ead072ecf79715ce18ea706d2f9df6c58f77686f7ec031594d38a30bfe16392c"
+    },
+    {
+      "node_id": "tests/pusch/test_receiver_consistency.py::test_p02_gpu_receivers_on_same_iq",
+      "scenario": "PUSCH",
+      "estimated_slots": 9,
+      "test_file_sha256": "9809d97415f3c5937072b2859e4e74b76af01223e013e02131ac8672c157e081"
+    }
+  ],
+  "accounting": "At least one slot per pytest node; repeated LDPC AWGN samples, reproducibility repeats, PUSCH per-frame receivers and paired fault paths counted separately. Estimation is not a proven upper bound: budget guard must reserve atomically and stop before exhaustion.",
+  "limitations": [
+    "Estimated costs must be independently verified against actual SDK dispatch and early exits.",
+    "Pytest execution is not yet connected to persistent slot reservation.",
+    "Source or plan changes require a fresh plan hash and impact review.",
+    "Optional BG and noise investigation GPU module unavailable.",
+    "No slots are authorized by this draft."
+  ],
+  "draft_sha256": "fa0a7531bba2875582eadfb37744f792b10f06ecc88f8322629c47e4d5de39f0"
+}

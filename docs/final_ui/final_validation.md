@@ -1,5 +1,7 @@
 # 当前工程验收记录
 
+> 本文件记录的是本轮深入调查之前的状态。后续重新核对了平台镜像，并执行了新回归和诊断；最新结果见 [调查报告](../final_investigation/11_final_report.md)。
+
 ## 执行与来源
 
 - PUSCH 冻结运行：`pusch-full-coverage-20261203-final`；执行源码 SHA-256 为 `2dd0b46eda69d24bf8311b02c4b06d9dfa6781894db6ccdfcfc1f1401837bb1b`。

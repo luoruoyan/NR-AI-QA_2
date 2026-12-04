@@ -48,15 +48,31 @@ def validate_response(raw, context, experiments):
     return accepted,rejected
 
 
-def ask(client,context,experiments):
+def ask(client,context,experiments,*,followup_store=None,investigation_id=None,proposal_id=None):
+    if followup_store is not None and (not investigation_id or not proposal_id):
+        raise ValueError('Follow-up requires investigation and proposal identity')
+    response=None
     try:
         response=client.request('triage','pusch',context,InvestigationResponse)
         accepted,rejected=validate_response(response,context,experiments)
         client.validated(bool(accepted),response if accepted else None)
-        return {'mode':client.mode,'response':response,'accepted':accepted,'rejected':rejected,
+        result={'mode':client.mode,'response':response,'accepted':accepted,'rejected':rejected,
                 'response_sha256':hashlib.sha256(json.dumps(response,sort_keys=True,ensure_ascii=False).encode()).hexdigest(),
                 'calls':client.calls}
     except (LlmError,ValueError,TypeError) as exc:
         if client.calls: client.validated(False)
-        return {'mode':client.mode,'response':None,'accepted':[],
+        result={'mode':client.mode,'response':response,'accepted':[],
+                'response_sha256':hashlib.sha256(json.dumps(response,sort_keys=True,ensure_ascii=False).encode()).hexdigest() if response is not None else None,
                 'rejected':[{'reason':type(exc).__name__,'detail':str(exc)[:200]}],'calls':client.calls}
+    if followup_store is not None:
+        for index,item in enumerate(result['rejected']):
+            reason=item.get('reason','UNKNOWN')
+            state=('PROPOSAL_REJECTED_EVIDENCE' if reason=='UNKNOWN_EVIDENCE' else
+                   'PROPOSAL_REJECTED_DISCRIMINATION' if reason in {'NO_DISCRIMINATOR','NO_OBSERVABLE_DISCRIMINATOR'} else
+                   'PROPOSAL_REJECTED_FORMAT')
+            followup_store.record(f'{investigation_id}:{proposal_id}:rejected-{index}','PUSCH',proposal_id,1,state,
+                reason=reason,next_action='Review rejection and redesign or repair with existing evidence; revalidate before execution')
+        for index,item in enumerate(result['accepted']):
+            followup_store.record(f'{investigation_id}:{proposal_id}:accepted-{index}','PUSCH',proposal_id,1,'PROPOSAL_ACCEPTED',
+                next_action='Check catalog availability, budget and frozen plan before execution')
+    return result

@@ -1,0 +1,99 @@
+{
+  "engine": "nr_ai_qa.investigation.feedback.evaluate",
+  "source": "qualified case-level paired evidence",
+  "core_runtime_qualification": "NOT_ASSESSED",
+  "scope": "PUSCH registered noise_fault alternative, same-frame controls, SNR 20 dB; not the original low-SNR three samples",
+  "updates": [
+    {
+      "hypothesis_id": "H-NOISE-LLR-SCALING",
+      "status": "SUPPORTED",
+      "supporting_checks": [
+        "NOISE-NUMERIC"
+      ],
+      "contradicting_checks": [],
+      "missing_checks": [],
+      "evidence_ids": [
+        "NOISE-NUMERIC"
+      ],
+      "status_reason": "Controlled +36 dB change exceeds same-IQ clean-repeat LLR variation in every sample."
+    },
+    {
+      "hypothesis_id": "H-NOISE-NUMERICAL-STABILITY",
+      "status": "REFUTED",
+      "supporting_checks": [],
+      "contradicting_checks": [
+        "NOISE-NUMERIC"
+      ],
+      "missing_checks": [],
+      "evidence_ids": [
+        "NOISE-NUMERIC"
+      ],
+      "status_reason": "Controlled +36 dB change exceeds same-IQ clean-repeat LLR variation in every sample."
+    }
+  ],
+  "bg_historical_engine_updates": {
+    "scope": "HISTORICAL_QUALIFIED_GPU_RECORD_ONLY",
+    "source_run_id": "v23-20261127",
+    "updates": [
+      {
+        "hypothesis_id": "H-BG-THRESHOLD",
+        "status": "SUPPORTED",
+        "supporting_checks": [
+          "BG-COMPONENT"
+        ],
+        "contradicting_checks": [],
+        "missing_checks": [],
+        "evidence_ids": [
+          "BG-COMPONENT"
+        ],
+        "status_reason": "Native and helper thresholds are distinct constants; binary32 conversion was recorded."
+      },
+      {
+        "hypothesis_id": "H-BG-CB-SIZE",
+        "status": "SUPPORTED",
+        "supporting_checks": [
+          "BG-COMPONENT"
+        ],
+        "contradicting_checks": [],
+        "missing_checks": [],
+        "evidence_ids": [
+          "BG-COMPONENT"
+        ],
+        "status_reason": "The helper crop K differs from native BG geometry for the observed boundary."
+      },
+      {
+        "hypothesis_id": "H-BG-DECODER-SLICE",
+        "status": "INCONCLUSIVE",
+        "supporting_checks": [],
+        "contradicting_checks": [],
+        "missing_checks": [
+          "BG-DECODER"
+        ],
+        "evidence_ids": [],
+        "status_reason": "Required discriminating experiment not available."
+      },
+      {
+        "hypothesis_id": "H-BG-PRODUCTION-REACHABILITY",
+        "status": "SUPPORTED",
+        "supporting_checks": [
+          "BG-COMPONENT"
+        ],
+        "contradicting_checks": [],
+        "missing_checks": [],
+        "evidence_ids": [
+          "BG-COMPONENT"
+        ],
+        "status_reason": "No target rate in the enumerated SDK MCS tables falls in (2/3, 0.67]."
+      }
+    ]
+  },
+  "bg_current_observation": {
+    "source_run_id": "bg-component-controls-20261203-r1",
+    "scope": "SCOPED_GEOMETRY_AND_DECODER_ARRAY_RECHECKED",
+    "points": 9,
+    "helper_native_disagreement_points": 4,
+    "parity_matrix_check": "NOT_ASSESSED",
+    "scheduled_path_impact": "NOT_ESTABLISHED",
+    "hypothesis_status": "INCONCLUSIVE_PENDING_PARITY_AND_SCHEDULED_SCOPE"
+  }
+}

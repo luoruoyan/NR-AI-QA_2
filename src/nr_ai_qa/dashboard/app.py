@@ -65,7 +65,7 @@ def coverage_chart(record, name):
 def overview(data, scenario, run):
     st.header('项目总览')
     if data['sources'].get('gpu_execution_source_sha256', data['sources']['current_project_source_sha256']) != data['sources']['current_project_source_sha256']:
-        st.warning('GPU 结果绑定执行时冻结的源码；Dashboard 已更新，当前完整项目源码尚需重新资格确认。')
+        st.warning('GPU 结果绑定执行时冻结的源码；项目源码已更新，当前完整项目尚需重新资格确认。')
     st.markdown('**从 5G NR 需求到可复核的 GPU 测试结论。** 通过 NVIDIA Aerial / pyAerial 检查 PUSCH 接收与 LDPC 编解码，并保留测试计划、独立检查与来源证据。')
     st.markdown('<div class="nrqa-flow"><span>需求与约束</span><b>→</b><span>风险与选例</span><b>→</b><span>H20 执行</span><b>→</b><span>独立检查</span><b>→</b><span>调查与回归</span></div>',unsafe_allow_html=True)
     st.subheader('GPU 实验环境')
@@ -103,6 +103,8 @@ def overview(data, scenario, run):
 def coverage_page(data, scenario, run):
     st.header('覆盖与测试规划')
     st.warning('覆盖率只适用于各自声明的合法配置域，不代表完整 5G NR 一致性认证。')
+    with st.expander('测试生成与覆盖方法'):
+        st.write('需求映射为声明义务，再定义合法参数和边界。候选经过约束校验与覆盖选择；独立 Oracle 和实际执行证据共同决定资格覆盖。Pairwise 与所选三元目标分别保留原始分母。')
     for name in selected_names(scenario):
         record=data['scenarios'][name]; st.subheader(name + ' 测试域');scope_caption(name,run)
         if name == 'LDPC' and record.get('current_source_qualification') == 'REQUALIFICATION_REQUIRED':
@@ -209,6 +211,19 @@ def coverage_page(data, scenario, run):
 def ai_page(data,scenario,run):
     st.header('AI 辅助测试')
     st.write('模型提出风险与候选，确定性校验器检查需求、案例和预算；GPU 与独立 Oracle 提供最终观测。')
+    followup=data.get('final_investigation',{}).get('followup',{})
+    if followup:
+        st.subheader('调查跟进')
+        st.caption('建议的校验、阻塞和实际执行分别记录；下列跟进不表示新增 GPU 测试。')
+        redesigned=data.get('final_investigation',{}).get('live_redesign',{})
+        for proposal in redesigned.get('accepted',[]):
+            st.write('Live 重设计：',proposal.get('experiment_id'),'·',proposal.get('expected_discriminator'))
+            st.caption('校验已接受；当前诊断模块不可用，未产生本轮 GPU 结果。')
+        for entry in followup.get('OPEN_INVESTIGATIONS',[]):
+            with st.container(border=True):
+                st.write(entry['investigation_id'],'·',entry['status'])
+                st.caption('原因：'+(entry.get('blocking_reason') or '未记录'))
+                st.write('下一步：',entry.get('next_action','DATA_NOT_AVAILABLE'))
     mode = st.selectbox('模型来源',['ALL','LIVE','RECORDED_REPLAY','MOCK'])
     if run != '全部':
         st.info('DATA_NOT_AVAILABLE：该单次运行没有单独发布完整的模型调用关联；请选择全部查看有来源的调用摘要。')
@@ -306,7 +321,23 @@ def investigations_page(data,scenario,run):
         st.warning('KNOWN_COMPONENT_DISCREPANCY；完整调度路径影响未确定，候选待人工审核。')
         st.caption('以下为原执行源码上的历史调查，不自动提升为当前源码的调查结果。')
         st.write('调查问题：相同边界输入下，SDK Python helper 与原生组件的 BG 和码块几何是否一致？')
-        st.write('实验比较两者的 BG/K 输出，并使用相邻边界作为对照。组件差异本身不能证明调度链路失败；BG-DECODER 诊断未完成。')
+        st.write('实验比较两者的 BG/K 输出，并使用相邻边界作为对照。组件差异本身不能证明调度链路失败；下方组件 Decoder 记录属于历史实验，本轮尚未执行。')
+        historical=data.get('final_investigation',{})
+        boundary=historical.get('bg_boundary',{})
+        if boundary.get('records'):
+            st.caption('历史组件扫描：9 个实际 GPU 扫描点；以下结果绑定历史来源，并非本轮新执行。')
+            frame=pd.DataFrame(boundary['records'])
+            frame['组件是否一致']=frame['python_bg']==frame['native_bg_evidence']
+            chart=alt.Chart(frame).mark_rect(stroke='white').encode(
+                x=alt.X('R:O',title='码率 R'),y=alt.Y('A:O',title='A (bit)'),
+                color=alt.Color('组件是否一致:N',title='BG 一致'),
+                tooltip=['A:O','R:O','python_bg:Q','native_bg_evidence:Q','python_crop_K:Q','native_K:Q','Zc:Q']).properties(height=200)
+            st.altair_chart(chart,width='stretch')
+            decoder=historical.get('bg_decoder',{})
+            st.write('历史非调度组件 Decoder 对照：CRC',decoder.get('crc','DATA_NOT_AVAILABLE'),
+                     '；载荷错误位数',decoder.get('tb_bit_errors','DATA_NOT_AVAILABLE'),
+                     '；原始输出与 Wrapper 前缀一致',decoder.get('raw_vs_wrapped_prefix_equal','DATA_NOT_AVAILABLE'))
+            st.caption('该组件实验并未证明调度 PUSCH 路径；当前正式诊断模块仍不可用。')
         relevant=[x for x in inv['bg']['cases'] if run == '全部' or x['run_id'] == run]
         if not relevant: st.info('DATA_NOT_AVAILABLE：该运行没有此调查证据。')
         else:
@@ -325,6 +356,13 @@ def investigations_page(data,scenario,run):
         numeric=inv['noise']['numeric']; statistical=inv['noise']['statistical']
         st.warning('受控偏置并非产品缺陷；统计不显著不等于等效。')
         st.write('调查问题：受控噪声方差偏置是否改变 LLR，以及当前成对样本能否支持 BLER 差异？同一 IQ 输入用于对照；统计结果受样本规模限制。')
+        final=data.get('final_investigation',{})
+        if final.get('noise_reversals'):
+            st.write('历史实验向均衡器噪声输入加入 +36 dB 偏置；3 对样本出现未偏置失败、偏置通过。')
+            st.caption('历史统计记录声明同一 IQ；完整原始输入复现和执行顺序隔离尚未验证。')
+            with st.expander('三个反向样本与指标'):
+                st.dataframe(final['noise_reversals'],hide_index=True,width='stretch')
+            st.write('64 对中 clean-only 失败 3 对、biased-only 失败 0 对；McNemar p=0.25，不支持显著差异或等效结论。')
         if run != '全部' and run != 'v23-20261127':
             st.info('DATA_NOT_AVAILABLE：该运行没有此调查证据。')
         elif numeric.get('frames'):
@@ -355,14 +393,17 @@ def regression_page(data,scenario,run):
     st.header('回归与质量门禁'); r=data['regression']
     st.markdown('<div class="nrqa-flow"><span>变更</span><b>→</b><span>影响分析</span><b>→</b><span>冻结计划</span><b>→</b><span>执行与 Oracle</span><b>→</b><span>质量门禁</span></div>',unsafe_allow_html=True)
     gates=r.get('current_gates',{})
+    if data.get('final_investigation'):
+        st.info('当前运行尚未生成正式质量门禁：CURRENT_RUN、DIFFERENTIAL 和 CHANGE_QUALIFICATION 均为 NOT_ASSESSED。')
+        st.caption('当前源码包含 Investigation 工作流变更；完整 GPU 回归和来源再资格尚未完成。')
     if gates:
-        st.subheader('当前联合测试范围')
+        st.subheader('冻结执行源码的历史联合测试范围')
         st.caption(str(gates.get('scope','DATA_NOT_AVAILABLE')))
         a,b,c=st.columns(3)
         for col,title,key,reason in [(a,'当前运行','current','计划内案例与证据'),(b,'差分','differential','没有可比基线'),(c,'变更资格','change_qualification','没有真实产品变更验收')]:
             with col:
                 with st.container(border=True):
-                    st.markdown('**'+title+'**');st.markdown('`'+gate_status(gates,key)+'`');st.caption(reason)
+                    st.markdown('**'+title+'（历史）**');st.markdown('`'+gate_status(gates,key)+'`');st.caption(reason)
         st.caption(str(gates.get('reason','DATA_NOT_AVAILABLE')))
     if scenario in ('BOTH','LDPC'):
         st.subheader('LDPC 回归与质量门禁')
@@ -405,7 +446,7 @@ def main():
     scope=st.sidebar.selectbox('证据范围',['Current Observed','Current Qualified','Historical Research'],index=0)
     data=project_scope(data,scope)
     if data['sources'].get('gpu_execution_source_sha256',data['sources']['current_project_source_sha256']) != data['sources']['current_project_source_sha256']:
-        st.caption('当前展示冻结执行源码的证据；Dashboard 更新后的完整项目尚未取得 GPU 再资格。')
+        st.caption('当前展示冻结执行源码的证据；更新后的完整项目源码尚未取得 GPU 再资格。')
     if page=='项目总览':overview(data,scenario,run)
     elif page=='覆盖与测试规划':coverage_page(data,scenario,run)
     elif page=='AI 辅助':ai_page(data,scenario,run)

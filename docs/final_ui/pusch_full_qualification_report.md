@@ -53,4 +53,4 @@
 
 ## 环境复现注意
 
-执行结果和容器日志记录了 H20、SDK Commit、CUDA、pyAerial 与镜像标识。2026-12-03 使用 Docker inspect 的 `.Id` 查询，当前本地标签的镜像 ID 为 `sha256:42d644994928d7af6b74427bd70864bfe04a8aa6552f2f6ccbbed6b8e5496394`，与既有执行入口要求的镜像 ID `sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24` 不同。镜像 ID 与 RepoDigest 是不同字段，不将两者混同。当前标签未通过既有入口检查；重新执行需恢复匹配的镜像并通过检查。历史证据保持原样。
+执行结果和容器日志记录了 H20、SDK Commit、CUDA、pyAerial 与镜像标识。2026-12-03 重新使用正式入口指定的 `docker image inspect --platform linux/amd64` 核对，实际平台镜像 ID 为 `sha256:fe79b31fe1703d6dbca78c72fa4463b0192804c97fb45f97d8ce740513affa24`，与入口要求一致。未指定平台时返回 `sha256:42d644994928d7af6b74427bd70864bfe04a8aa6552f2f6ccbbed6b8e5496394`；此前误将其与平台镜像 ID 直接比较并报告不匹配，现予更正。当前 GPU 再资格仍需来源、预算和实际回归，不因镜像匹配自动通过。

@@ -1,0 +1,60 @@
+{
+  "mode": "live",
+  "accepted": [
+    {
+      "anomaly_id": "NOISE-VARIANCE",
+      "hypothesis_ids": [
+        "H-NOISE-NUMERICAL-STABILITY"
+      ],
+      "evidence_ids": [
+        "current:pusch-reversal-controls-20261203-r2:b5336993c5d316525eaefe8eb627c7438d4f65e48be70f86f26bf8bb9cf84ae6"
+      ],
+      "experiment_id": "NOISE-NUMERIC",
+      "action_type": "PAIRED_CONTROL",
+      "expected_discriminator": "Clean LLR stability vs biased collapse; index 22 repeat error count differs from clean, indicating state/order sensitivity.",
+      "required_oracle_ids": [
+        "PAIRED_LLR_DIFFERENCE",
+        "PAYLOAD_CRC"
+      ]
+    }
+  ],
+  "rejected": [],
+  "response_sha256": "f691d63bb1584990998f61ca22106be2066a6c974250423abcb12f0860b4feca",
+  "calls": [
+    {
+      "purpose": "triage",
+      "suite": "pusch",
+      "mode": "live",
+      "model_id": "qwen3.8-flash",
+      "prompt_version": "nrqa-final-investigation-v1",
+      "context_sha256": "86308ec17580dac8732c4d6d6d67daeff6bd640595f05ebe8790a7cfaf4973f9",
+      "request_id": "65a80476-24d2-9fef-9af7-17000301371c",
+      "tokens": {
+        "input": 2893,
+        "output": 265,
+        "total": 3158
+      },
+      "response_json": "PARSED",
+      "structure_validation": "ACCEPTED",
+      "request_sha256": "b7c4922eb1cb5ba72d2769b1a59bb6b21eb1a15e410b259d85fef98f604462ca",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "RESPONSE"
+        }
+      ],
+      "response_sha256": "e405b4b46f9f72dcc6ee39b4b37ac09ab43926544fdd7e9e6952490ca3c8a1c9",
+      "duration_seconds": 4.30643
+    }
+  ],
+  "call_id": "5905b7296b2b4f4bb89065444fabe513",
+  "source_run_id": "pusch-reversal-controls-20261203-r2",
+  "execution": "NOT_EXECUTED",
+  "raw_response": "PRIVATE",
+  "supplemental_validation": {
+    "status": "REJECTED_FOR_INSUFFICIENT_DISCRIMINATION",
+    "reason": "The catalog validator accepted the ID and fields, but the proposal does not specify controls and expected results that distinguish state/order from numerical sensitivity.",
+    "next_action": "Design order reversal and fresh-process controls before any execution."
+  },
+  "source_run_id_correction": "Public projection corrected; underlying private response unchanged."
+}

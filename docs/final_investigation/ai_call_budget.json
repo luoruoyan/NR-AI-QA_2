@@ -1,0 +1,8 @@
+{
+  "authorization": 20,
+  "prior_attempts_conservatively_counted": 4,
+  "this_task_reserved_calls": 5,
+  "remaining_if_no_other_calls": 11,
+  "task_max_calls": 8,
+  "credential_stored_in_report": false
+}

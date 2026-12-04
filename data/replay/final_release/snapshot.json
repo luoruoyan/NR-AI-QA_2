@@ -19627,6 +19627,17 @@
         "pending_candidates": [
           "REG-NOISE-INJECTION"
         ]
+      },
+      {
+        "run_id": "final-regression-20261203-r1",
+        "scenario": "PUSCH + LDPC pytest",
+        "status": "66_PYTEST_NODES_PASSED",
+        "pusch_nodes": 18,
+        "ldpc_nodes": 48,
+        "actual_gpu_cases": "NOT_MEASURED",
+        "case_evidence_qualification": "NOT_ASSESSED",
+        "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+        "plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09"
       }
     ],
     "historical_pytest": {
@@ -19714,7 +19725,7 @@
         "sha256": "b9529bcc0888d0aed44481956a64a11f0dcb14056773f86b5d8d22c4155d00ba"
       }
     ],
-    "current_project_source_sha256": "d5ccfff3bf75b82332255f3d976bf566f065e30ee688081b9ae237208346adf6",
+    "current_project_source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
     "current_ldpc_results": [
       {
         "run_id": "scientific-ldpc-20261202-r9",
@@ -19744,7 +19755,10 @@
     },
     "gpu_execution_source_sha256": "2dd0b46eda69d24bf8311b02c4b06d9dfa6781894db6ccdfcfc1f1401837bb1b",
     "files_changed_since_gpu_execution": [
-      "src/nr_ai_qa/dashboard/app.py"
+      "src/nr_ai_qa/dashboard/app.py",
+      "src/nr_ai_qa/investigation/ai_investigator.py",
+      "src/nr_ai_qa/investigation/cli.py",
+      "src/nr_ai_qa/investigation/followup.py"
     ]
   },
   "limitations": [
@@ -19757,5 +19771,1634 @@
     "Automatic interrupted GPU batch resume is not yet qualified.",
     "Product change qualification is not assessed.",
     "Full current-source GPU pytest has not been run."
-  ]
+  ],
+  "final_investigation": {
+    "bg_boundary": {
+      "source_run_id": "v23-20261127",
+      "qualification": "HISTORICAL_GPU_VERIFIED",
+      "new_gpu_execution": false,
+      "records": [
+        {
+          "A": 3823,
+          "R": 0.6699,
+          "python_bg": 1,
+          "native_bg_evidence": 2,
+          "python_crop_K": 3872,
+          "native_K": 3840,
+          "Zc": 384,
+          "parity_row_zero_weight": 0,
+          "flipped_control_weight": 1
+        },
+        {
+          "A": 3823,
+          "R": 0.67,
+          "python_bg": 1,
+          "native_bg_evidence": 2,
+          "python_crop_K": 3872,
+          "native_K": 3840,
+          "Zc": 384,
+          "parity_row_zero_weight": 0,
+          "flipped_control_weight": 1
+        },
+        {
+          "A": 3823,
+          "R": 0.6701,
+          "python_bg": 1,
+          "native_bg_evidence": 1,
+          "python_crop_K": 3872,
+          "native_K": 3872,
+          "Zc": 176,
+          "parity_row_zero_weight": 0,
+          "flipped_control_weight": 1
+        },
+        {
+          "A": 3824,
+          "R": 0.6699,
+          "python_bg": 1,
+          "native_bg_evidence": 2,
+          "python_crop_K": 3872,
+          "native_K": 3840,
+          "Zc": 384,
+          "parity_row_zero_weight": 0,
+          "flipped_control_weight": 1
+        },
+        {
+          "A": 3824,
+          "R": 0.67,
+          "python_bg": 1,
+          "native_bg_evidence": 2,
+          "python_crop_K": 3872,
+          "native_K": 3840,
+          "Zc": 384,
+          "parity_row_zero_weight": 0,
+          "flipped_control_weight": 1
+        },
+        {
+          "A": 3824,
+          "R": 0.6701,
+          "python_bg": 1,
+          "native_bg_evidence": 1,
+          "python_crop_K": 3872,
+          "native_K": 3872,
+          "Zc": 176,
+          "parity_row_zero_weight": 0,
+          "flipped_control_weight": 1
+        },
+        {
+          "A": 3825,
+          "R": 0.6699,
+          "python_bg": 1,
+          "native_bg_evidence": 1,
+          "python_crop_K": 3872,
+          "native_K": 3872,
+          "Zc": 176,
+          "parity_row_zero_weight": 0,
+          "flipped_control_weight": 1
+        },
+        {
+          "A": 3825,
+          "R": 0.67,
+          "python_bg": 1,
+          "native_bg_evidence": 1,
+          "python_crop_K": 3872,
+          "native_K": 3872,
+          "Zc": 176,
+          "parity_row_zero_weight": 0,
+          "flipped_control_weight": 1
+        },
+        {
+          "A": 3825,
+          "R": 0.6701,
+          "python_bg": 1,
+          "native_bg_evidence": 1,
+          "python_crop_K": 3872,
+          "native_K": 3872,
+          "Zc": 176,
+          "parity_row_zero_weight": 0,
+          "flipped_control_weight": 1
+        }
+      ],
+      "mcs_count": 86,
+      "mcs_in_mismatch_window": [],
+      "threshold_explanation": "Different threshold constants (2/3 versus 0.67f), with binary32 conversion."
+    },
+    "bg_decoder": {
+      "source_run_id": "v23-20261127",
+      "qualification": "HISTORICAL_GPU_VERIFIED",
+      "new_gpu_execution": false,
+      "A": 3824,
+      "rate": 0.67,
+      "scope": "unscheduled direct pyAerial components, not a valid scheduled MCS PUSCH TB",
+      "native_geometry_K": 3840,
+      "python_crop_K": 3872,
+      "raw_decoded_shape": [
+        8448,
+        1
+      ],
+      "wrapper_decoded_shape": [
+        3872,
+        1
+      ],
+      "source_shape": [
+        3840,
+        1
+      ],
+      "raw_vs_wrapped_prefix_equal": true,
+      "decoded_vs_source_prefix_equal": true,
+      "tb_bit_errors": 0,
+      "tb_payload_equal": true,
+      "crc": 0,
+      "arrays_sha256": "3acba6feff4493d353bc098f80e1b44cf58773efdf551a901e0148f2e8cdf934"
+    },
+    "noise_statistics": {
+      "source_run_id": "v23-20261127",
+      "qualification": "HISTORICAL_GPU_VERIFIED",
+      "statistics": {
+        "alpha_predeclared": 0.05,
+        "biased_bler": 0.171875,
+        "biased_errors": 11,
+        "biased_minus_clean": -0.046875,
+        "bootstrap_ci_degenerate": false,
+        "bootstrap_replicates": 5000,
+        "bootstrap_seed": 240999,
+        "clean_bler": 0.21875,
+        "clean_errors": 14,
+        "discordant_biased_only": 0,
+        "discordant_clean_only": 3,
+        "interpretation": "INCONCLUSIVE_NO_EQUIVALENCE_CLAIM",
+        "mcnemar_exact_two_sided_p": 0.25,
+        "paired_bootstrap_95_ci": [
+          -0.109375,
+          0.0
+        ],
+        "samples": 64
+      },
+      "pair_counts": {
+        "PASS_PASS": 50,
+        "PASS_FAIL": 0,
+        "FAIL_PASS": 3,
+        "FAIL_FAIL": 11
+      },
+      "limitation": "The qualified historical record establishes the recorded pairing checks; full IQ and payload replay and independent state isolation remain unverified."
+    },
+    "noise_reversals": [
+      {
+        "index": 22,
+        "seed": 231022,
+        "iq_sha256": "1b3f1c84a4cf9b9c2b115550d092a4b19bfdf7107f6a397483c680464ff74c09",
+        "same_iq_recorded": true,
+        "noise_delta_db": [
+          36.0
+        ],
+        "clean_bit_errors": 4,
+        "biased_bit_errors": 0,
+        "clean_crc": [
+          8261
+        ],
+        "biased_crc": [
+          0
+        ],
+        "clean_llr_mean_abs": 2.2449913024902344,
+        "biased_llr_mean_abs": 0.0005640590679831803,
+        "llr_difference": {
+          "comparable": true,
+          "first_difference": {
+            "clean": 4.59375,
+            "flat_index": 0,
+            "injected": 0.0011548995971679688
+          },
+          "fraction_changed": 0.9998816287878788,
+          "max_abs_difference": 11.028480529785156
+        },
+        "clean_repeat_difference": null,
+        "clean_llr_sha256": "db30a8eafe468d639311f1e64370bbc3fd89b065d85851c7186a71727ef17449",
+        "biased_llr_sha256": "69a70e7d07b1e11ab569b9172d27c6775d05e49a2c15bf722da606f902967217",
+        "clean_llr_shape": [
+          2,
+          1,
+          384,
+          11
+        ],
+        "clean_llr_dtype": "float16",
+        "outcome": "FAIL_PASS",
+        "reproduction_run_id": "pusch-reversal-controls-20261203-r2",
+        "historical_iq_match": true,
+        "reproduced_clean_errors": 3,
+        "reproduced_biased_errors": 0,
+        "clean_repeat_errors": 1,
+        "reproduced_llr_sign_flips": 0
+      },
+      {
+        "index": 24,
+        "seed": 231024,
+        "iq_sha256": "83663da1b1e22ee4fae0f41b20c6e81719395f8d3c7c63d8d182f5bc1115a346",
+        "same_iq_recorded": true,
+        "noise_delta_db": [
+          35.999996185302734
+        ],
+        "clean_bit_errors": 2,
+        "biased_bit_errors": 0,
+        "clean_crc": [
+          27285
+        ],
+        "biased_crc": [
+          0
+        ],
+        "clean_llr_mean_abs": 2.334902286529541,
+        "biased_llr_mean_abs": 0.0005866105784662068,
+        "llr_difference": {
+          "comparable": true,
+          "first_difference": {
+            "clean": 1.98046875,
+            "flat_index": 0,
+            "injected": 0.0004973411560058594
+          },
+          "fraction_changed": 0.9997632575757576,
+          "max_abs_difference": 10.778543472290039
+        },
+        "clean_repeat_difference": null,
+        "clean_llr_sha256": "3007c93463a241ff64afa21d3734bd7ac59e4e7bee2f925875173a30c3e8fb86",
+        "biased_llr_sha256": "eaf0412e96431ab38e625822982e68b479daf10f4a04959e745d0a7128b97ee3",
+        "clean_llr_shape": [
+          2,
+          1,
+          384,
+          11
+        ],
+        "clean_llr_dtype": "float16",
+        "outcome": "FAIL_PASS",
+        "reproduction_run_id": "pusch-reversal-controls-20261203-r2",
+        "historical_iq_match": true,
+        "reproduced_clean_errors": 2,
+        "reproduced_biased_errors": 0,
+        "clean_repeat_errors": 2,
+        "reproduced_llr_sign_flips": 0
+      },
+      {
+        "index": 42,
+        "seed": 231042,
+        "iq_sha256": "9b922a21f07a079b6786368f0452e85ac679f43da56484a8146f2c84344047b6",
+        "same_iq_recorded": true,
+        "noise_delta_db": [
+          36.0
+        ],
+        "clean_bit_errors": 2,
+        "biased_bit_errors": 0,
+        "clean_crc": [
+          21371
+        ],
+        "biased_crc": [
+          0
+        ],
+        "clean_llr_mean_abs": 2.3519110679626465,
+        "biased_llr_mean_abs": 0.0005909291212446988,
+        "llr_difference": {
+          "comparable": true,
+          "first_difference": {
+            "clean": -0.8916015625,
+            "flat_index": 0,
+            "injected": -0.00022411346435546875
+          },
+          "fraction_changed": 0.9997632575757576,
+          "max_abs_difference": 11.55959701538086
+        },
+        "clean_repeat_difference": null,
+        "clean_llr_sha256": "90ef49529a01ebf1aeb0019efa7cabf29fd0dfe4fcb45acd92286a97ed033e61",
+        "biased_llr_sha256": "35a15935e27a27bb2d23abdeba930906cfdc4881e43d477b9477c16660caf554",
+        "clean_llr_shape": [
+          2,
+          1,
+          384,
+          11
+        ],
+        "clean_llr_dtype": "float16",
+        "outcome": "FAIL_PASS",
+        "reproduction_run_id": "pusch-reversal-controls-20261203-r2",
+        "historical_iq_match": true,
+        "reproduced_clean_errors": 2,
+        "reproduced_biased_errors": 0,
+        "clean_repeat_errors": 2,
+        "reproduced_llr_sign_flips": 0
+      }
+    ],
+    "reversal_reproduction": {
+      "run_id": "pusch-reversal-controls-20261203-r2",
+      "plan_sha256": "b9ed385e17d3ea65c0951b4f9636a05702d1db8d23c61f8e87a8bde9fe70fb31",
+      "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+      "historical_result_sha256": "212befe0ced3fa96f1c59406e7dcf82c7a65543675c63621773a4cb9a64fddb1",
+      "execution_source": "REAL_GPU",
+      "records": [
+        {
+          "index": 22,
+          "seed": 231022,
+          "iq_sha256": "1b3f1c84a4cf9b9c2b115550d092a4b19bfdf7107f6a397483c680464ff74c09",
+          "historical_iq_match": true,
+          "payload_sha256": "550fc0d4c7f58e4202592ba90910f21bb11a3e81540cae44237bf396f164f459",
+          "same_frame_three_receives": true,
+          "observations": {
+            "clean": {
+              "valid_output": true,
+              "payload_shapes": [
+                [
+                  317
+                ]
+              ],
+              "payload_dtypes": [
+                "uint8"
+              ],
+              "crc_shape": [
+                1
+              ],
+              "crc_dtype": "uint32",
+              "crc": [
+                31460
+              ],
+              "bit_errors": 3,
+              "first_bit_difference": {
+                "flat_index": 753,
+                "coordinate": [
+                  753
+                ],
+                "expected": 1,
+                "observed": 0,
+                "count": 3
+              }
+            },
+            "biased": {
+              "valid_output": true,
+              "payload_shapes": [
+                [
+                  317
+                ]
+              ],
+              "payload_dtypes": [
+                "uint8"
+              ],
+              "crc_shape": [
+                1
+              ],
+              "crc_dtype": "uint32",
+              "crc": [
+                0
+              ],
+              "bit_errors": 0,
+              "first_bit_difference": null
+            },
+            "repeat": {
+              "valid_output": true,
+              "payload_shapes": [
+                [
+                  317
+                ]
+              ],
+              "payload_dtypes": [
+                "uint8"
+              ],
+              "crc_shape": [
+                1
+              ],
+              "crc_dtype": "uint32",
+              "crc": [
+                47606
+              ],
+              "bit_errors": 1,
+              "first_bit_difference": {
+                "flat_index": 2283,
+                "coordinate": [
+                  2283
+                ],
+                "expected": 1,
+                "observed": 0,
+                "count": 1
+              }
+            }
+          },
+          "llr_difference": {
+            "comparable": true,
+            "fraction_changed": 0.9998816287878788,
+            "max_abs_difference": 11.028480529785156,
+            "first_difference": {
+              "flat_index": 0,
+              "clean": 4.59375,
+              "injected": 0.0011548995971679688
+            }
+          },
+          "clean_repeat_difference": {
+            "comparable": true,
+            "fraction_changed": 0.0,
+            "max_abs_difference": 0.001953125,
+            "first_difference": null
+          },
+          "clean_mean_abs_llr": 2.2449913024902344,
+          "biased_mean_abs_llr": 0.0005640590679831803,
+          "llr_sign_flip_count": 0,
+          "clean_repeat_sign_flip_count": 0,
+          "noise_delta_db": [
+            36.0
+          ]
+        },
+        {
+          "index": 24,
+          "seed": 231024,
+          "iq_sha256": "83663da1b1e22ee4fae0f41b20c6e81719395f8d3c7c63d8d182f5bc1115a346",
+          "historical_iq_match": true,
+          "payload_sha256": "c288ac17eee091150a9330f52b16f5e3cff74abb65f9a972248e1186e62a2304",
+          "same_frame_three_receives": true,
+          "observations": {
+            "clean": {
+              "valid_output": true,
+              "payload_shapes": [
+                [
+                  317
+                ]
+              ],
+              "payload_dtypes": [
+                "uint8"
+              ],
+              "crc_shape": [
+                1
+              ],
+              "crc_dtype": "uint32",
+              "crc": [
+                27285
+              ],
+              "bit_errors": 2,
+              "first_bit_difference": {
+                "flat_index": 1224,
+                "coordinate": [
+                  1224
+                ],
+                "expected": 1,
+                "observed": 0,
+                "count": 2
+              }
+            },
+            "biased": {
+              "valid_output": true,
+              "payload_shapes": [
+                [
+                  317
+                ]
+              ],
+              "payload_dtypes": [
+                "uint8"
+              ],
+              "crc_shape": [
+                1
+              ],
+              "crc_dtype": "uint32",
+              "crc": [
+                0
+              ],
+              "bit_errors": 0,
+              "first_bit_difference": null
+            },
+            "repeat": {
+              "valid_output": true,
+              "payload_shapes": [
+                [
+                  317
+                ]
+              ],
+              "payload_dtypes": [
+                "uint8"
+              ],
+              "crc_shape": [
+                1
+              ],
+              "crc_dtype": "uint32",
+              "crc": [
+                27285
+              ],
+              "bit_errors": 2,
+              "first_bit_difference": {
+                "flat_index": 1224,
+                "coordinate": [
+                  1224
+                ],
+                "expected": 1,
+                "observed": 0,
+                "count": 2
+              }
+            }
+          },
+          "llr_difference": {
+            "comparable": true,
+            "fraction_changed": 0.9997632575757576,
+            "max_abs_difference": 10.778543472290039,
+            "first_difference": {
+              "flat_index": 0,
+              "clean": 1.98046875,
+              "injected": 0.0004973411560058594
+            }
+          },
+          "clean_repeat_difference": {
+            "comparable": true,
+            "fraction_changed": 0.0,
+            "max_abs_difference": 0.000244140625,
+            "first_difference": null
+          },
+          "clean_mean_abs_llr": 2.334902286529541,
+          "biased_mean_abs_llr": 0.0005866102292202413,
+          "llr_sign_flip_count": 0,
+          "clean_repeat_sign_flip_count": 0,
+          "noise_delta_db": [
+            36.0
+          ]
+        },
+        {
+          "index": 42,
+          "seed": 231042,
+          "iq_sha256": "9b922a21f07a079b6786368f0452e85ac679f43da56484a8146f2c84344047b6",
+          "historical_iq_match": true,
+          "payload_sha256": "b78c17f722f27d62f0af9067a8213ecb0aed3f9bd51f9ab548be580099d97857",
+          "same_frame_three_receives": true,
+          "observations": {
+            "clean": {
+              "valid_output": true,
+              "payload_shapes": [
+                [
+                  317
+                ]
+              ],
+              "payload_dtypes": [
+                "uint8"
+              ],
+              "crc_shape": [
+                1
+              ],
+              "crc_dtype": "uint32",
+              "crc": [
+                21371
+              ],
+              "bit_errors": 2,
+              "first_bit_difference": {
+                "flat_index": 642,
+                "coordinate": [
+                  642
+                ],
+                "expected": 0,
+                "observed": 1,
+                "count": 2
+              }
+            },
+            "biased": {
+              "valid_output": true,
+              "payload_shapes": [
+                [
+                  317
+                ]
+              ],
+              "payload_dtypes": [
+                "uint8"
+              ],
+              "crc_shape": [
+                1
+              ],
+              "crc_dtype": "uint32",
+              "crc": [
+                0
+              ],
+              "bit_errors": 0,
+              "first_bit_difference": null
+            },
+            "repeat": {
+              "valid_output": true,
+              "payload_shapes": [
+                [
+                  317
+                ]
+              ],
+              "payload_dtypes": [
+                "uint8"
+              ],
+              "crc_shape": [
+                1
+              ],
+              "crc_dtype": "uint32",
+              "crc": [
+                21371
+              ],
+              "bit_errors": 2,
+              "first_bit_difference": {
+                "flat_index": 642,
+                "coordinate": [
+                  642
+                ],
+                "expected": 0,
+                "observed": 1,
+                "count": 2
+              }
+            }
+          },
+          "llr_difference": {
+            "comparable": true,
+            "fraction_changed": 0.9997632575757576,
+            "max_abs_difference": 11.55959701538086,
+            "first_difference": {
+              "flat_index": 0,
+              "clean": -0.8916015625,
+              "injected": -0.00022411346435546875
+            }
+          },
+          "clean_repeat_difference": {
+            "comparable": true,
+            "fraction_changed": 0.0,
+            "max_abs_difference": 0.001953125,
+            "first_difference": null
+          },
+          "clean_mean_abs_llr": 2.3519110679626465,
+          "biased_mean_abs_llr": 0.0005909290048293769,
+          "llr_sign_flip_count": 0,
+          "clean_repeat_sign_flip_count": 0,
+          "noise_delta_db": [
+            36.0
+          ]
+        }
+      ],
+      "arrays_sha256": "55e78b081d52b635109f2c925b09d5ffdd45f363f6f216d5de5c63bbc78f7fa8",
+      "worker_result_sha256": "b5336993c5d316525eaefe8eb627c7438d4f65e48be70f86f26bf8bb9cf84ae6",
+      "execution_sha256": "dfc0a040aa87a3d2ccec4a720259e16e2eae9ef9e66b916bfcc62c1cce59f966",
+      "rechecked": [
+        "SOURCE_PRE_POST",
+        "PLAN",
+        "IQ_HASH",
+        "PAYLOAD_BITWISE",
+        "LLR_DIFFERENCE",
+        "LLR_SIGN_COUNTS",
+        "RUNTIME_LOG"
+      ],
+      "qualification": "SCOPED_ARRAY_AND_OBSERVATION_RECHECKED",
+      "core_runtime_qualification": "NOT_ASSESSED",
+      "limitations": [
+        "Historical payload hash unavailable; identical historical TB identity is not independently proven.",
+        "CRC values are recorded SDK outputs; raw CRC arrays are not separately saved.",
+        "Three selected pairs cannot establish population performance or isolate execution-order effects."
+      ],
+      "gpu_slots_reserved": 9
+    },
+    "noise_config": {
+      "alpha": 0.05,
+      "mcs": 4,
+      "num_prbs": 32,
+      "offset_db": 36.0,
+      "samples": 64,
+      "seed": 231000,
+      "snr_db": -3.5
+    },
+    "noise_injection": "controlled adapter-side +36 dB equalizer noise input; not an SDK product fault",
+    "noise_pairing_status": "RECORDED_SAME_IQ_FULL_INPUT_REPRODUCTION_NOT_VERIFIED",
+    "followup": {
+      "OPEN_INVESTIGATIONS": [
+        {
+          "investigation_id": "NOISE-VARIANCE:prior-schema",
+          "status": "PROPOSAL_REJECTED_FORMAT",
+          "blocking_reason": "VALIDATION_ERROR",
+          "next_action": "Obtain a new response with valid schema; do not truncate missing content",
+          "evidence": []
+        },
+        {
+          "investigation_id": "BG-R067:prior-accepted",
+          "status": "EXPERIMENT_BLOCKED",
+          "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
+          "next_action": "Review supported component APIs; historical decoder result is not a new run",
+          "evidence": []
+        },
+        {
+          "investigation_id": "NOISE-VARIANCE:2e5a6bbf3d0e41ef8de3e6f2f3cdd900:accepted-0",
+          "status": "EXPERIMENT_BLOCKED",
+          "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
+          "next_action": "Review a supported registered execution path and reserve GPU budget before a new test",
+          "evidence": []
+        },
+        {
+          "investigation_id": "NOISE-VARIANCE:prior-unrecorded",
+          "status": "OPEN",
+          "blocking_reason": "CORRECTS_INITIAL_MISCLASSIFICATION_RESPONSE_NOT_SAVED",
+          "next_action": "Locate original response or retain as unavailable; outcome is unknown",
+          "evidence": []
+        },
+        {
+          "investigation_id": "NOISE-VARIANCE:prior-discriminator",
+          "status": "EXPERIMENT_BLOCKED",
+          "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
+          "next_action": "Review a supported registered execution path; historical evidence is not a new run",
+          "evidence": []
+        },
+        {
+          "investigation_id": "NOISE-VARIANCE:a355a6c928af4ccc881345252fa00043:accepted-0",
+          "status": "EXPERIMENT_BLOCKED",
+          "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
+          "next_action": "Review a supported registered execution path; historical results are not a new test",
+          "evidence": []
+        },
+        {
+          "investigation_id": "NOISE-VARIANCE:registered-noise-fault-alternative",
+          "status": "EVIDENCE_REVIEW",
+          "blocking_reason": "",
+          "next_action": "真实 H20 替代实验已运行：8/8 检测，案例 Oracle 和原始数组检查通过；核心来源资格仍待审",
+          "evidence": [
+            "reports/final_investigation/noise-live-redesign-20261203-r1/runner/evidence/PUSCH-NOISE-LIVE-REDESIGN-R1.json"
+          ]
+        },
+        {
+          "investigation_id": "NOISE-VARIANCE:bb2009ed15f44fa58eb50c260208cf35:accepted-0",
+          "status": "EXPERIMENT_BLOCKED",
+          "blocking_reason": "DIAGNOSTIC_UNAVAILABLE_AND_INSUFFICIENT_BUDGET",
+          "next_action": "Design and validate a supported 64-pair plan and request budget; absence of significance cannot prove no effect",
+          "evidence": []
+        },
+        {
+          "investigation_id": "NOISE-VARIANCE:5905b7296b2b4f4bb89065444fabe513:accepted-0",
+          "status": "PROPOSAL_REJECTED_DISCRIMINATION",
+          "blocking_reason": "NO_COMPETING_OUTCOME_OR_ORDER_CONTROL",
+          "next_action": "Design clean-first versus biased-first and fresh-process controls with distinct expected outcomes",
+          "evidence": []
+        },
+        {
+          "investigation_id": "BG-R067:73bf8903aa124923aa0ed13cb96ff898:accepted-0",
+          "status": "EXPERIMENT_BLOCKED",
+          "blocking_reason": "CURRENT_PARITY_ORACLE_NOT_EXECUTED",
+          "next_action": "Review a licensed independent parity check and freeze a new plan; current geometry scan does not satisfy PARITY_ROW_ZERO",
+          "evidence": []
+        },
+        {
+          "investigation_id": "BG-R067:component-controls-alternative",
+          "status": "EVIDENCE_REVIEW",
+          "blocking_reason": "",
+          "next_action": "真实 H20 几何扫描 9 点、Decoder 对照已执行并复核数组；完整 parity 与 Core Runtime 资格仍待审",
+          "evidence": [
+            "reports/final_investigation/bg-component-controls-20261203-r1/worker_result.json"
+          ]
+        }
+      ],
+      "BLOCKED_INVESTIGATIONS": [
+        {
+          "investigation_id": "BG-R067:prior-accepted",
+          "status": "EXPERIMENT_BLOCKED",
+          "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
+          "next_action": "Review supported component APIs; historical decoder result is not a new run",
+          "evidence": []
+        },
+        {
+          "investigation_id": "NOISE-VARIANCE:2e5a6bbf3d0e41ef8de3e6f2f3cdd900:accepted-0",
+          "status": "EXPERIMENT_BLOCKED",
+          "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
+          "next_action": "Review a supported registered execution path and reserve GPU budget before a new test",
+          "evidence": []
+        },
+        {
+          "investigation_id": "NOISE-VARIANCE:prior-discriminator",
+          "status": "EXPERIMENT_BLOCKED",
+          "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
+          "next_action": "Review a supported registered execution path; historical evidence is not a new run",
+          "evidence": []
+        },
+        {
+          "investigation_id": "NOISE-VARIANCE:a355a6c928af4ccc881345252fa00043:accepted-0",
+          "status": "EXPERIMENT_BLOCKED",
+          "blocking_reason": "DIAGNOSTIC_UNAVAILABLE",
+          "next_action": "Review a supported registered execution path; historical results are not a new test",
+          "evidence": []
+        },
+        {
+          "investigation_id": "NOISE-VARIANCE:bb2009ed15f44fa58eb50c260208cf35:accepted-0",
+          "status": "EXPERIMENT_BLOCKED",
+          "blocking_reason": "DIAGNOSTIC_UNAVAILABLE_AND_INSUFFICIENT_BUDGET",
+          "next_action": "Design and validate a supported 64-pair plan and request budget; absence of significance cannot prove no effect",
+          "evidence": []
+        },
+        {
+          "investigation_id": "BG-R067:73bf8903aa124923aa0ed13cb96ff898:accepted-0",
+          "status": "EXPERIMENT_BLOCKED",
+          "blocking_reason": "CURRENT_PARITY_ORACLE_NOT_EXECUTED",
+          "next_action": "Review a licensed independent parity check and freeze a new plan; current geometry scan does not satisfy PARITY_ROW_ZERO",
+          "evidence": []
+        }
+      ],
+      "UNPROCESSED_REJECTIONS": [
+        {
+          "investigation_id": "NOISE-VARIANCE:prior-schema",
+          "status": "PROPOSAL_REJECTED_FORMAT",
+          "blocking_reason": "VALIDATION_ERROR",
+          "next_action": "Obtain a new response with valid schema; do not truncate missing content",
+          "evidence": []
+        },
+        {
+          "investigation_id": "NOISE-VARIANCE:5905b7296b2b4f4bb89065444fabe513:accepted-0",
+          "status": "PROPOSAL_REJECTED_DISCRIMINATION",
+          "blocking_reason": "NO_COMPETING_OUTCOME_OR_ORDER_CONTROL",
+          "next_action": "Design clean-first versus biased-first and fresh-process controls with distinct expected outcomes",
+          "evidence": []
+        }
+      ],
+      "READY_EXPERIMENTS": [],
+      "COMPLETED_DIAGNOSTICS": []
+    },
+    "live_advice": {
+      "mode": "live",
+      "accepted": [
+        {
+          "anomaly_id": "NOISE-VARIANCE",
+          "hypothesis_ids": [
+            "H-NOISE-BLER-IMPACT",
+            "H-NOISE-NO-DETECTABLE-IMPACT"
+          ],
+          "evidence_ids": [
+            "historical:v23-20261127:NOISE-STAT:212befe0ced3fa96f1c59406e7dcf82c7a65543675c63621773a4cb9a64fddb1"
+          ],
+          "experiment_id": "NOISE-STAT",
+          "action_type": "STATISTICAL_CONFIRMATION",
+          "expected_discriminator": "McNemar exact p=0.25 > alpha=0.05; discordant clean-only=3, biased-only=0.",
+          "required_oracle_ids": [
+            "EXACT_MCNEMAR",
+            "PAYLOAD_CRC"
+          ]
+        }
+      ],
+      "rejected": [],
+      "response_sha256": "142f6ded6ce9bf83bcbf76ee629d4da34f154a0ac97256ac4f632ce69064fa42",
+      "calls": [
+        {
+          "purpose": "triage",
+          "suite": "pusch",
+          "mode": "live",
+          "model_id": "qwen3.8-flash",
+          "prompt_version": "nrqa-final-investigation-v1",
+          "context_sha256": "ab2448aec2b1861076940fb4a5f313131d329477eeb543a021c75cdd78226198",
+          "request_id": "7865f857-f031-9e2b-89bd-1e74bea4233b",
+          "tokens": {
+            "input": 1433,
+            "output": 295,
+            "total": 1728
+          },
+          "response_json": "PARSED",
+          "structure_validation": "ACCEPTED",
+          "request_sha256": "b4b846e80a3e1bf29174494df3cd9048f8424f2658a991381eb37fe1c080d0a8",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "RESPONSE"
+            }
+          ],
+          "response_sha256": "3e6a4d89b3a5bc9cd75dc7bb83d797c57f42ad29a479eda86efdb309cfe69c6b",
+          "duration_seconds": 3.460621
+        }
+      ],
+      "call_id": "2e5a6bbf3d0e41ef8de3e6f2f3cdd900",
+      "source_run_id": "v23-20261127",
+      "execution": "NOT_EXECUTED",
+      "raw_response": "PRIVATE"
+    },
+    "live_redesign": {
+      "accepted": [],
+      "display_status": "ALTERNATIVE_EXECUTED_SEE_FOLLOWUP"
+    },
+    "live_redesign_record": {
+      "mode": "live",
+      "accepted": [
+        {
+          "anomaly_id": "NOISE-VARIANCE",
+          "hypothesis_ids": [
+            "H-NOISE-NUMERICAL-STABILITY"
+          ],
+          "evidence_ids": [
+            "historical:v23-20261127:NOISE-STAT:212befe0ced3fa96f1c59406e7dcf82c7a65543675c63621773a4cb9a64fddb1"
+          ],
+          "experiment_id": "NOISE-NUMERIC",
+          "action_type": "PAIRED_CONTROL",
+          "expected_discriminator": "Clean vs biased LLR delta exceeds clean-repeat variance; scaling distinct from baseline noise.",
+          "required_oracle_ids": [
+            "PAIRED_LLR_DIFFERENCE",
+            "PAYLOAD_CRC"
+          ]
+        }
+      ],
+      "rejected": [],
+      "response_sha256": "6722f685cf0a7d12c5ae838cefe451af9eb23f0628301d0f9d3c11e358c4498a",
+      "calls": [
+        {
+          "purpose": "triage",
+          "suite": "pusch",
+          "mode": "live",
+          "model_id": "qwen3.8-flash",
+          "prompt_version": "nrqa-final-investigation-v1",
+          "context_sha256": "06fa7310f3c04655cdf632c46eac9801f104c77b43786424e5b05fa6fe3aa8b6",
+          "request_id": "bc2b4273-fa97-9901-9d75-e91fd76d0d43",
+          "tokens": {
+            "input": 1286,
+            "output": 257,
+            "total": 1543
+          },
+          "response_json": "PARSED",
+          "structure_validation": "ACCEPTED",
+          "request_sha256": "15128dc7a92ec3239d1c1eea1bb94caed4e2d7fc58a71cc6c4c0afdd609ea061",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "RESPONSE"
+            }
+          ],
+          "response_sha256": "55b97905d08a0ad3a44104d680115c2b3406ce5d35411423bb3ceb41cf0ea584",
+          "duration_seconds": 4.071643
+        }
+      ],
+      "call_id": "a355a6c928af4ccc881345252fa00043",
+      "source_run_id": "v23-20261127",
+      "execution": "NOT_EXECUTED",
+      "raw_response": "PRIVATE"
+    },
+    "live_gpu_noise_result": {
+      "run_id": "noise-live-redesign-20261203-r1",
+      "case_id": "PUSCH-NOISE-LIVE-REDESIGN-R1",
+      "actual_gpu_execution": true,
+      "status": "EXPECTED_DETECTION",
+      "plan_sha256": "856da9a71c203d760de8ba91a3577b8a1aada112e20ec00cb1c1198dfa8ee927",
+      "input_sha256": "603efb87d1c74c6aba1bf3a9e10ae2ad5b3e98200261c84f21121266733e791d",
+      "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+      "oracle": {
+        "case_id": "PUSCH-NOISE-LIVE-REDESIGN-R1",
+        "status": "PASS",
+        "original_status": "EXPECTED_DETECTION",
+        "input_sha256": "603efb87d1c74c6aba1bf3a9e10ae2ad5b3e98200261c84f21121266733e791d",
+        "registered_injection": true,
+        "oracle_qualified": true,
+        "evidence_qualified": true,
+        "observed_oracles": [
+          "PAIRED_LLR_DIFFERENCE"
+        ],
+        "failed_checks": [],
+        "qualified": true,
+        "performance_qualified": null
+      },
+      "core_runtime_qualification": "NOT_ASSESSED",
+      "evidence_sha256": "379780b944e6412b682e538d8c6ed22cf93442e87e62e96262a3691cbfb53eb1",
+      "private_array_sha256": "64a21293f6aabe17b4b2c402d5a412552a9555e565d18d438436e90647757acc",
+      "samples": 8,
+      "clean_passes": 8,
+      "detections": 8,
+      "frames": [
+        {
+          "index": 0,
+          "iq_sha256": "91320e191c22d7e04395b110299f53fc92ea28422c28fac84750a498e6037150",
+          "clean_pass": true,
+          "detected": true,
+          "clean_bit_errors": 0,
+          "injected_bit_errors": 0,
+          "clean_crc": [
+            0
+          ],
+          "injected_crc": [
+            0
+          ],
+          "llr_difference": {
+            "comparable": true,
+            "fraction_changed": 1.0,
+            "max_abs_difference": 506.122802734375,
+            "first_difference": {
+              "flat_index": 0,
+              "clean": 446.0,
+              "injected": 0.1121826171875
+            }
+          },
+          "clean_repeat_llr_difference": {
+            "comparable": true,
+            "fraction_changed": 0.0,
+            "max_abs_difference": 0.0,
+            "first_difference": null
+          },
+          "measured_noise_delta_db": [
+            36.0
+          ]
+        },
+        {
+          "index": 1,
+          "iq_sha256": "baa4ce17ebf742638066ee586581248d37142d1a25c3f0040e0ff5ee3a8058c3",
+          "clean_pass": true,
+          "detected": true,
+          "clean_bit_errors": 0,
+          "injected_bit_errors": 0,
+          "clean_crc": [
+            0
+          ],
+          "injected_crc": [
+            0
+          ],
+          "llr_difference": {
+            "comparable": true,
+            "fraction_changed": 1.0,
+            "max_abs_difference": 554.36083984375,
+            "first_difference": {
+              "flat_index": 0,
+              "clean": -430.0,
+              "injected": -0.1080322265625
+            }
+          },
+          "clean_repeat_llr_difference": {
+            "comparable": true,
+            "fraction_changed": 0.0,
+            "max_abs_difference": 0.0,
+            "first_difference": null
+          },
+          "measured_noise_delta_db": [
+            36.0
+          ]
+        },
+        {
+          "index": 2,
+          "iq_sha256": "e506b09eb611c9341d59b3cd29b950ceab14c90d648a5c24f1e1ae0c50980417",
+          "clean_pass": true,
+          "detected": true,
+          "clean_bit_errors": 0,
+          "injected_bit_errors": 0,
+          "clean_crc": [
+            0
+          ],
+          "injected_crc": [
+            0
+          ],
+          "llr_difference": {
+            "comparable": true,
+            "fraction_changed": 1.0,
+            "max_abs_difference": 576.8551025390625,
+            "first_difference": {
+              "flat_index": 0,
+              "clean": 444.25,
+              "injected": 0.11151123046875
+            }
+          },
+          "clean_repeat_llr_difference": {
+            "comparable": true,
+            "fraction_changed": 0.0,
+            "max_abs_difference": 0.0,
+            "first_difference": null
+          },
+          "measured_noise_delta_db": [
+            36.0
+          ]
+        },
+        {
+          "index": 3,
+          "iq_sha256": "9d42d8bb8a3fee595072674d4c0e549398e03c5757aaf8a1e2b0f84517a69439",
+          "clean_pass": true,
+          "detected": true,
+          "clean_bit_errors": 0,
+          "injected_bit_errors": 0,
+          "clean_crc": [
+            0
+          ],
+          "injected_crc": [
+            0
+          ],
+          "llr_difference": {
+            "comparable": true,
+            "fraction_changed": 1.0,
+            "max_abs_difference": 561.3590087890625,
+            "first_difference": {
+              "flat_index": 0,
+              "clean": -407.75,
+              "injected": -0.1025390625
+            }
+          },
+          "clean_repeat_llr_difference": {
+            "comparable": true,
+            "fraction_changed": 0.0,
+            "max_abs_difference": 0.0,
+            "first_difference": null
+          },
+          "measured_noise_delta_db": [
+            36.000003814697266
+          ]
+        },
+        {
+          "index": 4,
+          "iq_sha256": "b9fe602302ece19db0e150e1a132a754d29f9e313f9a173f76970d0d90901114",
+          "clean_pass": true,
+          "detected": true,
+          "clean_bit_errors": 0,
+          "injected_bit_errors": 0,
+          "clean_crc": [
+            0
+          ],
+          "injected_crc": [
+            0
+          ],
+          "llr_difference": {
+            "comparable": true,
+            "fraction_changed": 1.0,
+            "max_abs_difference": 539.364501953125,
+            "first_difference": {
+              "flat_index": 0,
+              "clean": -348.0,
+              "injected": -0.08740234375
+            }
+          },
+          "clean_repeat_llr_difference": {
+            "comparable": true,
+            "fraction_changed": 0.0,
+            "max_abs_difference": 0.0,
+            "first_difference": null
+          },
+          "measured_noise_delta_db": [
+            36.0
+          ]
+        },
+        {
+          "index": 5,
+          "iq_sha256": "1ded4e1a18be9e4ab49d95dda56357caa9ff5ec34043787b6119769200a1d0de",
+          "clean_pass": true,
+          "detected": true,
+          "clean_bit_errors": 0,
+          "injected_bit_errors": 0,
+          "clean_crc": [
+            0
+          ],
+          "injected_crc": [
+            0
+          ],
+          "llr_difference": {
+            "comparable": true,
+            "fraction_changed": 1.0,
+            "max_abs_difference": 533.3660888671875,
+            "first_difference": {
+              "flat_index": 0,
+              "clean": -374.25,
+              "injected": -0.09405517578125
+            }
+          },
+          "clean_repeat_llr_difference": {
+            "comparable": true,
+            "fraction_changed": 0.0,
+            "max_abs_difference": 0.0,
+            "first_difference": null
+          },
+          "measured_noise_delta_db": [
+            36.0
+          ]
+        },
+        {
+          "index": 6,
+          "iq_sha256": "7b834a61c7861452748cc51f1de8f3a89db7f58f93ba0b76fe02d6e38a9ed0b4",
+          "clean_pass": true,
+          "detected": true,
+          "clean_bit_errors": 0,
+          "injected_bit_errors": 0,
+          "clean_crc": [
+            0
+          ],
+          "injected_crc": [
+            0
+          ],
+          "llr_difference": {
+            "comparable": true,
+            "fraction_changed": 1.0,
+            "max_abs_difference": 520.3692626953125,
+            "first_difference": {
+              "flat_index": 0,
+              "clean": -410.75,
+              "injected": -0.10308837890625
+            }
+          },
+          "clean_repeat_llr_difference": {
+            "comparable": true,
+            "fraction_changed": 0.0,
+            "max_abs_difference": 0.0,
+            "first_difference": null
+          },
+          "measured_noise_delta_db": [
+            36.0
+          ]
+        },
+        {
+          "index": 7,
+          "iq_sha256": "0b37c9262693b52e5dd2407a1c158cc232c232eefb67a2e3a8078cd4c73da46d",
+          "clean_pass": true,
+          "detected": true,
+          "clean_bit_errors": 0,
+          "injected_bit_errors": 0,
+          "clean_crc": [
+            0
+          ],
+          "injected_crc": [
+            0
+          ],
+          "llr_difference": {
+            "comparable": true,
+            "fraction_changed": 1.0,
+            "max_abs_difference": 541.86376953125,
+            "first_difference": {
+              "flat_index": 0,
+              "clean": 441.25,
+              "injected": 0.11090087890625
+            }
+          },
+          "clean_repeat_llr_difference": {
+            "comparable": true,
+            "fraction_changed": 0.0,
+            "max_abs_difference": 0.0,
+            "first_difference": null
+          },
+          "measured_noise_delta_db": [
+            36.0
+          ]
+        }
+      ],
+      "scope": "PUSCH registered noise_fault alternative, same-frame controls, SNR 20 dB; not the original low-SNR three samples",
+      "ai_response_sha256": "6722f685cf0a7d12c5ae838cefe451af9eb23f0628301d0f9d3c11e358c4498a",
+      "new_gpu_slots_reserved": 24
+    },
+    "live_feedback": {
+      "mode": "live",
+      "accepted": [
+        {
+          "anomaly_id": "NOISE-VARIANCE",
+          "hypothesis_ids": [
+            "H-NOISE-BLER-IMPACT",
+            "H-NOISE-NO-DETECTABLE-IMPACT"
+          ],
+          "evidence_ids": [
+            "current:noise-live-redesign-20261203-r1:379780b944e6412b682e538d8c6ed22cf93442e87e62e96262a3691cbfb53eb1"
+          ],
+          "experiment_id": "NOISE-STAT",
+          "action_type": "STATISTICAL_CONFIRMATION",
+          "expected_discriminator": "Exact McNemar test on paired errors at -3.5 dB SNR distinguishes BLER impact from null effect.",
+          "required_oracle_ids": [
+            "EXACT_MCNEMAR",
+            "PAYLOAD_CRC"
+          ]
+        }
+      ],
+      "rejected": [],
+      "response_sha256": "aa30c66530e9fc111a2c14ccb4b14bc6d98809ccaf5e59777562258747228670",
+      "calls": [
+        {
+          "purpose": "triage",
+          "suite": "pusch",
+          "mode": "live",
+          "model_id": "qwen3.8-flash",
+          "prompt_version": "nrqa-final-investigation-v1",
+          "context_sha256": "7c12a7c7bfed651faa036cf520e61ade2ae83078024d8ba115f2abf5ac155213",
+          "request_id": "4cb12285-231a-9d03-b531-60e027be9048",
+          "tokens": {
+            "input": 1164,
+            "output": 268,
+            "total": 1432
+          },
+          "response_json": "PARSED",
+          "structure_validation": "ACCEPTED",
+          "request_sha256": "33b2375a05efbf42eae3c0ff625d5676298fbe2b4dc9bd784fc92fd217aa9f0c",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "RESPONSE"
+            }
+          ],
+          "response_sha256": "1ee5a81fba1dd6703aa456a9751a3944c4f93bca88cde3744f77aca75725dbeb",
+          "duration_seconds": 6.840056
+        }
+      ],
+      "call_id": "bb2009ed15f44fa58eb50c260208cf35",
+      "source_run_id": "noise-live-redesign-20261203-r1",
+      "execution": "NOT_EXECUTED",
+      "raw_response": "PRIVATE",
+      "source_run_id_correction": "Public projection corrected; underlying private response unchanged."
+    },
+    "live_reversal_feedback": {
+      "mode": "live",
+      "accepted": [
+        {
+          "anomaly_id": "NOISE-VARIANCE",
+          "hypothesis_ids": [
+            "H-NOISE-NUMERICAL-STABILITY"
+          ],
+          "evidence_ids": [
+            "current:pusch-reversal-controls-20261203-r2:b5336993c5d316525eaefe8eb627c7438d4f65e48be70f86f26bf8bb9cf84ae6"
+          ],
+          "experiment_id": "NOISE-NUMERIC",
+          "action_type": "PAIRED_CONTROL",
+          "expected_discriminator": "Clean LLR stability vs biased collapse; index 22 repeat error count differs from clean, indicating state/order sensitivity.",
+          "required_oracle_ids": [
+            "PAIRED_LLR_DIFFERENCE",
+            "PAYLOAD_CRC"
+          ]
+        }
+      ],
+      "rejected": [],
+      "response_sha256": "f691d63bb1584990998f61ca22106be2066a6c974250423abcb12f0860b4feca",
+      "calls": [
+        {
+          "purpose": "triage",
+          "suite": "pusch",
+          "mode": "live",
+          "model_id": "qwen3.8-flash",
+          "prompt_version": "nrqa-final-investigation-v1",
+          "context_sha256": "86308ec17580dac8732c4d6d6d67daeff6bd640595f05ebe8790a7cfaf4973f9",
+          "request_id": "65a80476-24d2-9fef-9af7-17000301371c",
+          "tokens": {
+            "input": 2893,
+            "output": 265,
+            "total": 3158
+          },
+          "response_json": "PARSED",
+          "structure_validation": "ACCEPTED",
+          "request_sha256": "b7c4922eb1cb5ba72d2769b1a59bb6b21eb1a15e410b259d85fef98f604462ca",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "RESPONSE"
+            }
+          ],
+          "response_sha256": "e405b4b46f9f72dcc6ee39b4b37ac09ab43926544fdd7e9e6952490ca3c8a1c9",
+          "duration_seconds": 4.30643
+        }
+      ],
+      "call_id": "5905b7296b2b4f4bb89065444fabe513",
+      "source_run_id": "pusch-reversal-controls-20261203-r2",
+      "execution": "NOT_EXECUTED",
+      "raw_response": "PRIVATE",
+      "supplemental_validation": {
+        "status": "REJECTED_FOR_INSUFFICIENT_DISCRIMINATION",
+        "reason": "The catalog validator accepted the ID and fields, but the proposal does not specify controls and expected results that distinguish state/order from numerical sensitivity.",
+        "next_action": "Design order reversal and fresh-process controls before any execution."
+      },
+      "source_run_id_correction": "Public projection corrected; underlying private response unchanged."
+    },
+    "bg_current_component": {
+      "run_id": "bg-component-controls-20261203-r1",
+      "plan_sha256": "a65fa3450a15feb123e1a3f986315aa58f3be5616a404e4d80d54e5826803164",
+      "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+      "execution_source": "REAL_GPU",
+      "boundary_records": [
+        {
+          "A": 3823,
+          "R": 0.6699,
+          "seed": 382467,
+          "input_scope": "SYNTHETIC_COMPONENT_ONLY",
+          "independent_bg": 2,
+          "independent_K": 3840,
+          "independent_Zc": 384,
+          "independent_N": 19200,
+          "native_N": 19200,
+          "python_bg": 1,
+          "python_K": 3872,
+          "encoded_shape": [
+            19200,
+            1
+          ],
+          "geometry_check": true,
+          "binary_check": true,
+          "parity_matrix_check": "NOT_ASSESSED"
+        },
+        {
+          "A": 3823,
+          "R": 0.67,
+          "seed": 382468,
+          "input_scope": "SYNTHETIC_COMPONENT_ONLY",
+          "independent_bg": 2,
+          "independent_K": 3840,
+          "independent_Zc": 384,
+          "independent_N": 19200,
+          "native_N": 19200,
+          "python_bg": 1,
+          "python_K": 3872,
+          "encoded_shape": [
+            19200,
+            1
+          ],
+          "geometry_check": true,
+          "binary_check": true,
+          "parity_matrix_check": "NOT_ASSESSED"
+        },
+        {
+          "A": 3823,
+          "R": 0.6701,
+          "seed": 382469,
+          "input_scope": "SYNTHETIC_COMPONENT_ONLY",
+          "independent_bg": 1,
+          "independent_K": 3872,
+          "independent_Zc": 176,
+          "independent_N": 11616,
+          "native_N": 11616,
+          "python_bg": 1,
+          "python_K": 3872,
+          "encoded_shape": [
+            11616,
+            1
+          ],
+          "geometry_check": true,
+          "binary_check": true,
+          "parity_matrix_check": "NOT_ASSESSED"
+        },
+        {
+          "A": 3824,
+          "R": 0.6699,
+          "seed": 382470,
+          "input_scope": "SYNTHETIC_COMPONENT_ONLY",
+          "independent_bg": 2,
+          "independent_K": 3840,
+          "independent_Zc": 384,
+          "independent_N": 19200,
+          "native_N": 19200,
+          "python_bg": 1,
+          "python_K": 3872,
+          "encoded_shape": [
+            19200,
+            1
+          ],
+          "geometry_check": true,
+          "binary_check": true,
+          "parity_matrix_check": "NOT_ASSESSED"
+        },
+        {
+          "A": 3824,
+          "R": 0.67,
+          "seed": 382471,
+          "input_scope": "SYNTHETIC_COMPONENT_ONLY",
+          "independent_bg": 2,
+          "independent_K": 3840,
+          "independent_Zc": 384,
+          "independent_N": 19200,
+          "native_N": 19200,
+          "python_bg": 1,
+          "python_K": 3872,
+          "encoded_shape": [
+            19200,
+            1
+          ],
+          "geometry_check": true,
+          "binary_check": true,
+          "parity_matrix_check": "NOT_ASSESSED"
+        },
+        {
+          "A": 3824,
+          "R": 0.6701,
+          "seed": 382472,
+          "input_scope": "SYNTHETIC_COMPONENT_ONLY",
+          "independent_bg": 1,
+          "independent_K": 3872,
+          "independent_Zc": 176,
+          "independent_N": 11616,
+          "native_N": 11616,
+          "python_bg": 1,
+          "python_K": 3872,
+          "encoded_shape": [
+            11616,
+            1
+          ],
+          "geometry_check": true,
+          "binary_check": true,
+          "parity_matrix_check": "NOT_ASSESSED"
+        },
+        {
+          "A": 3825,
+          "R": 0.6699,
+          "seed": 382473,
+          "input_scope": "SYNTHETIC_COMPONENT_ONLY",
+          "independent_bg": 1,
+          "independent_K": 3872,
+          "independent_Zc": 176,
+          "independent_N": 11616,
+          "native_N": 11616,
+          "python_bg": 1,
+          "python_K": 3872,
+          "encoded_shape": [
+            11616,
+            1
+          ],
+          "geometry_check": true,
+          "binary_check": true,
+          "parity_matrix_check": "NOT_ASSESSED"
+        },
+        {
+          "A": 3825,
+          "R": 0.67,
+          "seed": 382474,
+          "input_scope": "SYNTHETIC_COMPONENT_ONLY",
+          "independent_bg": 1,
+          "independent_K": 3872,
+          "independent_Zc": 176,
+          "independent_N": 11616,
+          "native_N": 11616,
+          "python_bg": 1,
+          "python_K": 3872,
+          "encoded_shape": [
+            11616,
+            1
+          ],
+          "geometry_check": true,
+          "binary_check": true,
+          "parity_matrix_check": "NOT_ASSESSED"
+        },
+        {
+          "A": 3825,
+          "R": 0.6701,
+          "seed": 382475,
+          "input_scope": "SYNTHETIC_COMPONENT_ONLY",
+          "independent_bg": 1,
+          "independent_K": 3872,
+          "independent_Zc": 176,
+          "independent_N": 11616,
+          "native_N": 11616,
+          "python_bg": 1,
+          "python_K": 3872,
+          "encoded_shape": [
+            11616,
+            1
+          ],
+          "geometry_check": true,
+          "binary_check": true,
+          "parity_matrix_check": "NOT_ASSESSED"
+        }
+      ],
+      "decoder": {
+        "A": 3824,
+        "R": 0.67,
+        "seed": 382468,
+        "scope": "UNSCHEDULED_COMPONENT_ONLY",
+        "independent_bg": 2,
+        "independent_K": 3840,
+        "python_K": 3872,
+        "raw_shape": [
+          8448,
+          1
+        ],
+        "wrapper_shape": [
+          3872,
+          1
+        ],
+        "raw_wrapper_prefix_equal": true,
+        "independent_crc_source_match": true,
+        "payload_bit_errors": 0,
+        "tb_crc": 0,
+        "decoder_independent_success_contract": "NOT_ESTABLISHED",
+        "scheduled_path_impact": "NOT_ESTABLISHED"
+      },
+      "arrays_sha256": "feb291e414f29fe91010669238b0891db157c790f68ab2d9cb510f390b986d08",
+      "worker_result_sha256": "1c68ed06469eb9e6a86dc970018fd89a7cfc6fcad69e158c2403f1c1fe34a2e6",
+      "execution_sha256": "2b7826e3d747c6a88b6b1eac761c24b678991aa8e004272dad3ff6380bb22f46",
+      "qualification": "SCOPED_GEOMETRY_AND_DECODER_ARRAY_RECHECKED",
+      "core_runtime_qualification": "NOT_ASSESSED",
+      "gpu_slots_reserved": 14,
+      "limitations": [
+        "Native BG inferred from reported N and independent geometry, without a full parity-matrix check.",
+        "Single decoder input does not establish a universal success contract or scheduled receiver impact.",
+        "Python helper values are recorded SDK outputs; full Core Runtime qualification is separate."
+      ]
+    },
+    "live_bg_feedback": {
+      "mode": "live",
+      "accepted": [
+        {
+          "anomaly_id": "BG-R067",
+          "hypothesis_ids": [
+            "H-BG-THRESHOLD"
+          ],
+          "evidence_ids": [
+            "current:bg-component-controls-20261203-r1:1c68ed06469eb9e6a86dc970018fd89a7cfc6fcad69e158c2403f1c1fe34a2e6"
+          ],
+          "experiment_id": "BG-COMPONENT",
+          "action_type": "PARAMETER_BOUNDARY_SWEEP",
+          "expected_discriminator": "Independent BG flips from 2 to 1 at A=3825 or R>0.67, while Python helper remains constant.",
+          "required_oracle_ids": [
+            "PARITY_ROW_ZERO",
+            "BG_THRESHOLD"
+          ]
+        }
+      ],
+      "rejected": [],
+      "response_sha256": "2848bc594d368f58a2eb2270ab557ce9592273b8b3083f9a15fcfd11f6c04119",
+      "calls": [
+        {
+          "purpose": "triage",
+          "suite": "ldpc",
+          "mode": "live",
+          "model_id": "qwen3.8-flash",
+          "prompt_version": "nrqa-final-investigation-v1",
+          "context_sha256": "c20fc0a814c0fe61f24b58a2d07cab96b1259688fcd954085a92e8d84bb41330",
+          "request_id": "5b32358a-36f2-9c0d-888d-4718e8559681",
+          "tokens": {
+            "input": 2239,
+            "output": 240,
+            "total": 2479
+          },
+          "response_json": "PARSED",
+          "structure_validation": "ACCEPTED",
+          "request_sha256": "e93b88098b2631f731ffea8619cf5e48b4d2f061ee33ae8c2c3f46ba78506f99",
+          "attempts": [
+            {
+              "attempt": 1,
+              "status": "RESPONSE"
+            }
+          ],
+          "response_sha256": "230f211005830fc00ce57d1e55cbce17f170a4dd7e3b45d3704eff6c048694f8",
+          "duration_seconds": 3.364833
+        }
+      ],
+      "call_id": "73bf8903aa124923aa0ed13cb96ff898",
+      "source_run_id": "bg-component-controls-20261203-r1",
+      "execution": "NOT_EXECUTED",
+      "raw_response": "PRIVATE"
+    },
+    "scope": "HISTORICAL_VERIFIED_WITH_SEPARATE_CURRENT_GPU_DIAGNOSTIC"
+  }
 }

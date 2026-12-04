@@ -43,17 +43,19 @@ flowchart LR
 | 指定 Three-way | 18 / 18 | 25 / 25 |
 | Fault / 输入负向目标 | 4 / 4 | 10 / 10 |
 
-PUSCH 最终批次包含 53 条资格结果：51 条真实 H20 GPU Case（49 PASS、2 EXPECTED_DETECTION），另有 2 条 Host 输入校验 PASS（非法 TBS 与 IQ Shape；没有启动 GPU）。所有 53 条结果均有逐案例资格记录；覆盖分母来自冻结的 PUSCH 模型。GPU 统计不把 Host 验证误算作 GPU。LDPC 定向批次有 31 个不同 GPU 案例：20 PASS、10 EXPECTED_DETECTION、1 INCONCLUSIVE；这三类状态不能全部算成通过。此前记录的 66 pytest 节点是另一种统计口径，不能等同于独立 GPU 案例。
+PUSCH 覆盖批次包含 53 条资格结果：51 条真实 H20 GPU Case（49 PASS、2 EXPECTED_DETECTION），另有 2 条 Host 输入校验 PASS（非法 TBS 与 IQ Shape；没有启动 GPU）。所有 53 条结果均有逐案例资格记录；覆盖分母来自冻结的 PUSCH 模型。GPU 统计不把 Host 验证误算作 GPU。LDPC 定向批次有 31 个不同 GPU 案例：20 PASS、10 EXPECTED_DETECTION、1 INCONCLUSIVE；这三类状态不能全部算成通过。
 
-PUSCH 51 个 GPU Case 中包括 Golden、接收机路径一致性、DMRS、MCS/PRB/天线配置、AWGN 和边界组合；两个受控故障对照分别得到 EXPECTED_DETECTION。另两个非法输入在进入 GPU 前由确定性输入校验器拒绝。GPU 批次绑定源码 SHA `2dd0b46e…1837bb1b`、SDK Commit `4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c`、计划 SHA `d71ad81d…4623da41`。LDPC 的 31 案例结果保留自己的执行证据来源。PUSCH 声明域覆盖在该冻结执行源码下已资格化，其中 2 个负向目标通过 Host 输入检查；Dashboard 更新后完整项目源码发生变化，当前项目的 GPU 再资格尚未完成。该结果不等于完整 NR PUSCH 一致性认证，也不能替代完整 PUSCH/LDPC GPU pytest Regression。
+PUSCH 51 个 GPU Case 中包括 Golden、接收机路径一致性、DMRS、MCS/PRB/天线配置、AWGN 和边界组合；两个受控故障对照分别得到 EXPECTED_DETECTION。另两个非法输入在进入 GPU 前由确定性输入校验器拒绝。该覆盖批次绑定源码 SHA `2dd0b46e…1837bb1b`、SDK Commit `4f65f97c1d5f701ce911f7dda8f1b1f3f0c7693c`、计划 SHA `d71ad81d…4623da41`。LDPC 的 31 案例结果保留自己的执行证据来源。
+
+新源码 `db19381e…8eaf43` 上的 `final-regression-20261203-r1` 已在 H20 通过 66 个 pytest 节点，包含 48 个 LDPC 和 18 个 PUSCH 节点；节点数不是独立 GPU Case 数。逐节点 pytest 日志不能替代完整逐案例 Oracle/Evidence 资格，当前完整项目的来源再资格仍未结束。[回归记录](docs/final_investigation/07_gpu_regression.md)说明范围与预算。
 
 ## AI 辅助与异常调查
 
-已记录的 Live 风险分析接受过 LDPC RV1 与 BG 边界案例，两者后来实际进入 GPU 计划。针对新证据的两次 Qwen Live 调用得到响应，但说明字段超过严格 Schema 的长度上限，建议被拒绝，没有据此新增执行。历史 Live、Mock 与 Replay 在数据中分别标识。
+已记录的 Live 风险分析接受过 LDPC RV1 与 BG 边界案例，两者后来实际进入 GPU 计划。针对曾被拒绝的 PUSCH 建议，本轮 Live AI 重设计了 clean/biased LLR 诊断，随后经冻结计划执行 8 对 H20 受控对照，检测和案例级证据检查通过；新证据已反馈给 Live AI。历史 Live、Mock 与 Replay 在数据中分别标识，后续低 SNR 诊断尚未执行。[调查记录](docs/final_investigation/11_final_report.md)保留细节与限制。
 
 - **RV 测试契约复核**：`A=288、G=768` 的 RV1 实验观察到 138 个 payload bit errors，速率匹配检查通过；该配置没有独立的单次恢复成功保证，因而不能认定为解码器故障。此配置选中 768 个校验位位置、没有选中系统位位置；这个结果不适用于所有 RV1 配置。`G=2400` 下的 BG2 单码块 RV1/RV2 取得合格结果，不能替代前一配置的结论。HARQ 软合并尚未验证。
-- **BG 组件边界**：在限定组件输入下，SDK Python helper 与 native 组件的 BG/几何存在差异。完整调度路径的影响未确定，回归候选仍待人工审核，不是已确认 NVIDIA 产品缺陷。
-- **PUSCH 噪声偏置**：受控实验观察到 LLR 数值差异；有限配对样本对 BLER 的影响仍为统计不确定，不能从不显著推断等效。
+- **BG 组件边界**：本轮 H20 九点组件扫描中有 4 点的 SDK Python helper 与 native 几何不同；一个非调度 Decoder/Wrapper 对照记录 CRC 0、载荷 0 bit errors。当前扫描没有完成完整 parity matrix 验证，完整调度路径的影响未确定；回归候选仍待人工审核，不是已确认 NVIDIA 产品缺陷。[实验记录](docs/final_investigation/02_bg_boundary.md)。
+- **PUSCH 噪声偏置**：历史 64 对中有 3 对 clean 失败、biased 通过。本轮重新生成的三个 IQ 哈希与历史记录一致，三对再次出现该现象；其中一对的同帧 clean-repeat 错误位数不同。历史 payload 哈希、完整顺序对照和足够的统计证据仍缺失，不能据此确认原因或产品缺陷。[实验与限制](docs/final_investigation/04_pusch_noise_pairing.md)。
 
 ## 回归与证据
 
@@ -84,7 +86,7 @@ CUDA toolkit、实际加载的 runtime、CuPy runtime 与 driver API 是不同�
 
 ![统一 Dashboard 项目总览](docs/dashboard_redesign/screenshots/overview_after.png)
 
-真实浏览器截图：[项目总览](docs/final_ui/screenshots/overview_after.png) · [覆盖与测试规划](docs/final_ui/screenshots/coverage_after.png) · [AI 工作流](docs/final_ui/screenshots/ai_after.png) · [异常调查](docs/final_ui/screenshots/investigation_after.png) · [回归与门禁](docs/final_ui/screenshots/regression_after.png)。截图展示离线记录，不表示执行了新的测试。
+真实浏览器截图：[项目总览](docs/final_investigation/screenshots/overview_after.png) · [覆盖与测试规划](docs/final_investigation/screenshots/coverage_after.png) · [AI 跟进](docs/final_investigation/screenshots/ai_followup.png) · [BG 调查](docs/final_investigation/screenshots/bg_boundary_decoder.png) · [PUSCH 噪声调查](docs/final_investigation/screenshots/pusch_noise.png) · [回归与门禁](docs/final_investigation/screenshots/gates.png)。截图展示证据快照和相应来源范围。
 
 ```bash
 python -m pip install -r requirements-dashboard.txt -r environment/requirements-ai.txt

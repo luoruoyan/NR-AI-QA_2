@@ -1,0 +1,19 @@
+{
+  "record_type": "ENGINE_PRECHECK_NOT_FORMAL_WORKFLOW_GATE",
+  "engine": "nr_ai_qa.regression.comparison.quality_verdicts",
+  "formal_workflow_run": false,
+  "verdicts": {
+    "current": "BLOCKED",
+    "differential": "INCOMPARABLE",
+    "change_qualification": "NOT_ASSESSED"
+  },
+  "comparison_qualification": "NO_BASELINE",
+  "reasons": [
+    "Per-case Oracle and evidence qualification not available for 66 pytest nodes",
+    "No qualified product-change baseline",
+    "QA workspace changes have not completed formal impact review"
+  ],
+  "source_sha256": "db19381efe6178b7f4a49fac3ddb0803a3d425c40f297db1b33c1cd3fb8eaf43",
+  "run_id": "final-regression-20261203-r1",
+  "plan_sha256": "53967bf2ac639e649ecebcdd5f291c1c762701ab2670a8601575a57c7fd91a09"
+}

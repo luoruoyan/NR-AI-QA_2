@@ -1,0 +1,56 @@
+{
+  "mode": "live",
+  "accepted": [
+    {
+      "anomaly_id": "NOISE-VARIANCE",
+      "hypothesis_ids": [
+        "H-NOISE-BLER-IMPACT",
+        "H-NOISE-NO-DETECTABLE-IMPACT"
+      ],
+      "evidence_ids": [
+        "current:noise-live-redesign-20261203-r1:379780b944e6412b682e538d8c6ed22cf93442e87e62e96262a3691cbfb53eb1"
+      ],
+      "experiment_id": "NOISE-STAT",
+      "action_type": "STATISTICAL_CONFIRMATION",
+      "expected_discriminator": "Exact McNemar test on paired errors at -3.5 dB SNR distinguishes BLER impact from null effect.",
+      "required_oracle_ids": [
+        "EXACT_MCNEMAR",
+        "PAYLOAD_CRC"
+      ]
+    }
+  ],
+  "rejected": [],
+  "response_sha256": "aa30c66530e9fc111a2c14ccb4b14bc6d98809ccaf5e59777562258747228670",
+  "calls": [
+    {
+      "purpose": "triage",
+      "suite": "pusch",
+      "mode": "live",
+      "model_id": "qwen3.8-flash",
+      "prompt_version": "nrqa-final-investigation-v1",
+      "context_sha256": "7c12a7c7bfed651faa036cf520e61ade2ae83078024d8ba115f2abf5ac155213",
+      "request_id": "4cb12285-231a-9d03-b531-60e027be9048",
+      "tokens": {
+        "input": 1164,
+        "output": 268,
+        "total": 1432
+      },
+      "response_json": "PARSED",
+      "structure_validation": "ACCEPTED",
+      "request_sha256": "33b2375a05efbf42eae3c0ff625d5676298fbe2b4dc9bd784fc92fd217aa9f0c",
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "RESPONSE"
+        }
+      ],
+      "response_sha256": "1ee5a81fba1dd6703aa456a9751a3944c4f93bca88cde3744f77aca75725dbeb",
+      "duration_seconds": 6.840056
+    }
+  ],
+  "call_id": "bb2009ed15f44fa58eb50c260208cf35",
+  "source_run_id": "noise-live-redesign-20261203-r1",
+  "execution": "NOT_EXECUTED",
+  "raw_response": "PRIVATE",
+  "source_run_id_correction": "Public projection corrected; underlying private response unchanged."
+}
